@@ -1,0 +1,6 @@
+*.jks
+*.apk
+out/
+cls/
+gen/
+res.zip
