@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.abdullah.unlockpic">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/>
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <application android:label="نور الأذكار" android:icon="@mipmap/ic_launcher" android:supportsRtl="true"
+      android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <activity android:name=".MainActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <activity android:name=".AzkarActivity" android:exported="false"/>
+    <activity android:name=".DeedsActivity" android:exported="false"/>
+    <activity android:name=".SettingsActivity" android:exported="false"/>
+    <activity android:name=".ReaderActivity" android:exported="false"/>
+    <activity android:name=".TasbeehActivity" android:exported="false"/>
+    <activity android:name=".ThemeActivity" android:exported="false"/>
+    <activity android:name=".HadithActivity" android:exported="false"/>
+    <activity android:name=".HadithDetailActivity" android:exported="false"/>
+    <activity android:name=".ZekrActivity" android:exported="false"/>
+    <activity android:name=".SearchActivity" android:exported="false"/>
+    <activity android:name=".RemindersActivity" android:exported="false"/>
+    <activity android:name=".GlossaryActivity" android:exported="false"/>
+    <activity android:name=".LogActivity" android:exported="false"/>
+    <activity android:name=".PrayerActivity" android:exported="false"/>
+    <receiver android:name=".ReminderReceiver" android:exported="false"/>
+    <receiver android:name=".ZekrWidget" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+    </receiver>
+    <service android:name=".WatchService" android:exported="false"/>
+    <receiver android:name=".BootReceiver" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED"/>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+      </intent-filter>
+    </receiver>
+  </application>
+</manifest>
