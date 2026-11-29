@@ -1,0 +1,144 @@
+package com.abdullah.unlockpic;
+import android.app.Activity;
+import android.content.*;
+import android.graphics.*;
+import android.graphics.drawable.GradientDrawable;
+import android.view.*;
+import android.widget.*;
+public class Ui {
+  static TextView tv(Context c, String s, int sp, int color, boolean bold) {
+    TextView t = new TextView(c); t.setText(s); t.setTextSize(sp >= 40 ? sp : sp * Store.fs(c));
+    if (Store.dark(c) && (color == Color.DKGRAY || color == 0xFF222222 || color == 0xFF2B2B2B)) color = Store.tx(c);
+    if (Store.dark(c) && color == Color.GRAY) color = Store.tx2(c);
+    t.setTextColor(color);
+    if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+    return t;
+  }
+  static Button btn(Context c, String s, int bg, int fg) {
+    Button x = new Button(c); x.setText(s); x.setTextColor(fg); x.setAllCaps(false);
+    x.setBackground(Store.box(bg, 14, c, 0, 0));
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Store.dp(c, 48));
+    lp.topMargin = Store.dp(c, 8); x.setLayoutParams(lp);
+    return x;
+  }
+  static LinearLayout card(Context c, LinearLayout parent, String title) {
+    LinearLayout l = new LinearLayout(c);
+    l.setOrientation(LinearLayout.VERTICAL);
+    l.setBackground(Store.box(Store.cardBg(c), 20, c, Store.dark(c) ? 0xFF343B4D : 0xFFE3D9B8, 1));
+    int p = Store.dp(c, 16);
+    l.setPadding(p, p - 2, p, p);
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+    lp.setMargins(Store.dp(c, 14), Store.dp(c, 12), Store.dp(c, 14), 0);
+    l.setLayoutParams(lp);
+    if (title != null) l.addView(tv(c, title, 18, Store.dark(c) ? Store.theme(c)[2] : Store.theme(c)[0], true));
+    parent.addView(l);
+    return l;
+  }
+  /** builds page: optional header title, scrollable content, bottom bar when tab>=0. returns content column. */
+  static LinearLayout page(final Activity a, String title, int tab) {
+    int[] T = Store.theme(a);
+    LinearLayout all = new LinearLayout(a);
+    all.setOrientation(LinearLayout.VERTICAL);
+    all.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    all.setBackgroundColor(Store.bg(a));
+    if (title != null) {
+      TextView h = tv(a, title, 24, T[2], true);
+      h.setBackground(Store.grad(T[0], T[1], 0, a, 0, 0));
+      h.setPadding(Store.dp(a, 20), Store.dp(a, 26), Store.dp(a, 20), Store.dp(a, 18));
+      all.addView(h);
+    }
+    ScrollView sv = new ScrollView(a);
+    LinearLayout content = new LinearLayout(a);
+    content.setOrientation(LinearLayout.VERTICAL);
+    sv.addView(content);
+    all.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
+    if (tab >= 0) {
+      LinearLayout bar = new LinearLayout(a);
+      bar.setBackgroundColor(T[0]);
+      String[] ic = {"🏠", "📿", "✅", "⚙"};
+      String[] nm = {"الرئيسية", "الأذكار", "أعمالي", "الإعدادات"};
+      for (int i = 0; i < 4; i++) {
+        final int k = i;
+        TextView t = tv(a, ic[i] + "\n" + nm[i], 12, i == tab ? T[2] : 0xFFB8C7E6, i == tab);
+        t.setGravity(Gravity.CENTER); t.setPadding(0, Store.dp(a, 8), 0, Store.dp(a, 8));
+        t.setOnClickListener(v -> { if (k != tab) go(a, k); });
+        bar.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
+      }
+      all.addView(bar);
+    }
+    a.setContentView(all);
+    autoTint(all, a);
+    return content;
+  }
+  static void go(Activity a, int tab) {
+    Class<?>[] cl = {MainActivity.class, AzkarActivity.class, DeedsActivity.class, SettingsActivity.class};
+    Intent i = new Intent(a, cl[tab]);
+    i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+    a.startActivity(i);
+    if (!(a instanceof MainActivity)) a.finish();
+  }
+  static void open(Activity a, Class<?> k, int extra) {
+    Intent i = new Intent(a, k); i.putExtra("m", extra); a.startActivity(i);
+  }
+  /** colorful tile used on the home screen */
+  static LinearLayout tile(Context c, String icon, String label, int c1, int c2, int textColor) {
+    LinearLayout t = new LinearLayout(c);
+    t.setOrientation(LinearLayout.VERTICAL); t.setGravity(Gravity.CENTER);
+    t.setBackground(Store.grad(c1, c2, 20, c, 0x55FFFFFF, 1));
+    t.setPadding(Store.dp(c, 8), Store.dp(c, 18), Store.dp(c, 8), Store.dp(c, 18));
+    t.addView(tv(c, icon, 34, textColor, false));
+    TextView l = tv(c, label, 17, textColor, true); l.setGravity(Gravity.CENTER);
+    t.addView(l);
+    return t;
+  }
+  static void openCat(Activity a, String cat, boolean ev) {
+    Intent i = new Intent(a, ZekrActivity.class); i.putExtra("cat", cat); i.putExtra("ev", ev); a.startActivity(i);
+  }
+  static boolean dim(int col) { return (0.299 * Color.red(col) + 0.587 * Color.green(col) + 0.114 * Color.blue(col)) < 90 && Color.alpha(col) > 0; }
+  static void tint(View v, Context c) {
+    boolean dk = Store.dark(c);
+    if (v instanceof EditText) {
+      EditText e = (EditText) v; e.setTextColor(Store.tx(c)); e.setHintTextColor(Store.tx2(c));
+      e.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Store.tx2(c)));
+    } else if (v instanceof CompoundButton) {
+      CompoundButton b = (CompoundButton) v; b.setTextColor(Store.tx(c));
+      if (!(b instanceof Switch)) b.setButtonTintList(android.content.res.ColorStateList.valueOf(dk ? 0xFFE0C068 : Store.theme(c)[0]));
+    } else if (v instanceof TextView && !(v instanceof Button) && dk) {
+      TextView t = (TextView) v; if (t.getBackground() == null && dim(t.getCurrentTextColor())) t.setTextColor(Store.tx(c));
+    }
+    if (v instanceof ViewGroup) { ViewGroup g = (ViewGroup) v; for (int i = 0; i < g.getChildCount(); i++) tint(g.getChildAt(i), c); }
+  }
+  static void autoTint(final View root, final Context c) {
+    root.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+      long last = 0;
+      public void onGlobalLayout() { long n = System.currentTimeMillis(); if (n - last < 300) return; last = n; tint(root, c); }
+    });
+  }
+  static void shareImage(Activity a, String text, String foot) {
+    try {
+      int W = 1080, pad = 70;
+      int[] T = Store.theme(a);
+      android.text.TextPaint tp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); tp.setColor(Color.WHITE); tp.setTextSize(46);
+      String t = text.length() > 900 ? text.substring(0, 900) + " ..." : text;
+      android.text.StaticLayout sl = android.text.StaticLayout.Builder.obtain(t, 0, t.length(), tp, W - 2 * pad)
+          .setAlignment(android.text.Layout.Alignment.ALIGN_CENTER).setLineSpacing(0, 1.4f).build();
+      int H = sl.getHeight() + 2 * pad + 190;
+      Bitmap bm = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888); Canvas cv = new Canvas(bm);
+      Paint bg = new Paint(); bg.setShader(new LinearGradient(0, 0, W, H, T[0], T[1], Shader.TileMode.CLAMP)); cv.drawRect(0, 0, W, H, bg);
+      Paint st = new Paint(Paint.ANTI_ALIAS_FLAG); st.setStyle(Paint.Style.STROKE); st.setStrokeWidth(6); st.setColor(T[2]); cv.drawRect(24, 24, W - 24, H - 24, st);
+      android.text.TextPaint hp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); hp.setColor(T[2]); hp.setTextSize(38); hp.setTextAlign(Paint.Align.CENTER); hp.setFakeBoldText(true);
+      cv.drawText("نور الأذكار", W / 2f, 90, hp);
+      cv.save(); cv.translate(pad, 140); sl.draw(cv); cv.restore();
+      hp.setTextSize(32); hp.setFakeBoldText(false); cv.drawText(foot, W / 2f, H - 60, hp);
+      android.content.ContentValues cvs = new android.content.ContentValues();
+      cvs.put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, "noor_" + System.currentTimeMillis() + ".png");
+      cvs.put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/png");
+      cvs.put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures/NoorAzkar");
+      android.net.Uri uri = a.getContentResolver().insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cvs);
+      java.io.OutputStream os = a.getContentResolver().openOutputStream(uri);
+      bm.compress(Bitmap.CompressFormat.PNG, 100, os); os.close();
+      Intent i = new Intent(Intent.ACTION_SEND); i.setType("image/png"); i.putExtra(Intent.EXTRA_STREAM, uri); i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+      a.startActivity(Intent.createChooser(i, "مشاركة كصورة"));
+    } catch (Exception e) { Toast.makeText(a, "تعذر إنشاء الصورة: " + e, Toast.LENGTH_LONG).show(); }
+  }
+}

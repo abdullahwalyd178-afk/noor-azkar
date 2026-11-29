@@ -1,0 +1,105 @@
+package com.abdullah.unlockpic;
+import android.app.Activity;
+import android.content.*;
+import android.graphics.*;
+import android.os.Bundle;
+import android.view.*;
+import android.widget.*;
+import org.json.*;
+import java.util.*;
+public class ZekrActivity extends Activity {
+  private int total, left;
+  private TextView prog;
+  private LinearLayout root;
+  private final List<View> cards = new ArrayList<View>();
+  protected void onCreate(Bundle b) {
+    super.onCreate(b);
+    final String cat = getIntent().getStringExtra("cat");
+    final boolean ev = getIntent().getBooleanExtra("ev", false);
+    String title = "";
+    JSONArray items = new JSONArray();
+    try {
+      JSONObject db = new JSONObject(Store.asset(this, "azkar_v2.json"));
+      title = db.getJSONObject("cats").optString(cat, "الأذكار");
+      JSONArray all = db.getJSONArray("items");
+      for (int i = 0; i < all.length(); i++) if (cat.equals(all.getJSONObject(i).optString("cat"))) items.put(all.getJSONObject(i));
+    } catch (Exception e) {}
+    if (cat.equals("me")) title = ev ? "🌙 أذكار المساء" : "☀ أذكار الصباح";
+    final int[] T = Store.theme(this);
+    root = Ui.page(this, title, -1);
+    prog = Ui.tv(this, "", 15, Color.DKGRAY, true);
+    prog.setPadding(Store.dp(this, 18), Store.dp(this, 10), Store.dp(this, 18), 0);
+    root.addView(prog);
+    total = items.length(); left = total;
+    boolean dk = Store.dark(this);
+    for (int i = 0; i < items.length(); i++) {
+      final JSONObject o = items.optJSONObject(i);
+      final String key = o.optString("id") + (ev ? "e" : "m");
+      String txt = o.optString("text");
+      if (ev && cat.equals("me") && !o.isNull("ev") && o.optString("ev").length() > 0) txt = o.optString("ev");
+      final int cnt = Math.max(1, o.optInt("count", 1));
+      final LinearLayout c = new LinearLayout(this);
+      c.setOrientation(LinearLayout.VERTICAL);
+      c.setBackground(Store.box(Store.cardBg(this), 18, this, dk ? 0xFF343B4D : 0xFFE3D9B8, 1));
+      int p = Store.dp(this, 14); c.setPadding(p, p, p, p);
+      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+      lp.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
+      TextView t = Ui.tv(this, txt, 20, Store.tx(this), false); t.setLineSpacing(0, 1.35f);
+      c.addView(t);
+      TextView meta = Ui.tv(this, "العدد: " + cnt + (cnt == 1 ? " مرة (أو كما في النص)" : " مرات") + (o.optBoolean("quran") ? "  •  من القرآن الكريم" : ""), 12, Color.GRAY, false);
+      meta.setPadding(0, Store.dp(this, 6), 0, 0);
+      c.addView(meta);
+      if (o.optBoolean("weak")) {
+        TextView w = Ui.tv(this, "⚠ بعض المحدثين ضعّفوا هذا الذكر أو بعض ألفاظه/طرقه (راجع الأحكام أدناه) - ذُكر هنا للتوثيق ولا نجزم بثبوته بهذا اللفظ.", 12, 0xFFC0392B, true);
+        w.setPadding(0, Store.dp(this, 6), 0, 0); c.addView(w);
+      }
+      // sources (collapsed)
+      final JSONArray gr = o.optJSONArray("grades");
+      if (gr != null && gr.length() > 0) {
+        final TextView st = Ui.tv(this, "المصدر والحكم ▾", 13, dk ? T[2] : T[1], true);
+        st.setPadding(0, Store.dp(this, 6), 0, 0);
+        final LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); box.setVisibility(View.GONE);
+        for (int k = 0; k < gr.length(); k++) {
+          JSONObject g = gr.optJSONObject(k);
+          box.addView(Ui.tv(this, "• " + g.optString("who") + " — " + g.optString("src") + (g.optString("page").length() > 0 ? " (" + g.optString("page") + ")" : "") + ": " + g.optString("grade"), 12, Color.DKGRAY, false));
+        }
+        box.addView(Ui.tv(this, "الأحكام من الدرر السنية بمطابقة بداية اللفظ؛ قد تختلف الألفاظ والطرق فيختلف الحكم. العدد مأخوذ من نص الحديث ولم يُتحقق منه آليًا.", 11, Color.GRAY, false));
+        st.setOnClickListener(v -> { boolean sh = box.getVisibility() == View.VISIBLE; box.setVisibility(sh ? View.GONE : View.VISIBLE); st.setText(sh ? "المصدر والحكم ▾" : "المصدر والحكم ▴"); });
+        c.addView(st); c.addView(box);
+      } else if (!o.optBoolean("quran")) {
+        c.addView(Ui.tv(this, "⚠ لم يُطابق مصدر آليًا - غير موثّق", 12, 0xFFC0392B, true));
+      } else c.addView(Ui.tv(this, "المصدر: القرآن الكريم", 12, Color.GRAY, false));
+      if (o.optString("quran_ref").length() > 0) c.addView(Ui.tv(this, "الآية: " + o.optString("quran_ref") + " (سورة:آية)  •  " + o.optString("quran_check"), 11, Color.GRAY, false));
+      final Button bn = new Button(this); bn.setAllCaps(false); bn.setTextColor(Color.WHITE);
+      LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(-1, Store.dp(this, 46)); bl.topMargin = Store.dp(this, 10);
+      c.addView(bn, bl);
+      final int saved = Store.zget(this, key);
+      final int[] r = {saved < 0 ? cnt : Math.min(saved, cnt)};
+      paint(bn, r[0], cnt, c);
+      if (r[0] == 0) left--;
+      final int idx = i;
+      bn.setOnClickListener(v -> {
+        if (r[0] <= 0) return;
+        r[0]--; Store.zput(this, key, r[0]);
+        paint(bn, r[0], cnt, c);
+        if (r[0] == 0) { left--; String zk = "zd|" + Store.today(); Store.p(this).edit().putInt(zk, Store.p(this).getInt(zk, 0) + 1).apply(); upd(); next(idx); }
+      });
+      cards.add(c);
+      root.addView(c, lp);
+    }
+    root.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 24)));
+    Ui.tint(root, this);
+    upd();
+  }
+  private void paint(Button bn, int r, int cnt, View c) {
+    if (r == 0) { bn.setText("✓ تم"); bn.setBackground(Store.box(0xFF2E9E5B, 22, this, 0, 0)); c.setAlpha(0.6f); }
+    else { bn.setText(r == cnt ? "اضغط للعد  ×" + cnt : "باقي  ×" + r); bn.setBackground(Store.box(Store.theme(this)[1], 22, this, 0, 0)); c.setAlpha(1f); }
+  }
+  private void next(int idx) {
+    if (idx + 1 >= cards.size()) return;
+    final View n = cards.get(idx + 1);
+    final ScrollView sv = (ScrollView) root.getParent();
+    sv.post(() -> sv.smoothScrollTo(0, n.getTop() - Store.dp(this, 40)));
+  }
+  private void upd() { prog.setText("تم " + (total - left) + " من " + total + (left == 0 ? "  🎉 تقبل الله" : "") + "  (يُحفظ التقدم لليوم)"); }
+}

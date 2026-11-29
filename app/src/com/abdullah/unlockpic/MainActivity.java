@@ -1,0 +1,184 @@
+package com.abdullah.unlockpic;
+import android.app.Activity;
+import android.content.*;
+import android.graphics.*;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.view.*;
+import android.widget.*;
+import org.json.*;
+import java.util.Calendar;
+public class MainActivity extends Activity {
+  static final int[] LEVELS = {20, 45, 90, 240};
+  static final String[] LEVEL_NAMES = {"عالي", "متوسط", "منخفض", "نادر"};
+  protected void onCreate(Bundle b) {
+    super.onCreate(b);
+    if (android.os.Build.VERSION.SDK_INT >= 33)
+      requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+  }
+  protected void onResume() { super.onResume(); build(); }
+  private void build() {
+    final SharedPreferences sp = Store.p(this);
+    int[] T = Store.theme(this);
+    LinearLayout root = Ui.page(this, null, 0);
+    // header
+    LinearLayout hd = new LinearLayout(this);
+    hd.setOrientation(LinearLayout.VERTICAL);
+    hd.setBackground(Store.grad(T[0], T[1], 0, this, 0, 0));
+    hd.setPadding(Store.dp(this, 20), Store.dp(this, 30), Store.dp(this, 20), Store.dp(this, 22));
+    hd.addView(Ui.tv(this, "نور الأذكار ✦", 28, T[2], true));
+    int cur = sp.getInt("interval", 45);
+    hd.addView(Ui.tv(this, "معدل ظهور الأذكار الصغيرة", 15, Color.WHITE, false));
+    final TextView sub = Ui.tv(this, "كل " + cur + " دقيقة تقريبًا", 17, T[2], true);
+    hd.addView(sub);
+    LinearLayout chips = new LinearLayout(this);
+    chips.setBackground(Store.box(0x33FFFFFF, 26, this, 0, 0));
+    chips.setPadding(Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4));
+    LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2); cl.topMargin = Store.dp(this, 10);
+    hd.addView(chips, cl);
+    for (int i = 0; i < 4; i++) {
+      final int k = i;
+      boolean sel = cur == LEVELS[i];
+      TextView c = Ui.tv(this, LEVEL_NAMES[i], 15, sel ? T[0] : Color.WHITE, true);
+      c.setGravity(Gravity.CENTER);
+      c.setPadding(0, Store.dp(this, 9), 0, Store.dp(this, 9));
+      if (sel) c.setBackground(Store.box(T[2], 22, this, 0, 0));
+      c.setOnClickListener(v -> { sp.edit().putInt("interval", LEVELS[k]).apply(); reload(); build(); });
+      chips.addView(c, new LinearLayout.LayoutParams(0, -2, 1f));
+    }
+    boolean on = sp.getBoolean("on", false);
+    Button pw = Ui.btn(this, on ? "⏸ إيقاف التطبيق" : "▶ تشغيل", T[2], T[0]);
+    hd.addView(pw);
+    pw.setOnClickListener(v -> toggle());
+    root.addView(hd);
+    // greeting card
+    int hr = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+    final boolean morning = hr >= 4 && hr < 15;
+    LinearLayout g = new LinearLayout(this);
+    g.setOrientation(LinearLayout.VERTICAL);
+    g.setBackground(morning ? Store.grad(0xFFFFE9A8, 0xFFFFC857, 22, this, 0xFFF0A500, 2)
+                            : Store.grad(0xFF4B3F9E, 0xFF1D2A6B, 22, this, 0xFFF0C43C, 2));
+    g.setPadding(Store.dp(this, 20), Store.dp(this, 20), Store.dp(this, 20), Store.dp(this, 20));
+    LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(-1, -2);
+    gl.setMargins(Store.dp(this, 14), Store.dp(this, 14), Store.dp(this, 14), 0);
+    int gc = morning ? 0xFF4A3300 : Color.WHITE;
+    g.addView(Ui.tv(this, (morning ? "☀ صباح الخير" : "🌙 مساء الخير"), 26, gc, true));
+    g.addView(Ui.tv(this, morning ? "ابدأ يومك بأذكار الصباح  ◂" : "اختم يومك بأذكار المساء  ◂", 17, gc, false));
+    g.setOnClickListener(v -> Ui.openCat(this, "me", !morning));
+    root.addView(g, gl);
+    // prayer strip
+    try {
+      double[] pt = PrayerTimes.today(this);
+      Calendar pk = Calendar.getInstance(); double pn = pk.get(Calendar.HOUR_OF_DAY) + pk.get(Calendar.MINUTE) / 60.0;
+      int nx = -1; for (int i = 0; i < 6; i++) if (pt[i] > pn && nx < 0) nx = i;
+      LinearLayout ps = new LinearLayout(this);
+      ps.setBackground(Store.box(Store.cardBg(this), 18, this, Store.dark(this) ? 0xFF343B4D : 0xFFE3D9B8, 1));
+      ps.setPadding(Store.dp(this, 6), Store.dp(this, 10), Store.dp(this, 6), Store.dp(this, 10));
+      for (int i = 0; i < 6; i++) {
+        if (i == 1) continue;
+        LinearLayout col = new LinearLayout(this); col.setOrientation(LinearLayout.VERTICAL); col.setGravity(Gravity.CENTER);
+        boolean curP = i == nx || (nx < 0 && i == 0);
+        col.addView(Ui.tv(this, PrayerTimes.NAMES[i], 13, curP ? (Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]) : Color.GRAY, true));
+        col.addView(Ui.tv(this, PrayerTimes.fmt(pt[i]), 12, curP ? Store.tx(this) : Color.GRAY, curP));
+        ps.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+      }
+      LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(-1, -2); pl.setMargins(Store.dp(this, 14), Store.dp(this, 12), Store.dp(this, 14), 0);
+      ps.setOnClickListener(v -> startActivity(new Intent(this, PrayerActivity.class)));
+      root.addView(ps, pl);
+    } catch (Exception e) {}
+    // current wird card + category circles
+    try {
+      JSONArray ZI = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONArray("items");
+      int tot = 0, dn = 0; String sfx = morning ? "m" : "e";
+      for (int i = 0; i < ZI.length(); i++) { JSONObject zo = ZI.getJSONObject(i); if (!"me".equals(zo.optString("cat"))) continue; tot++; if (Store.zget(this, zo.optString("id") + sfx) == 0) dn++; }
+      LinearLayout wc = Ui.card(this, root, (morning ? "ورد الصباح" : "ورد المساء") + " اليوم");
+      ProgressBar wb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+      wb.setMax(Math.max(1, tot)); wb.setProgress(dn);
+      wb.getProgressDrawable().setColorFilter(Store.theme(this)[2], PorterDuff.Mode.SRC_IN);
+      wc.addView(Ui.tv(this, "أنجزت " + dn + " من " + tot + " ذكرًا", 15, Color.DKGRAY, false));
+      wc.addView(wb);
+      wc.setOnClickListener(v -> Ui.openCat(this, "me", !morning));
+      String[][] cc = {{"sleep", "🌙", "النوم"}, {"after_prayer", "🕌", "بعد الصلاة"}, {"food", "🍽", "الطعام"}, {"travel", "🧳", "السفر"}, {"mosque", "🕋", "المسجد"}, {"home", "🏠", "المنزل"}, {"distress", "🤲", "الكرب"}, {"dua", "✨", "أدعية"}, {"quran", "📖", "آيات"}, {"toilet", "🚿", "الخلاء"}, {"waking", "☀", "الاستيقاظ"}, {"wudu", "💧", "الوضوء"}, {"adhan", "📣", "الأذان"}};
+      HorizontalScrollView hs = new HorizontalScrollView(this); hs.setHorizontalScrollBarEnabled(false);
+      LinearLayout cr = new LinearLayout(this);
+      for (final String[] c0 : cc) {
+        LinearLayout it = new LinearLayout(this); it.setOrientation(LinearLayout.VERTICAL); it.setGravity(Gravity.CENTER);
+        TextView ic = Ui.tv(this, c0[1], 26, Color.WHITE, false); ic.setGravity(Gravity.CENTER);
+        ic.setBackground(Store.grad(Store.theme(this)[1], Store.theme(this)[0], 40, this, Store.theme(this)[2], 2));
+        it.addView(ic, new LinearLayout.LayoutParams(Store.dp(this, 62), Store.dp(this, 62)));
+        TextView lb = Ui.tv(this, c0[2], 12, Color.DKGRAY, true); lb.setGravity(Gravity.CENTER); it.addView(lb);
+        it.setOnClickListener(v -> Ui.openCat(this, c0[0], false));
+        LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(Store.dp(this, 76), -2); ip.setMargins(Store.dp(this, 4), Store.dp(this, 12), Store.dp(this, 4), 0);
+        cr.addView(it, ip);
+      }
+      hs.addView(cr); root.addView(hs);
+    } catch (Exception e) {}
+    // deeds card
+    JSONArray d = Store.deeds(this);
+    int done = 0;
+    for (int i = 0; i < d.length(); i++) if (d.optJSONObject(i) != null && d.optJSONObject(i).optBoolean("d")) done++;
+    LinearLayout dc = Ui.card(this, root, "✅ أعمالي الخاصة");
+    ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+    pb.setMax(Math.max(1, d.length())); pb.setProgress(done);
+    pb.getProgressDrawable().setColorFilter(0xFF2E9E5B, PorterDuff.Mode.SRC_IN);
+    dc.addView(Ui.tv(this, "أنجزت " + done + " من " + d.length() + " اليوم", 15, Color.DKGRAY, false));
+    dc.addView(pb);
+    dc.setOnClickListener(v -> Ui.go(this, 2));
+    // tiles grid
+    LinearLayout r1 = new LinearLayout(this), r2 = new LinearLayout(this);
+    LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
+    rl.setMargins(Store.dp(this, 10), Store.dp(this, 4), Store.dp(this, 10), 0);
+    root.addView(r1, rl); root.addView(r2, rl);
+    addTile(r1, "☀", "ورد الصباح", 0xFFFFD35C, 0xFFFF9F43, 0xFF4A2A00, () -> Ui.openCat(this, "me", false));
+    addTile(r1, "🌙", "ورد المساء", 0xFF7C6CF0, 0xFF3B3A9E, Color.WHITE, () -> Ui.openCat(this, "me", true));
+    addTile(r2, "📿", "تسبيح", 0xFF56D39B, 0xFF1F9E73, 0xFF05321F, () -> startActivity(new Intent(this, TasbeehActivity.class)));
+    addTile(r2, "🎨", "تغيير الشكل", 0xFFFF8FB1, 0xFFE0568A, Color.WHITE, () -> startActivity(new Intent(this, ThemeActivity.class)));
+    LinearLayout r3 = new LinearLayout(this);
+    root.addView(r3, rl);
+    addTile(r3, "📖", "الأربعون النووية", 0xFF5CC8E8, 0xFF2A8FBF, 0xFF06293A, () -> Ui.open(this, HadithActivity.class, 0));
+    addTile(r3, "✨", "الأربعون القدسية", 0xFFB6E36B, 0xFF6BB82F, 0xFF1D3A05, () -> Ui.open(this, HadithActivity.class, 1));
+    LinearLayout r4 = new LinearLayout(this);
+    root.addView(r4, rl);
+    addTile(r4, "🔎", "بحث", 0xFFFFB76B, 0xFFE07B1F, 0xFF3A1D00, () -> startActivity(new Intent(this, SearchActivity.class)));
+    addTile(r4, "★", "المفضلة", 0xFFD9A7FF, 0xFF9B59D0, Color.WHITE, () -> startActivity(new Intent(this, SearchActivity.class).putExtra("fav", true)));
+    LinearLayout r5 = new LinearLayout(this), r6 = new LinearLayout(this);
+    root.addView(r5, rl); root.addView(r6, rl);
+    addTile(r5, "⏰", "التذكيرات", 0xFF7FD8D8, 0xFF2AA3A3, 0xFF063333, () -> startActivity(new Intent(this, RemindersActivity.class)));
+    addTile(r5, "🏆", "سجل الإنجاز", 0xFFFFD35C, 0xFFE0A500, 0xFF3A2A00, () -> startActivity(new Intent(this, LogActivity.class)));
+    addTile(r6, "📚", "مصطلحات الحديث", 0xFFA9B8FF, 0xFF5C6FD6, Color.WHITE, () -> startActivity(new Intent(this, GlossaryActivity.class)));
+    addTile(r6, "🧩", "ودجت: اضغط مطولًا على الشاشة الرئيسية", 0xFFCFCFCF, 0xFF8E8E8E, 0xFF222222, () -> Toast.makeText(this, "من الشاشة الرئيسية: اضغط مطولًا > الودجات > نور الأذكار", Toast.LENGTH_LONG).show());
+    try {
+      JSONArray H = new JSONArray(Store.asset(this, "hadith_v2.json"));
+      java.util.Calendar cal = java.util.Calendar.getInstance();
+      int di = (cal.get(java.util.Calendar.YEAR) * 366 + cal.get(java.util.Calendar.DAY_OF_YEAR)) % 42;
+      final JSONObject dayH = H.getJSONObject(di);
+      LinearLayout dh = Ui.card(this, root, "📖 حديث اليوم (الأربعون النووية " + dayH.optInt("num") + ")");
+      TextView ht = Ui.tv(this, dayH.optString("text"), 16, Store.tx(this), false); ht.setMaxLines(5); ht.setEllipsize(android.text.TextUtils.TruncateAt.END); ht.setLineSpacing(0, 1.3f);
+      dh.addView(ht);
+      dh.setOnClickListener(v -> startActivity(new Intent(this, HadithDetailActivity.class).putExtra("id", dayH.optString("id"))));
+    } catch (Exception e) {}
+    root.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 20)));
+  }
+  private void addTile(LinearLayout row, String ic, String lb, int c1, int c2, int tc, final Runnable r) {
+    LinearLayout t = Ui.tile(this, ic, lb, c1, c2, tc);
+    t.setOnClickListener(v -> r.run());
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+    lp.setMargins(Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4));
+    row.addView(t, lp);
+  }
+  private void toggle() {
+    SharedPreferences sp = Store.p(this);
+    if (!sp.getBoolean("on", false)) {
+      if (!Settings.canDrawOverlays(this)) { Toast.makeText(this, "اسمح بالظهور فوق التطبيقات من الإعدادات", Toast.LENGTH_LONG).show(); Ui.go(this, 3); return; }
+      sp.edit().putBoolean("on", true).apply();
+      startForegroundService(new Intent(this, WatchService.class));
+    } else {
+      sp.edit().putBoolean("on", false).apply();
+      stopService(new Intent(this, WatchService.class));
+    }
+    build();
+  }
+  private void reload() {
+    if (Store.p(this).getBoolean("on", false)) startForegroundService(new Intent(this, WatchService.class));
+  }
+}
