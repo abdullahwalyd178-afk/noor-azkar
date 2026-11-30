@@ -6,3 +6,6 @@ build/
 local.properties
 *.class
 __pycache__/
+
+# The signed APKs published as GitHub Releases are part of the repository on purpose.
+!releases/*.apk
