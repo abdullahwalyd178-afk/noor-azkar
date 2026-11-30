@@ -39,6 +39,9 @@
     <activity android:name=".PrayerActivity" android:exported="false"/>
     <activity android:name=".BackupRestoreActivity" android:exported="false"/>
     <activity android:name=".WirdActivity" android:exported="false"/>
+    <activity android:name=".QuranReaderActivity" android:exported="false"/>
+    <activity android:name=".TajweedActivity" android:exported="false"/>
+    <activity android:name=".HifzActivity" android:exported="false"/>
     <activity android:name=".AlarmActivity" android:exported="false" android:showOnLockScreen="true" android:turnScreenOn="true"/>
     <activity android:name=".KahfActivity" android:exported="false"/>
     <activity android:name=".AskActivity" android:exported="false"/>
