@@ -48,6 +48,9 @@ jobs:
       - name: Religious data tests (structure, consistency, Quran)
         run: python3 tests/test_religious_data.py
 
+      - name: Canonical content schema tests (Hadith and Azkar)
+        run: python3 tests/test_content_schema.py
+
       - name: Quran verification report
         run: python3 data/verify_quran.py
 
