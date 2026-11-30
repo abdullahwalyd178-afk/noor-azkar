@@ -14,7 +14,7 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Introductory Tajweed lessons. The app does not grade or automatically assess a learner's recitation. */
+/** دروس تمهيدية؛ التطبيق لا يقيّم النطق ولا يحكم على صحة التلاوة. */
 public class TajweedActivity extends Activity {
   private JSONObject document;
   private JSONArray lessons;
