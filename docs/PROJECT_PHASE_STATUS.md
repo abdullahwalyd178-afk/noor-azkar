@@ -12,7 +12,7 @@ All implementation work is kept on stacked feature branches and review PRs. No b
 | 3 | Canonical schemas, source/mirror policy, deterministic lossless preview | `schema/phase-3-canonical-content-model` / PR #12 | CI passed; final normalized authoring migration is deliberately deferred until consumers are proven |
 | 4 | Azkar reader, Arabic search, morning/evening policy and error handling | `experience/phase-4-azkar-experience` / PR #13 | CI passed |
 | 5 | Hadith classification, route-aware search, collection presentation | `library/phase-5-hadith-library` / PR #14 | CI passed |
-| 6 | Quran reader, Tajweed lesson framework, Hifz tracker | `quran/phase-6-quran-tajweed` / PR #15 | Implemented; final CI rerun after the Hifz compile fix is pending |
+| 6 | Quran reader, Tajweed lesson framework, Hifz tracker | `quran/phase-6-quran-tajweed` / PR #15 | CI passed after the Hifz compile fix; device and teacher review remain open |
 | 7 | Shared visual system, contrast, RTL and touch-target improvements | Included in PR #15 branch | Implemented; CI/device verification pending |
 | 8 | Progress log, backup restore scheduling, updater transport security | `features/phase-8-reliability-privacy` / PR #16 | Implemented; CI verification pending |
 | 9 | Final regression gate, release checklist and delivery documentation | `qa/phase-9-final-release-gate` / PR #17 | In progress |
