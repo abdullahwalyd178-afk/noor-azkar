@@ -97,17 +97,15 @@ public class Store {
   }
   static void saveAzkar(Context c, JSONArray a) { p(c).edit().putString("azkar2", a.toString()).apply(); }
   static List<String> expanded(Context c) {
-    List<String> out = new ArrayList<String>();
+    List<AzkarExpansion.Entry> entries = new ArrayList<AzkarExpansion.Entry>();
     JSONArray a = azkar(c);
     for (int i = 0; i < a.length(); i++) {
       JSONObject o = a.optJSONObject(i);
-      if (o == null || !o.optBoolean("on", true)) continue;
-      String text = o.optString("t", "").trim();
-      if (text.length() == 0) continue;
-      int n = Math.max(1, Math.min(50, o.optInt("n", 1)));
-      for (int k = 0; k < n; k++) out.add(text);
+      if (o == null) continue;
+      entries.add(new AzkarExpansion.Entry(
+          o.optString("t", ""), o.optBoolean("on", true), o.optInt("n", 1)));
     }
-    return out;
+    return AzkarExpansion.expand(entries);
   }
   static String nextPopupZekr(Context c) {
     List<String> l = expanded(c);
