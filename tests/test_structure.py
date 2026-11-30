@@ -175,7 +175,7 @@ class WidgetAndCiRegression(unittest.TestCase):
         self.assertIn("View.generateViewId()", settings)
         self.assertNotIn("setId(77)", hadith)
         self.assertNotIn("findViewById(77)", hadith)
-        self.assertNotRegex(settings, r"setId\\(\\s*(?:100|200|300|301)\\s*(?:\\+|\\))")
+        self.assertNotRegex(settings, r"setId\(\s*(?:100|200|300|301)\s*(?:\+|\))")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
