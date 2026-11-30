@@ -95,7 +95,10 @@ public class Store {
     saveAzkar(c, a);
     return a;
   }
-  static void saveAzkar(Context c, JSONArray a) { p(c).edit().putString("azkar2", a.toString()).apply(); }
+  static void saveAzkar(Context c, JSONArray a) {
+    p(c).edit().putString("azkar2", a.toString()).apply();
+    ZekrWidget.refresh(c);
+  }
   static List<String> expanded(Context c) {
     List<String> out = new ArrayList<String>();
     JSONArray a = azkar(c);
