@@ -15,7 +15,7 @@ All implementation work is kept on stacked feature branches and review PRs. No b
 | 6 | Quran reader, Tajweed lesson framework, Hifz tracker | `quran/phase-6-quran-tajweed` / PR #15 | CI passed after the Hifz compile fix; device and teacher review remain open |
 | 7 | Shared visual system, contrast, RTL and touch-target improvements | Included in PR #15 branch | CI passed; TalkBack and real-device visual verification remain open |
 | 8 | Progress log, backup restore scheduling, updater transport security | `features/phase-8-reliability-privacy` / PR #16 | CI passed; final release-gate PR remains open |
-| 9 | Final regression gate, release checklist and delivery documentation | `qa/phase-9-final-release-gate` / PR #17 | In progress |
+| 9 | Final regression gate, release checklist and delivery documentation | `qa/phase-9-final-release-gate` / PR #17 | CI passed (run #628); manual device and religious review gates remain open |
 
 ## Important open gates
 
