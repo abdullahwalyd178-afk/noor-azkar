@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "batch": "azkar-quran-text-audit-05",
+  "scope": [
+    "z61",
+    "z62",
+    "z63",
+    "z64",
+    "z65",
+    "z66",
+    "z67",
+    "z68",
+    "z69",
+    "z70",
+    "q100",
+    "q101",
+    "q102",
+    "q103",
+    "q104",
+    "q105"
+  ],
+  "review_level": "Quran_reference_and_excerpt_boundary_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "z61",
+      "references": [
+        {
+          "url": "https://quran.com/ibrahim/27",
+          "supports": [
+            "Ibrahim 14:27; source phrase «يثبت الله الذين آمنوا بالقول الثابت في الحياة الدنيا وفي الآخرة»"
+          ]
+        }
+      ],
+      "finding": "The stored wording «اللهم ثبتني بالقول الثابت في الحياة الدنيا وفي الآخرة» is a supplicatory adaptation of the meaning/phrase in Ibrahim 14:27, not the Quranic verse verbatim. The record has no hadith source or grading candidates, so it must not be presented as a quoted Quran verse or an authenticated Prophetic wording.",
+      "safe_action": "Label it explicitly as a personal/constructed dua inspired by the Quranic meaning, or remove it from the Quran-quote group after human review; do not attribute the wording to the Prophet without a source.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z62",
+      "references": [
+        {
+          "url": "https://quran.com/al-baqarah/201",
+          "supports": [
+            "Al-Baqarah 2:201; the record contains the supplication portion but omits the verse's opening «ومنهم من يقول»"
+          ]
+        }
+      ],
+      "finding": "The displayed supplication is an exact contiguous excerpt from 2:201, but it is not the complete verse: the verse begins «ومنهم من يقول». This is a partial-verse excerpt, not a text error.",
+      "safe_action": "Keep the Quran reference and mark the item as an excerpt from 2:201; do not label the excerpt as the full verse.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z63",
+      "references": [
+        {
+          "url": "https://quran.com/ta-ha/25-26",
+          "supports": [
+            "Taha 20:25–26; the two displayed verses are complete"
+          ]
+        }
+      ],
+      "finding": "The displayed text exactly covers verses 25 and 26 of Surah Taha («رب اشرح لي صدري ويسر لي أمري»). It is a complete two-verse excerpt, though not the full surrounding passage (verses 27–28 continue the supplication).",
+      "safe_action": "Keep the range 20:25–26 explicit; optionally add the continuation only as a separate source-verified variant, not by silently expanding this record.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z64",
+      "references": [
+        {
+          "url": "https://quran.com/ta-ha/114",
+          "supports": [
+            "Taha 20:114; the record quotes the final supplication phrase only"
+          ]
+        }
+      ],
+      "finding": "The text «رب زدني علما» is an exact phrase from 20:114 but the full verse also contains the preceding statement «فتعالى الله الملك الحق ولا تعجل بالقرآن من قبل أن يقضى إليك وحيه وقل». This record is a partial-verse excerpt.",
+      "safe_action": "Keep it marked as an excerpt from 20:114, not as the full ayah; retain the Quran citation.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z65",
+      "references": [
+        {
+          "url": "https://quran.com/al-baqarah/286",
+          "supports": [
+            "Al-Baqarah 2:286; the displayed supplication is one clause within the full verse"
+          ]
+        }
+      ],
+      "finding": "The phrase is an exact excerpt from 2:286, but the full verse continues with several further supplications. This is a partial-verse excerpt, not a complete ayah.",
+      "safe_action": "Label it as an excerpt from 2:286; avoid any UI label implying the whole verse is displayed.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z66",
+      "references": [
+        {
+          "url": "https://quran.com/al-isra/24",
+          "supports": [
+            "Al-Isra 17:24; the displayed supplication is the concluding clause of the verse"
+          ]
+        }
+      ],
+      "finding": "The phrase matches the concluding supplication in 17:24, but the verse begins with the instruction «واخفض لهما جناح الذل من الرحمة وقل». The app displays the supplication clause only.",
+      "safe_action": "Keep as a partial-verse excerpt and make the verse range/reference clear.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z67",
+      "references": [
+        {
+          "url": "https://quran.com/al-furqan/74",
+          "supports": [
+            "Al-Furqan 25:74; the record omits the verse opening «والذين يقولون»"
+          ]
+        }
+      ],
+      "finding": "The supplication wording is an exact contiguous excerpt from 25:74, but the full verse begins «والذين يقولون». The current text is not the complete ayah.",
+      "safe_action": "Mark as an excerpt from 25:74 and do not label it as the complete verse.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z68",
+      "references": [
+        {
+          "url": "https://quran.com/ali-imran/8",
+          "supports": [
+            "Ali 'Imran 3:8; the displayed text is the complete verse"
+          ]
+        }
+      ],
+      "finding": "The text matches the complete Arabic wording of 3:8 («ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة إنك أنت الوهاب»).",
+      "safe_action": "Keep the full-verse designation and exact reference 3:8.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z69",
+      "references": [
+        {
+          "url": "https://quran.com/al-araf/23",
+          "supports": [
+            "Al-A'raf 7:23; the displayed text omits the verse's opening «قالا»"
+          ]
+        }
+      ],
+      "finding": "The supplication is an exact excerpt from 7:23, but the complete verse begins «قالا ربنا ظلمنا أنفسنا». The app intentionally displays the dua portion only.",
+      "safe_action": "Keep as a partial-verse excerpt; do not imply the complete ayah is displayed.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z70",
+      "references": [
+        {
+          "url": "https://quran.com/al-baqarah/127",
+          "supports": [
+            "Al-Baqarah 2:127; the displayed supplication omits the verse's narrative opening"
+          ]
+        }
+      ],
+      "finding": "The supplication is an exact contiguous excerpt from 2:127, but the full verse begins «وإذ يرفع إبراهيم القواعد من البيت وإسماعيل». The app displays only the prayer portion.",
+      "safe_action": "Keep as a partial-verse excerpt and preserve its exact reference.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q100",
+      "references": [
+        {
+          "url": "https://quran.com/al-fatihah",
+          "supports": [
+            "Surah Al-Fatihah; full surah contains seven verses including the basmala"
+          ]
+        }
+      ],
+      "finding": "The stored Arabic covers the complete Al-Fatihah text (1:1–7), including the basmala as the first verse in this surah.",
+      "safe_action": "Retain as a complete surah; ensure the Uthmani asset and display text use the same canonical orthography.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q101",
+      "references": [
+        {
+          "url": "https://quran.com/al-baqarah/255",
+          "supports": [
+            "Al-Baqarah 2:255; full Ayat al-Kursi"
+          ]
+        }
+      ],
+      "finding": "The stored text covers the complete Ayat al-Kursi (2:255), from «الله لا إله إلا هو الحي القيوم» through «وهو العلي العظيم».",
+      "safe_action": "Retain as a complete ayah and verify diacritics/orthography against the bundled Uthmani Quran asset.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q102",
+      "references": [
+        {
+          "url": "https://quran.com/al-baqarah/285-286",
+          "supports": [
+            "Al-Baqarah 2:285–286; complete closing two verses"
+          ]
+        }
+      ],
+      "finding": "The stored text contains both complete closing verses 2:285 and 2:286, including the final supplication «فانصرنا على القوم الكافرين».",
+      "safe_action": "Retain as the complete two-verse passage; keep the verse range 2:285–286 explicit.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q103",
+      "references": [
+        {
+          "url": "https://quran.com/al-ikhlas",
+          "supports": [
+            "Surah Al-Ikhlas; full four-verse surah text"
+          ]
+        }
+      ],
+      "finding": "The stored text contains all four verses of Surah Al-Ikhlas. The basmala is displayed before the surah text as in the Mushaf presentation; preserve the established verse numbering convention.",
+      "safe_action": "Retain as a complete surah and verify Uthmani orthography against the bundled Quran asset.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q104",
+      "references": [
+        {
+          "url": "https://quran.com/al-falaq",
+          "supports": [
+            "Surah Al-Falaq; full five-verse surah text"
+          ]
+        }
+      ],
+      "finding": "The stored text contains all five verses of Surah Al-Falaq, preceded by the basmala.",
+      "safe_action": "Retain as a complete surah and verify Uthmani orthography against the bundled Quran asset.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q105",
+      "references": [
+        {
+          "url": "https://quran.com/an-nas",
+          "supports": [
+            "Surah An-Nas; full six-verse surah text"
+          ]
+        }
+      ],
+      "finding": "The stored text contains all six verses of Surah An-Nas, preceded by the basmala.",
+      "safe_action": "Retain as a complete surah and verify Uthmani orthography against the bundled Quran asset.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Quran reference and excerpt-boundary comparison only. This report does not authenticate hadith attribution or replace a character-by-character comparison with the app's bundled Uthmani Quran asset. All records remain pending. No Quran text, wording, or status was changed."
+}
