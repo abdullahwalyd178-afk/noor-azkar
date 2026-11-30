@@ -20,10 +20,13 @@ public class HadithActivity extends Activity {
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     q = getIntent().getIntExtra("m", 0) == 1;
-    LinearLayout root = Ui.page(this, q ? "📖 الأربعون القدسية" : "📖 الأربعون النووية", -1);
+    LinearLayout root = Ui.page(this, q ? "الأربعون القدسية" : "الأربعون النووية", -1);
     try { a = new JSONArray(Store.asset(this, "hadith_v2.json")); } catch (Exception e) { a = new JSONArray(); }
     final EditText s = new EditText(this); searchInput = s; s.setHint("ابحث بالنص أو الراوي أو المصدر");
     s.setSingleLine(true);
+    s.setTextSize(15 * Store.fs(this));
+    s.setPadding(Store.dp(this, 15), Store.dp(this, 12), Store.dp(this, 15), Store.dp(this, 12));
+    s.setBackground(Store.box(Store.cardBg(this), 15, this, Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
     LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-1, -2); sl.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
     root.addView(s, sl);
     String last = Store.p(this).getString("hlast" + (q ? "q" : "n"), "");
@@ -85,10 +88,11 @@ public class HadithActivity extends Activity {
       shown++;
       LinearLayout c = new LinearLayout(this);
       c.setOrientation(LinearLayout.VERTICAL);
-      c.setBackground(Store.box(Store.cardBg(this), 18, this, Store.dark(this) ? 0xFF343B4D : 0xFFE3D9B8, 1));
-      int p = Store.dp(this, 14); c.setPadding(p, p, p, p);
+      c.setBackground(Store.box(Store.cardBg(this), 20, this, Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
+      c.setElevation(Store.dp(this, 1));
+      int p = Store.dp(this, 16); c.setPadding(p, p, p, p);
       LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-      lp.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
+      lp.setMargins(Store.dp(this, 16), Store.dp(this, 9), Store.dp(this, 16), 0);
       String head = "الحديث " + o.optInt("num") + (kind.equals("nabawi") ? "  (نبوي)" : "") + (Store.isFav(this, o.optString("id")) ? "  ★" : "");
       c.addView(Ui.tv(this, head, 15, Store.dark(this) ? T[2] : T[1], true));
       TextView nr = Ui.tv(this, o.optString("narrator").length() > 0 ? "الراوي: " + o.optString("narrator") : "", 12, Color.GRAY, false);
