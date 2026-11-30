@@ -1,5 +1,6 @@
 package com.abdullah.unlockpic;
 
+import java.net.URI;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -9,6 +10,28 @@ import java.util.regex.Pattern;
  */
 public final class ReleaseInfo {
   private ReleaseInfo() {}
+
+  public static final long MAX_APK_BYTES = 100L * 1024L * 1024L;
+
+  /** Only HTTPS GitHub release assets from the expected release-download path are install candidates. */
+  public static boolean isAllowedApkUrl(String value) {
+    if (value == null || value.trim().isEmpty()) return false;
+    try {
+      URI uri = new URI(value);
+      String host = uri.getHost();
+      String path = uri.getPath();
+      return "https".equalsIgnoreCase(uri.getScheme())
+          && "github.com".equalsIgnoreCase(host)
+          && (uri.getPort() == -1 || uri.getPort() == 443)
+          && uri.getUserInfo() == null
+          && path != null
+          && path.contains("/releases/download/")
+          && path.toLowerCase(java.util.Locale.ROOT).endsWith(".apk")
+          && uri.getFragment() == null;
+    } catch (Exception e) {
+      return false;
+    }
+  }
 
   static final Pattern TAG = Pattern.compile("\"tag_name\"\\s*:\\s*\"([^\"]*)\"");
   static final Pattern APK_URL =
