@@ -192,8 +192,7 @@ public final class Update {
           }
           out = new File(dir, ReleaseInfo.downloadName(version));
           part = new File(dir, ReleaseInfo.downloadName(version) + ".part");
-          connection = open(apkUrl);
-          connection.setRequestProperty("Accept", "application/octet-stream");
+          connection = openReleaseAsset(apkUrl);
           int code = connection.getResponseCode();
           if (code != 200) throw new Exception("http " + code);
           if (!ReleaseInfo.isAllowedRedirectUrl(connection.getURL().toString())) {
