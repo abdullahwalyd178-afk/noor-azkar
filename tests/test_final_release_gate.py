@@ -37,7 +37,8 @@ class FinalReleaseGateTests(unittest.TestCase):
         build = read("build.sh")
         self.assertIn("release mode needs: KEYSTORE", build)
         self.assertIn("never generates or replaces a release key", build)
-        self.assertNotIn("keytool -genkeypair", build.split('if [[ "$MODE" == release ]]')[1])
+        release_section = build.split('if [[ "$MODE" == release ]]; then', 1)[1].split("\nfi\n", 1)[0]
+        self.assertNotIn("keytool", release_section)
         for current, dirs, files in os.walk(ROOT):
             dirs[:] = [d for d in dirs if d not in (".git", "build", ".gradle")]
             for name in files:
