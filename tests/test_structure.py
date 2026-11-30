@@ -114,7 +114,7 @@ class RepairPass(unittest.TestCase):
         for f in ("gradlew", "gradle/wrapper/gradle-wrapper.jar", "gradle/wrapper/gradle-wrapper.properties"):
             self.assertTrue(os.path.exists(os.path.join(ROOT, f)), f)
         w = read(os.path.join(ROOT, ".github", "workflows", "ci.yml"))
-        for needle in ("gradlew", "tests/test_religious_data.py", "tests/test_prayer.sh", "build.sh"):
+        for needle in ("gradlew", "tests/test_religious_data.py", "tests/test_prayer.sh", "tests/test_azkar_expansion.sh", "build.sh"):
             self.assertIn(needle, w)
 
     def test_build_sh_has_no_hardcoded_paths(self):
@@ -155,8 +155,19 @@ class WidgetAndCiRegression(unittest.TestCase):
         workflow = read(os.path.join(ROOT, ".github", "workflows", "ci.yml"))
         self.assertNotIn("|| true", workflow)
         self.assertIn("set -euo pipefail", workflow)
-        self.assertIn("PIPESTATUS[1]", workflow)
+        self.assertIn("PIPESTATUS", workflow)
+        self.assertIn("sdkmanager_status", workflow)
+        self.assertIn("tests/test_azkar_expansion.sh", workflow)
         self.assertIn("javac -encoding UTF-8", workflow)
+
+    def test_custom_azkar_expansion_is_pure_and_used(self):
+        helper = read(os.path.join(SRC, "AzkarExpansion.java"))
+        store = read(os.path.join(SRC, "Store.java"))
+        self.assertIn("AzkarExpansion.expand(entries)", store)
+        self.assertIn("entry.enabled", helper)
+        self.assertIn("entry.text == null", helper)
+        self.assertIn("Math.min(50, entry.count)", helper)
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "tests", "AzkarExpansionTest.java")))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
