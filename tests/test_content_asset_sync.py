@@ -15,7 +15,6 @@ class ContentAssetSyncTests(unittest.TestCase):
         for source, target in (
             ("data/hadith_v2.json", "app/assets/hadith_v2.json"),
             ("data/azkar_v2.json", "app/assets/azkar_v2.json"),
-                ("data/tajweed_lessons_v1.json", "app/assets/tajweed_lessons_v1.json"),
             ("data/tajweed_lessons_v1.json", "app/assets/tajweed_lessons_v1.json"),
         ):
             source_path = os.path.join(root, source)
@@ -30,7 +29,7 @@ class ContentAssetSyncTests(unittest.TestCase):
     def test_check_is_read_only_and_detects_drift(self):
         with tempfile.TemporaryDirectory() as root:
             self.make_tree(root)
-            self.assertEqual(len(synchronize(root=root, write=False)), 2)
+            self.assertEqual(len(synchronize(root=root, write=False)), 3)
             with open(os.path.join(root, "app/assets/azkar_v2.json"), "rb") as stream:
                 self.assertEqual(stream.read(), b"stale")
 
@@ -42,6 +41,7 @@ class ContentAssetSyncTests(unittest.TestCase):
             for source, target in (
                 ("data/hadith_v2.json", "app/assets/hadith_v2.json"),
                 ("data/azkar_v2.json", "app/assets/azkar_v2.json"),
+                ("data/tajweed_lessons_v1.json", "app/assets/tajweed_lessons_v1.json"),
             ):
                 with open(os.path.join(root, source), "rb") as left:
                     with open(os.path.join(root, target), "rb") as right:
