@@ -82,6 +82,9 @@ jobs:
       - name: Release APK URL security tests
         run: bash tests/test_release_security.sh
 
+      - name: Updater transport security contract tests
+        run: python3 tests/test_update_security.py
+
       - name: Quran wird tests (text, plan, hijri, quiet hours, fasting)
         run: python3 tests/test_quran_wird.py
 
