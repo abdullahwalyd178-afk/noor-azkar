@@ -202,6 +202,7 @@ public class MainActivity extends Activity {
     root.addView(r4, rl);
     addTile(r4, "🔎", "بحث", 0xFFFFB76B, 0xFFE07B1F, 0xFF3A1D00, () -> startActivity(new Intent(this, SearchActivity.class)));
     addTile(r4, "★", "المفضلة", 0xFFD9A7FF, 0xFF9B59D0, Color.WHITE, () -> startActivity(new Intent(this, SearchActivity.class).putExtra("fav", true)));
+    addTile(r4, "🤲", "اسأل الإسلام", 0xFFFFE08A, 0xFFD9A21B, 0xFF3A2A00, () -> startActivity(new Intent(this, AskActivity.class)));
     LinearLayout r5 = new LinearLayout(this), r6 = new LinearLayout(this);
     root.addView(r5, rl); root.addView(r6, rl);
     addTile(r5, "⏰", "التذكيرات", 0xFF7FD8D8, 0xFF2AA3A3, 0xFF063333, () -> startActivity(new Intent(this, RemindersActivity.class)));
