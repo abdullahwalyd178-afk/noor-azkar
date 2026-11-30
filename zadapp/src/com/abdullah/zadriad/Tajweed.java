@@ -81,7 +81,7 @@ public class Tajweed extends Activity {
 
   private void buildTabs() {
     tabsRow.removeAllViews();
-    String[][] defs = {{"lessons", "الدروس"}, {"mem", "الحفظ"}, {"course", "المقاطع"}};
+    String[][] defs = {{"lessons", "الدروس"}, {"mem", "الحفظ"}, {"curriculum", "المنهج"}};
     for (final String[] d : defs) {
       final boolean on = d[0].equals(tab);
       Button b = flat(d[1], on ? 0xFFFFFFFF : Ui0.TX);
@@ -100,13 +100,13 @@ public class Tajweed extends Activity {
 
   private void render() {
     body.removeAllViews();
-    if ("course".equals(tab)) renderCourse();
-    else if ("lessons".equals(tab)) renderLessons();
-    else renderMem();
+    if ("curriculum".equals(tab)) renderCurriculum();
+    else if ("mem".equals(tab)) renderMem();
+    else renderLessons();
   }
 
 
-  private void renderLessons() {
+  private void renderCurriculum() {
     TextView note = Ui0.tv(this, "أسماء الدروس زي ما هي في التطبيق الأصلي. الدروس اللي ليها سورة بتفتح نصّها في تاب الحفظ.", 12, Ui0.TX2, false);
     note.setPadding(0, 0, 0, Ui0.dp(this, 8));
     body.addView(note);
@@ -155,6 +155,94 @@ public class Tajweed extends Activity {
       if (part == 0 || fp == part) return f;
     }
     return null;
+  }
+
+
+  private static final String[][] LESSON_NAMES = {
+      {"Letters", "حروف"},
+      {"Fathah", "فتحة"},
+      {"Kasrah", "كسرة"},
+      {"Dammah", "ضمة"},
+      {"JazmorSukoon", "السكون"},
+      {"MaddLetterAlif", "مد الألف"},
+      {"MaddLetterYaa", "مد الياء"},
+      {"MaddLetterWaaw", "مد الواو"},
+      {"Tanween", "تنوين"},
+      {"Shadda", "شدة"},
+      {"MoonandSunLetters", "القمرية والشمسية"},
+      {"Lafzatullah", "لفظة الله"},
+      {"Qalqalah", "قلقلة"},
+      {"Saktah", "سكتة"},
+      {"LessonXXX", "مقاطع من غير درس محدد"},
+  };
+
+  private static String lessonLabel(String key) {
+    if (key.startsWith("memorize/")) {
+      String rest = key.substring("memorize/".length());
+      int num = leadingNumber(rest + ".x");
+      int part = 0;
+      int i = rest.lastIndexOf('_');
+      if (i > 0) {
+        try {
+          part = Integer.parseInt(rest.substring(i + 1));
+        } catch (Exception ignored) {
+        }
+      }
+      return surahName(num) + (part > 0 ? " · الجزء " + part : "");
+    }
+    for (String[] p : LESSON_NAMES) {
+      if (p[0].equals(key)) return p[1];
+    }
+    return key;
+  }
+
+  private void renderLessons() {
+    Map<String, Integer> counts = new LinkedHashMap<String, Integer>();
+    for (String[] c : ClipMap.CLIPS) {
+      Integer n = counts.get(c[1]);
+      counts.put(c[1], n == null ? 1 : n + 1);
+    }
+    TextView note = Ui0.tv(this, "كل مقطع تحت درسُه، والنص اللي في الكارت هو المثال اللي بيتدرّب عليه. المعلَّم بـ«تقريبي» ربطه مبني على تحليل صوتي مش على بيانات صريحة من التطبيق الأصلي.", 12, Ui0.TX2, false);
+    note.setPadding(0, 0, 0, Ui0.dp(this, 8));
+    body.addView(note);
+    for (Map.Entry<String, Integer> e : counts.entrySet()) {
+      final String key = e.getKey();
+      LinearLayout card = Ui0.card(this);
+      card.addView(Ui0.tv(this, lessonLabel(key), 17, Ui0.TX, true));
+      TextView s = Ui0.tv(this, e.getValue() + " مقطع", 12, Ui0.TX2, false);
+      s.setPadding(0, Ui0.dp(this, 3), 0, 0);
+      card.addView(s);
+      card.setOnClickListener(v -> openLesson(key));
+      body.addView(card);
+    }
+  }
+
+  private void openLesson(String key) {
+    body.removeAllViews();
+    LinearLayout back = Ui0.card(this);
+    back.addView(Ui0.tv(this, "→ رجوع لكل الدروس", 13, Ui0.ACC, true));
+    back.setOnClickListener(v -> render());
+    body.addView(back);
+
+    TextView head = Ui0.tv(this, lessonLabel(key), 19, Ui0.TX, true);
+    head.setPadding(0, Ui0.dp(this, 8), 0, Ui0.dp(this, 6));
+    body.addView(head);
+
+    int n = 0;
+    for (final String[] c : ClipMap.CLIPS) {
+      if (!c[1].equals(key)) continue;
+      n++;
+      LinearLayout card = Ui0.card(this);
+      String txt = c[2];
+      card.addView(Ui0.tv(this, txt.length() == 0 ? "مقطع " + n : txt, 21, Ui0.TX, false));
+      TextView sub = Ui0.tv(this, "مقطع " + n + (c[3].equals("1") ? "" : " · تقريبي"), 11, Ui0.TX2, false);
+      sub.setPadding(0, Ui0.dp(this, 4), 0, 0);
+      card.addView(sub);
+      final String what = lessonLabel(key) + " · مقطع " + n;
+      card.setOnClickListener(v -> playAsset(c[0], what));
+      body.addView(card);
+    }
+    scroll.scrollTo(0, 0);
   }
 
   private void renderMem() {
@@ -215,62 +303,6 @@ public class Tajweed extends Activity {
       if (n.equalsIgnoreCase(want + ".mp3") || n.equalsIgnoreCase(want + ".m4a")) return n;
     }
     return null;
-  }
-
-  private void renderCourse() {
-    String[] names = names(COURSE, null);
-    if (names.length == 0) {
-      body.addView(Ui0.tv(this, "مفيش مقاطع صوتية مضافة.", 15, Ui0.TX2, false));
-      return;
-    }
-    TextView note = Ui0.tv(this, "مقاطع التدريب زي ما هي في التطبيق الأصلي، مجمّعة برقم الدرس.", 12, Ui0.TX2, false);
-    note.setPadding(0, 0, 0, Ui0.dp(this, 8));
-    body.addView(note);
-
-    Map<String, List<String>> groups = new LinkedHashMap<String, List<String>>();
-    for (String n : names) {
-      String g = groupOf(n);
-      List<String> l = groups.get(g);
-      if (l == null) {
-        l = new ArrayList<String>();
-        groups.put(g, l);
-      }
-      l.add(n);
-    }
-    for (Map.Entry<String, List<String>> e : groups.entrySet()) {
-      LinearLayout card = Ui0.card(this);
-      card.addView(Ui0.tv(this, "الدرس " + e.getKey(), 16, Ui0.TX, true));
-      TextView c = Ui0.tv(this, e.getValue().size() + " مقطع", 12, Ui0.TX2, false);
-      c.setPadding(0, Ui0.dp(this, 3), 0, Ui0.dp(this, 8));
-      card.addView(c);
-      LinearLayout row = null;
-      int i = 0;
-      for (final String name : e.getValue()) {
-        if (i % 4 == 0) {
-          row = new LinearLayout(this);
-          row.setOrientation(LinearLayout.HORIZONTAL);
-          card.addView(row);
-        }
-        final String label = String.valueOf(i + 1);
-        Button b = flat(label, Ui0.TX);
-        b.setTextSize(12);
-        b.setBackground(Ui0.round(Ui0.BG, 10, Ui0.LINE, this));
-        b.setOnClickListener(v -> playAsset(COURSE + "/" + name, "الدرس " + e.getKey() + " · مقطع " + label));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui0.dp(this, 42), 1f);
-        lp.setMargins(Ui0.dp(this, 3), Ui0.dp(this, 3), Ui0.dp(this, 3), Ui0.dp(this, 3));
-        row.addView(b, lp);
-        i++;
-      }
-      body.addView(card);
-    }
-  }
-
-  private static String groupOf(String name) {
-    int i = name.indexOf('_');
-    if (i < 0) i = name.indexOf('.');
-    String g = i > 0 ? name.substring(0, i) : name;
-    if (g.startsWith("aud")) g = g.substring(3);
-    return g;
   }
 
   private void playAsset(String assetPath, String what) {
