@@ -58,7 +58,7 @@ public class Ui {
       bar.setBackgroundColor(T[0]);
       String[] ic = {"⌂", "📿", "🕌", "☆", "⚙"};
       String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"};
-      for (int i = 0; i < 4; i++) {
+      for (int i = 0; i < ic.length; i++) {
         final int k = i;
         TextView t = tv(a, ic[i] + "\n" + nm[i], 12, i == tab ? T[2] : 0xFFB8C7E6, i == tab);
         t.setGravity(Gravity.CENTER); t.setPadding(0, Store.dp(a, 8), 0, Store.dp(a, 8));

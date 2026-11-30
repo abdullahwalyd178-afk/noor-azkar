@@ -17,6 +17,11 @@ public class SearchActivity extends Activity {
     final EditText s = new EditText(this); s.setHint("اكتب كلمة (بدون تشكيل)"); s.setSingleLine(true);
     LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-1, -2); sl.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
     root.addView(s, sl);
+    Button switchView = Ui.btn(this, favOnly ? "البحث في كل الأذكار والأحاديث" : "عرض المحفوظات ☆", Store.theme(this)[1], Color.WHITE);
+    switchView.setOnClickListener(v -> startActivity(new Intent(this, SearchActivity.class).putExtra("fav", !favOnly)));
+    LinearLayout.LayoutParams switchLp = new LinearLayout.LayoutParams(-1, Store.dp(this, 44));
+    switchLp.setMargins(Store.dp(this, 14), Store.dp(this, 6), Store.dp(this, 14), 0);
+    root.addView(switchView, switchLp);
     list = new LinearLayout(this); list.setOrientation(LinearLayout.VERTICAL); root.addView(list);
     s.addTextChangedListener(new TextWatcher() {
       public void beforeTextChanged(CharSequence x, int y, int z, int w) {}
@@ -28,7 +33,7 @@ public class SearchActivity extends Activity {
   protected void onResume() { super.onResume(); if (favOnly && list != null) render(""); }
   private void render(String q) {
     list.removeAllViews();
-    String key = HadithActivity.norm(q.trim());
+    String key = Store.normArabic(q.trim());
     if (!favOnly && key.length() < 2) { list.addView(Ui.tv(this, "اكتب حرفين على الأقل", 14, Color.GRAY, false)); return; }
     int shown = 0;
     for (int i = 0; i < H.length() && shown < 60; i++) {
