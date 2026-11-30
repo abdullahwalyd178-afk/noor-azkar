@@ -44,3 +44,10 @@ This inventory records direct references confirmed by reading files on branch `s
 ## Safety boundary
 
 Structural validation does not establish religious authenticity. A `verified` UI state, a scholar's grade, a source citation, a narrator, and a route are distinct data. Do not infer or copy one from another. Pending evidence stays pending. No religious text, grade, source claim, or repetition count was modified as part of this inventory.
+
+## Phase 3 migration-preview tooling
+
+- `data/canonical_content_preview.py` reads the two canonical v2 data files and emits a deterministic lossless envelope; it does not edit either input.
+- `tests/test_content_schema.py` validates both v2 contracts and confirms packaged copies remain identical.
+- `tests/test_canonical_preview.py` verifies all 159 source records, original payloads, hashes, collection membership, and route/multi-part fields survive conversion.
+- CI runs both tests. The generated preview is a build artifact, not an app runtime asset.
