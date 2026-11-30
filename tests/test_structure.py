@@ -310,6 +310,24 @@ class AskIslam(unittest.TestCase):
         self.assertIn("tests/AskTest.java", read(os.path.join(ROOT, "tests", "test_ask.sh")))
         self.assertTrue(os.path.exists(os.path.join(ROOT, "docs", "ASK.md")))
 
+    def test_ask_screen_opens_official_fatwa_search_only(self):
+        ask = read(os.path.join(SRC, "AskActivity.java"))
+        links = read(os.path.join(SRC, "FatwaLinks.java"))
+        self.assertIn("dar-alifta.org", links)
+        self.assertIn("islamweb.net", links)
+        self.assertIn("URLEncoder.encode", links)
+        self.assertIn("Intent.ACTION_VIEW", ask)
+        self.assertIn("FatwaLinks.darAlifta", ask)
+        self.assertIn("FatwaLinks.islamweb", ask)
+        self.assertIn("مابيفتيش", ask)
+        for banned in ("HttpURLConnection", "openConnection", "WebView", "OkHttp"):
+            self.assertNotIn(banned, links)
+            self.assertNotIn(banned, ask)
+
+    def test_fatwa_links_are_tested(self):
+        self.assertIn("bash tests/test_fatwa.sh", read(os.path.join(ROOT, "tests", "run_all.sh")))
+        self.assertIn("tests/FatwaTest.java", read(os.path.join(ROOT, "tests", "test_fatwa.sh")))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
