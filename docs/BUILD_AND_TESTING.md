@@ -15,12 +15,17 @@ JDK 17, Android SDK (platform 34, build-tools 34.0.0), `zip`/`unzip`, Python 3.
 | `tests/test_religious_data.py` (26) | 82 hadith, 77 azkar, Quran records, flags vs grades, statuses, counts, evening variants, wording unchanged vs backup, corrupted-text detection |
 | `python3 data/verify_quran.py` | 20 Quran records vs cached mushaf text |
 | `tests/test_structure.py` (18) | Manifest/classes, SDK levels, no INTERNET, build script, Gradle/CI/wrapper, docs, prayer core |
-| `tests/test_prayer.sh` (303 assertions) | compiles the real `PrayerCalc.java`: 6 cities x 7 dates + London vs aladhan reference, DST, polar, validation (NaN/infinity/range), next-prayer logic |
+| `tests/test_prayer.sh` (previously reported 303 assertions; rerun required) | compiles the real `PrayerCalc.java`: reference comparisons, DST, polar, invalid coordinate/date/timezone validation, next-prayer logic |
+| `tests/test_azkar_expansion.sh` | compiles and runs the same pure-Java expansion helper used by `Store.expanded`; covers null/empty, disabled, malformed/blank text, order and repetition bounds |
 
 Counts are from the last local run (see REPAIR_CHANGELOG.md for the dated result and CI link). Nothing is skipped; anything not run is listed below.
 
 ## Static analysis
-`javac -Xlint:all` (warnings only) and Android lint (`:app:lintDebug`) run in CI; reports are uploaded as artifacts. Lint on this branch: 5 errors, all `ResourceType` (literal ids passed to `setId`, in HadithActivity and SettingsActivity: a lint false positive for this code style, not changed), plus warnings (OldTargetApi: targetSdk 33 kept on purpose; SetTextI18n; one RtlHardcoded in WatchService).
+`javac -Xlint:all` and Android lint (`:app:lintDebug`) run in CI; reports are uploaded as artifacts. Gradle now sets `lint.abortOnError true`, so the previously reported five `ResourceType` findings must be resolved or explicitly justified through a narrow lint baseline/configuration before CI can be considered green. The earlier description of those findings as false positives was not backed by a dedicated suppression rationale and is not treated as a pass.
 
 ## Not tested
 UI, services, notifications, widget and share on a real device or emulator; Android 8/9 share fallback; the boot receiver; overlay permission paths. No instrumentation tests exist.
+
+
+## Latest verification status (30 Nov 2026)
+The branch has received further CI, prayer validation and azkar expansion changes since the historical counts above. Those historical test counts are not evidence for the current HEAD. The latest commit has not yet been confirmed by a completed Actions run in this audit; rerun all listed commands and record actual outputs before calling the branch buildable or green.
