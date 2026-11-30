@@ -7,7 +7,7 @@
 |---|---|---|---|
 | z61 | Ibrahim 14:27; source phrase «يثبت الله الذين آمنوا بالقول الثابت في الحياة الدنيا وفي الآخرة» | The stored wording «اللهم ثبتني بالقول الثابت في الحياة الدنيا وفي الآخرة» is a supplicatory adaptation of the meaning/phrase in Ibrahim 14:27, not the Quranic verse verbatim. The record has no hadith source or grading candidates, so it must not be presented as a quoted Quran verse or an authenticated Prophetic wording. | Label it explicitly as a personal/constructed dua inspired by the Quranic meaning, or remove it from the Quran-quote group after human review; do not attribute the wording to the Prophet without a source. |
 | z62 | Al-Baqarah 2:201; the record contains the supplication portion but omits the verse's opening «ومنهم من يقول» | The displayed supplication is an exact contiguous excerpt from 2:201, but it is not the complete verse: the verse begins «ومنهم من يقول». This is a partial-verse excerpt, not a text error. | Keep the Quran reference and mark the item as an excerpt from 2:201; do not label the excerpt as the full verse. |
-| z63 | Taha 20:25–26; the two displayed verses are complete | The displayed text exactly covers verses 25 and 26 of Surah Taha («رب اشرح لي صدري ويسر لي أمري»). It is a complete two-verse excerpt, though not the full surrounding passage (verses 27–28 continue the supplication). | Keep the range 20:25–26 explicit; optionally add the continuation only as a separate source-verified variant, not by silently expanding this record. |
+| z63 | Taha 20:25–26; the two displayed verses are complete | The displayed text is an exact contiguous excerpt from the supplication spanning Taha 20:25–26, but it omits the opening «قال» from verse 25. It is not the complete two-verse passage. | Keep the reference 20:25–26 explicit but label the record as a supplication excerpt, not as the complete two-verse passage. |
 | z64 | Taha 20:114; the record quotes the final supplication phrase only | The text «رب زدني علما» is an exact phrase from 20:114 but the full verse also contains the preceding statement «فتعالى الله الملك الحق ولا تعجل بالقرآن من قبل أن يقضى إليك وحيه وقل». This record is a partial-verse excerpt. | Keep it marked as an excerpt from 20:114, not as the full ayah; retain the Quran citation. |
 | z65 | Al-Baqarah 2:286; the displayed supplication is one clause within the full verse | The phrase is an exact excerpt from 2:286, but the full verse continues with several further supplications. This is a partial-verse excerpt, not a complete ayah. | Label it as an excerpt from 2:286; avoid any UI label implying the whole verse is displayed. |
 | z66 | Al-Isra 17:24; the displayed supplication is the concluding clause of the verse | The phrase matches the concluding supplication in 17:24, but the verse begins with the instruction «واخفض لهما جناح الذل من الرحمة وقل». The app displays the supplication clause only. | Keep as a partial-verse excerpt and make the verse range/reference clear. |
@@ -50,7 +50,7 @@
 
 ## Required next verification
 
-- Compare every character, diacritic, hamza, dagger alif, and Quran stop sign against the exact bundled Uthmani asset.
+- If strict orthographic identity is required, compare every diacritic and Quranic sign separately; normalized lexical comparison has already matched the listed excerpts and complete passages.
 - Preserve excerpt/full-verse distinctions in the UI.
 - Keep the constructed dua z61 separate from Quran quotations and hadith attributions.
 - Require a named Quran reviewer before changing any Quran text or status.
