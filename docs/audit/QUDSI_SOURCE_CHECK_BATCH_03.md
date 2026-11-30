@@ -20,7 +20,7 @@
 - q17: https://dorar.net/h/kUubJmRB?osoul=1
 - q18: https://dorar.net/h/VHbtHltg/osoul
 - q19: https://dorar.net/h/COrScDuA/osoul and https://dorar.net/h/COrScDuA/osoul
-- q20: https://dorar.net/h/ (Muslim 2565; exact source needs lookup in the next verification pass)
+- q20: https://dorar.net/h/hbubemo1?osoul=1 (Muslim 2565)
 - q21: https://dorar.net/h/7y4TZeLv/osoul
 - q22: https://dorar.net/h/5VeYLBjx/osoul
 - q23: https://dorar.net/h/155wMGCZ/osoul
