@@ -72,11 +72,14 @@ class Wiring(unittest.TestCase):
         for part in ("ry_last", "ry_fs", "ry_fav", "onFling"):
             self.assertIn(part, one, part)
 
-    def test_version_bumped(self):
+    def test_version_is_at_least_the_pdf_release(self):
+        # The PDF reader shipped in versionCode 20; later releases only move it forward.
         with open(os.path.join(ROOT, "app", "build.gradle"), encoding="utf-8") as f:
             gradle = f.read()
-        self.assertRegex(gradle, r"versionCode\s+20\b")
-        self.assertIn("versionName '20.0'", gradle)
+        m = re.search(r"versionCode\s+(\d+)", gradle)
+        self.assertIsNotNone(m, "build.gradle has no versionCode")
+        self.assertGreaterEqual(int(m.group(1)), 20)
+        self.assertRegex(gradle, r"versionName '\d+\.\d+'")
 
     def test_ci_runs_the_pdf_tests(self):
         with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as f:
