@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/noor-azkar/hadith-v2.schema.json",
+  "$id": "urn:noor-azkar:schema:hadith-v2.schema.json",
   "title": "Noor Alazkar Hadith v2 data",
   "description": "Structural contract only. This schema does not authenticate narrations or grades.",
   "type": "array",
