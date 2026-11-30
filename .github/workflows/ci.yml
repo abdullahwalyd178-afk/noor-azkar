@@ -51,6 +51,11 @@ jobs:
       - name: Canonical content schema tests (Hadith and Azkar)
         run: python3 tests/test_content_schema.py
 
+      - name: Canonical content asset synchronization tests
+        run: |
+          python3 tests/test_content_asset_sync.py
+          python3 data/sync_content_assets.py --check
+
       - name: Lossless canonical migration preview tests
         run: python3 tests/test_canonical_preview.py
 
