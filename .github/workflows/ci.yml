@@ -65,6 +65,9 @@ jobs:
       - name: Quran verification report
         run: python3 data/verify_quran.py
 
+      - name: Tajweed lesson and exact Quran reference tests
+        run: python3 tests/test_tajweed_lessons.py
+
       - name: Quran wird tests (text, plan, hijri, quiet hours, fasting)
         run: python3 tests/test_quran_wird.py
 
