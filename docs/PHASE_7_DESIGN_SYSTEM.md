@@ -33,4 +33,4 @@ The app's custom Android UI is built through shared `Ui` helpers:
 
 ## Remaining device-level checks
 
-Automated contrast and structural checks do not replace TalkBack testing, large-font testing, landscape/small-screen testing, RTL visual inspection on real devices, or screenshots across all nine palettes. Those checks remain part of the final release gate.
+Automated contrast and structural checks passed in CI on PR #15. They do not replace TalkBack testing, large-font testing, landscape/small-screen testing, RTL visual inspection on real devices, or screenshots across all nine palettes. Those checks remain part of the final release gate.
