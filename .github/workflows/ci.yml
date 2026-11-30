@@ -76,6 +76,9 @@ jobs:
           python3 tests/test_design_system.py
           bash tests/test_color_contrast.sh
 
+      - name: Progress log and backup restore regression tests
+        run: python3 tests/test_progress_backup.py
+
       - name: Quran wird tests (text, plan, hijri, quiet hours, fasting)
         run: python3 tests/test_quran_wird.py
 
