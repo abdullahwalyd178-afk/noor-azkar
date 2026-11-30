@@ -129,6 +129,20 @@ public class Ui {
   static void open(Activity a, Class<?> k, int extra) {
     Intent i = new Intent(a, k); i.putExtra("m", extra); a.startActivity(i);
   }
+  /** Labelled slider that stores an int preference immediately; returns nothing, parent gets the row. */
+  static void seek(final Context c, LinearLayout parent, final String label, final String unit, final String key, final int min, final int max, int def) {
+    final int cur = Math.max(min, Math.min(max, Store.p(c).getInt(key, def)));
+    final TextView t = tv(c, label + ": " + cur + unit, 15, Color.DKGRAY, true);
+    parent.addView(t);
+    SeekBar sb = new SeekBar(c); sb.setMax(max - min); sb.setProgress(cur - min);
+    sb.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+    sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+      public void onProgressChanged(SeekBar s, int p, boolean user) { t.setText(label + ": " + (p + min) + unit); if (user) Store.p(c).edit().putInt(key, p + min).apply(); }
+      public void onStartTrackingTouch(SeekBar s) {}
+      public void onStopTrackingTouch(SeekBar s) { Store.p(c).edit().putInt(key, s.getProgress() + min).apply(); }
+    });
+    parent.addView(sb);
+  }
   /** Neutral feature tile shared by category and shortcut screens. */
   static LinearLayout tile(Context c, String icon, String label, int c1, int c2, int textColor) {
     LinearLayout t = new LinearLayout(c);

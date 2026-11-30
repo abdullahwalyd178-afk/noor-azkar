@@ -78,7 +78,7 @@ jobs:
         env:
           BUILD_MODE: debug
           BUILD_TOOLS_VERSION: 34.0.0
-        run: bash build.sh 13 13.0
+        run: bash build.sh 14 14.0
 
       - name: Build debug APK and run Android lint (Gradle wrapper)
         run: bash gradlew --no-daemon :app:assembleDebug :app:lintDebug --stacktrace
