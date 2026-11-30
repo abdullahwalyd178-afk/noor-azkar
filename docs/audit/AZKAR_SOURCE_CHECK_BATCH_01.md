@@ -36,7 +36,7 @@
 - **z9:** https://sunnah.com/abudawud:5090 ; https://dorar.net/h/X085ab3d?osoul=1
 - **z10:** https://sunnah.com/abudawud:5090 ; https://dorar.net/h/2QLZ9HNN/osoul
 - **z11:** https://sunnah.com/abudawud/43/309 ; https://sunnah.com/search?didyoumean=true&old=%D8%AD%D8%B3%D8%A8%D9%8A+الله+لا+إله+إلا+هو
-- **z12:** https://sunnah.com/abudawud/43/302 ; https://dorar.net/h/hVMx
+- **z12:** https://sunnah.com/abudawud/43/302
 - **z13:** https://sunnah.com/urn/8449775 ; https://sunnah.com/urn/6819360
 - **z14:** https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?MainID=165881
 - **z15:** https://sunnah.com/riyadussalihin/15/50 ; https://sunnah.com/urn/8449745
