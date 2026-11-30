@@ -85,7 +85,7 @@ public class Ui {
         LinearLayout item = new LinearLayout(a);
         item.setOrientation(LinearLayout.VERTICAL);
         item.setGravity(Gravity.CENTER);
-        if (i == tab) item.setBackground(box(Store.dark(a) ? 0xFF34483F : 0xFFEAF0E8, 16, a, Store.dark(a) ? 0xFF526C5C : 0xFFD5E2D4, 1));
+        if (i == tab) item.setBackground(Store.box(Store.dark(a) ? 0xFF34483F : 0xFFEAF0E8, 16, a, Store.dark(a) ? 0xFF526C5C : 0xFFD5E2D4, 1));
         TextView symbol = tv(a, ic[i], 19, i == tab ? (Store.dark(a) ? 0xFFE5D49C : T[0]) : Store.tx2(a), true);
         symbol.setGravity(Gravity.CENTER);
         TextView label = tv(a, nm[i], 10, i == tab ? (Store.dark(a) ? 0xFFE5D49C : T[0]) : Store.tx2(a), i == tab);
@@ -97,8 +97,8 @@ public class Ui {
         item.setPadding(Store.dp(a, 3), Store.dp(a, 6), Store.dp(a, 3), Store.dp(a, 6));
         item.setOnClickListener(v -> { if (k != tab) go(a, k); });
         LinearLayout.LayoutParams itemLp = new LinearLayout.LayoutParams(0, -2, 1f);
-      itemLp.setMargins(Store.dp(a, 2), 0, Store.dp(a, 2), 0);
-      bar.addView(item, itemLp);
+        itemLp.setMargins(Store.dp(a, 2), 0, Store.dp(a, 2), 0);
+        bar.addView(item, itemLp);
       }
       View divider = new View(a);
       divider.setBackgroundColor(Store.dark(a) ? 0xFF343B4D : 0xFFE9E2D4);
@@ -134,12 +134,12 @@ public class Ui {
     LinearLayout t = new LinearLayout(c);
     t.setOrientation(LinearLayout.VERTICAL);
     t.setGravity(Gravity.CENTER);
-    t.setBackground(box(Store.cardBg(c), 18, c, Store.dark(c) ? 0xFF394354 : 0xFFE8E5DC, 1));
+    t.setBackground(Store.box(Store.cardBg(c), 18, c, Store.dark(c) ? 0xFF394354 : 0xFFE8E5DC, 1));
     t.setElevation(Store.dp(c, 1));
     t.setPadding(Store.dp(c, 10), Store.dp(c, 16), Store.dp(c, 10), Store.dp(c, 16));
     TextView glyph = tv(c, icon, 28, Store.theme(c)[1], true);
     glyph.setGravity(Gravity.CENTER);
-    glyph.setBackground(box(Store.dark(c) ? 0xFF34483F : 0xFFEAF0E8, 16, c, 0, 0));
+    glyph.setBackground(Store.box(Store.dark(c) ? 0xFF34483F : 0xFFEAF0E8, 16, c, 0, 0));
     LinearLayout.LayoutParams glyphLp = new LinearLayout.LayoutParams(Store.dp(c, 52), Store.dp(c, 48));
     glyphLp.gravity = Gravity.CENTER_HORIZONTAL;
     t.addView(glyph, glyphLp);
