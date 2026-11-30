@@ -7,6 +7,8 @@ Base: `main` at be1c3eb (which contains the Salawat counter and the latency comm
 - Search: matches the evening wording and opens the evening page for such results; previous work: exact record opens, Nabawi label.
 - Hadith/azkar screens: show status, route notes (q30), grade scope, and "count not verified".
 - Earlier in this branch lineage: build.sh rewrite, WatchService, Settings image copy, Ui (tint, scroll, share), Deeds, Reminders/Boot receiver, Gradle project, CI.
+- Home-screen widget now selects from the user's enabled/custom adhkar (`Store.expanded`) rather than the built-in-only `Store.DEF`; custom-list edits, enable toggles, count edits on focus loss, and theme changes refresh it. Empty lists show an explicit prompt.
+- CI now fails on javac errors and SDK license-install errors; javac uses `pipefail`, and the SDK step checks sdkmanager's own exit status.
 - Gradle wrapper 8.4 added; CI runs all tests, lint, build.sh and Gradle.
 
 ## Data (no wording, grade or classification changed)
