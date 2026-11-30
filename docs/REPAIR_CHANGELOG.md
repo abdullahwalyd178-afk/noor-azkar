@@ -41,3 +41,11 @@ Commits on this branch after the previous reported state:
 - `e79c78cb494ac913b9c6af87ed8931ba410ecbcf` — guard the test integration in structure tests.
 
 These changes have been pushed only to `repair/comprehensive-quality-pass`. CI/build/test results for the new HEAD must be read from a completed GitHub Actions run; no success is claimed here.
+
+- `382bef3b4fceb0b74ca98475d64df880fc032759` — remove HadithActivity's magic-number search view ID.
+- `8688d136f9a3446853e3f7122a846b4e86fc76f3` — replace SettingsActivity radio IDs with generated view IDs.
+- `a9f3c380e5ce7438f54eaa4fc578e530bfbccb64` — add regression checks for dynamic view IDs.
+- `3640e648f5abf258679fb02c13f0e447bf4d8bb3` — document the lint ID remediation.
+- `abe6fa39302579e6d99eacb8599525dd30a76e89` — update the repair changelog for the lint fixes.
+- `df541df7ebce25af0ff45aa78e4301867fb2516f` — correct the generated-ID test matcher.
+- `1f5cc2ebb62b451ba0ec8e6dfa00fa28272fe623` — include azkar expansion tests in the full test runner.
