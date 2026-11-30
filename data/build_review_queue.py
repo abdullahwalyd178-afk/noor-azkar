@@ -13,7 +13,7 @@ def read(*parts):
 def write(path, value):
     with open(os.path.join(ROOT, path), "w", encoding="utf-8") as f:
         json.dump(value, f, ensure_ascii=False, indent=2)
-        f.write("\\n")
+        f.write("\n")
 
 def grade_check(g):
     return {
