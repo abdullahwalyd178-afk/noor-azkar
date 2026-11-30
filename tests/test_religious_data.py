@@ -458,4 +458,30 @@ class Cache(unittest.TestCase):
             self.assertIn(normalize_arabic(actual), normalize_arabic(source), item_id)
 
 
+
+    def test_azkar_source_audit_index_covers_all_77_records(self):
+        index = J("data", "reports", "azkar_source_audit_index.json")
+        self.assertFalse(index["scholarly_authentication"])
+        self.assertFalse(index["human_approval"])
+        self.assertEqual(index["scope"]["total"], 77)
+        specs = (
+            ("azkar_source_audit_batch_01.json", {f"z{i}" for i in range(16)}),
+            ("azkar_source_audit_batch_02.json", {f"z{i}" for i in range(16, 31)}),
+            ("azkar_source_audit_batch_03.json", {f"z{i}" for i in range(31, 46)}),
+            ("azkar_source_audit_batch_04.json", {f"z{i}" for i in range(46, 61)}),
+            ("azkar_quran_text_audit_batch_05.json", {f"z{i}" for i in range(61, 71)} | {f"q{i}" for i in range(100, 106)}),
+        )
+        covered = set()
+        for filename, expected in specs:
+            report = J("data", "reports", filename)
+            ids = {item["id"] for item in report["records"]}
+            self.assertEqual(ids, expected, filename)
+            self.assertTrue(covered.isdisjoint(ids), filename)
+            covered.update(ids)
+            for item in report["records"]:
+                self.assertEqual(item["record_status"], "pending", item["id"])
+        self.assertEqual(covered, {f"z{i}" for i in range(71)} | {f"q{i}" for i in range(100, 106)})
+
+
+
 if __name__ == '__main__': unittest.main(verbosity=1)
