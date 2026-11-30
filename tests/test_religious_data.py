@@ -167,6 +167,10 @@ class ContentReviewQueue(unittest.TestCase):
         self.assertTrue(all(x["existing_status"] == "needs_review" for x in partial))
 
 
+    def test_generated_queue_matches_committed_manifest(self):
+        import build_review_queue
+        self.assertEqual(build_review_queue.build(), J("data", "reports", "content_review_queue.json"))
+
 class Cache(unittest.TestCase):
     def test_reports_exist_and_summary(self):
         r = J('data', 'reports', 'audit.json'); self.assertEqual(sum(r['summary']['hadith'].values()), 82); self.assertEqual(sum(r['summary']['azkar'].values()), 77)
