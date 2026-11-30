@@ -110,6 +110,8 @@ public class Store {
     for (int i = 0; i < a.length(); i++) {
       JSONObject o = a.optJSONObject(i);
       if (o == null) continue;
+      String kind = !o.optBoolean("b", false) ? "pc_custom" : (AzkarExpansion.isDua(o.optString("t", "")) ? "pc_dua" : "pc_dhikr");
+      if (!p(c).getBoolean(kind, true)) continue;
       entries.add(new AzkarExpansion.Entry(
           o.optString("t", ""), o.optBoolean("on", true), o.optInt("n", 1)));
     }
@@ -146,8 +148,10 @@ public class Store {
   static final int[][] THEMES = {
     {0xFF06214F, 0xFF0B5FCC, 0xFFF0C43C}, {0xFF0B3D2E, 0xFF1F8A5B, 0xFFF4D35E},
     {0xFF2A1450, 0xFF6A3FC8, 0xFFFFC857}, {0xFF101418, 0xFF2B3A55, 0xFFF0C43C},
-    {0xFF4A0F1E, 0xFF7A1F36, 0xFFE8C068}};
-  static final String[] THEME_NAMES = {"أزرق وذهبي", "أخضر", "بنفسجي", "داكن", "عنابي وذهبي"};
+    {0xFF4A0F1E, 0xFF7A1F36, 0xFFE8C068},
+    {0xFF5A3410, 0xFFC77A2E, 0xFFFFE2A8}, {0xFF5A1F3A, 0xFFD0668F, 0xFFFFD6E4},
+    {0xFF0B3A63, 0xFF3E8FD0, 0xFFDDF0FF}, {0xFF4A3A12, 0xFFB8962E, 0xFFFFF1B8}};
+  static final String[] THEME_NAMES = {"أزرق وذهبي", "أخضر", "بنفسجي", "داكن", "عنابي وذهبي", "عنبر الشروق", "وردي", "أزرق سماوي", "أصفر المصحف"};
   static int[] theme(Context c) { return THEMES[Math.max(0, Math.min(THEMES.length - 1, p(c).getInt("theme", 1)))]; }
   static org.json.JSONArray deeds(Context c) {
     String today = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
