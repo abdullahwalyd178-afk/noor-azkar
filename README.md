@@ -26,3 +26,6 @@ Offline Android app (Java, no libraries): azkar with counters and sources, 82 ha
 - Qudsi 20 is a prophetic (not qudsi) hadith; Qudsi 13 and 14 may be misclassified.
 - Topic tags are keyword guesses; hadith terminology definitions are brief and self-written.
 - Not included: hadith explanation (sharh), audio. Prayer times are computed offline (Egyptian Authority method) and may differ from the official table by a minute or two.
+
+## الصلاة على النبي ﷺ (Salawat counter)
+Three formulas, all checked against the Arabic text of Sahih al-Bukhari (3370, 6357, 3369) from hadith-api (fawazahmed0), plus Quran 33:56 (api.alquran.cloud) and the hadith of Abu Hurayra (Jami at-Tirmidhi 485, "whoever sends one salat upon me..."). No other fadl is claimed. Counter is offline, daily/7-day/total stats are stored locally. Not tested on a device.
