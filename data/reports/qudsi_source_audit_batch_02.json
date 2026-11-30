@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "batch": "qudsi-source-cross-check-02",
+  "scope": [
+    "q9",
+    "q10",
+    "q11",
+    "q12",
+    "q13",
+    "q14",
+    "q15",
+    "q16"
+  ],
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "q9",
+      "references": [
+        {
+          "url": "https://dorar.net/h/HnaDYjNF?osoul=1",
+          "supports": [
+            "Tirmidhi 413",
+            "Abu Hurayrah",
+            "قال الرب عز وجل"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/X8OIJCvq?osoul=1",
+          "supports": [
+            "Tirmidhi 413",
+            "additional source route"
+          ]
+        }
+      ],
+      "finding": "Explicit quoted divine speech within Prophetic framing; Tirmidhi 413 has hasan gharīb assessment for this route.",
+      "safe_action": "Keep Qudsi speech segment distinct from Prophetic framing.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q10",
+      "references": [
+        {
+          "url": "https://dorar.net/hadith/sharh/1609",
+          "supports": [
+            "Bukhari 7492",
+            "Muslim 1151",
+            "Abu Hurayrah"
+          ]
+        }
+      ],
+      "finding": "Core source and narrator match; some grade candidates identify other narrators.",
+      "safe_action": "Separate parallel routes.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q11",
+      "references": [
+        {
+          "url": "https://dorar.net/h/kne6khdV?osoul=1",
+          "supports": [
+            "Bukhari 5352",
+            "Muslim 993",
+            "Abu Hurayrah"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/2HbxFfly/osoul",
+          "supports": [
+            "Muslim 993 expanded wording"
+          ]
+        }
+      ],
+      "finding": "Takhrij empty despite primary references in grades; Muslim has expanded continuation.",
+      "safe_action": "Add exact references after review and preserve extent.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q12",
+      "references": [
+        {
+          "url": "https://dorar.net/h/vf6ExN92/osoul",
+          "supports": [
+            "Muslim 1561",
+            "Abu Masud",
+            "divine dialogue"
+          ]
+        }
+      ],
+      "finding": "Core route matches; Abu Hurayrah grade candidate is separate/unmatched.",
+      "safe_action": "Keep routes separate.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q13",
+      "references": [
+        {
+          "url": "https://dorar.net/h/OSbaHp4i/osoul",
+          "supports": [
+            "Bukhari 1413",
+            "Adi ibn Hatim",
+            "Prophetic report without quoted divine speech"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/bukhari:1413",
+          "supports": [
+            "Bukhari 1413 full text"
+          ]
+        }
+      ],
+      "finding": "No quoted divine speech; not Qudsi based on this report.",
+      "safe_action": "Propose reclassification to Nabawi after human approval.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q14",
+      "references": [
+        {
+          "url": "https://dorar.net/h/vgLc7Z6G?osoul=1",
+          "supports": [
+            "Muslim 2689",
+            "Abu Hurayrah",
+            "divine dialogue"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/Ud6DarDb/osoul",
+          "supports": [
+            "Bukhari 6408",
+            "Muslim 2689"
+          ]
+        }
+      ],
+      "finding": "Divine dialogue supports Qudsi; automated classification doubt appears false positive.",
+      "safe_action": "Human review of quoted speech before clearing flag.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q15",
+      "references": [
+        {
+          "url": "https://dorar.net/h/oyQ21kVg/osoul",
+          "supports": [
+            "Muslim 2675",
+            "Abu Hurayrah"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/9gStU5Cp/osoul",
+          "supports": [
+            "Bukhari 7405",
+            "longer wording"
+          ]
+        }
+      ],
+      "finding": "Source-specific wordings differ in phrase about when Allah is with the servant.",
+      "safe_action": "Preserve each source's exact wording.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q16",
+      "references": [
+        {
+          "url": "https://dorar.net/h/C8FCYQQv/osoul",
+          "supports": [
+            "Bukhari 6491",
+            "Muslim 131",
+            "Ibn Abbas"
+          ]
+        }
+      ],
+      "finding": "Other candidates from Abu Hurayrah and Jundub are distinct routes.",
+      "safe_action": "Keep Ibn Abbas route separate.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index and primary-text comparison only; not scholarly authentication or human approval."
+}
