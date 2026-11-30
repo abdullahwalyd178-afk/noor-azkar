@@ -1,0 +1,3674 @@
+[
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_001.mp3",
+  "file": "002b_001.mp3",
+  "size_bytes": 51969,
+  "duration_sec": 1.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_002.mp3",
+  "file": "002b_002.mp3",
+  "size_bytes": 49461,
+  "duration_sec": 1.39
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_003.mp3",
+  "file": "002b_003.mp3",
+  "size_bytes": 56671,
+  "duration_sec": 1.99
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_004.mp3",
+  "file": "002b_004.mp3",
+  "size_bytes": 46955,
+  "duration_sec": 1.18
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_005.mp3",
+  "file": "002b_005.mp3",
+  "size_bytes": 53224,
+  "duration_sec": 1.7
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_006.mp3",
+  "file": "002b_006.mp3",
+  "size_bytes": 48207,
+  "duration_sec": 1.29
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_007.mp3",
+  "file": "002b_007.mp3",
+  "size_bytes": 54163,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_008.mp3",
+  "file": "002b_008.mp3",
+  "size_bytes": 55417,
+  "duration_sec": 1.89
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_009.mp3",
+  "file": "002b_009.mp3",
+  "size_bytes": 53224,
+  "duration_sec": 1.7
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_010.mp3",
+  "file": "002b_010.mp3",
+  "size_bytes": 48207,
+  "duration_sec": 1.29
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_011.mp3",
+  "file": "002b_011.mp3",
+  "size_bytes": 51969,
+  "duration_sec": 1.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_012.mp3",
+  "file": "002b_012.mp3",
+  "size_bytes": 48207,
+  "duration_sec": 1.29
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_013.mp3",
+  "file": "002b_013.mp3",
+  "size_bytes": 49461,
+  "duration_sec": 1.39
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_014.mp3",
+  "file": "002b_014.mp3",
+  "size_bytes": 51969,
+  "duration_sec": 1.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_015.mp3",
+  "file": "002b_015.mp3",
+  "size_bytes": 53224,
+  "duration_sec": 1.7
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_016.mp3",
+  "file": "002b_016.mp3",
+  "size_bytes": 50715,
+  "duration_sec": 1.5
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_021.mp3",
+  "file": "002b_021.mp3",
+  "size_bytes": 55417,
+  "duration_sec": 1.89
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_022.mp3",
+  "file": "002b_022.mp3",
+  "size_bytes": 57925,
+  "duration_sec": 2.1
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_023.mp3",
+  "file": "002b_023.mp3",
+  "size_bytes": 50715,
+  "duration_sec": 1.5
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_024.mp3",
+  "file": "002b_024.mp3",
+  "size_bytes": 55417,
+  "duration_sec": 1.89
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_025.mp3",
+  "file": "002b_025.mp3",
+  "size_bytes": 56671,
+  "duration_sec": 1.99
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_026.mp3",
+  "file": "002b_026.mp3",
+  "size_bytes": 54163,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_027.mp3",
+  "file": "002b_027.mp3",
+  "size_bytes": 55417,
+  "duration_sec": 1.89
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_028.mp3",
+  "file": "002b_028.mp3",
+  "size_bytes": 57925,
+  "duration_sec": 2.1
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/002b_029.mp3",
+  "file": "002b_029.mp3",
+  "size_bytes": 56671,
+  "duration_sec": 1.99
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/018001.mp3",
+  "file": "018001.mp3",
+  "size_bytes": 325642,
+  "duration_sec": 20.32
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/036052.mp3",
+  "file": "036052.mp3",
+  "size_bytes": 436234,
+  "duration_sec": 27.19
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/075027.mp3",
+  "file": "075027.mp3",
+  "size_bytes": 122890,
+  "duration_sec": 7.65
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/083014.mp3",
+  "file": "083014.mp3",
+  "size_bytes": 243722,
+  "duration_sec": 15.18
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.1.m4a",
+  "file": "54.1.m4a",
+  "size_bytes": 14260,
+  "duration_sec": 1.54
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.10.m4a",
+  "file": "54.10.m4a",
+  "size_bytes": 17975,
+  "duration_sec": 1.98
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.11.m4a",
+  "file": "54.11.m4a",
+  "size_bytes": 17964,
+  "duration_sec": 1.94
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.12.m4a",
+  "file": "54.12.m4a",
+  "size_bytes": 16119,
+  "duration_sec": 1.77
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.2.m4a",
+  "file": "54.2.m4a",
+  "size_bytes": 14849,
+  "duration_sec": 1.58
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.3.m4a",
+  "file": "54.3.m4a",
+  "size_bytes": 15260,
+  "duration_sec": 1.64
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.4.m4a",
+  "file": "54.4.m4a",
+  "size_bytes": 17602,
+  "duration_sec": 2.03
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.5.m4a",
+  "file": "54.5.m4a",
+  "size_bytes": 15822,
+  "duration_sec": 1.69
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.6.m4a",
+  "file": "54.6.m4a",
+  "size_bytes": 19516,
+  "duration_sec": 2.15
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.7.m4a",
+  "file": "54.7.m4a",
+  "size_bytes": 16472,
+  "duration_sec": 1.83
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.8.m4a",
+  "file": "54.8.m4a",
+  "size_bytes": 13963,
+  "duration_sec": 1.49
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/54.9.m4a",
+  "file": "54.9.m4a",
+  "size_bytes": 14819,
+  "duration_sec": 1.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/AaaaalAAAne.m4a",
+  "file": "AaaaalAAAne.m4a",
+  "size_bytes": 124742,
+  "duration_sec": 3.95
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/AataahumMinfadlih.m4a",
+  "file": "AataahumMinfadlih.m4a",
+  "size_bytes": 42209,
+  "duration_sec": 5.18
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Adniyyadkhuluu.m4a",
+  "file": "Adniyyadkhuluu.m4a",
+  "size_bytes": 31980,
+  "duration_sec": 3.65
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/AleykumMinKhayrin.m4a",
+  "file": "AleykumMinKhayrin.m4a",
+  "size_bytes": 147398,
+  "duration_sec": 4.97
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/AleykumMuSadeh.m4a",
+  "file": "AleykumMuSadeh.m4a",
+  "size_bytes": 30612,
+  "duration_sec": 4.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Aleyyyh.m4a",
+  "file": "Aleyyyh.m4a",
+  "size_bytes": 27540,
+  "duration_sec": 3.31
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Ansalatihim.m4a",
+  "file": "Ansalatihim.m4a",
+  "size_bytes": 33686,
+  "duration_sec": 4.11
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Ansebiilih.m4a",
+  "file": "Ansebiilih.m4a",
+  "size_bytes": 26477,
+  "duration_sec": 3.0
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/AseeeEllaa.m4a",
+  "file": "AseeeEllaa.m4a",
+  "size_bytes": 25278,
+  "duration_sec": 3.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/AshhaduEllaaIlahaIllAllahu.m4a",
+  "file": "AshhaduEllaaIlahaIllAllahu.m4a",
+  "size_bytes": 56581,
+  "duration_sec": 6.11
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Ayn.m4a",
+  "file": "Ayn.m4a",
+  "size_bytes": 9636,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Ayyyn.m4a",
+  "file": "Ayyyn.m4a",
+  "size_bytes": 28440,
+  "duration_sec": 3.54
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/AzaabunMuhiin.m4a",
+  "file": "AzaabunMuhiin.m4a",
+  "size_bytes": 53734,
+  "duration_sec": 6.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/AzabunAziim.m4a",
+  "file": "AzabunAziim.m4a",
+  "size_bytes": 146983,
+  "duration_sec": 4.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Bee.m4a",
+  "file": "Bee.m4a",
+  "size_bytes": 9792,
+  "duration_sec": 1.02
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/BelLeccu.m4a",
+  "file": "BelLeccu.m4a",
+  "size_bytes": 18470,
+  "duration_sec": 2.07
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/BiDaarriine.m4a",
+  "file": "BiDaarriine.m4a",
+  "size_bytes": 44561,
+  "duration_sec": 5.21
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/BiNimetihiIkhvana.m4a",
+  "file": "BiNimetihiIkhvana.m4a",
+  "size_bytes": 41679,
+  "duration_sec": 4.99
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/BihimMinessemai.m4a",
+  "file": "BihimMinessemai.m4a",
+  "size_bytes": 47030,
+  "duration_sec": 5.53
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/BimaAsawWekanu.m4a",
+  "file": "BimaAsawWekanu.m4a",
+  "size_bytes": 28678,
+  "duration_sec": 3.35
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Bizemmbihim.m4a",
+  "file": "Bizemmbihim.m4a",
+  "size_bytes": 26518,
+  "duration_sec": 3.11
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/CennaatinTecrii.m4a",
+  "file": "CennaatinTecrii.m4a",
+  "size_bytes": 37380,
+  "duration_sec": 4.48
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Ciim.m4a",
+  "file": "Ciim.m4a",
+  "size_bytes": 10578,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Daad.m4a",
+  "file": "Daad.m4a",
+  "size_bytes": 32443,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Deel.m4a",
+  "file": "Deel.m4a",
+  "size_bytes": 9956,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/EgulLeke.m4a",
+  "file": "EgulLeke.m4a",
+  "size_bytes": 15900,
+  "duration_sec": 1.75
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/ElAAlemiin.m4a",
+  "file": "ElAAlemiin.m4a",
+  "size_bytes": 42631,
+  "duration_sec": 5.18
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/ElMustaqiim.m4a",
+  "file": "ElMustaqiim.m4a",
+  "size_bytes": 38765,
+  "duration_sec": 4.71
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Elbeyyyt.m4a",
+  "file": "Elbeyyyt.m4a",
+  "size_bytes": 31348,
+  "duration_sec": 3.67
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Elhaaaqqah.m4a",
+  "file": "Elhaaaqqah.m4a",
+  "size_bytes": 38965,
+  "duration_sec": 4.65
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Elif.m4a",
+  "file": "Elif.m4a",
+  "size_bytes": 9523,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/ElifLaammmiim.m4a",
+  "file": "ElifLaammmiim.m4a",
+  "size_bytes": 78648,
+  "duration_sec": 9.26
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Elmelaaaaiketi.m4a",
+  "file": "Elmelaaaaiketi.m4a",
+  "size_bytes": 29306,
+  "duration_sec": 3.37
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Embihumbiesmaaaihim.m4a",
+  "file": "Embihumbiesmaaaihim.m4a",
+  "size_bytes": 73739,
+  "duration_sec": 8.94
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/EmwaalehumRiaaaennasi.m4a",
+  "file": "EmwaalehumRiaaaennasi.m4a",
+  "size_bytes": 65324,
+  "duration_sec": 7.89
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/EnNeKulu.m4a",
+  "file": "EnNeKulu.m4a",
+  "size_bytes": 76850,
+  "duration_sec": 2.67
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/EnfusihimMin.m4a",
+  "file": "EnfusihimMin.m4a",
+  "size_bytes": 36821,
+  "duration_sec": 4.91
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Enfusuhum.m4a",
+  "file": "Enfusuhum.m4a",
+  "size_bytes": 29717,
+  "duration_sec": 3.37
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/EnidribBiasake.m4a",
+  "file": "EnidribBiasake.m4a",
+  "size_bytes": 31973,
+  "duration_sec": 3.63
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/EnnaBudu.m4a",
+  "file": "EnnaBudu.m4a",
+  "size_bytes": 28153,
+  "duration_sec": 3.18
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/EnnehumMulagu.m4a",
+  "file": "EnnehumMulagu.m4a",
+  "size_bytes": 41923,
+  "duration_sec": 4.99
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/EnnemaaLehuuAkhledehu.m4a",
+  "file": "EnnemaaLehuuAkhledehu.m4a",
+  "size_bytes": 64593,
+  "duration_sec": 7.49
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/FadlanMinAllahi.m4a",
+  "file": "FadlanMinAllahi.m4a",
+  "size_bytes": 34037,
+  "duration_sec": 4.06
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Fee.m4a",
+  "file": "Fee.m4a",
+  "size_bytes": 10581,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/FelehumEcrunGayruMemnun.m4a",
+  "file": "FelehumEcrunGayruMemnun.m4a",
+  "size_bytes": 201920,
+  "duration_sec": 6.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/FemenFerada.m4a",
+  "file": "FemenFerada.m4a",
+  "size_bytes": 27948,
+  "duration_sec": 3.3
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Gaaaimetun.m4a",
+  "file": "Gaaaimetun.m4a",
+  "size_bytes": 37587,
+  "duration_sec": 4.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Gaaf.m4a",
+  "file": "Gaaf.m4a",
+  "size_bytes": 10329,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/GadiruuneAleyha.m4a",
+  "file": "GadiruuneAleyha.m4a",
+  "size_bytes": 34779,
+  "duration_sec": 3.95
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/GaluuEkhafu.m4a",
+  "file": "GaluuEkhafu.m4a",
+  "size_bytes": 36980,
+  "duration_sec": 4.12
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Ghafururrahiimun.m4a",
+  "file": "Ghafururrahiimun.m4a",
+  "size_bytes": 29235,
+  "duration_sec": 3.09
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/GhaniyyunKeriimun.m4a",
+  "file": "GhaniyyunKeriimun.m4a",
+  "size_bytes": 35661,
+  "duration_sec": 4.11
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Ghayn.m4a",
+  "file": "Ghayn.m4a",
+  "size_bytes": 11200,
+  "duration_sec": 1.11
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Haa.m4a",
+  "file": "Haa.m4a",
+  "size_bytes": 9757,
+  "duration_sec": 1.02
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Haaccetun.m4a",
+  "file": "Haaccetun.m4a",
+  "size_bytes": 39628,
+  "duration_sec": 4.67
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Hasena.m4a",
+  "file": "Hasena.m4a",
+  "size_bytes": 12625,
+  "duration_sec": 1.28
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Hee.m4a",
+  "file": "Hee.m4a",
+  "size_bytes": 10259,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Ileyyyh.m4a",
+  "file": "Ileyyyh.m4a",
+  "size_bytes": 25494,
+  "duration_sec": 2.92
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Inniiizen.m4a",
+  "file": "Inniiizen.m4a",
+  "size_bytes": 21866,
+  "duration_sec": 2.43
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/IzaCaaae.m4a",
+  "file": "IzaCaaae.m4a",
+  "size_bytes": 30277,
+  "duration_sec": 3.56
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/IzhebBikitabi-1.m4a",
+  "file": "IzhebBikitabi-1.m4a",
+  "size_bytes": 39413,
+  "duration_sec": 4.39
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Izzehebe.m4a",
+  "file": "Izzehebe.m4a",
+  "size_bytes": 17708,
+  "duration_sec": 1.86
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/KazibetinKhatietin.m4a",
+  "file": "KazibetinKhatietin.m4a",
+  "size_bytes": 147251,
+  "duration_sec": 4.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Kebaaaira.m4a",
+  "file": "Kebaaaira.m4a",
+  "size_bytes": 38402,
+  "duration_sec": 4.33
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Keef.m4a",
+  "file": "Keef.m4a",
+  "size_bytes": 10683,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/KemMinFietin.m4a",
+  "file": "KemMinFietin.m4a",
+  "size_bytes": 35379,
+  "duration_sec": 4.57
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Khaa.m4a",
+  "file": "Khaa.m4a",
+  "size_bytes": 10553,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Khayyyr.m4a",
+  "file": "Khayyyr.m4a",
+  "size_bytes": 22563,
+  "duration_sec": 2.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/KulliDaabbetin.m4a",
+  "file": "KulliDaabbetin.m4a",
+  "size_bytes": 50638,
+  "duration_sec": 5.95
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/LaTudaaarra.m4a",
+  "file": "LaTudaaarra.m4a",
+  "size_bytes": 39686,
+  "duration_sec": 4.69
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/LatifunKhabiir.m4a",
+  "file": "LatifunKhabiir.m4a",
+  "size_bytes": 125149,
+  "duration_sec": 4.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Lehaafizuune.m4a",
+  "file": "Lehaafizuune.m4a",
+  "size_bytes": 26661,
+  "duration_sec": 2.94
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Lem.m4a",
+  "file": "Lem.m4a",
+  "size_bytes": 9566,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/LemtestetiAleyhi.m4a",
+  "file": "LemtestetiAleyhi.m4a",
+  "size_bytes": 35866,
+  "duration_sec": 4.1
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/MaaElfeyna.m4a",
+  "file": "MaaElfeyna.m4a",
+  "size_bytes": 27509,
+  "duration_sec": 3.31
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/MenEnsariiIlAllahi.m4a",
+  "file": "MenEnsariiIlAllahi.m4a",
+  "size_bytes": 50927,
+  "duration_sec": 6.21
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/MenHaacera.m4a",
+  "file": "MenHaacera.m4a",
+  "size_bytes": 90815,
+  "duration_sec": 2.97
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Mim.m4a",
+  "file": "Mim.m4a",
+  "size_bytes": 10402,
+  "duration_sec": 1.02
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Mimbakhiiratin.m4a",
+  "file": "Mimbakhiiratin.m4a",
+  "size_bytes": 33787,
+  "duration_sec": 3.9
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Mimmbaglihaa.m4a",
+  "file": "Mimmbaglihaa.m4a",
+  "size_bytes": 35589,
+  "duration_sec": 4.13
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/MinHaysu.m4a",
+  "file": "MinHaysu.m4a",
+  "size_bytes": 77927,
+  "duration_sec": 2.54
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/MinKhavvvf.m4a",
+  "file": "MinKhavvvf.m4a",
+  "size_bytes": 27919,
+  "duration_sec": 3.39
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/MinNar.m4a",
+  "file": "MinNar.m4a",
+  "size_bytes": 29286,
+  "duration_sec": 3.84
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/MinNefsin.m4a",
+  "file": "MinNefsin.m4a",
+  "size_bytes": 25019,
+  "duration_sec": 2.9
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Minennevvm.m4a",
+  "file": "Minennevvm.m4a",
+  "size_bytes": 30602,
+  "duration_sec": 3.63
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/MinkumMinNisaihim.m4a",
+  "file": "MinkumMinNisaihim.m4a",
+  "size_bytes": 68643,
+  "duration_sec": 8.45
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Minnaarin.m4a",
+  "file": "Minnaarin.m4a",
+  "size_bytes": 29924,
+  "duration_sec": 3.41
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Mirribbihim.m4a",
+  "file": "Mirribbihim.m4a",
+  "size_bytes": 20380,
+  "duration_sec": 2.02
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Mirrizgihi.m4a",
+  "file": "Mirrizgihi.m4a",
+  "size_bytes": 21049,
+  "duration_sec": 2.09
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Mudhaaammetaani.m4a",
+  "file": "Mudhaaammetaani.m4a",
+  "size_bytes": 48026,
+  "duration_sec": 5.72
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Naleyyyk.m4a",
+  "file": "Naleyyyk.m4a",
+  "size_bytes": 29603,
+  "duration_sec": 3.41
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Nesteiin.m4a",
+  "file": "Nesteiin.m4a",
+  "size_bytes": 35942,
+  "duration_sec": 4.37
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/NuhiiIleyhim.m4a",
+  "file": "NuhiiIleyhim.m4a",
+  "size_bytes": 29076,
+  "duration_sec": 3.31
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Nun.m4a",
+  "file": "Nun.m4a",
+  "size_bytes": 10473,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/NuuHiiHaa.m4a",
+  "file": "NuuHiiHaa.m4a",
+  "size_bytes": 27062,
+  "duration_sec": 3.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Nuun.m4a",
+  "file": "Nuun.m4a",
+  "size_bytes": 35694,
+  "duration_sec": 4.27
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Qaaff.m4a",
+  "file": "Qaaff.m4a",
+  "size_bytes": 27638,
+  "duration_sec": 3.2
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Qurayyysh.m4a",
+  "file": "Qurayyysh.m4a",
+  "size_bytes": 32962,
+  "duration_sec": 3.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Raa.m4a",
+  "file": "Raa.m4a",
+  "size_bytes": 10616,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/RabbenaInnena.m4a",
+  "file": "RabbenaInnena.m4a",
+  "size_bytes": 53944,
+  "duration_sec": 6.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/RabihatTicaratuhum.m4a",
+  "file": "RabihatTicaratuhum.m4a",
+  "size_bytes": 29723,
+  "duration_sec": 3.5
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/RahmetullilMuminine.m4a",
+  "file": "RahmetullilMuminine.m4a",
+  "size_bytes": 35247,
+  "duration_sec": 3.58
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Rizgallilibaadi.m4a",
+  "file": "Rizgallilibaadi.m4a",
+  "size_bytes": 29359,
+  "duration_sec": 2.95
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Saad.m4a",
+  "file": "Saad.m4a",
+  "size_bytes": 10228,
+  "duration_sec": 1.11
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Saaffaatin.m4a",
+  "file": "Saaffaatin.m4a",
+  "size_bytes": 44938,
+  "duration_sec": 5.21
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Saalihiine.m4a",
+  "file": "Saalihiine.m4a",
+  "size_bytes": 25166,
+  "duration_sec": 2.84
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Sebiine.m4a",
+  "file": "Sebiine.m4a",
+  "size_bytes": 26287,
+  "duration_sec": 2.86
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/See.m4a",
+  "file": "See.m4a",
+  "size_bytes": 10697,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Semihuu.m4a",
+  "file": "Semihuu.m4a",
+  "size_bytes": 13245,
+  "duration_sec": 1.49
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Semiiiumbasiirun.m4a",
+  "file": "Semiiiumbasiirun.m4a",
+  "size_bytes": 36391,
+  "duration_sec": 4.32
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Sevaaaimbeynena.m4a",
+  "file": "Sevaaaimbeynena.m4a",
+  "size_bytes": 55266,
+  "duration_sec": 6.66
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/SevaaaunAleyhim.m4a",
+  "file": "SevaaaunAleyhim.m4a",
+  "size_bytes": 51040,
+  "duration_sec": 5.85
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Shahiidambeynenaa.m4a",
+  "file": "Shahiidambeynenaa.m4a",
+  "size_bytes": 41867,
+  "duration_sec": 4.81
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Sheyyyi.m4a",
+  "file": "Sheyyyi.m4a",
+  "size_bytes": 25124,
+  "duration_sec": 2.86
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Shiiiiie.m4a",
+  "file": "Shiiiiie.m4a",
+  "size_bytes": 23403,
+  "duration_sec": 2.69
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Shiin.m4a",
+  "file": "Shiin.m4a",
+  "size_bytes": 10460,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Siin.m4a",
+  "file": "Siin.m4a",
+  "size_bytes": 9799,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/SirranWaJahran.m4a",
+  "file": "SirranWaJahran.m4a",
+  "size_bytes": 30940,
+  "duration_sec": 3.46
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/SuuuuE.m4a",
+  "file": "SuuuuE.m4a",
+  "size_bytes": 21679,
+  "duration_sec": 2.41
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Taa.m4a",
+  "file": "Taa.m4a",
+  "size_bytes": 10358,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Tahee.m4a",
+  "file": "Tahee.m4a",
+  "size_bytes": 22491,
+  "duration_sec": 2.54
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/TahtihelEnhaar.m4a",
+  "file": "TahtihelEnhaar.m4a",
+  "size_bytes": 135907,
+  "duration_sec": 4.33
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Tee.m4a",
+  "file": "Tee.m4a",
+  "size_bytes": 9831,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Tehdii.m4a",
+  "file": "Tehdii.m4a",
+  "size_bytes": 21853,
+  "duration_sec": 2.37
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Tewwaaburrahiim.m4a",
+  "file": "Tewwaaburrahiim.m4a",
+  "size_bytes": 48863,
+  "duration_sec": 5.89
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Ulaaaaike.m4a",
+  "file": "Ulaaaaike.m4a",
+  "size_bytes": 43181,
+  "duration_sec": 4.8
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/UnzileBimaAmenna.m4a",
+  "file": "UnzileBimaAmenna.m4a",
+  "size_bytes": 44758,
+  "duration_sec": 5.33
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/UtullimBade.m4a",
+  "file": "UtullimBade.m4a",
+  "size_bytes": 34679,
+  "duration_sec": 3.92
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/VeEnAsa.m4a",
+  "file": "VeEnAsa.m4a",
+  "size_bytes": 80301,
+  "duration_sec": 2.58
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/VeIyyaayeFettequun.m4a",
+  "file": "VeIyyaayeFettequun.m4a",
+  "size_bytes": 49761,
+  "duration_sec": 6.08
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/VeKhaleqalCaaanne.m4a",
+  "file": "VeKhaleqalCaaanne.m4a",
+  "size_bytes": 59056,
+  "duration_sec": 7.02
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/VeMimmenKhalaqna.m4a",
+  "file": "VeMimmenKhalaqna.m4a",
+  "size_bytes": 110516,
+  "duration_sec": 3.52
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/VeiyyaeFerhebuun.m4a",
+  "file": "VeiyyaeFerhebuun.m4a",
+  "size_bytes": 44309,
+  "duration_sec": 5.4
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/VelaNevm.m4a",
+  "file": "VelaNevm.m4a",
+  "size_bytes": 33465,
+  "duration_sec": 4.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Veleddaalline.m4a",
+  "file": "Veleddaalline.m4a",
+  "size_bytes": 57389,
+  "duration_sec": 6.81
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Vessayyyf.m4a",
+  "file": "Vessayyyf.m4a",
+  "size_bytes": 29820,
+  "duration_sec": 3.5
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Waemmbetnaa.m4a",
+  "file": "Waemmbetnaa.m4a",
+  "size_bytes": 30559,
+  "duration_sec": 3.44
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Wamimmaaain.m4a",
+  "file": "Wamimmaaain.m4a",
+  "size_bytes": 46992,
+  "duration_sec": 5.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Waw.m4a",
+  "file": "Waw.m4a",
+  "size_bytes": 10647,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Waylullikulli.m4a",
+  "file": "Waylullikulli.m4a",
+  "size_bytes": 20979,
+  "duration_sec": 2.37
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/WeMenNuammirhu.m4a",
+  "file": "WeMenNuammirhu.m4a",
+  "size_bytes": 29720,
+  "duration_sec": 3.8
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/WeShurekaaau.m4a",
+  "file": "WeShurekaaau.m4a",
+  "size_bytes": 26700,
+  "duration_sec": 3.11
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Wegaddekhalu.m4a",
+  "file": "Wegaddekhalu.m4a",
+  "size_bytes": 20892,
+  "duration_sec": 2.35
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Wekuntum.m4a",
+  "file": "Wekuntum.m4a",
+  "size_bytes": 26229,
+  "duration_sec": 3.16
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/WemaaaErselna.m4a",
+  "file": "WemaaaErselna.m4a",
+  "size_bytes": 40651,
+  "duration_sec": 4.63
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/WezkurRabbeke.m4a",
+  "file": "WezkurRabbeke.m4a",
+  "size_bytes": 25384,
+  "duration_sec": 2.86
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/YaMayYaziidu.m4a",
+  "file": "YaMayYaziidu.m4a",
+  "size_bytes": 30272,
+  "duration_sec": 3.48
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/YaaaEyyuhaa.m4a",
+  "file": "YaaaEyyuhaa.m4a",
+  "size_bytes": 25608,
+  "duration_sec": 3.14
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Yaamellahawla.m4a",
+  "file": "Yaamellahawla.m4a",
+  "size_bytes": 28049,
+  "duration_sec": 2.69
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Yaasiin.m4a",
+  "file": "Yaasiin.m4a",
+  "size_bytes": 39323,
+  "duration_sec": 4.76
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Yamehuun.m4a",
+  "file": "Yamehuun.m4a",
+  "size_bytes": 34919,
+  "duration_sec": 4.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Yawmaizimbicehenneme.m4a",
+  "file": "Yawmaizimbicehenneme.m4a",
+  "size_bytes": 49084,
+  "duration_sec": 5.87
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Yee.m4a",
+  "file": "Yee.m4a",
+  "size_bytes": 10486,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Yeguulu.m4a",
+  "file": "Yeguulu.m4a",
+  "size_bytes": 23188,
+  "duration_sec": 2.54
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/YeshUruun.m4a",
+  "file": "YeshUruun.m4a",
+  "size_bytes": 36137,
+  "duration_sec": 4.37
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Yewmuddiin.m4a",
+  "file": "Yewmuddiin.m4a",
+  "size_bytes": 40870,
+  "duration_sec": 5.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/YudrikKumulmevtu.m4a",
+  "file": "YudrikKumulmevtu.m4a",
+  "size_bytes": 27860,
+  "duration_sec": 3.11
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/YunezzilulMelaaaiketi.m4a",
+  "file": "YunezzilulMelaaaiketi.m4a",
+  "size_bytes": 48064,
+  "duration_sec": 5.57
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Zaa.m4a",
+  "file": "Zaa.m4a",
+  "size_bytes": 10036,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Zalemuu.m4a",
+  "file": "Zalemuu.m4a",
+  "size_bytes": 23327,
+  "duration_sec": 2.58
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Zawcimbehiicin.m4a",
+  "file": "Zawcimbehiicin.m4a",
+  "size_bytes": 41657,
+  "duration_sec": 4.92
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Zay.m4a",
+  "file": "Zay.m4a",
+  "size_bytes": 11289,
+  "duration_sec": 1.24
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/Zeel.m4a",
+  "file": "Zeel.m4a",
+  "size_bytes": 9805,
+  "duration_sec": 1.05
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/ZuGuu.m4a",
+  "file": "ZuGuu.m4a",
+  "size_bytes": 13008,
+  "duration_sec": 1.43
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_001.mp3",
+  "file": "aud002a_001.mp3",
+  "size_bytes": 9538,
+  "duration_sec": 0.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_002.mp3",
+  "file": "aud002a_002.mp3",
+  "size_bytes": 14551,
+  "duration_sec": 0.91
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_003.mp3",
+  "file": "aud002a_003.mp3",
+  "size_bytes": 16240,
+  "duration_sec": 1.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_004.mp3",
+  "file": "aud002a_004.mp3",
+  "size_bytes": 19149,
+  "duration_sec": 1.2
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_005.mp3",
+  "file": "aud002a_005.mp3",
+  "size_bytes": 9542,
+  "duration_sec": 0.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_006.mp3",
+  "file": "aud002a_006.mp3",
+  "size_bytes": 14554,
+  "duration_sec": 0.91
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_007.mp3",
+  "file": "aud002a_007.mp3",
+  "size_bytes": 16234,
+  "duration_sec": 1.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_008.mp3",
+  "file": "aud002a_008.mp3",
+  "size_bytes": 12897,
+  "duration_sec": 0.81
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_009.mp3",
+  "file": "aud002a_009.mp3",
+  "size_bytes": 16239,
+  "duration_sec": 1.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_010.mp3",
+  "file": "aud002a_010.mp3",
+  "size_bytes": 14562,
+  "duration_sec": 0.91
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_011.mp3",
+  "file": "aud002a_011.mp3",
+  "size_bytes": 9554,
+  "duration_sec": 0.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_012.mp3",
+  "file": "aud002a_012.mp3",
+  "size_bytes": 16232,
+  "duration_sec": 1.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_013.mp3",
+  "file": "aud002a_013.mp3",
+  "size_bytes": 16227,
+  "duration_sec": 1.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_014.mp3",
+  "file": "aud002a_014.mp3",
+  "size_bytes": 17904,
+  "duration_sec": 1.12
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_015.mp3",
+  "file": "aud002a_015.mp3",
+  "size_bytes": 19172,
+  "duration_sec": 1.2
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_016.mp3",
+  "file": "aud002a_016.mp3",
+  "size_bytes": 17901,
+  "duration_sec": 1.12
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_017.mp3",
+  "file": "aud002a_017.mp3",
+  "size_bytes": 17904,
+  "duration_sec": 1.12
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_018.mp3",
+  "file": "aud002a_018.mp3",
+  "size_bytes": 16235,
+  "duration_sec": 1.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_019.mp3",
+  "file": "aud002a_019.mp3",
+  "size_bytes": 12891,
+  "duration_sec": 0.81
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_020.mp3",
+  "file": "aud002a_020.mp3",
+  "size_bytes": 17911,
+  "duration_sec": 1.12
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_021.mp3",
+  "file": "aud002a_021.mp3",
+  "size_bytes": 14557,
+  "duration_sec": 0.91
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_022.mp3",
+  "file": "aud002a_022.mp3",
+  "size_bytes": 19155,
+  "duration_sec": 1.2
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_023.mp3",
+  "file": "aud002a_023.mp3",
+  "size_bytes": 12888,
+  "duration_sec": 0.81
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_024.mp3",
+  "file": "aud002a_024.mp3",
+  "size_bytes": 20831,
+  "duration_sec": 1.3
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_025.mp3",
+  "file": "aud002a_025.mp3",
+  "size_bytes": 19155,
+  "duration_sec": 1.2
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_026.mp3",
+  "file": "aud002a_026.mp3",
+  "size_bytes": 16234,
+  "duration_sec": 1.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_027.mp3",
+  "file": "aud002a_027.mp3",
+  "size_bytes": 12893,
+  "duration_sec": 0.81
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud002a_028.mp3",
+  "file": "aud002a_028.mp3",
+  "size_bytes": 17898,
+  "duration_sec": 1.12
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_001.mp3",
+  "file": "aud003_001.mp3",
+  "size_bytes": 67876,
+  "duration_sec": 2.9
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_002.mp3",
+  "file": "aud003_002.mp3",
+  "size_bytes": 60979,
+  "duration_sec": 2.33
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_003.mp3",
+  "file": "aud003_003.mp3",
+  "size_bytes": 51262,
+  "duration_sec": 1.52
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_004.mp3",
+  "file": "aud003_004.mp3",
+  "size_bytes": 57844,
+  "duration_sec": 2.06
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_005.mp3",
+  "file": "aud003_005.mp3",
+  "size_bytes": 54710,
+  "duration_sec": 1.8
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_006.mp3",
+  "file": "aud003_006.mp3",
+  "size_bytes": 62860,
+  "duration_sec": 2.48
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_007.mp3",
+  "file": "aud003_007.mp3",
+  "size_bytes": 49380,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_008.mp3",
+  "file": "aud003_008.mp3",
+  "size_bytes": 60979,
+  "duration_sec": 2.33
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_009.mp3",
+  "file": "aud003_009.mp3",
+  "size_bytes": 57844,
+  "duration_sec": 2.06
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_010.mp3",
+  "file": "aud003_010.mp3",
+  "size_bytes": 54396,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_011.mp3",
+  "file": "aud003_011.mp3",
+  "size_bytes": 51262,
+  "duration_sec": 1.52
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_012.mp3",
+  "file": "aud003_012.mp3",
+  "size_bytes": 59412,
+  "duration_sec": 2.19
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_013.mp3",
+  "file": "aud003_013.mp3",
+  "size_bytes": 57845,
+  "duration_sec": 2.06
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_014.mp3",
+  "file": "aud003_014.mp3",
+  "size_bytes": 54396,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_015.mp3",
+  "file": "aud003_015.mp3",
+  "size_bytes": 56277,
+  "duration_sec": 1.93
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_016.mp3",
+  "file": "aud003_016.mp3",
+  "size_bytes": 60979,
+  "duration_sec": 2.33
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_017.mp3",
+  "file": "aud003_017.mp3",
+  "size_bytes": 52829,
+  "duration_sec": 1.65
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_018.mp3",
+  "file": "aud003_018.mp3",
+  "size_bytes": 54397,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_019.mp3",
+  "file": "aud003_019.mp3",
+  "size_bytes": 49381,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_020.mp3",
+  "file": "aud003_020.mp3",
+  "size_bytes": 59412,
+  "duration_sec": 2.19
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_021.mp3",
+  "file": "aud003_021.mp3",
+  "size_bytes": 52829,
+  "duration_sec": 1.65
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_022.mp3",
+  "file": "aud003_022.mp3",
+  "size_bytes": 54396,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_023.mp3",
+  "file": "aud003_023.mp3",
+  "size_bytes": 49381,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_024.mp3",
+  "file": "aud003_024.mp3",
+  "size_bytes": 57844,
+  "duration_sec": 2.06
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_025.mp3",
+  "file": "aud003_025.mp3",
+  "size_bytes": 45932,
+  "duration_sec": 1.07
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_026.mp3",
+  "file": "aud003_026.mp3",
+  "size_bytes": 56277,
+  "duration_sec": 1.93
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_027.mp3",
+  "file": "aud003_027.mp3",
+  "size_bytes": 52516,
+  "duration_sec": 1.62
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_028.mp3",
+  "file": "aud003_028.mp3",
+  "size_bytes": 52829,
+  "duration_sec": 1.65
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_029.mp3",
+  "file": "aud003_029.mp3",
+  "size_bytes": 45933,
+  "duration_sec": 1.07
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_030.mp3",
+  "file": "aud003_030.mp3",
+  "size_bytes": 62861,
+  "duration_sec": 2.48
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_031.mp3",
+  "file": "aud003_031.mp3",
+  "size_bytes": 55964,
+  "duration_sec": 1.91
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_032.mp3",
+  "file": "aud003_032.mp3",
+  "size_bytes": 46246,
+  "duration_sec": 1.1
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_033.mp3",
+  "file": "aud003_033.mp3",
+  "size_bytes": 49381,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_034.mp3",
+  "file": "aud003_034.mp3",
+  "size_bytes": 54396,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_035.mp3",
+  "file": "aud003_035.mp3",
+  "size_bytes": 51262,
+  "duration_sec": 1.52
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_036.mp3",
+  "file": "aud003_036.mp3",
+  "size_bytes": 54397,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_037.mp3",
+  "file": "aud003_037.mp3",
+  "size_bytes": 52829,
+  "duration_sec": 1.65
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_038.mp3",
+  "file": "aud003_038.mp3",
+  "size_bytes": 54396,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_039.mp3",
+  "file": "aud003_039.mp3",
+  "size_bytes": 49380,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_040.mp3",
+  "file": "aud003_040.mp3",
+  "size_bytes": 57845,
+  "duration_sec": 2.06
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_041.mp3",
+  "file": "aud003_041.mp3",
+  "size_bytes": 52829,
+  "duration_sec": 1.65
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_042.mp3",
+  "file": "aud003_042.mp3",
+  "size_bytes": 54396,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_043.mp3",
+  "file": "aud003_043.mp3",
+  "size_bytes": 52829,
+  "duration_sec": 1.65
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_044.mp3",
+  "file": "aud003_044.mp3",
+  "size_bytes": 52830,
+  "duration_sec": 1.65
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_045.mp3",
+  "file": "aud003_045.mp3",
+  "size_bytes": 57531,
+  "duration_sec": 2.04
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_046.mp3",
+  "file": "aud003_046.mp3",
+  "size_bytes": 52515,
+  "duration_sec": 1.62
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_047.mp3",
+  "file": "aud003_047.mp3",
+  "size_bytes": 49381,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud003_048.mp3",
+  "file": "aud003_048.mp3",
+  "size_bytes": 54397,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_001.mp3",
+  "file": "aud004_001.mp3",
+  "size_bytes": 59180,
+  "duration_sec": 2.2
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_002.mp3",
+  "file": "aud004_002.mp3",
+  "size_bytes": 55417,
+  "duration_sec": 1.89
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_003.mp3",
+  "file": "aud004_003.mp3",
+  "size_bytes": 53224,
+  "duration_sec": 1.7
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_004.mp3",
+  "file": "aud004_004.mp3",
+  "size_bytes": 63882,
+  "duration_sec": 2.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_005.mp3",
+  "file": "aud004_005.mp3",
+  "size_bytes": 53224,
+  "duration_sec": 1.7
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_006.mp3",
+  "file": "aud004_006.mp3",
+  "size_bytes": 54163,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_007.mp3",
+  "file": "aud004_007.mp3",
+  "size_bytes": 51969,
+  "duration_sec": 1.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_008.mp3",
+  "file": "aud004_008.mp3",
+  "size_bytes": 57925,
+  "duration_sec": 2.1
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_009.mp3",
+  "file": "aud004_009.mp3",
+  "size_bytes": 59180,
+  "duration_sec": 2.2
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_010.mp3",
+  "file": "aud004_010.mp3",
+  "size_bytes": 53224,
+  "duration_sec": 1.7
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_011.mp3",
+  "file": "aud004_011.mp3",
+  "size_bytes": 53224,
+  "duration_sec": 1.7
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_012.mp3",
+  "file": "aud004_012.mp3",
+  "size_bytes": 56671,
+  "duration_sec": 1.99
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_013.mp3",
+  "file": "aud004_013.mp3",
+  "size_bytes": 49694,
+  "duration_sec": 1.38
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_014.mp3",
+  "file": "aud004_014.mp3",
+  "size_bytes": 55337,
+  "duration_sec": 1.85
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_015.mp3",
+  "file": "aud004_015.mp3",
+  "size_bytes": 54397,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_016.mp3",
+  "file": "aud004_016.mp3",
+  "size_bytes": 53456,
+  "duration_sec": 1.7
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_017.mp3",
+  "file": "aud004_017.mp3",
+  "size_bytes": 59099,
+  "duration_sec": 2.17
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_018.mp3",
+  "file": "aud004_018.mp3",
+  "size_bytes": 57844,
+  "duration_sec": 2.06
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_019.mp3",
+  "file": "aud004_019.mp3",
+  "size_bytes": 48754,
+  "duration_sec": 1.31
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_020.mp3",
+  "file": "aud004_020.mp3",
+  "size_bytes": 56591,
+  "duration_sec": 1.96
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_021.mp3",
+  "file": "aud004_021.mp3",
+  "size_bytes": 52202,
+  "duration_sec": 1.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_022.mp3",
+  "file": "aud004_022.mp3",
+  "size_bytes": 54397,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_023.mp3",
+  "file": "aud004_023.mp3",
+  "size_bytes": 57844,
+  "duration_sec": 2.06
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_024.mp3",
+  "file": "aud004_024.mp3",
+  "size_bytes": 56591,
+  "duration_sec": 1.96
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_025.mp3",
+  "file": "aud004_025.mp3",
+  "size_bytes": 55336,
+  "duration_sec": 1.85
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_026.mp3",
+  "file": "aud004_026.mp3",
+  "size_bytes": 55337,
+  "duration_sec": 1.86
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_027.mp3",
+  "file": "aud004_027.mp3",
+  "size_bytes": 51576,
+  "duration_sec": 1.54
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_028.mp3",
+  "file": "aud004_028.mp3",
+  "size_bytes": 59098,
+  "duration_sec": 2.17
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_029.mp3",
+  "file": "aud004_029.mp3",
+  "size_bytes": 52515,
+  "duration_sec": 1.62
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_030.mp3",
+  "file": "aud004_030.mp3",
+  "size_bytes": 59098,
+  "duration_sec": 2.17
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_031.mp3",
+  "file": "aud004_031.mp3",
+  "size_bytes": 53770,
+  "duration_sec": 1.72
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_032.mp3",
+  "file": "aud004_032.mp3",
+  "size_bytes": 53769,
+  "duration_sec": 1.72
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_033.mp3",
+  "file": "aud004_033.mp3",
+  "size_bytes": 55024,
+  "duration_sec": 1.83
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_034.mp3",
+  "file": "aud004_034.mp3",
+  "size_bytes": 59412,
+  "duration_sec": 2.19
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_035.mp3",
+  "file": "aud004_035.mp3",
+  "size_bytes": 49694,
+  "duration_sec": 1.38
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_036.mp3",
+  "file": "aud004_036.mp3",
+  "size_bytes": 60666,
+  "duration_sec": 2.3
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_037.mp3",
+  "file": "aud004_037.mp3",
+  "size_bytes": 50948,
+  "duration_sec": 1.49
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_038.mp3",
+  "file": "aud004_038.mp3",
+  "size_bytes": 49694,
+  "duration_sec": 1.38
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_039.mp3",
+  "file": "aud004_039.mp3",
+  "size_bytes": 52515,
+  "duration_sec": 1.62
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_040.mp3",
+  "file": "aud004_040.mp3",
+  "size_bytes": 54083,
+  "duration_sec": 1.75
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_041.mp3",
+  "file": "aud004_041.mp3",
+  "size_bytes": 17996,
+  "duration_sec": 1.5
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_042.mp3",
+  "file": "aud004_042.mp3",
+  "size_bytes": 17992,
+  "duration_sec": 1.5
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_043.mp3",
+  "file": "aud004_043.mp3",
+  "size_bytes": 9527,
+  "duration_sec": 0.79
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_044.mp3",
+  "file": "aud004_044.mp3",
+  "size_bytes": 15486,
+  "duration_sec": 1.29
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_045.mp3",
+  "file": "aud004_045.mp3",
+  "size_bytes": 9533,
+  "duration_sec": 0.79
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_046.mp3",
+  "file": "aud004_046.mp3",
+  "size_bytes": 19241,
+  "duration_sec": 1.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_047.mp3",
+  "file": "aud004_047.mp3",
+  "size_bytes": 10781,
+  "duration_sec": 0.9
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_048.mp3",
+  "file": "aud004_048.mp3",
+  "size_bytes": 13288,
+  "duration_sec": 1.11
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_049.mp3",
+  "file": "aud004_049.mp3",
+  "size_bytes": 13295,
+  "duration_sec": 1.11
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_050.mp3",
+  "file": "aud004_050.mp3",
+  "size_bytes": 7023,
+  "duration_sec": 0.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_051.mp3",
+  "file": "aud004_051.mp3",
+  "size_bytes": 10771,
+  "duration_sec": 0.9
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_052.mp3",
+  "file": "aud004_052.mp3",
+  "size_bytes": 16738,
+  "duration_sec": 1.39
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_053.mp3",
+  "file": "aud004_053.mp3",
+  "size_bytes": 12031,
+  "duration_sec": 1.0
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud004_054.mp3",
+  "file": "aud004_054.mp3",
+  "size_bytes": 19241,
+  "duration_sec": 1.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_001.mp3",
+  "file": "aud005_001.mp3",
+  "size_bytes": 65136,
+  "duration_sec": 2.7
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_002.mp3",
+  "file": "aud005_002.mp3",
+  "size_bytes": 49381,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_003.mp3",
+  "file": "aud005_003.mp3",
+  "size_bytes": 60666,
+  "duration_sec": 2.3
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_004.mp3",
+  "file": "aud005_004.mp3",
+  "size_bytes": 67249,
+  "duration_sec": 2.85
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_005.mp3",
+  "file": "aud005_005.mp3",
+  "size_bytes": 57218,
+  "duration_sec": 2.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_006.mp3",
+  "file": "aud005_006.mp3",
+  "size_bytes": 67249,
+  "duration_sec": 2.85
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_007.mp3",
+  "file": "aud005_007.mp3",
+  "size_bytes": 64113,
+  "duration_sec": 2.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_008.mp3",
+  "file": "aud005_008.mp3",
+  "size_bytes": 65368,
+  "duration_sec": 2.69
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_009.mp3",
+  "file": "aud005_009.mp3",
+  "size_bytes": 50635,
+  "duration_sec": 1.46
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_010.mp3",
+  "file": "aud005_010.mp3",
+  "size_bytes": 66936,
+  "duration_sec": 2.82
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_011.mp3",
+  "file": "aud005_011.mp3",
+  "size_bytes": 65368,
+  "duration_sec": 2.69
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_012.mp3",
+  "file": "aud005_012.mp3",
+  "size_bytes": 59098,
+  "duration_sec": 2.17
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_013.mp3",
+  "file": "aud005_013.mp3",
+  "size_bytes": 55650,
+  "duration_sec": 1.88
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_014.mp3",
+  "file": "aud005_014.mp3",
+  "size_bytes": 60352,
+  "duration_sec": 2.27
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_015.mp3",
+  "file": "aud005_015.mp3",
+  "size_bytes": 66935,
+  "duration_sec": 2.82
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_016.mp3",
+  "file": "aud005_016.mp3",
+  "size_bytes": 60352,
+  "duration_sec": 2.27
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_017.mp3",
+  "file": "aud005_017.mp3",
+  "size_bytes": 50948,
+  "duration_sec": 1.49
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_018.mp3",
+  "file": "aud005_018.mp3",
+  "size_bytes": 60352,
+  "duration_sec": 2.27
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_019.mp3",
+  "file": "aud005_019.mp3",
+  "size_bytes": 65368,
+  "duration_sec": 2.69
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_020.mp3",
+  "file": "aud005_020.mp3",
+  "size_bytes": 70383,
+  "duration_sec": 3.11
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_021.mp3",
+  "file": "aud005_021.mp3",
+  "size_bytes": 65681,
+  "duration_sec": 2.72
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_022.mp3",
+  "file": "aud005_022.mp3",
+  "size_bytes": 60665,
+  "duration_sec": 2.3
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_023.mp3",
+  "file": "aud005_023.mp3",
+  "size_bytes": 63801,
+  "duration_sec": 2.56
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_024.mp3",
+  "file": "aud005_024.mp3",
+  "size_bytes": 67249,
+  "duration_sec": 2.85
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_025.mp3",
+  "file": "aud005_025.mp3",
+  "size_bytes": 65368,
+  "duration_sec": 2.69
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud005_026.mp3",
+  "file": "aud005_026.mp3",
+  "size_bytes": 65367,
+  "duration_sec": 2.69
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_001.mp3",
+  "file": "aud006a_001.mp3",
+  "size_bytes": 69443,
+  "duration_sec": 3.03
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_002.mp3",
+  "file": "aud006a_002.mp3",
+  "size_bytes": 57217,
+  "duration_sec": 2.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_003.mp3",
+  "file": "aud006a_003.mp3",
+  "size_bytes": 54083,
+  "duration_sec": 1.75
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_004.mp3",
+  "file": "aud006a_004.mp3",
+  "size_bytes": 55964,
+  "duration_sec": 1.91
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_005.mp3",
+  "file": "aud006a_005.mp3",
+  "size_bytes": 54397,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_006.mp3",
+  "file": "aud006a_006.mp3",
+  "size_bytes": 63173,
+  "duration_sec": 2.51
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_007.mp3",
+  "file": "aud006a_007.mp3",
+  "size_bytes": 58785,
+  "duration_sec": 2.14
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_008.mp3",
+  "file": "aud006a_008.mp3",
+  "size_bytes": 55650,
+  "duration_sec": 1.88
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_009.mp3",
+  "file": "aud006a_009.mp3",
+  "size_bytes": 61919,
+  "duration_sec": 2.4
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_010.mp3",
+  "file": "aud006a_010.mp3",
+  "size_bytes": 64741,
+  "duration_sec": 2.64
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_011.mp3",
+  "file": "aud006a_011.mp3",
+  "size_bytes": 60352,
+  "duration_sec": 2.27
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_012.mp3",
+  "file": "aud006a_012.mp3",
+  "size_bytes": 75399,
+  "duration_sec": 3.53
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_013.mp3",
+  "file": "aud006a_013.mp3",
+  "size_bytes": 57218,
+  "duration_sec": 2.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_014.mp3",
+  "file": "aud006a_014.mp3",
+  "size_bytes": 61920,
+  "duration_sec": 2.4
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_015.mp3",
+  "file": "aud006a_015.mp3",
+  "size_bytes": 55650,
+  "duration_sec": 1.88
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_016.mp3",
+  "file": "aud006a_016.mp3",
+  "size_bytes": 58471,
+  "duration_sec": 2.12
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_017.mp3",
+  "file": "aud006a_017.mp3",
+  "size_bytes": 58785,
+  "duration_sec": 2.14
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_018.mp3",
+  "file": "aud006a_018.mp3",
+  "size_bytes": 62860,
+  "duration_sec": 2.48
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_019.mp3",
+  "file": "aud006a_019.mp3",
+  "size_bytes": 56591,
+  "duration_sec": 1.96
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_020.mp3",
+  "file": "aud006a_020.mp3",
+  "size_bytes": 59725,
+  "duration_sec": 2.22
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_021.mp3",
+  "file": "aud006a_021.mp3",
+  "size_bytes": 58158,
+  "duration_sec": 2.09
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_022.mp3",
+  "file": "aud006a_022.mp3",
+  "size_bytes": 70697,
+  "duration_sec": 3.14
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_023.mp3",
+  "file": "aud006a_023.mp3",
+  "size_bytes": 62860,
+  "duration_sec": 2.48
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_024.mp3",
+  "file": "aud006a_024.mp3",
+  "size_bytes": 65995,
+  "duration_sec": 2.74
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_025.mp3",
+  "file": "aud006a_025.mp3",
+  "size_bytes": 55337,
+  "duration_sec": 1.86
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_026.mp3",
+  "file": "aud006a_026.mp3",
+  "size_bytes": 71010,
+  "duration_sec": 3.16
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_027.mp3",
+  "file": "aud006a_027.mp3",
+  "size_bytes": 64114,
+  "duration_sec": 2.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_028.mp3",
+  "file": "aud006a_028.mp3",
+  "size_bytes": 79787,
+  "duration_sec": 3.89
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_029.mp3",
+  "file": "aud006a_029.mp3",
+  "size_bytes": 60352,
+  "duration_sec": 2.27
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_030.mp3",
+  "file": "aud006a_030.mp3",
+  "size_bytes": 67876,
+  "duration_sec": 2.9
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_031.mp3",
+  "file": "aud006a_031.mp3",
+  "size_bytes": 69443,
+  "duration_sec": 3.03
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_032.mp3",
+  "file": "aud006a_032.mp3",
+  "size_bytes": 65995,
+  "duration_sec": 2.74
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_033.mp3",
+  "file": "aud006a_033.mp3",
+  "size_bytes": 64114,
+  "duration_sec": 2.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_034.mp3",
+  "file": "aud006a_034.mp3",
+  "size_bytes": 62547,
+  "duration_sec": 2.46
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_035.mp3",
+  "file": "aud006a_035.mp3",
+  "size_bytes": 76339,
+  "duration_sec": 3.61
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006a_036.mp3",
+  "file": "aud006a_036.mp3",
+  "size_bytes": 64113,
+  "duration_sec": 2.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_001.mp3",
+  "file": "aud006b_001.mp3",
+  "size_bytes": 37783,
+  "duration_sec": 0.86
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_002.mp3",
+  "file": "aud006b_002.mp3",
+  "size_bytes": 82714,
+  "duration_sec": 1.98
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_003.mp3",
+  "file": "aud006b_003.mp3",
+  "size_bytes": 48232,
+  "duration_sec": 1.12
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_004.mp3",
+  "file": "aud006b_004.mp3",
+  "size_bytes": 56591,
+  "duration_sec": 1.32
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_005.mp3",
+  "file": "aud006b_005.mp3",
+  "size_bytes": 46142,
+  "duration_sec": 1.06
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_006.mp3",
+  "file": "aud006b_006.mp3",
+  "size_bytes": 75399,
+  "duration_sec": 1.79
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_007.mp3",
+  "file": "aud006b_007.mp3",
+  "size_bytes": 83759,
+  "duration_sec": 2.01
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_008.mp3",
+  "file": "aud006b_008.mp3",
+  "size_bytes": 49277,
+  "duration_sec": 1.14
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_009.mp3",
+  "file": "aud006b_009.mp3",
+  "size_bytes": 52412,
+  "duration_sec": 1.23
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_010.mp3",
+  "file": "aud006b_010.mp3",
+  "size_bytes": 63907,
+  "duration_sec": 1.51
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_011.mp3",
+  "file": "aud006b_011.mp3",
+  "size_bytes": 86895,
+  "duration_sec": 2.09
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_012.mp3",
+  "file": "aud006b_012.mp3",
+  "size_bytes": 50324,
+  "duration_sec": 1.18
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_013.mp3",
+  "file": "aud006b_013.mp3",
+  "size_bytes": 63907,
+  "duration_sec": 1.53
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_014.mp3",
+  "file": "aud006b_014.mp3",
+  "size_bytes": 62863,
+  "duration_sec": 1.5
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_015.mp3",
+  "file": "aud006b_015.mp3",
+  "size_bytes": 61818,
+  "duration_sec": 1.46
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_016.mp3",
+  "file": "aud006b_016.mp3",
+  "size_bytes": 82716,
+  "duration_sec": 1.99
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_017.mp3",
+  "file": "aud006b_017.mp3",
+  "size_bytes": 92120,
+  "duration_sec": 2.21
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_018.mp3",
+  "file": "aud006b_018.mp3",
+  "size_bytes": 50324,
+  "duration_sec": 1.18
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_019.mp3",
+  "file": "aud006b_019.mp3",
+  "size_bytes": 91075,
+  "duration_sec": 2.18
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_020.mp3",
+  "file": "aud006b_020.mp3",
+  "size_bytes": 60773,
+  "duration_sec": 1.43
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_021.mp3",
+  "file": "aud006b_021.mp3",
+  "size_bytes": 62863,
+  "duration_sec": 1.5
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_022.mp3",
+  "file": "aud006b_022.mp3",
+  "size_bytes": 36740,
+  "duration_sec": 0.84
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_023.mp3",
+  "file": "aud006b_023.mp3",
+  "size_bytes": 61818,
+  "duration_sec": 1.46
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_024.mp3",
+  "file": "aud006b_024.mp3",
+  "size_bytes": 78536,
+  "duration_sec": 1.87
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_025.mp3",
+  "file": "aud006b_025.mp3",
+  "size_bytes": 53458,
+  "duration_sec": 1.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_026.mp3",
+  "file": "aud006b_026.mp3",
+  "size_bytes": 82716,
+  "duration_sec": 1.99
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_027.mp3",
+  "file": "aud006b_027.mp3",
+  "size_bytes": 79581,
+  "duration_sec": 1.9
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_028.mp3",
+  "file": "aud006b_028.mp3",
+  "size_bytes": 78536,
+  "duration_sec": 1.87
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_029.mp3",
+  "file": "aud006b_029.mp3",
+  "size_bytes": 86895,
+  "duration_sec": 2.09
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_030.mp3",
+  "file": "aud006b_030.mp3",
+  "size_bytes": 70177,
+  "duration_sec": 1.68
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_031.mp3",
+  "file": "aud006b_031.mp3",
+  "size_bytes": 72267,
+  "duration_sec": 1.71
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006b_032.mp3",
+  "file": "aud006b_032.mp3",
+  "size_bytes": 61818,
+  "duration_sec": 1.46
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_001.mp3",
+  "file": "aud006c_001.mp3",
+  "size_bytes": 76444,
+  "duration_sec": 1.82
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_002.mp3",
+  "file": "aud006c_002.mp3",
+  "size_bytes": 64950,
+  "duration_sec": 1.53
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_003.mp3",
+  "file": "aud006c_003.mp3",
+  "size_bytes": 81669,
+  "duration_sec": 1.96
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_004.mp3",
+  "file": "aud006c_004.mp3",
+  "size_bytes": 90028,
+  "duration_sec": 2.16
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_005.mp3",
+  "file": "aud006c_005.mp3",
+  "size_bytes": 79579,
+  "duration_sec": 1.9
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_006.mp3",
+  "file": "aud006c_006.mp3",
+  "size_bytes": 55546,
+  "duration_sec": 1.31
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_007.mp3",
+  "file": "aud006c_007.mp3",
+  "size_bytes": 63905,
+  "duration_sec": 1.5
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_008.mp3",
+  "file": "aud006c_008.mp3",
+  "size_bytes": 57636,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_009.mp3",
+  "file": "aud006c_009.mp3",
+  "size_bytes": 71220,
+  "duration_sec": 1.7
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_010.mp3",
+  "file": "aud006c_010.mp3",
+  "size_bytes": 65997,
+  "duration_sec": 1.56
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_011.mp3",
+  "file": "aud006c_011.mp3",
+  "size_bytes": 57638,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_012.mp3",
+  "file": "aud006c_012.mp3",
+  "size_bytes": 86895,
+  "duration_sec": 2.1
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_013.mp3",
+  "file": "aud006c_013.mp3",
+  "size_bytes": 91075,
+  "duration_sec": 2.19
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_014.mp3",
+  "file": "aud006c_014.mp3",
+  "size_bytes": 54503,
+  "duration_sec": 1.28
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_015.mp3",
+  "file": "aud006c_015.mp3",
+  "size_bytes": 57638,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_016.mp3",
+  "file": "aud006c_016.mp3",
+  "size_bytes": 80626,
+  "duration_sec": 1.93
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_017.mp3",
+  "file": "aud006c_017.mp3",
+  "size_bytes": 83761,
+  "duration_sec": 2.02
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_018.mp3",
+  "file": "aud006c_018.mp3",
+  "size_bytes": 56593,
+  "duration_sec": 1.33
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_019.mp3",
+  "file": "aud006c_019.mp3",
+  "size_bytes": 83761,
+  "duration_sec": 2.02
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_020.mp3",
+  "file": "aud006c_020.mp3",
+  "size_bytes": 90030,
+  "duration_sec": 2.16
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_021.mp3",
+  "file": "aud006c_021.mp3",
+  "size_bytes": 65997,
+  "duration_sec": 1.56
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_022.mp3",
+  "file": "aud006c_022.mp3",
+  "size_bytes": 74356,
+  "duration_sec": 1.79
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_023.mp3",
+  "file": "aud006c_023.mp3",
+  "size_bytes": 82716,
+  "duration_sec": 1.99
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_024.mp3",
+  "file": "aud006c_024.mp3",
+  "size_bytes": 48234,
+  "duration_sec": 1.14
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_025.mp3",
+  "file": "aud006c_025.mp3",
+  "size_bytes": 94210,
+  "duration_sec": 2.27
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_026.mp3",
+  "file": "aud006c_026.mp3",
+  "size_bytes": 88985,
+  "duration_sec": 2.13
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_027.mp3",
+  "file": "aud006c_027.mp3",
+  "size_bytes": 67042,
+  "duration_sec": 1.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud006c_028.mp3",
+  "file": "aud006c_028.mp3",
+  "size_bytes": 57638,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_001.mp3",
+  "file": "aud007_001.mp3",
+  "size_bytes": 59698,
+  "duration_sec": 1.42
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_002.mp3",
+  "file": "aud007_002.mp3",
+  "size_bytes": 53428,
+  "duration_sec": 1.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_003.mp3",
+  "file": "aud007_003.mp3",
+  "size_bytes": 53428,
+  "duration_sec": 1.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_004.mp3",
+  "file": "aud007_004.mp3",
+  "size_bytes": 64922,
+  "duration_sec": 1.53
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_005.mp3",
+  "file": "aud007_005.mp3",
+  "size_bytes": 58653,
+  "duration_sec": 1.39
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_006.mp3",
+  "file": "aud007_006.mp3",
+  "size_bytes": 46114,
+  "duration_sec": 1.08
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_007.mp3",
+  "file": "aud007_007.mp3",
+  "size_bytes": 54473,
+  "duration_sec": 1.27
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_008.mp3",
+  "file": "aud007_008.mp3",
+  "size_bytes": 67012,
+  "duration_sec": 1.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_009.mp3",
+  "file": "aud007_009.mp3",
+  "size_bytes": 93135,
+  "duration_sec": 2.24
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_010.mp3",
+  "file": "aud007_010.mp3",
+  "size_bytes": 60745,
+  "duration_sec": 1.44
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_011.mp3",
+  "file": "aud007_011.mp3",
+  "size_bytes": 56565,
+  "duration_sec": 1.33
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_012.mp3",
+  "file": "aud007_012.mp3",
+  "size_bytes": 76418,
+  "duration_sec": 1.84
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_013.mp3",
+  "file": "aud007_013.mp3",
+  "size_bytes": 62835,
+  "duration_sec": 1.5
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_014.mp3",
+  "file": "aud007_014.mp3",
+  "size_bytes": 76418,
+  "duration_sec": 1.84
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_015.mp3",
+  "file": "aud007_015.mp3",
+  "size_bytes": 92092,
+  "duration_sec": 2.21
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_016.mp3",
+  "file": "aud007_016.mp3",
+  "size_bytes": 49251,
+  "duration_sec": 1.16
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_017.mp3",
+  "file": "aud007_017.mp3",
+  "size_bytes": 78508,
+  "duration_sec": 1.87
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_018.mp3",
+  "file": "aud007_018.mp3",
+  "size_bytes": 55520,
+  "duration_sec": 1.3
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_019.mp3",
+  "file": "aud007_019.mp3",
+  "size_bytes": 76418,
+  "duration_sec": 1.84
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_020.mp3",
+  "file": "aud007_020.mp3",
+  "size_bytes": 59700,
+  "duration_sec": 1.42
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_021.mp3",
+  "file": "aud007_021.mp3",
+  "size_bytes": 90002,
+  "duration_sec": 2.18
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_022.mp3",
+  "file": "aud007_022.mp3",
+  "size_bytes": 51341,
+  "duration_sec": 1.19
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_023.mp3",
+  "file": "aud007_023.mp3",
+  "size_bytes": 60745,
+  "duration_sec": 1.44
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_024.mp3",
+  "file": "aud007_024.mp3",
+  "size_bytes": 55520,
+  "duration_sec": 1.3
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_025.mp3",
+  "file": "aud007_025.mp3",
+  "size_bytes": 69104,
+  "duration_sec": 1.64
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud007_026.mp3",
+  "file": "aud007_026.mp3",
+  "size_bytes": 57610,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_001.mp3",
+  "file": "aud008_001.mp3",
+  "size_bytes": 68086,
+  "duration_sec": 1.63
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_002.mp3",
+  "file": "aud008_002.mp3",
+  "size_bytes": 72266,
+  "duration_sec": 1.74
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_003.mp3",
+  "file": "aud008_003.mp3",
+  "size_bytes": 74355,
+  "duration_sec": 1.77
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_004.mp3",
+  "file": "aud008_004.mp3",
+  "size_bytes": 98388,
+  "duration_sec": 2.37
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_005.mp3",
+  "file": "aud008_005.mp3",
+  "size_bytes": 106747,
+  "duration_sec": 2.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_006.mp3",
+  "file": "aud008_006.mp3",
+  "size_bytes": 77490,
+  "duration_sec": 1.84
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_007.mp3",
+  "file": "aud008_007.mp3",
+  "size_bytes": 81670,
+  "duration_sec": 1.95
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_008.mp3",
+  "file": "aud008_008.mp3",
+  "size_bytes": 74355,
+  "duration_sec": 1.77
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_009.mp3",
+  "file": "aud008_009.mp3",
+  "size_bytes": 77490,
+  "duration_sec": 1.84
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_010.mp3",
+  "file": "aud008_010.mp3",
+  "size_bytes": 63908,
+  "duration_sec": 1.52
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_011.mp3",
+  "file": "aud008_011.mp3",
+  "size_bytes": 62864,
+  "duration_sec": 1.49
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_012.mp3",
+  "file": "aud008_012.mp3",
+  "size_bytes": 75402,
+  "duration_sec": 1.81
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_013.mp3",
+  "file": "aud008_013.mp3",
+  "size_bytes": 61819,
+  "duration_sec": 1.45
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_014.mp3",
+  "file": "aud008_014.mp3",
+  "size_bytes": 150635,
+  "duration_sec": 3.69
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_015.mp3",
+  "file": "aud008_015.mp3",
+  "size_bytes": 62864,
+  "duration_sec": 1.49
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_016.mp3",
+  "file": "aud008_016.mp3",
+  "size_bytes": 65998,
+  "duration_sec": 1.56
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_017.mp3",
+  "file": "aud008_017.mp3",
+  "size_bytes": 63908,
+  "duration_sec": 1.52
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_018.mp3",
+  "file": "aud008_018.mp3",
+  "size_bytes": 83762,
+  "duration_sec": 2.02
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_019.mp3",
+  "file": "aud008_019.mp3",
+  "size_bytes": 58684,
+  "duration_sec": 1.38
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_020.mp3",
+  "file": "aud008_020.mp3",
+  "size_bytes": 65998,
+  "duration_sec": 1.56
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_021.mp3",
+  "file": "aud008_021.mp3",
+  "size_bytes": 126602,
+  "duration_sec": 3.08
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_022.mp3",
+  "file": "aud008_022.mp3",
+  "size_bytes": 97345,
+  "duration_sec": 2.34
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_023.mp3",
+  "file": "aud008_023.mp3",
+  "size_bytes": 114064,
+  "duration_sec": 2.76
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_024.mp3",
+  "file": "aud008_024.mp3",
+  "size_bytes": 103615,
+  "duration_sec": 2.52
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_025.mp3",
+  "file": "aud008_025.mp3",
+  "size_bytes": 107794,
+  "duration_sec": 2.62
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_026.mp3",
+  "file": "aud008_026.mp3",
+  "size_bytes": 65998,
+  "duration_sec": 1.56
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_027.mp3",
+  "file": "aud008_027.mp3",
+  "size_bytes": 77492,
+  "duration_sec": 1.84
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud008_028.mp3",
+  "file": "aud008_028.mp3",
+  "size_bytes": 81672,
+  "duration_sec": 1.95
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_001.mp3",
+  "file": "aud009_001.mp3",
+  "size_bytes": 73314,
+  "duration_sec": 1.75
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_002.mp3",
+  "file": "aud009_002.mp3",
+  "size_bytes": 74358,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_003.mp3",
+  "file": "aud009_003.mp3",
+  "size_bytes": 58685,
+  "duration_sec": 1.38
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_004.mp3",
+  "file": "aud009_004.mp3",
+  "size_bytes": 68089,
+  "duration_sec": 1.62
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_005.mp3",
+  "file": "aud009_005.mp3",
+  "size_bytes": 93167,
+  "duration_sec": 2.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_006.mp3",
+  "file": "aud009_006.mp3",
+  "size_bytes": 84807,
+  "duration_sec": 2.04
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_007.mp3",
+  "file": "aud009_007.mp3",
+  "size_bytes": 58685,
+  "duration_sec": 1.38
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_008.mp3",
+  "file": "aud009_008.mp3",
+  "size_bytes": 64954,
+  "duration_sec": 1.54
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_009.mp3",
+  "file": "aud009_009.mp3",
+  "size_bytes": 62865,
+  "duration_sec": 1.49
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_010.mp3",
+  "file": "aud009_010.mp3",
+  "size_bytes": 69136,
+  "duration_sec": 1.64
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_011.mp3",
+  "file": "aud009_011.mp3",
+  "size_bytes": 59732,
+  "duration_sec": 1.41
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_012.mp3",
+  "file": "aud009_012.mp3",
+  "size_bytes": 57642,
+  "duration_sec": 1.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_013.mp3",
+  "file": "aud009_013.mp3",
+  "size_bytes": 56597,
+  "duration_sec": 1.33
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_014.mp3",
+  "file": "aud009_014.mp3",
+  "size_bytes": 76450,
+  "duration_sec": 1.83
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_015.mp3",
+  "file": "aud009_015.mp3",
+  "size_bytes": 62867,
+  "duration_sec": 1.49
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_016.mp3",
+  "file": "aud009_016.mp3",
+  "size_bytes": 93169,
+  "duration_sec": 2.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_017.mp3",
+  "file": "aud009_017.mp3",
+  "size_bytes": 59732,
+  "duration_sec": 1.41
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_018.mp3",
+  "file": "aud009_018.mp3",
+  "size_bytes": 61822,
+  "duration_sec": 1.46
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_019.mp3",
+  "file": "aud009_019.mp3",
+  "size_bytes": 59732,
+  "duration_sec": 1.41
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_020.mp3",
+  "file": "aud009_020.mp3",
+  "size_bytes": 67046,
+  "duration_sec": 1.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_021.mp3",
+  "file": "aud009_021.mp3",
+  "size_bytes": 51373,
+  "duration_sec": 1.2
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_022.mp3",
+  "file": "aud009_022.mp3",
+  "size_bytes": 50328,
+  "duration_sec": 1.17
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_023.mp3",
+  "file": "aud009_023.mp3",
+  "size_bytes": 72271,
+  "duration_sec": 1.72
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_024.mp3",
+  "file": "aud009_024.mp3",
+  "size_bytes": 74360,
+  "duration_sec": 1.78
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_025.mp3",
+  "file": "aud009_025.mp3",
+  "size_bytes": 53462,
+  "duration_sec": 1.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_026.mp3",
+  "file": "aud009_026.mp3",
+  "size_bytes": 76450,
+  "duration_sec": 1.83
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_027.mp3",
+  "file": "aud009_027.mp3",
+  "size_bytes": 67046,
+  "duration_sec": 1.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_028.mp3",
+  "file": "aud009_028.mp3",
+  "size_bytes": 91079,
+  "duration_sec": 2.19
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_029.mp3",
+  "file": "aud009_029.mp3",
+  "size_bytes": 94214,
+  "duration_sec": 2.27
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_030.mp3",
+  "file": "aud009_030.mp3",
+  "size_bytes": 77495,
+  "duration_sec": 1.85
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_031.mp3",
+  "file": "aud009_031.mp3",
+  "size_bytes": 75405,
+  "duration_sec": 1.8
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_032.mp3",
+  "file": "aud009_032.mp3",
+  "size_bytes": 60777,
+  "duration_sec": 1.44
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_033.mp3",
+  "file": "aud009_033.mp3",
+  "size_bytes": 53462,
+  "duration_sec": 1.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_034.mp3",
+  "file": "aud009_034.mp3",
+  "size_bytes": 73316,
+  "duration_sec": 1.75
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_035.mp3",
+  "file": "aud009_035.mp3",
+  "size_bytes": 85854,
+  "duration_sec": 2.06
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud009_036.mp3",
+  "file": "aud009_036.mp3",
+  "size_bytes": 64956,
+  "duration_sec": 1.54
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud010_001.mp3",
+  "file": "aud010_001.mp3",
+  "size_bytes": 78535,
+  "duration_sec": 1.88
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud010_002.mp3",
+  "file": "aud010_002.mp3",
+  "size_bytes": 114062,
+  "duration_sec": 2.77
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud010_003.mp3",
+  "file": "aud010_003.mp3",
+  "size_bytes": 80625,
+  "duration_sec": 1.93
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud010_004.mp3",
+  "file": "aud010_004.mp3",
+  "size_bytes": 111972,
+  "duration_sec": 2.72
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud010_005.mp3",
+  "file": "aud010_005.mp3",
+  "size_bytes": 185115,
+  "duration_sec": 4.56
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud010_006.mp3",
+  "file": "aud010_006.mp3",
+  "size_bytes": 90029,
+  "duration_sec": 2.18
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud010_007.mp3",
+  "file": "aud010_007.mp3",
+  "size_bytes": 136004,
+  "duration_sec": 3.32
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud010_008.mp3",
+  "file": "aud010_008.mp3",
+  "size_bytes": 86894,
+  "duration_sec": 2.08
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud010_009.mp3",
+  "file": "aud010_009.mp3",
+  "size_bytes": 82715,
+  "duration_sec": 1.98
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud010_010.mp3",
+  "file": "aud010_010.mp3",
+  "size_bytes": 84806,
+  "duration_sec": 2.03
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/aud010_011.mp3",
+  "file": "aud010_011.mp3",
+  "size_bytes": 127647,
+  "duration_sec": 3.12
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/inkuntum.m4a",
+  "file": "inkuntum.m4a",
+  "size_bytes": 31139,
+  "duration_sec": 3.55
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/khayranyarahuu.m4a",
+  "file": "khayranyarahuu.m4a",
+  "size_bytes": 29654,
+  "duration_sec": 3.39
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/milledunhu.m4a",
+  "file": "milledunhu.m4a",
+  "size_bytes": 18099,
+  "duration_sec": 1.9
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/seyinqadirun.m4a",
+  "file": "seyinqadirun.m4a",
+  "size_bytes": 38868,
+  "duration_sec": 4.74
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/shayawwahum.m4a",
+  "file": "shayawwahum.m4a",
+  "size_bytes": 27777,
+  "duration_sec": 3.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/weecreunkebiirun.m4a",
+  "file": "weecreunkebiirun.m4a",
+  "size_bytes": 37172,
+  "duration_sec": 4.13
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/welehumazabunsedidun.m4a",
+  "file": "welehumazabunsedidun.m4a",
+  "size_bytes": 47722,
+  "duration_sec": 5.67
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/weliyyenfatirissemawaati.m4a",
+  "file": "weliyyenfatirissemawaati.m4a",
+  "size_bytes": 54970,
+  "duration_sec": 6.55
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/wemeyyamel.m4a",
+  "file": "wemeyyamel.m4a",
+  "size_bytes": 26733,
+  "duration_sec": 3.07
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/courseAudios/wessemaaai.m4a",
+  "file": "wessemaaai.m4a",
+  "size_bytes": 31741,
+  "duration_sec": 3.56
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr439-2.m4a",
+  "file": "Kr439-2.m4a",
+  "size_bytes": 310018,
+  "duration_sec": 75.51
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr440-1.m4a",
+  "file": "Kr440-1.m4a",
+  "size_bytes": 451599,
+  "duration_sec": 110.57
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr441-1.m4a",
+  "file": "Kr441-1.m4a",
+  "size_bytes": 456075,
+  "duration_sec": 111.41
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr442-1.m4a",
+  "file": "Kr442-1.m4a",
+  "size_bytes": 452685,
+  "duration_sec": 110.94
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr443-1.m4a",
+  "file": "Kr443-1.m4a",
+  "size_bytes": 462016,
+  "duration_sec": 113.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr444-1.m4a",
+  "file": "Kr444-1.m4a",
+  "size_bytes": 394301,
+  "duration_sec": 96.08
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr510-1.m4a",
+  "file": "Kr510-1.m4a",
+  "size_bytes": 506457,
+  "duration_sec": 124.6
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr511-1.m4a",
+  "file": "Kr511-1.m4a",
+  "size_bytes": 461842,
+  "duration_sec": 113.41
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr512-1.m4a",
+  "file": "Kr512-1.m4a",
+  "size_bytes": 182370,
+  "duration_sec": 44.3
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr512-2.m4a",
+  "file": "Kr512-2.m4a",
+  "size_bytes": 301797,
+  "duration_sec": 73.42
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr513-1.m4a",
+  "file": "Kr513-1.m4a",
+  "size_bytes": 453206,
+  "duration_sec": 110.57
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr514-1.m4a",
+  "file": "Kr514-1.m4a",
+  "size_bytes": 225414,
+  "duration_sec": 55.77
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr561-1.m4a",
+  "file": "Kr561-1.m4a",
+  "size_bytes": 465037,
+  "duration_sec": 112.25
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr562-1.m4a",
+  "file": "Kr562-1.m4a",
+  "size_bytes": 485443,
+  "duration_sec": 117.59
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr563-1.m4a",
+  "file": "Kr563-1.m4a",
+  "size_bytes": 183567,
+  "duration_sec": 43.56
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr563-2.m4a",
+  "file": "Kr563-2.m4a",
+  "size_bytes": 271598,
+  "duration_sec": 63.9
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr564-1.m4a",
+  "file": "Kr564-1.m4a",
+  "size_bytes": 577158,
+  "duration_sec": 137.65
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr565-1.m4a",
+  "file": "Kr565-1.m4a",
+  "size_bytes": 290470,
+  "duration_sec": 68.73
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr581-1.m4a",
+  "file": "Kr581-1.m4a",
+  "size_bytes": 475055,
+  "duration_sec": 113.68
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/Kr582-1.m4a",
+  "file": "Kr582-1.m4a",
+  "size_bytes": 263411,
+  "duration_sec": 63.44
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem001.mp3",
+  "file": "mem001.mp3",
+  "size_bytes": 606208,
+  "duration_sec": 37.75
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem067.mp3",
+  "file": "mem067.mp3",
+  "size_bytes": 4370432,
+  "duration_sec": 273.07
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem093.mp3",
+  "file": "mem093.mp3",
+  "size_bytes": 591872,
+  "duration_sec": 36.92
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem094.mp3",
+  "file": "mem094.mp3",
+  "size_bytes": 354304,
+  "duration_sec": 22.06
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem095.mp3",
+  "file": "mem095.mp3",
+  "size_bytes": 514048,
+  "duration_sec": 32.03
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem096.mp3",
+  "file": "mem096.mp3",
+  "size_bytes": 899072,
+  "duration_sec": 56.07
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem097.mp3",
+  "file": "mem097.mp3",
+  "size_bytes": 368640,
+  "duration_sec": 22.92
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem098.mp3",
+  "file": "mem098.mp3",
+  "size_bytes": 1157120,
+  "duration_sec": 72.29
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem099.mp3",
+  "file": "mem099.mp3",
+  "size_bytes": 567296,
+  "duration_sec": 35.43
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem100.mp3",
+  "file": "mem100.mp3",
+  "size_bytes": 653312,
+  "duration_sec": 40.73
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem101.mp3",
+  "file": "mem101.mp3",
+  "size_bytes": 557056,
+  "duration_sec": 34.7
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem102.mp3",
+  "file": "mem102.mp3",
+  "size_bytes": 464896,
+  "duration_sec": 28.93
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem103.mp3",
+  "file": "mem103.mp3",
+  "size_bytes": 249856,
+  "duration_sec": 15.55
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem104.mp3",
+  "file": "mem104.mp3",
+  "size_bytes": 512000,
+  "duration_sec": 31.93
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem105.mp3",
+  "file": "mem105.mp3",
+  "size_bytes": 380928,
+  "duration_sec": 23.67
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem106.mp3",
+  "file": "mem106.mp3",
+  "size_bytes": 311296,
+  "duration_sec": 19.42
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem107.mp3",
+  "file": "mem107.mp3",
+  "size_bytes": 421888,
+  "duration_sec": 26.23
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem108.mp3",
+  "file": "mem108.mp3",
+  "size_bytes": 190464,
+  "duration_sec": 11.87
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem109.mp3",
+  "file": "mem109.mp3",
+  "size_bytes": 376832,
+  "duration_sec": 23.47
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem110.mp3",
+  "file": "mem110.mp3",
+  "size_bytes": 305152,
+  "duration_sec": 18.95
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem111.mp3",
+  "file": "mem111.mp3",
+  "size_bytes": 346112,
+  "duration_sec": 21.61
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem112.mp3",
+  "file": "mem112.mp3",
+  "size_bytes": 198656,
+  "duration_sec": 12.36
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem113.mp3",
+  "file": "mem113.mp3",
+  "size_bytes": 299008,
+  "duration_sec": 18.58
+ },
+ {
+  "apk_path": "assets/flutter_assets/assets/memorizeTextAndAudio/mem114.mp3",
+  "file": "mem114.mp3",
+  "size_bytes": 380928,
+  "duration_sec": 23.67
+ }
+]
