@@ -44,9 +44,14 @@ class TajweedLessonTests(unittest.TestCase):
     def setUpClass(cls):
         with open(LESSONS, encoding="utf-8") as stream:
             cls.doc = json.load(stream)
+        with open(os.path.join(ROOT, "data", "tajweed_lessons_v1.json"), encoding="utf-8") as stream:
+            cls.authoring_doc = json.load(stream)
         cls.verses = load_verses()
         with open(os.path.join(ROOT, "schemas", "tajweed-lessons-v1.schema.json"), encoding="utf-8") as stream:
             cls.schema = json.load(stream)
+
+    def test_authoring_and_packaged_lesson_data_match(self):
+        self.assertEqual(self.doc, self.authoring_doc)
 
     def test_lesson_document_matches_machine_schema(self):
         error = schema_error(self.doc, self.schema, self.schema)
