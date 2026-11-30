@@ -159,18 +159,18 @@ public class HifzActivity extends Activity {
       card.addView(text);
       LinearLayout actions = new LinearLayout(this);
       Button play = Ui.btn(this, "▶ استمع", 0xFF3E8E5A, Color.WHITE);
-      Button learning = Ui.btn(this, "قيد الحفظ", 0xFFE0A500, 0xFF3A2A00);
+      Button learningButton = Ui.btn(this, "قيد الحفظ", 0xFFE0A500, 0xFF3A2A00);
       Button done = Ui.btn(this, "✓ حفظتها", Store.theme(this)[1], Color.WHITE);
-      Button review = Ui.btn(this, "مراجعة", 0xFFE6DCC3, Store.theme(this)[0]);
+      Button reviewButton = Ui.btn(this, "مراجعة", 0xFFE6DCC3, Store.theme(this)[0]);
       actions.addView(play, new LinearLayout.LayoutParams(0, Store.dp(this, 44), 1f));
-      actions.addView(learning, new LinearLayout.LayoutParams(0, Store.dp(this, 44), 1f));
+      actions.addView(learningButton, new LinearLayout.LayoutParams(0, Store.dp(this, 44), 1f));
       actions.addView(done, new LinearLayout.LayoutParams(0, Store.dp(this, 44), 1f));
-      actions.addView(review, new LinearLayout.LayoutParams(0, Store.dp(this, 44), 1f));
+      actions.addView(reviewButton, new LinearLayout.LayoutParams(0, Store.dp(this, 44), 1f));
       card.addView(actions);
       play.setOnClickListener(v -> QuranAudio.play(this, idx, null));
-      learning.setOnClickListener(v -> setStatus(ayah, 1));
+      learningButton.setOnClickListener(v -> setStatus(ayah, 1));
       done.setOnClickListener(v -> setStatus(ayah, 2));
-      review.setOnClickListener(v -> setStatus(ayah, 3));
+      reviewButton.setOnClickListener(v -> setStatus(ayah, 3));
     }
   }
 
