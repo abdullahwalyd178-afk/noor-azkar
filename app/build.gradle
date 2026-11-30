@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.abdullah.unlockpic'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.abdullah.unlockpic'
+        minSdk 26
+        targetSdk 33
+        versionCode 12
+        versionName '12.0'
+    }
+
+    // The project keeps the classic layout (not src/main/...). Map it explicitly.
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['assets']
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // No signing config here on purpose: release signing uses the owner's key outside the repository.
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+}
