@@ -37,16 +37,21 @@ public class SearchActivity extends Activity {
       boolean hit = favOnly ? Store.isFav(this, id) : HadithActivity.norm(o.optString("text") + " " + o.optString("narrator")).contains(key);
       if (!hit) continue; shown++;
       String k = o.optString("kind");
-      add((k.equals("nawawi") ? "نووية " : "قدسية ") + o.optInt("num"), o.optString("text"), v -> { Intent it = new Intent(this, HadithDetailActivity.class); it.putExtra("id", id); startActivity(it); });
+      add((k.equals("nawawi") ? "نووية " : (k.equals("qudsi") ? "قدسية " : "نبوي (خارج الأربعين) ")) + o.optInt("num"), o.optString("text"), v -> { Intent it = new Intent(this, HadithDetailActivity.class); it.putExtra("id", id); startActivity(it); });
     }
     if (!favOnly) for (int i = 0; i < Z.length() && shown < 60; i++) {
       final JSONObject o = Z.optJSONObject(i);
-      if (!HadithActivity.norm(o.optString("text")).contains(key)) continue; shown++;
-      final String cat = o.optString("cat");
-      add("ذكر", o.optString("text"), v -> Ui.openCat(this, cat, false));
+      boolean inMorning = HadithActivity.norm(o.optString("text")).contains(key);
+      boolean inEvening = !o.isNull("ev") && o.optString("ev").length() > 0 && HadithActivity.norm(o.optString("ev")).contains(key);
+      if (!inMorning && !inEvening) continue; shown++;
+      final String cat = o.optString("cat"); final String zid = o.optString("id");
+      final boolean evOpen = !inMorning && inEvening; // evening wording matched only: open the evening page
+      add("ذكر (" + catName(cat) + (evOpen ? " - المساء" : "") + ")", evOpen ? o.optString("ev") : o.optString("text"), v -> { Intent it = new Intent(this, ZekrActivity.class); it.putExtra("cat", cat); it.putExtra("ev", evOpen); it.putExtra("zid", zid); startActivity(it); });
     }
     if (shown == 0) list.addView(Ui.tv(this, favOnly ? "لا توجد مفضلة بعد. افتح حديثًا واضغط ☆" : "لا نتائج", 14, Color.GRAY, false));
   }
+  private JSONObject cats;
+  private String catName(String cat) { try { if (cats == null) cats = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONObject("cats"); return cats.optString(cat, cat); } catch (Exception e) { return cat; } }
   private void add(String head, String text, View.OnClickListener l) {
     LinearLayout c = new LinearLayout(this); c.setOrientation(LinearLayout.VERTICAL);
     c.setBackground(Store.box(Store.cardBg(this), 16, this, Store.dark(this) ? 0xFF343B4D : 0xFFE3D9B8, 1));

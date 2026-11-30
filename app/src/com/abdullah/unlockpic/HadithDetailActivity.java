@@ -26,6 +26,14 @@ public class HadithDetailActivity extends Activity {
     t.setTextIsSelectable(true);
     c.addView(t);
     if (o.optString("takhrij").length() > 0) c.addView(Ui.tv(this, "التخريج (كما في المصدر المنشور): " + o.optString("takhrij"), 14, Color.DKGRAY, false));
+    String stt = o.optString("status");
+    String sl = stt.equals("verified") ? "موثّق" : stt.equals("disputed") ? "فيه خلاف أو تضعيف: يحتاج مراجعة" : stt.equals("unverified") ? "غير موثّق: لا تعتمد عليه" : "مطابقة آلية للأحكام، لم يراجعه عالم بعد";
+    c.addView(Ui.tv(this, "حالة التوثيق: " + sl, 12, stt.equals("verified") ? Color.GRAY : 0xFFC0392B, true));
+    JSONArray parts = o.optJSONArray("parts");
+    if (parts != null && parts.length() > 1) {
+      LinearLayout pc = Ui.card(this, root, "هذا السجل يجمع روايات");
+      for (int k = 0; k < parts.length(); k++) { JSONObject pp = parts.optJSONObject(k); if (pp != null) pc.addView(Ui.tv(this, pp.optString("label") + ") " + pp.optString("narrator") + " - " + pp.optString("kind") + " - " + pp.optString("source_as_recorded"), 13, Color.DKGRAY, false)); }
+    }
     if (o.optString("note").length() > 0) {
       LinearLayout n = Ui.card(this, root, "تنبيه");
       n.setBackground(Store.box(dk ? 0xFF3A3220 : 0xFFFFF4D1, 16, this, T[2], 1));
@@ -43,6 +51,8 @@ public class HadithDetailActivity extends Activity {
       for (int k = 0; k < gr.length(); k++) {
         JSONObject e = gr.optJSONObject(k);
         String line = "• " + e.optString("who") + " — " + e.optString("src") + (e.optString("page").length() > 0 ? " (" + e.optString("page") + ")" : "") + ": " + e.optString("grade");
+        JSONArray gsc = o.optJSONArray("grade_scope");
+        if (gsc != null && k < gsc.length() && !gsc.optString(k).equals("غير محدد")) line += "  [" + gsc.optString(k) + "]";
         g.addView(Ui.tv(this, line, 14, Color.DKGRAY, false));
         gs.append(line).append('\n');
       }

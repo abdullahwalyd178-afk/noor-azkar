@@ -68,16 +68,16 @@ public class MainActivity extends Activity {
     root.addView(g, gl);
     // prayer strip
     try {
-      double[] pt = PrayerTimes.today(this);
-      Calendar pk = Calendar.getInstance(); double pn = pk.get(Calendar.HOUR_OF_DAY) + pk.get(Calendar.MINUTE) / 60.0;
-      int nx = -1; for (int i = 0; i < 6; i++) if (pt[i] > pn && nx < 0) nx = i;
+      double[] pt = PrayerTimes.today(this).t;
+      PrayerCalc.Next pnx = PrayerTimes.next(this);
+      int nx = pnx == null ? -1 : pnx.index; // never the sunrise; after Isha this is tomorrow's Fajr
       LinearLayout ps = new LinearLayout(this);
       ps.setBackground(Store.box(Store.cardBg(this), 18, this, Store.dark(this) ? 0xFF343B4D : 0xFFE3D9B8, 1));
       ps.setPadding(Store.dp(this, 6), Store.dp(this, 10), Store.dp(this, 6), Store.dp(this, 10));
       for (int i = 0; i < 6; i++) {
         if (i == 1) continue;
         LinearLayout col = new LinearLayout(this); col.setOrientation(LinearLayout.VERTICAL); col.setGravity(Gravity.CENTER);
-        boolean curP = i == nx || (nx < 0 && i == 0);
+        boolean curP = i == nx;
         col.addView(Ui.tv(this, PrayerTimes.NAMES[i], 13, curP ? (Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]) : Color.GRAY, true));
         col.addView(Ui.tv(this, PrayerTimes.fmt(pt[i]), 12, curP ? Store.tx(this) : Color.GRAY, curP));
         ps.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
