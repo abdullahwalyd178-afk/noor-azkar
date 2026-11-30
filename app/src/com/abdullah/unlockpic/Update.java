@@ -27,7 +27,8 @@ public final class Update {
   public static int localVersionCode(Activity a) {
     try {
       PackageInfo p = a.getPackageManager().getPackageInfo(a.getPackageName(), 0);
-      return (int) p.getLongVersionCode();
+      if (android.os.Build.VERSION.SDK_INT >= 28) return (int) p.getLongVersionCode();
+      return p.versionCode;
     } catch (Throwable e) {
       return -1;
     }
