@@ -101,15 +101,9 @@
       "id": "z4",
       "references": [
         {
-          "url": "https://dorar.net/h/SUjNATlp/osoul",
-          "supports": [
-            "Muslim 2723; narrator Abdullah ibn Mas'ud; morning/evening wording and full context"
-          ]
-        },
-        {
           "url": "https://sunnah.com/muslim/48/101",
           "supports": [
-            "Sahih Muslim 2723b; evening wording and morning opening"
+            "Muslim 2723b; Abdullah ibn Mas'ud; morning/evening wording"
           ]
         }
       ],
@@ -121,15 +115,9 @@
       "id": "z5",
       "references": [
         {
-          "url": "https://sunnah.com/mishkat/9/160",
+          "url": "https://sunnah.com/mishkat:2389",
           "supports": [
-            "Mishkat 2389; Abu Hurairah route and morning/evening variants"
-          ]
-        },
-        {
-          "url": "https://sunnah.com/nasaikubra/58",
-          "supports": [
-            "Nasa'i al-Kubra 9949; morning/evening forms and variant ending"
+            "Mishkat 2389; Abu Hurairah route and morning/evening forms with different closing words"
           ]
         }
       ],
@@ -141,15 +129,9 @@
       "id": "z6",
       "references": [
         {
-          "url": "https://sunnah.com/bukhari/80",
+          "url": "https://sunnah.com/bukhari:6306",
           "supports": [
-            "Sahih al-Bukhari 6306; Shaddad ibn Aws; exact Sayyid al-Istighfar text and daytime/nighttime virtue"
-          ]
-        },
-        {
-          "url": "https://sunnah.com/urn/6609410",
-          "supports": [
-            "Sahih Ibn Hibban 933; alternate route and wording"
+            "Bukhari 6306; Shaddad ibn Aws; exact Sayyid al-Istighfar text"
           ]
         }
       ],
@@ -161,15 +143,9 @@
       "id": "z7",
       "references": [
         {
-          "url": "https://sunnah.com/abudawud/43/297",
+          "url": "https://sunnah.com/abudawud:5069",
           "supports": [
-            "Abu Dawud 5069; Anas ibn Malik; four repetitions; morning or evening; Al-Albani grades it weak"
-          ]
-        },
-        {
-          "url": "https://sunnah.com/search?q=%D8%A7%D9%84%D9%84%D9%87%D9%85+%D8%A5%D9%86%D9%8A+أصبحت+أشهدك",
-          "supports": [
-            "Hisn al-Muslim 80; the four-times formula"
+            "Abu Dawud 5069; Anas; four repetitions morning or evening; Al-Albani grades weak"
           ]
         }
       ],
@@ -183,13 +159,7 @@
         {
           "url": "https://sunnah.com/abudawud/43/301",
           "supports": [
-            "Abu Dawud 5073; Abdullah ibn Ghannam; exact morning/evening wording; Al-Albani grading weak"
-          ]
-        },
-        {
-          "url": "https://diwanalsunnah.com/ar/hadith/abudawud/4411",
-          "supports": [
-            "Abu Dawud 5073; source text and chain; weak grading"
+            "Abu Dawud 5073; Abdullah ibn Ghannam; morning/evening wording; Al-Albani grades weak"
           ]
         }
       ],
@@ -205,12 +175,6 @@
           "supports": [
             "Abu Dawud 5090; Abu Bakrah route; three repetitions morning and evening"
           ]
-        },
-        {
-          "url": "https://dorar.net/h/X085ab3d?osoul=1",
-          "supports": [
-            "Shu'ayb al-Arna'ut source analysis; Abu Dawud 5090; exact composite text; hasan through supporting routes"
-          ]
         }
       ],
       "finding": "This wording is part of the same Abu Dawud 5090 report that also contains z10. The narrator route is Abu Bakrah through his son Abd al-Rahman; the report explicitly says three times in the morning and three in the evening. The stored grades are route- and scholar-specific and should remain distinct.",
@@ -223,13 +187,7 @@
         {
           "url": "https://sunnah.com/abudawud:5090",
           "supports": [
-            "Abu Dawud 5090; second supplication in the same Abu Bakrah report; three repetitions morning and evening"
-          ]
-        },
-        {
-          "url": "https://dorar.net/h/2QLZ9HNN/osoul",
-          "supports": [
-            "Abu Bakrah; Abu Dawud 5090; parallel sources and wording"
+            "Abu Dawud 5090; second supplication in the same Abu Bakrah report"
           ]
         }
       ],
@@ -241,15 +199,9 @@
       "id": "z11",
       "references": [
         {
-          "url": "https://sunnah.com/abudawud/43/309",
+          "url": "https://sunnah.com/abudawud:5081",
           "supports": [
-            "Abu Dawud 5081; wording is attributed to Abu al-Darda as a Companion statement; Al-Albani grade shown as fabricated"
-          ]
-        },
-        {
-          "url": "https://sunnah.com/search?didyoumean=true&old=%D8%AD%D8%B3%D8%A8%D9%8A+الله+لا+إله+إلا+هو",
-          "supports": [
-            "Search index distinguishes Abu Dawud 5081 and the Hisn al-Muslim entry"
+            "Abu Dawud 5081; Abu al-Darda's mawquf statement; Al-Albani grades fabricated"
           ]
         }
       ],
@@ -261,9 +213,9 @@
       "id": "z12",
       "references": [
         {
-          "url": "https://sunnah.com/abudawud/43/302",
+          "url": "https://sunnah.com/abudawud:5074",
           "supports": [
-            "Abu Dawud 5074; Abdullah ibn Umar; morning and evening wording"
+            "Abu Dawud 5074; Abdullah ibn Umar; morning/evening supplication"
           ]
         }
       ],
@@ -279,12 +231,6 @@
           "supports": [
             "Nasa'i al-Kubra 9955; Anas ibn Malik; instruction to Fatimah to say it morning and evening"
           ]
-        },
-        {
-          "url": "https://sunnah.com/urn/6819360",
-          "supports": [
-            "Mustadrak al-Hakim 1936; parallel route from Anas"
-          ]
         }
       ],
       "finding": "The wording is reported to Fatimah with explicit morning and evening applicability, narrated from Anas. The stored record has no separate evening text, but the wording itself contains no time-dependent verb, so a shared wording is plausible; the app should express that rather than treating absence of ev as missing evening text.",
@@ -297,27 +243,39 @@
         {
           "url": "https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?MainID=165881",
           "supports": [
-            "Musnad Ahmad 15596; report from Abd al-Rahman ibn Abza; wording «أصبحنا على فطرة الإسلام»"
+            "Musnad Ahmad 15596; morning-only wording from Abd al-Rahman ibn Abza"
+          ]
+        },
+        {
+          "url": "https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?MainID=165884",
+          "supports": [
+            "Musnad Ahmad 15599; a separate route explicitly states morning and evening"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/UmfBtY3p/osoul",
+          "supports": [
+            "Dorar index; records a morning/evening route and notes Nasa'i 9745 omits the evening addition"
           ]
         }
       ],
-      "finding": "The cited source text found in Musnad Ahmad is a morning-only wording («أصبحنا...»). The app's evening variant changes this to «أمسينا...», while its stored grade candidates explicitly include Al-Albani's note that the evening addition is anomalous/weak («قوله وإذا أمسى شاذة»). Do not present the evening form as equally established without a separate route/source supporting it.",
-      "safe_action": "Keep the morning text distinct; quarantine the evening variant as disputed until a separate exact source route and grading are documented.",
+      "finding": "The source record Ahmad 15596 is a morning-only wording («أصبحنا...»). However, a separate Ahmad route numbered 15599 explicitly says the Prophet used it morning and evening, and the Dorar index records another morning/evening route while noting that Nasa'i 9745 omits the evening addition. The app's stored Al-Albani grading note flags the evening addition as anomalous/weak in a particular route. This is a route-specific grading dispute; it would be inaccurate to claim that no evening route exists.",
+      "safe_action": "Preserve morning-only and morning/evening source routes separately; attach the grading note only to the route it evaluates. Do not globally suppress the evening form or present all routes as equally graded.",
       "record_status": "pending"
     },
     {
       "id": "z15",
       "references": [
         {
-          "url": "https://sunnah.com/riyadussalihin/15/50",
+          "url": "https://sunnah.com/abudawud/43/316",
           "supports": [
-            "Riyad as-Salihin 1457; Uthman ibn Affan; three times every morning and evening"
+            "Abu Dawud 5088; Uthman ibn Affan; three repetitions morning and evening"
           ]
         },
         {
-          "url": "https://sunnah.com/urn/8449745",
+          "url": "https://sunnah.com/riyadussalihin/15/50",
           "supports": [
-            "Sahih Ibn Hibban 9755 and Tirmidhi 3388 parallel source wording"
+            "Riyad as-Salihin 1457; same report and wording"
           ]
         }
       ],
