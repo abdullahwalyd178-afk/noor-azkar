@@ -10,6 +10,8 @@ public class Ui {
     TextView t = new TextView(c); t.setText(s); t.setTextSize(sp >= 40 ? sp : sp * Store.fs(c));
     t.setIncludeFontPadding(false);
     t.setFontFeatureSettings("kern");
+    t.setLetterSpacing(0f);
+    t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
     if (Store.dark(c) && (color == Color.DKGRAY || color == 0xFF222222 || color == 0xFF2B2B2B)) color = Store.tx(c);
     if (Store.dark(c) && color == Color.GRAY) color = Store.tx2(c);
     t.setTextColor(color);
@@ -18,24 +20,32 @@ public class Ui {
   }
   static Button btn(Context c, String s, int bg, int fg) {
     Button x = new Button(c); x.setText(s); x.setTextColor(fg); x.setAllCaps(false);
-    x.setBackground(Store.box(bg, 14, c, Store.dark(c) ? 0xFF4A5364 : 0x00FFFFFF, Store.dark(c) ? 1 : 0));
-    x.setMinHeight(Store.dp(c, 46));
-    x.setPadding(Store.dp(c, 14), 0, Store.dp(c, 14), 0);
-    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Store.dp(c, 48));
+    x.setTextSize(14 * Store.fs(c));
+    x.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+    x.setBackground(Store.box(bg, 15, c, Store.dark(c) ? 0xFF4A5364 : 0xFFE4E8DF, 1));
+    x.setMinHeight(Store.dp(c, 48));
+    x.setPadding(Store.dp(c, 16), Store.dp(c, 4), Store.dp(c, 16), Store.dp(c, 4));
+    x.setElevation(Store.dp(c, 1));
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Store.dp(c, 50));
     lp.topMargin = Store.dp(c, 8); x.setLayoutParams(lp);
     return x;
   }
   static LinearLayout card(Context c, LinearLayout parent, String title) {
     LinearLayout l = new LinearLayout(c);
     l.setOrientation(LinearLayout.VERTICAL);
-    l.setBackground(Store.box(Store.cardBg(c), 18, c, Store.dark(c) ? 0xFF394354 : 0xFFE9E2D4, 1));
-    l.setElevation(Store.dp(c, 1));
-    int p = Store.dp(c, 16);
-    l.setPadding(p, p - 2, p, p);
+    l.setBackground(Store.box(Store.cardBg(c), 20, c,
+        Store.dark(c) ? 0xFF394354 : 0xFFE8E5DC, 1));
+    l.setElevation(Store.dp(c, 2));
+    int p = Store.dp(c, 18);
+    l.setPadding(p, p, p, p);
     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-    lp.setMargins(Store.dp(c, 14), Store.dp(c, 12), Store.dp(c, 14), 0);
+    lp.setMargins(Store.dp(c, 16), Store.dp(c, 9), Store.dp(c, 16), 0);
     l.setLayoutParams(lp);
-    if (title != null) l.addView(tv(c, title, 18, Store.dark(c) ? Store.theme(c)[2] : Store.theme(c)[0], true));
+    if (title != null) {
+      TextView heading = tv(c, title, 17, Store.dark(c) ? Store.theme(c)[2] : Store.theme(c)[0], true);
+      heading.setPadding(0, 0, 0, Store.dp(c, 9));
+      l.addView(heading);
+    }
     parent.addView(l);
     return l;
   }
@@ -49,19 +59,24 @@ public class Ui {
     if (title != null) {
       TextView h = tv(a, title, 24, T[2], true);
       h.setBackground(Store.grad(T[0], T[1], 0, a, 0, 0));
-      h.setPadding(Store.dp(a, 20), Store.dp(a, 26), Store.dp(a, 20), Store.dp(a, 18));
+      h.setPadding(Store.dp(a, 20), Store.dp(a, 24), Store.dp(a, 20), Store.dp(a, 20));
+      h.setMinHeight(Store.dp(a, 76));
+      h.setGravity(Gravity.CENTER_VERTICAL);
       all.addView(h);
     }
     final int keepY = savedScroll(a);
     final ScrollView sv = new ScrollView(a);
+    sv.setClipToPadding(false);
+    sv.setFillViewport(true);
     LinearLayout content = new LinearLayout(a);
     content.setOrientation(LinearLayout.VERTICAL);
+    content.setPadding(0, Store.dp(a, 4), 0, Store.dp(a, 18));
     sv.addView(content);
     all.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
     if (tab >= 0) {
       LinearLayout bar = new LinearLayout(a);
       bar.setGravity(Gravity.CENTER);
-      bar.setPadding(Store.dp(a, 7), Store.dp(a, 6), Store.dp(a, 7), Store.dp(a, 6));
+      bar.setPadding(Store.dp(a, 8), Store.dp(a, 7), Store.dp(a, 8), Store.dp(a, 7));
       bar.setBackgroundColor(Store.cardBg(a));
       String[] ic = {"⌂", "◉", "☾", "☆", "•••"};
       String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"};
@@ -70,7 +85,7 @@ public class Ui {
         LinearLayout item = new LinearLayout(a);
         item.setOrientation(LinearLayout.VERTICAL);
         item.setGravity(Gravity.CENTER);
-        if (i == tab) item.setBackground(box(Store.dark(a) ? 0xFF34483F : 0xFFEAF0E8, 15, a, 0, 0));
+        if (i == tab) item.setBackground(box(Store.dark(a) ? 0xFF34483F : 0xFFEAF0E8, 16, a, Store.dark(a) ? 0xFF526C5C : 0xFFD5E2D4, 1));
         TextView symbol = tv(a, ic[i], 19, i == tab ? (Store.dark(a) ? 0xFFE5D49C : T[0]) : Store.tx2(a), true);
         symbol.setGravity(Gravity.CENTER);
         TextView label = tv(a, nm[i], 10, i == tab ? (Store.dark(a) ? 0xFFE5D49C : T[0]) : Store.tx2(a), i == tab);
@@ -79,9 +94,11 @@ public class Ui {
         LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(-1, -2);
         labelLp.topMargin = Store.dp(a, 2);
         item.addView(label, labelLp);
-        item.setPadding(Store.dp(a, 2), Store.dp(a, 5), Store.dp(a, 2), Store.dp(a, 5));
+        item.setPadding(Store.dp(a, 3), Store.dp(a, 6), Store.dp(a, 3), Store.dp(a, 6));
         item.setOnClickListener(v -> { if (k != tab) go(a, k); });
-        bar.addView(item, new LinearLayout.LayoutParams(0, -2, 1f));
+        LinearLayout.LayoutParams itemLp = new LinearLayout.LayoutParams(0, -2, 1f);
+      itemLp.setMargins(Store.dp(a, 2), 0, Store.dp(a, 2), 0);
+      bar.addView(item, itemLp);
       }
       View divider = new View(a);
       divider.setBackgroundColor(Store.dark(a) ? 0xFF343B4D : 0xFFE9E2D4);
@@ -117,11 +134,15 @@ public class Ui {
     LinearLayout t = new LinearLayout(c);
     t.setOrientation(LinearLayout.VERTICAL);
     t.setGravity(Gravity.CENTER);
-    t.setBackground(box(Store.cardBg(c), 18, c, Store.dark(c) ? 0xFF394354 : 0xFFE9E2D4, 1));
+    t.setBackground(box(Store.cardBg(c), 18, c, Store.dark(c) ? 0xFF394354 : 0xFFE8E5DC, 1));
+    t.setElevation(Store.dp(c, 1));
     t.setPadding(Store.dp(c, 10), Store.dp(c, 16), Store.dp(c, 10), Store.dp(c, 16));
-    TextView glyph = tv(c, icon, 30, Store.theme(c)[1], true);
+    TextView glyph = tv(c, icon, 28, Store.theme(c)[1], true);
     glyph.setGravity(Gravity.CENTER);
-    t.addView(glyph);
+    glyph.setBackground(box(Store.dark(c) ? 0xFF34483F : 0xFFEAF0E8, 16, c, 0, 0));
+    LinearLayout.LayoutParams glyphLp = new LinearLayout.LayoutParams(Store.dp(c, 52), Store.dp(c, 48));
+    glyphLp.gravity = Gravity.CENTER_HORIZONTAL;
+    t.addView(glyph, glyphLp);
     TextView l = tv(c, label, 15, Store.tx(c), true);
     l.setGravity(Gravity.CENTER);
     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
