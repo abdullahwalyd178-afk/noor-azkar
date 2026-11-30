@@ -177,5 +177,45 @@ class WidgetAndCiRegression(unittest.TestCase):
         self.assertNotIn("findViewById(77)", hadith)
         self.assertNotRegex(settings, r"setId\(\s*(?:100|200|300|301)\s*(?:\+|\))")
 
+    def test_five_tab_navigation_routes_to_real_screens(self):
+        ui = read(os.path.join(SRC, "Ui.java"))
+        self.assertIn('String[] ic = {"⌂", "📿", "🕌", "☆", "⚙"}', ui)
+        self.assertIn('String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"}', ui)
+        self.assertIn("i < ic.length", ui)
+        self.assertIn("PrayerActivity.class, SearchActivity.class, SettingsActivity.class", ui)
+
+    def test_backup_restore_is_manifested_versioned_and_bounded(self):
+        backup = read(os.path.join(SRC, "BackupRestoreActivity.java"))
+        manifest = read(MANIFEST)
+        self.assertIn('android:name=".BackupRestoreActivity"', manifest)
+        self.assertIn('"schema", 1', backup)
+        self.assertIn('getPackageName()', backup)
+        self.assertIn("MAX_BACKUP_BYTES", backup)
+        self.assertIn("new AlertDialog.Builder(this)", backup)
+        self.assertIn("editor.commit()", backup)
+
+    def test_azkar_can_be_saved_and_found_in_saved_search(self):
+        zekr = read(os.path.join(SRC, "ZekrActivity.java"))
+        search = read(os.path.join(SRC, "SearchActivity.java"))
+        self.assertIn('"zekr:" + o.optString("id")', zekr)
+        self.assertIn('Store.toggleFav(this, favId)', zekr)
+        self.assertIn('Store.isFav(this, "zekr:" + zid)', search)
+        self.assertIn("البحث في كل الأذكار والأحاديث", search)
+
+    def test_prayer_countdown_is_lifecycle_bound(self):
+        prayer = read(os.path.join(SRC, "PrayerActivity.java"))
+        self.assertIn("PrayerTimes.next(this)", prayer)
+        self.assertIn("countdownHandler.postDelayed(this, 1000L)", prayer)
+        self.assertIn("countdownHandler.removeCallbacks(countdownTick)", prayer)
+        self.assertIn("protected void onPause()", prayer)
+
+    def test_search_normalizes_arabic_variants_and_diacritics(self):
+        store = read(os.path.join(SRC, "Store.java"))
+        search = read(os.path.join(SRC, "SearchActivity.java"))
+        self.assertIn("static String normArabic(String value)", store)
+        self.assertIn(".replace('ٱ', 'ا')", store)
+        self.assertIn(".replace('ؤ', 'و').replace('ئ', 'ي')", store)
+        self.assertIn("Store.normArabic(q.trim())", search)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

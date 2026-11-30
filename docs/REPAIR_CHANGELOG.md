@@ -49,3 +49,15 @@ These changes have been pushed only to `repair/comprehensive-quality-pass`. CI/b
 - `abe6fa39302579e6d99eacb8599525dd30a76e89` — update the repair changelog for the lint fixes.
 - `df541df7ebce25af0ff45aa78e4301867fb2516f` — correct the generated-ID test matcher.
 - `1f5cc2ebb62b451ba0ec8e6dfa00fa28272fe623` — include azkar expansion tests in the full test runner.
+
+
+## Product upgrade pass (30 Nov 2026)
+- Added a five-destination bottom navigation: Home, Azkar, Prayer, Saved, and More. Deeds remains reachable from Home and is not forced into the primary navigation.
+- Prayer screen now presents a live next-prayer countdown that is refreshed every second only while the activity is resumed; the handler is detached in onPause.
+- Azkar can be saved independently of hadith favourites using a namespaced preference ID. The unified saved screen displays saved hadith and azkar, and supports filtering.
+- Arabic search normalization is centralized and handles common alef/hamza variants, ta marbuta, alef maqsura, tashkeel, tatweel and invisible directional/zero-width marks.
+- Added local, versioned JSON backup/restore for SharedPreferences data (including custom azkar, favourites, prayer settings, reminders and progress). Restore validates app/schema, caps files at 5 MiB, stages typed values before commit, and requires explicit confirmation. Personal background image files are explicitly excluded.
+- First-install theme default is now the calm green palette; existing saved theme choices remain unchanged.
+- Automated structure regressions cover navigation, backup safety, saved azkar, prayer countdown lifecycle and Arabic normalization.
+
+Not included in this pass: cloud sync, audio, account login, full redesign of every legacy screen, or human religious-content certification. No wording, hadith grade, or religious classification was changed.

@@ -29,3 +29,7 @@ UI, services, notifications, widget and share on a real device or emulator; Andr
 
 ## Latest verification status (30 Nov 2026)
 The branch has received further CI, prayer validation and azkar expansion changes since the historical counts above. Those historical test counts are not evidence for the current HEAD. The latest commit has not yet been confirmed by a completed Actions run in this audit; rerun all listed commands and record actual outputs before calling the branch buildable or green.
+
+
+## Product upgrade implementation
+The current repair branch additionally includes five-tab navigation, a live prayer countdown with lifecycle cleanup, saved azkar in the unified saved-content screen, stronger Arabic search normalization, and local versioned JSON backup/restore. The backup is bounded to 5 MiB, validates app/schema, requires confirmation before replacement, and excludes the user's custom background image. These changes are source-level and CI-tested; real-device interaction still needs manual validation.
