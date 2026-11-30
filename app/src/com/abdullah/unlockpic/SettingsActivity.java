@@ -41,12 +41,12 @@ public class SettingsActivity extends Activity {
     LinearLayout u = Ui.card(this, root, "عند فتح الهاتف");
     Switch us = new Switch(this); us.setText("إظهار شاشة كاملة عند فتح القفل"); us.setChecked(sp.getBoolean("unlock_on", true));
     u.addView(us);
-    us.setOnCheckedChangeListener((v, c) -> sp.edit().putBoolean("unlock_on", c).apply());
+    us.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("unlock_on", c).apply(); WatchService.refresh(); });
     RadioGroup rg = new RadioGroup(this);
     String[] names = {"بطاقة ذكر (تتغير كل مرة)", "صورة: اللهم صل وسلم على نبينا محمد", "صورة: صل على النبي (سوداء)", "صورتي أنا"};
     for (int i = 0; i < 4; i++) { RadioButton rb = new RadioButton(this); rb.setText(names[i]); rb.setId(100 + i); rg.addView(rb); }
     rg.check(100 + sp.getInt("mode", 0));
-    rg.setOnCheckedChangeListener((g, id) -> sp.edit().putInt("mode", id - 100).apply());
+    rg.setOnCheckedChangeListener((g, id) -> { sp.edit().putInt("mode", id - 100).apply(); WatchService.refresh(); });
     u.addView(rg);
     Button pick = Ui.btn(this, "اختار صورتي من المعرض", 0xFFE6DCC3, T[0]); u.addView(pick);
     pick.setOnClickListener(v -> { Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE);
@@ -94,16 +94,37 @@ public class SettingsActivity extends Activity {
   }
   private void reload() { if (Store.p(this).getBoolean("on", false)) startForegroundService(new Intent(this, WatchService.class)); }
   protected void onActivityResult(int rq, int rs, Intent d) {
-    if (rq == 7 && rs == RESULT_OK && d != null) {
+    if (rq == 7 && rs == RESULT_OK && d != null && d.getData() != null) {
+      File tmp = new File(getFilesDir(), "pic.tmp");
+      boolean ok = false;
+      InputStream in = null; OutputStream out = null;
       try {
-        InputStream in = getContentResolver().openInputStream(d.getData());
-        OutputStream out = new FileOutputStream(new File(getFilesDir(), "pic"));
-        byte[] buf = new byte[8192]; int n;
-        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-        in.close(); out.close();
+        in = getContentResolver().openInputStream(d.getData());
+        if (in == null) throw new IOException("no input stream");
+        out = new FileOutputStream(tmp);
+        byte[] buf = new byte[8192]; int n; long total = 0;
+        while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); total += n; if (total > 40L * 1024 * 1024) throw new IOException("file too large"); }
+        out.flush(); out.close(); out = null;
+        BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(tmp.getPath(), o);
+        if (o.outWidth <= 0 || o.outHeight <= 0) throw new IOException("not a valid image");
+        File dst = new File(getFilesDir(), "pic");
+        if (dst.exists() && !dst.delete()) throw new IOException("cannot replace old image");
+        if (!tmp.renameTo(dst)) throw new IOException("cannot save image");
+        ok = true;
+      } catch (Exception e) {
+        Toast.makeText(this, "فشل حفظ الصورة: " + e.getMessage(), Toast.LENGTH_LONG).show();
+      } finally {
+        try { if (in != null) in.close(); } catch (IOException e) {}
+        try { if (out != null) out.close(); } catch (IOException e) {}
+        if (!ok && tmp.exists()) tmp.delete();
+      }
+      if (ok) {
         Store.p(this).edit().putInt("mode", 3).apply();
+        WatchService.refresh();
         Toast.makeText(this, "تم حفظ الصورة", Toast.LENGTH_SHORT).show();
-      } catch (Exception e) { Toast.makeText(this, "فشل: " + e, Toast.LENGTH_LONG).show(); }
+        build();
+      }
     }
   }
 }
