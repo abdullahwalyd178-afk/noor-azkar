@@ -84,11 +84,17 @@ class BuildSettings(unittest.TestCase):
             self.assertIn(pat, g)
 
     def test_no_keystore_committed(self):
+        # The release APKs under releases/ are committed on purpose: CI cannot sign them (the key is
+        # never in the repository) and the Release workflow publishes them as release assets. A keystore
+        # is never allowed anywhere, and an APK outside releases/ is still a mistake.
         for dp, _, fs in os.walk(ROOT):
             if ".git" in dp.split(os.sep) or os.sep + "build" in dp:
                 continue
             for f in fs:
-                self.assertFalse(f.endswith((".jks", ".keystore", ".apk")), os.path.join(dp, f))
+                path = os.path.join(dp, f)
+                self.assertFalse(f.endswith((".jks", ".keystore")), path)
+                if f.endswith(".apk"):
+                    self.assertIn(os.sep + "releases", path, path)
 
     def test_gradle_sourcesets(self):
         g = read(os.path.join(ROOT, "app", "build.gradle"))
@@ -367,6 +373,28 @@ class AskIslam(unittest.TestCase):
         self.assertIn("bash tests/test_release.sh", read(os.path.join(ROOT, "tests", "run_all.sh")))
         self.assertIn("tests/ReleaseTest.java", read(os.path.join(ROOT, "tests", "test_release.sh")))
         self.assertTrue(os.path.exists(os.path.join(ROOT, "docs", "UPDATES.md")))
+
+    def test_release_workflow_publishes_the_committed_apk(self):
+        wf = read(os.path.join(ROOT, ".github", "workflows", "release.yml"))
+        self.assertIn("gh release create", wf)
+        self.assertIn("gh release upload", wf)
+        self.assertIn("contents: write", wf)
+        self.assertIn("releases/NoorAzkar-release-$TAG.apk", wf)
+        self.assertIn("versionCode", wf)
+        gradle = read(os.path.join(ROOT, "app", "build.gradle"))
+        code = re.search(r"versionCode\s+(\d+)", gradle).group(1)
+        apk = os.path.join(ROOT, "releases", "NoorAzkar-release-v%s.apk" % code)
+        notes = os.path.join(ROOT, "releases", "v%s-notes.md" % code)
+        self.assertTrue(os.path.exists(apk), "missing " + apk)
+        self.assertTrue(os.path.exists(notes), "missing " + notes)
+        import zipfile
+        with zipfile.ZipFile(apk) as z:
+            self.assertIn("AndroidManifest.xml", z.namelist(), "the release APK is not an APK")
+        import hashlib
+        digest = hashlib.sha256(open(apk, "rb").read()).hexdigest()
+        self.assertIn(digest, read(notes), "the release notes must carry the real sha256 of the APK")
+        # the update code reads the release tag; the tag is the version number
+        self.assertIn("release-", os.path.basename(apk))
 
 
 if __name__ == "__main__":

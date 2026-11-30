@@ -45,14 +45,19 @@ different key, Android would refuse to install it and the user's data would not 
 The installer also enforces this: a tampered APK that is not signed with the same key cannot replace
 the app.
 
-## Publishing a release (what the maintainer does)
+## Publishing a release
 
 1. Build: `BUILD_MODE=release KEYSTORE=... KS_PASS=... KEY_ALIAS=a ./build.sh 18 18.0`.
 2. Check `aapt2 dump badging` shows `versionCode='18'`.
-3. GitHub → Releases → "Draft a new release": tag `v18` (created on publish), title `v18`, and attach
-   `NoorAzkar-release-v18.apk`. Paste the sha256 in the notes.
-4. `versionCode` in `app/build.gradle` and the `build.sh 18 18.0` line in CI must match the tag number;
-   `tests/test_structure.py` checks that they agree.
+3. Copy the APK to `releases/NoorAzkar-release-v18.apk` and write `releases/v18-notes.md`.
+   Both are committed: the repository carries the signed APK on purpose, because CI cannot sign it
+   (the key is not in the repository).
+4. Run the **Release** workflow (Actions → Release → Run workflow) with tag `v18`. It checks that the tag,
+   the APK file name and `versionCode` in `app/build.gradle` agree, that the file is a real APK, and then
+   creates the release (or attaches the APK to it) with `gh release create/upload` and `GITHUB_TOKEN`.
+
+`versionCode` in `app/build.gradle`, the `build.sh 18 18.0` line in CI and the tag must match;
+`tests/test_structure.py` checks that they agree and that `releases/` has an APK for the current version.
 
 ## Limits (honest)
 
