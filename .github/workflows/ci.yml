@@ -79,6 +79,9 @@ jobs:
       - name: Progress log and backup restore regression tests
         run: python3 tests/test_progress_backup.py
 
+      - name: Release APK URL security tests
+        run: bash tests/test_release_security.sh
+
       - name: Quran wird tests (text, plan, hijri, quiet hours, fasting)
         run: python3 tests/test_quran_wird.py
 
@@ -132,6 +135,7 @@ jobs:
             app/src/com/abdullah/unlockpic/AzkarDisplayPolicy.java \
             app/src/com/abdullah/unlockpic/HadithCollectionPresentation.java \
             app/src/com/abdullah/unlockpic/ColorContrast.java \
+            app/src/com/abdullah/unlockpic/ReleaseInfo.java \
             2>&1 | tee build/lint/javac-lint.txt | tail -50
 
       - name: Build debug APK (build.sh, plain SDK tools)
