@@ -147,7 +147,7 @@ public class MainActivity extends Activity {
       int doneG = 0;
       for (String[] g0 : grp) {
         int tot = 0, dn = 0;
-        for (int i = 0; i < ZI.length(); i++) { JSONObject zo = ZI.getJSONObject(i); if (!g0[0].equals(zo.optString("cat"))) continue; tot++; if (Store.zget(this, zo.optString("id") + g0[1]) == 0) dn++; }
+        for (int i = 0; i < ZI.length(); i++) { JSONObject zo = ZI.getJSONObject(i); if (!g0[0].equals(zo.optString("cat"))) continue; if (zo.optString("duplicate_of").length() > 0) continue; String ep = zo.optString("evening_policy"); if (g0[0].equals("me") && g0[1].equals("e") && ("morning_only".equals(ep) || "daily_general".equals(ep))) continue; tot++; if (Store.zget(this, zo.optString("id") + g0[1]) == 0) dn++; }
         if (tot > 0 && dn == tot) doneG++;
       }
       LinearLayout wg = Ui.card(this, root, "وردك اليوم");
