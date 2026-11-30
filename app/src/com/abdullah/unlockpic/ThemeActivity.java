@@ -11,7 +11,7 @@ public class ThemeActivity extends Activity {
     int cur = Store.p(this).getInt("theme", 1);
     for (int i = 0; i < Store.THEMES.length; i++) {
       final int k = i; int[] T = Store.THEMES[i];
-      TextView t = Ui.tv(this, Store.THEME_NAMES[i] + (i == cur ? "   ✓" : ""), 20, T[2], true);
+      TextView t = Ui.tv(this, Store.THEME_NAMES[i] + (i == cur ? "   ✓" : ""), 20, ColorContrast.readableForeground(T[0], T[1]), true);
       t.setGravity(Gravity.CENTER);
       t.setBackground(Store.grad(T[0], T[1], 20, this, i == cur ? T[2] : 0x00000000, i == cur ? 3 : 0));
       t.setPadding(Store.dp(this, 16), Store.dp(this, 26), Store.dp(this, 16), Store.dp(this, 26));

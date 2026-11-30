@@ -30,8 +30,8 @@ def grade_check(g):
     }
 
 def build():
-    hadith = read("app", "assets", "hadith_v2.json")
-    azkar = read("app", "assets", "azkar_v2.json")["items"]
+    hadith = read("data", "hadith_v2.json")
+    azkar = read("data", "azkar_v2.json")["items"]
     audit = read("data", "reports", "audit.json")["findings"]
     quran = {x["id"]: x for x in read("data", "reports", "quran_verification.json")["results"]}
     records = []
