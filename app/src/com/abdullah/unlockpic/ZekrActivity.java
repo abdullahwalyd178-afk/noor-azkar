@@ -15,24 +15,45 @@ public class ZekrActivity extends Activity {
   private View target;
   protected void onCreate(Bundle b) {
     super.onCreate(b);
-    final String cat = getIntent().getStringExtra("cat");
-    final boolean ev = getIntent().getBooleanExtra("ev", false);
+    final String requestedCat = getIntent().getStringExtra("cat");
+    if (requestedCat == null || requestedCat.trim().isEmpty()) {
+      Toast.makeText(this, "تعذر تحديد قسم الأذكار", Toast.LENGTH_LONG).show();
+      finish();
+      return;
+    }
+    final String cat = requestedCat;
+    final boolean ev = getIntent().getBooleanExtra("ev", false) && "me".equals(cat);
     final String zid = getIntent().getStringExtra("zid");
     String title = "";
     JSONArray items = new JSONArray();
+    boolean loadFailed = false;
     try {
       JSONObject db = new JSONObject(Store.asset(this, "azkar_v2.json"));
-      title = db.getJSONObject("cats").optString(cat, "الأذكار");
+      JSONObject categories = db.getJSONObject("cats");
+      if (!categories.has(cat)) {
+        Toast.makeText(this, "قسم الأذكار غير موجود", Toast.LENGTH_LONG).show();
+        finish();
+        return;
+      }
+      title = categories.optString(cat, "الأذكار");
       JSONArray all = db.getJSONArray("items");
       for (int i = 0; i < all.length(); i++) {
         JSONObject item = all.getJSONObject(i);
         if (!cat.equals(item.optString("cat"))) continue;
         if (item.optString("duplicate_of").length() > 0) continue;
         String eveningPolicy = item.optString("evening_policy");
-        if (cat.equals("me") && ev && ("morning_only".equals(eveningPolicy) || "daily_general".equals(eveningPolicy))) continue;
+        if (!AzkarDisplayPolicy.shouldDisplay(cat, eveningPolicy, ev)) continue;
         items.put(item);
       }
-    } catch (Exception e) {}
+    } catch (Exception e) {
+      loadFailed = true;
+    }
+    if (loadFailed) {
+      root = Ui.page(this, "تعذر تحميل الأذكار", -1);
+      root.addView(Ui.tv(this, "تعذر قراءة بيانات الأذكار. أعد فتح الصفحة أو حدّث التطبيق.", 15, Store.tx(this), false));
+      Ui.tint(root, this);
+      return;
+    }
     if (cat.equals("me")) title = ev ? "🌙 أذكار المساء" : "☀ أذكار الصباح";
     final int[] T = Store.theme(this);
     root = Ui.page(this, title, -1);
@@ -44,8 +65,8 @@ public class ZekrActivity extends Activity {
     for (int i = 0; i < items.length(); i++) {
       final JSONObject o = items.optJSONObject(i);
       final String key = o.optString("id") + (ev ? "e" : "m");
-      String txt = o.optString("text");
-      if (ev && cat.equals("me") && !o.isNull("ev") && o.optString("ev").length() > 0) txt = o.optString("ev");
+      String txt = AzkarDisplayPolicy.displayText(
+          o.optString("text"), o.isNull("ev") ? null : o.optString("ev"), ev);
       final int cnt = Math.max(1, o.optInt("count", 1));
       final LinearLayout c = new LinearLayout(this);
       c.setOrientation(LinearLayout.VERTICAL);
