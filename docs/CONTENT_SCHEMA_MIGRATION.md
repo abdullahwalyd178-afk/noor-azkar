@@ -95,3 +95,14 @@ python3 data/canonical_content_preview.py --output build/canonical-content-previ
 ```
 
 This is deliberately a lossless compatibility envelope, not the final normalized authoring database. It makes source provenance and identity explicit without guessing that two similar texts are the same narration or that a stored grade belongs to a different route. It must pass CI before any consumer is migrated.
+
+## Canonical authoring source and asset generation
+
+Phase 3 now designates `data/hadith_v2.json` and `data/azkar_v2.json` as the canonical authoring inputs. Their Android copies under `app/assets/` are packaged mirrors, not independent edit targets.
+
+- `data/sync_content_assets.py --check` is read-only and fails when either packaged asset is missing or differs byte-for-byte.
+- `data/sync_content_assets.py --write` explicitly regenerates the packaged copies from `data/`.
+- CI runs the synchronization unit tests and the read-only parity check.
+- `data/build_review_queue.py` now reads the canonical `data/` sources, preventing the review workflow from depending on a potentially stale packaged copy.
+
+The source JSON files themselves were not rewritten in this step.
