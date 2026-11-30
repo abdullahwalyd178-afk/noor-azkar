@@ -40,6 +40,13 @@ public class Main extends Activity {
     } catch (Exception e) {
       col.addView(Ui0.tv(this, "تعذّر فتح البيانات: " + e.getMessage(), 14, 0xFFB00020, false));
     }
+    LinearLayout tj = Ui0.card(this);
+    tj.addView(Ui0.tv(this, "التجويد", 17, Ui0.TX, true));
+    TextView tjs = Ui0.tv(this, "الحفظ بالصوت والمقاطع — نسخة محلية", 12, Ui0.TX2, false);
+    tjs.setPadding(0, Ui0.dp(this, 3), 0, 0);
+    tj.addView(tjs);
+    tj.setOnClickListener(v -> startActivity(new Intent(this, Tajweed.class)));
+    col.addView(tj, 0);
     sv.addView(col);
     all.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
     setContentView(all);
