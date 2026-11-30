@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "batch": "qudsi-source-cross-check-05",
+  "scope": [
+    "q34",
+    "q35",
+    "q36",
+    "q37",
+    "q38",
+    "q39",
+    "q40"
+  ],
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "q34",
+      "references": [
+        {
+          "url": "https://dorar.net/h/WdNvDb9Y?osoul=1",
+          "supports": [
+            "Tirmidhi 3540",
+            "Anas",
+            "main matn"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/JtnDNW8D?osoul=1",
+          "supports": [
+            "Tirmidhi 3540",
+            "Anas",
+            "wording variants"
+          ]
+        }
+      ],
+      "finding": "Duplicate of Nawawi n42; source wording differs and Abu Hurayrah grade candidates are separate routes.",
+      "safe_action": "Canonicalize and retain variants/collection membership.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q35",
+      "references": [
+        {
+          "url": "https://dorar.net/h/ubFfFnxB/osoul",
+          "supports": [
+            "Bukhari 1145",
+            "Muslim 758",
+            "Abu Hurayrah"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/bukhari:6321",
+          "supports": [
+            "Bukhari 6321 alternate location/numbering"
+          ]
+        }
+      ],
+      "finding": "Core source match; extended ending belongs to a specific Muslim route.",
+      "safe_action": "Keep source-specific variant.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q36",
+      "references": [
+        {
+          "url": "https://dorar.net/h/ZIFLWrVi/osoul",
+          "supports": [
+            "Bukhari 4476",
+            "Anas",
+            "Prophetic intercession report"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/Wi4mVrpY/osoul",
+          "supports": [
+            "Muslim 193",
+            "Anas"
+          ]
+        }
+      ],
+      "finding": "Prophetic narrative with embedded divine speech; Qudsi taxonomy is not straightforward.",
+      "safe_action": "Keep classification pending and segment divine speech.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q37",
+      "references": [
+        {
+          "url": "https://dorar.net/h/NhfmjYhG/osoul",
+          "supports": [
+            "Bukhari 7498",
+            "Muslim 2824",
+            "Abu Hurayrah"
+          ]
+        }
+      ],
+      "finding": "Primary sources and narrator match.",
+      "safe_action": "Separate hadith from Quranic corroboration.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q38",
+      "references": [
+        {
+          "url": "https://dorar.net/hadith/sharh/10855",
+          "supports": [
+            "Tirmidhi 2560",
+            "Abu Hurayrah",
+            "hasan sahih"
+          ]
+        }
+      ],
+      "finding": "Primary source/narrator match; narrative and divine dialogue should be separated visually.",
+      "safe_action": "Retain source-specific text.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q39",
+      "references": [
+        {
+          "url": "https://hadeethenc.com/ar/browse/hadith/3261",
+          "supports": [
+            "Abu Said report",
+            "Muslim source"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/ciJva2iH/osoul",
+          "supports": [
+            "Abu Said wording",
+            "route comparison"
+          ]
+        },
+        {
+          "url": "https://dorar.net/hadith/sharh/114283",
+          "supports": [
+            "Muslim partial text; Bukhari fuller Abu Hurayrah route"
+          ]
+        }
+      ],
+      "finding": "App combines Abu Said wording with Abu Hurayrah sources/grades; Muslim partial text and Bukhari fuller text differ.",
+      "safe_action": "Split routes and matn extents.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q40",
+      "references": [
+        {
+          "url": "https://dorar.net/h/aTa2jbUZ/osoul",
+          "supports": [
+            "Bukhari 7518",
+            "Abu Said"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/7PDbPBle",
+          "supports": [
+            "Bukhari 6549 alternate number",
+            "Muslim 2829"
+          ]
+        }
+      ],
+      "finding": "Source/narrator match; alternate Bukhari numbering needs edition convention.",
+      "safe_action": "Retain and document numbering.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index and primary-text comparison only; not scholarly authentication or human approval."
+}
