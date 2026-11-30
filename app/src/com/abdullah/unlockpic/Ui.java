@@ -135,8 +135,8 @@ public class Ui {
     t.setBackground(Store.box(Store.cardBg(c), 20, c, Store.dark(c) ? 0xFF39443F : 0xFFE2E9E1, 1));
     if (android.os.Build.VERSION.SDK_INT >= 21) t.setElevation(Store.dp(c, 2));
     t.setPadding(Store.dp(c, 8), Store.dp(c, 18), Store.dp(c, 8), Store.dp(c, 18));
-    t.addView(tv(c, icon, 34, textColor, false));
-    TextView l = tv(c, label, 17, textColor, true); l.setGravity(Gravity.CENTER);
+    t.addView(tv(c, icon, 34, Store.theme(c)[1], false));
+    TextView l = tv(c, label, 17, Store.tx(c), true); l.setGravity(Gravity.CENTER);
     t.addView(l);
     return t;
   }
