@@ -112,15 +112,21 @@ public class Ui {
   static void open(Activity a, Class<?> k, int extra) {
     Intent i = new Intent(a, k); i.putExtra("m", extra); a.startActivity(i);
   }
-  /** colorful tile used on the home screen */
+  /** Neutral feature tile shared by category and shortcut screens. */
   static LinearLayout tile(Context c, String icon, String label, int c1, int c2, int textColor) {
     LinearLayout t = new LinearLayout(c);
-    t.setOrientation(LinearLayout.VERTICAL); t.setGravity(Gravity.CENTER);
-    t.setBackground(Store.grad(c1, c2, 20, c, 0x55FFFFFF, 1));
-    t.setPadding(Store.dp(c, 8), Store.dp(c, 18), Store.dp(c, 8), Store.dp(c, 18));
-    t.addView(tv(c, icon, 34, textColor, false));
-    TextView l = tv(c, label, 17, textColor, true); l.setGravity(Gravity.CENTER);
-    t.addView(l);
+    t.setOrientation(LinearLayout.VERTICAL);
+    t.setGravity(Gravity.CENTER);
+    t.setBackground(box(Store.cardBg(c), 18, c, Store.dark(c) ? 0xFF394354 : 0xFFE9E2D4, 1));
+    t.setPadding(Store.dp(c, 10), Store.dp(c, 16), Store.dp(c, 10), Store.dp(c, 16));
+    TextView glyph = tv(c, icon, 30, Store.theme(c)[1], true);
+    glyph.setGravity(Gravity.CENTER);
+    t.addView(glyph);
+    TextView l = tv(c, label, 15, Store.tx(c), true);
+    l.setGravity(Gravity.CENTER);
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+    lp.topMargin = Store.dp(c, 7);
+    t.addView(l, lp);
     return t;
   }
   static void openCat(Activity a, String cat, boolean ev) {
