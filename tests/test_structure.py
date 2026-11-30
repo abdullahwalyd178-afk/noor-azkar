@@ -274,10 +274,12 @@ class WidgetAndCiRegression(unittest.TestCase):
 
     def test_search_normalizes_arabic_variants_and_diacritics(self):
         store = read(os.path.join(SRC, "Store.java"))
+        arabic = read(os.path.join(SRC, "ArabicSearch.java"))
         search = read(os.path.join(SRC, "SearchActivity.java"))
         self.assertIn("static String normArabic(String value)", store)
-        self.assertIn(".replace('ٱ', 'ا')", store)
-        self.assertIn(".replace('ؤ', 'و').replace('ئ', 'ي')", store)
+        self.assertIn("return ArabicSearch.normalize(value)", store)
+        self.assertIn(".replace('ٱ', 'ا')", arabic)
+        self.assertIn(".replace('ؤ', 'و').replace('ئ', 'ي')", arabic)
         self.assertIn("Store.normArabic(q.trim())", search)
 
 class AskIslam(unittest.TestCase):
@@ -299,9 +301,11 @@ class AskIslam(unittest.TestCase):
     def test_ask_search_shares_the_arabic_normalization_rules(self):
         ask = read(os.path.join(SRC, "AskSearch.java"))
         store = read(os.path.join(SRC, "Store.java"))
+        arabic = read(os.path.join(SRC, "ArabicSearch.java"))
+        self.assertIn("return ArabicSearch.normalize(value)", ask)
+        self.assertIn("return ArabicSearch.normalize(value)", store)
         for rule in (".replace('ٱ', 'ا')", ".replace('ى', 'ي').replace('ة', 'ه')"):
-            self.assertIn(rule, ask)
-            self.assertIn(rule, store)
+            self.assertIn(rule, arabic)
 
     def test_ask_search_searches_only_bundled_text_and_says_so(self):
         ask = read(os.path.join(SRC, "AskActivity.java"))
