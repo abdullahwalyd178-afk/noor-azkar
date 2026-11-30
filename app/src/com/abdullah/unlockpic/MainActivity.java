@@ -15,6 +15,51 @@ public class MainActivity extends Activity {
     super.onCreate(b);
     if (android.os.Build.VERSION.SDK_INT >= 33)
       requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+    autoUpdateCheck();
+  }
+
+  /** Looks for a newer GitHub release once every 12 hours, and offers to install it. */
+  private void autoUpdateCheck() {
+    final SharedPreferences sp = Store.p(this);
+    long last = sp.getLong("upd_last", 0L);
+    if (System.currentTimeMillis() - last < 12L * 60L * 60L * 1000L) return;
+    sp.edit().putLong("upd_last", System.currentTimeMillis()).apply();
+    Update.check(this, (newer, remote, apkUrl, err) -> {
+      if (err != null || !newer) return;
+      if (sp.getInt("upd_asked", 0) >= remote) return;
+      sp.edit().putInt("upd_asked", remote).apply();
+      new android.app.AlertDialog.Builder(this)
+          .setTitle("في نسخة جديدة v" + remote)
+          .setMessage("تنزّلها وتثبّتها من جوه التطبيق؟ أندرويد هيسألك تدوس \"تثبيت\" في الآخر، وأول مرة هيسألك تسمح للتطبيق بتثبيت تطبيقات.")
+          .setPositiveButton("نزّل وثبّت", (d, w) -> startUpdateFromHome(remote, apkUrl))
+          .setNegativeButton("لاحقًا", null)
+          .show();
+    });
+  }
+
+  private void startUpdateFromHome(final int version, final String apkUrl) {
+    if (!Update.canInstall(this)) {
+      Toast.makeText(this, "اسمح للتطبيق بتثبيت التطبيقات، وبعدين جرّب من الإعدادات > التحديث.", Toast.LENGTH_LONG).show();
+      Update.askInstallPermission(this);
+      return;
+    }
+    final android.app.ProgressDialog pd = new android.app.ProgressDialog(this);
+    pd.setProgressStyle(android.app.ProgressDialog.STYLE_HORIZONTAL);
+    pd.setMessage("بنزّل التحديث...");
+    pd.setCancelable(false);
+    pd.setMax(100);
+    pd.show();
+    Update.download(this, apkUrl, version, new Update.Progress() {
+      public void onProgress(int percent, long bytes) {
+        if (percent >= 0) pd.setProgress(percent);
+        else pd.setMessage("بنزّل التحديث... " + (bytes / (1024 * 1024)) + " ميجا");
+      }
+      public void onDone(java.io.File apk, String error) {
+        try { pd.dismiss(); } catch (Throwable ignored) { }
+        if (error != null) { Toast.makeText(MainActivity.this, error, Toast.LENGTH_LONG).show(); return; }
+        Update.install(MainActivity.this, apk);
+      }
+    });
   }
   private TextView cd; private long cdTarget;
   private final android.os.Handler hh = new android.os.Handler(android.os.Looper.getMainLooper());

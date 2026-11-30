@@ -1,0 +1,56 @@
+name: Release
+
+# Publishes a signed APK that is already committed under releases/ as a GitHub Release asset.
+# The APK cannot be built here: it is signed with the owner's key, which is not in this repository.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag that matches a file in releases/ (for example v18)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag, the APK and versionCode agree
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ inputs.tag }}"
+          if ! [[ "$TAG" =~ ^v[0-9]+$ ]]; then echo "tag must look like v18, got '$TAG'" >&2; exit 1; fi
+          NUM="${TAG#v}"
+          APK="releases/NoorAzkar-release-$TAG.apk"
+          if [ ! -f "$APK" ]; then echo "missing $APK" >&2; ls -l releases || true; exit 1; fi
+          CODE="$(grep -oE 'versionCode[[:space:]]+[0-9]+' app/build.gradle | head -1 | grep -oE '[0-9]+')"
+          if [ "$CODE" != "$NUM" ]; then echo "app/build.gradle versionCode is $CODE but the tag is $TAG" >&2; exit 1; fi
+          unzip -tq "$APK" > /dev/null
+          if ! unzip -l "$APK" | grep -q 'AndroidManifest.xml'; then echo "$APK is not an APK" >&2; exit 1; fi
+          echo "apk=$APK" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "sha256: $(sha256sum "$APK" | cut -d' ' -f1)"
+
+      - name: Publish the release with the APK attached
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.check.outputs.tag }}"
+          APK="${{ steps.check.outputs.apk }}"
+          NOTES="releases/$TAG-notes.md"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "release $TAG exists; attaching the APK"
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" --title "$TAG" --notes-file "$NOTES" --latest
+          fi
+          gh release view "$TAG" --json tagName,url,assets

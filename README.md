@@ -6,7 +6,7 @@ Offline Android app (Java, no libraries): azkar with counters and sources, 82 ha
 - `app/` Android source (`src`, `res`, `assets`, `AndroidManifest.xml`).
 - `app/assets/hadith_v2.json`, `azkar_v2.json`: content database (see data notes below).
 - `data/` scripts that built the database (Dorar API matching, Quran check).
-- `tests/` data tests and prayer-time test.
+- `tests/` data tests, unit tests of the pure-Java logic and the prayer-time test.
 - `build.sh VERSION_CODE VERSION_NAME`: build with plain SDK tools (see Build).
 - `app/build.gradle`, `settings.gradle`, `build.gradle`: Gradle build over the same sources.
 - `.github/workflows/ci.yml`: CI (tests + debug APK build, APK uploaded as artifact).
@@ -16,7 +16,10 @@ Requirements: JDK 17, Android SDK platform 34 and build-tools 34.0.0, `zip`, `un
 - `ANDROID_SDK_ROOT=... JAVA_HOME=... ./build.sh 12 12.0` builds a debug-signed APK in `build/` (throw-away debug key).
 - `BUILD_MODE=release KEYSTORE=/path/key.jks KS_PASS=... KEY_ALIAS=... ./build.sh 12 12.0` signs with YOUR key. The script never creates a release key. To update an installed copy you must sign with the original key, which is not in this repo.
 - Gradle: `gradle :app:assembleDebug` (needs `local.properties` with `sdk.dir`).
-- The app has no INTERNET permission; the build fails if one appears.
+- The app uses the network only for optional extras (Quran audio, place name, updates); see `docs/ONLINE_FEATURES.md`.
+
+## Updates
+Each version is published as a GitHub Release with its signed APK attached; the app checks the newest release, downloads the APK and opens the Android installer (see `docs/UPDATES.md`).
 
 ## Data honesty
 - Hadith text: fawazahmed0/hadith-api (ara-nawawi, ara-qudsi). Grades: dorar.net API, matched automatically by the first words of the text; a matched grade may belong to another wording or route.

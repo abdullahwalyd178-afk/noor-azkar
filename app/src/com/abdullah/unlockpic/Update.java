@@ -1,65 +1,224 @@
 package com.abdullah.unlockpic;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
+import android.widget.Toast;
 
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
- * Update check against the public repository: reads versionCode from app/build.gradle on main.
- * It only tells the user; it never installs anything.
+ * Updates through GitHub Releases: reads the newest published release of the public repository,
+ * compares its tag with the installed versionCode, downloads the release APK inside the app and
+ * opens the Android installer on it.
+ *
+ * Nothing is installed silently: Android always shows its own install screen and the user taps
+ * "install". The first time, Android also asks the user to allow this app to install apps.
  */
 public final class Update {
-  public interface Callback { void onResult(boolean newer, int remote, String error); }
+  public interface Callback { void onResult(boolean newer, int remote, String apkUrl, String error); }
+  public interface Progress {
+    void onProgress(int percent, long bytes);
+    void onDone(File apk, String error);
+  }
 
-  static final String URL_BUILD_GRADLE = "https://raw.githubusercontent.com/abdullahwalyd178-afk/noor-azkar/main/app/build.gradle";
   static final String REPO = "https://github.com/abdullahwalyd178-afk/noor-azkar";
+  static final String RELEASES = REPO + "/releases";
+  static final String API_LATEST =
+      "https://api.github.com/repos/abdullahwalyd178-afk/noor-azkar/releases/latest";
+  static final String UA = "NoorAzkar-Android";
 
   private Update() {}
 
   public static int localVersionCode(Activity a) {
     try {
       PackageInfo p = a.getPackageManager().getPackageInfo(a.getPackageName(), 0);
-      if (android.os.Build.VERSION.SDK_INT >= 28) return (int) p.getLongVersionCode();
+      if (Build.VERSION.SDK_INT >= 28) return (int) p.getLongVersionCode();
       return p.versionCode;
     } catch (Throwable e) {
       return -1;
     }
   }
 
+  private static HttpURLConnection open(String url) throws Exception {
+    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+    c.setConnectTimeout(10000);
+    c.setReadTimeout(15000);
+    c.setInstanceFollowRedirects(true);
+    c.setRequestProperty("User-Agent", UA);
+    c.setRequestProperty("Accept", "application/vnd.github+json");
+    return c;
+  }
+
+  /** Reads the newest release and compares it with the installed build. Never downloads here. */
   public static void check(final Activity a, final Callback cb) {
     final Handler h = new Handler(Looper.getMainLooper());
+    final int local = localVersionCode(a);
     new Thread(new Runnable() {
       public void run() {
         int remote = -1;
+        String apk = "";
         String err = null;
+        HttpURLConnection c = null;
         try {
-          HttpURLConnection c = (HttpURLConnection) new URL(URL_BUILD_GRADLE).openConnection();
-          c.setConnectTimeout(8000);
-          c.setReadTimeout(8000);
-          StringBuilder b = new StringBuilder();
-          BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), "UTF-8"));
-          String line;
-          while ((line = r.readLine()) != null) b.append(line).append('\n');
-          r.close();
-          Matcher m = Pattern.compile("versionCode\\s+(\\d+)").matcher(b);
-          if (m.find()) remote = Integer.parseInt(m.group(1));
-          else err = "مفيش رقم إصدار في الملف";
+          c = open(API_LATEST);
+          int code = c.getResponseCode();
+          if (code == 404) {
+            err = "مفيش إصدار منشور على GitHub لسه.";
+          } else if (code == 403) {
+            err = "GitHub رافض الطلب دلوقتي (حد الطلبات). جرّب بعد شوية.";
+          } else if (code != 200) {
+            err = "GitHub رد بخطأ " + code + ".";
+          } else {
+            StringBuilder b = new StringBuilder();
+            BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), "UTF-8"));
+            String line;
+            while ((line = r.readLine()) != null) b.append(line).append('\n');
+            r.close();
+            String json = b.toString();
+            remote = ReleaseInfo.versionFromTag(ReleaseInfo.tag(json));
+            apk = ReleaseInfo.apkUrl(json);
+            if (remote <= 0) err = "آخر إصدار مالوش رقم واضح.";
+            else if (apk.length() == 0) err = "آخر إصدار مالوش ملف APK مرفق.";
+          }
         } catch (Throwable e) {
-          err = "تعذّر الاتصال بالإنترنت";
+          err = "تعذّر الاتصال بـ GitHub. اتأكد من الإنترنت.";
+        } finally {
+          if (c != null) c.disconnect();
         }
+        final boolean newer = err == null && ReleaseInfo.isNewer(remote, local);
         final int rr = remote;
+        final String aa = apk;
         final String ee = err;
-        final int local = localVersionCode(a);
-        h.post(new Runnable() { public void run() { cb.onResult(rr > local && rr > 0, rr, ee); } });
+        h.post(new Runnable() {
+          public void run() { cb.onResult(newer, rr, aa, ee); }
+        });
       }
     }).start();
+  }
+
+  /** True when Android will let this app open its installer without asking for permission first. */
+  public static boolean canInstall(Activity a) {
+    if (Build.VERSION.SDK_INT >= 26) {
+      try {
+        return a.getPackageManager().canRequestPackageInstalls();
+      } catch (Throwable e) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /** Opens the Android screen where the user allows this app to install apps. */
+  public static void askInstallPermission(Activity a) {
+    try {
+      a.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+          Uri.parse("package:" + a.getPackageName())));
+    } catch (Throwable e) {
+      openReleases(a);
+    }
+  }
+
+  public static void openReleases(Activity a) {
+    try {
+      a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES)));
+    } catch (Throwable e) {
+      Toast.makeText(a, "تعذّر فتح المتصفح", Toast.LENGTH_SHORT).show();
+    }
+  }
+
+  /** Downloads the release APK into the app's own folder, then calls back on the main thread. */
+  public static void download(final Activity a, final String apkUrl, final int version,
+                              final Progress cb) {
+    final Handler h = new Handler(Looper.getMainLooper());
+    final File dir = ApkProvider.updateDir(a);
+    new Thread(new Runnable() {
+      public void run() {
+        File out = null;
+        String err = null;
+        File part = null;
+        try {
+          if (!dir.isDirectory() && !dir.mkdirs()) throw new Exception("no dir");
+          File[] old = dir.listFiles();
+          if (old != null) for (File f : old) if (f.getName().endsWith(".apk") || f.getName().endsWith(".part")) f.delete();
+          out = new File(dir, ReleaseInfo.downloadName(version));
+          part = new File(dir, ReleaseInfo.downloadName(version) + ".part");
+          HttpURLConnection c = open(apkUrl);
+          c.setRequestProperty("Accept", "application/octet-stream");
+          int code = c.getResponseCode();
+          if (code != 200) throw new Exception("http " + code);
+          long total = c.getContentLengthLong();
+          InputStream in = c.getInputStream();
+          OutputStream os = new FileOutputStream(part);
+          byte[] buf = new byte[16384];
+          long done = 0;
+          int n;
+          int lastShown = -1;
+          while ((n = in.read(buf)) > 0) {
+            os.write(buf, 0, n);
+            done += n;
+            if (total > 0) {
+              int pct = (int) (done * 100 / total);
+              if (pct != lastShown) {
+                lastShown = pct;
+                final int p = pct;
+                final long d = done;
+                h.post(new Runnable() { public void run() { cb.onProgress(p, d); } });
+              }
+            } else {
+              final long d = done;
+              h.post(new Runnable() { public void run() { cb.onProgress(-1, d); } });
+            }
+          }
+          os.flush();
+          os.close();
+          in.close();
+          c.disconnect();
+          if (total > 0 && part.length() != total) throw new Exception("size");
+          byte[] head = new byte[4];
+          FileInputStream fs = new FileInputStream(part);
+          int got = fs.read(head);
+          fs.close();
+          if (!ReleaseInfo.looksLikeApk(head, got)) throw new Exception("not apk");
+          if (!part.renameTo(out)) throw new Exception("rename");
+          part = null;
+        } catch (Throwable e) {
+          err = "التنزيل مكملش. جرّب تاني، أو نزّل الـAPK من صفحة الإصدارات.";
+          if (part != null) part.delete();
+          out = null;
+        }
+        final File ok = out;
+        final String ee = err;
+        h.post(new Runnable() {
+          public void run() { cb.onDone(ok, ee); }
+        });
+      }
+    }).start();
+  }
+
+  /** Opens the Android installer on a downloaded APK. The user still has to tap "install". */
+  public static void install(Activity a, File apk) {
+    try {
+      Intent i = new Intent(Intent.ACTION_VIEW);
+      i.setDataAndType(ApkProvider.uriFor(apk), "application/vnd.android.package-archive");
+      i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+      a.startActivity(i);
+    } catch (Throwable e) {
+      Toast.makeText(a, "تعذّر فتح شاشة التثبيت. نزّل الـAPK من صفحة الإصدارات.", Toast.LENGTH_LONG).show();
+      openReleases(a);
+    }
   }
 }

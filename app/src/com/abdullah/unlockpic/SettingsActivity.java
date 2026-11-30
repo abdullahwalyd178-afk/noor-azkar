@@ -37,22 +37,24 @@ public class SettingsActivity extends Activity {
     warm.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("warm", c).putBoolean("dark", c || Store.dark(this)).apply(); build(); });
     ds.addView(warm);
     LinearLayout up = Ui.card(this, root, "التحديث");
-    final TextView upT = Ui.tv(this, "التطبيق بيقارن إصداره بآخر إصدار في المستودع.", 13, Store.tx2(this), false);
+    final TextView upT = Ui.tv(this, "التطبيق بيقارن نفسه بآخر إصدار منشور على GitHub، وبيقدر ينزّل التحديث ويثبّته من جواه.", 13, Store.tx2(this), false);
     up.addView(upT);
-    Button chk = Ui.btn(this, "تحقق من وجود تحديث", T[1], Color.WHITE);
+    final Button chk = Ui.btn(this, "تحقق من وجود تحديث", T[1], Color.WHITE);
     chk.setOnClickListener(v -> {
       upT.setText("بتحقق...");
-      Update.check(this, (newer, remote, err) -> {
+      chk.setEnabled(false);
+      Update.check(this, (newer, remote, apkUrl, err) -> {
+        chk.setEnabled(true);
         if (err != null) { upT.setText(err); return; }
-        upT.setText(newer ? "في نسخة أحدث في المستودع (إصدار " + remote + "). التحديث بيتنزّل من صفحة المستودع." : "إنت على آخر إصدار (" + Update.localVersionCode(this) + ").");
+        if (!newer) { upT.setText("إنت على آخر إصدار (" + Update.localVersionCode(this) + ")."); return; }
+        upT.setText("في نسخة أحدث (v" + remote + ").");
+        chk.setText("نزّل وثبّت v" + remote);
+        chk.setOnClickListener(v2 -> startUpdate(remote, apkUrl, upT, chk));
       });
     });
     up.addView(chk);
-    Button repo = Ui.btn(this, "افتح صفحة المستودع", 0xFFE6DCC3, T[0]);
-    repo.setOnClickListener(v -> {
-      try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Update.REPO))); }
-      catch (Exception e) { Toast.makeText(this, "تعذّر فتح المتصفح", Toast.LENGTH_SHORT).show(); }
-    });
+    Button repo = Ui.btn(this, "افتح صفحة الإصدارات", 0xFFE6DCC3, T[0]);
+    repo.setOnClickListener(v -> Update.openReleases(this));
     up.addView(repo);
     ds.addView(Ui.tv(this, "حجم الخط", 15, Color.DKGRAY, true));
     RadioGroup fg = new RadioGroup(this); fg.setOrientation(RadioGroup.HORIZONTAL);
@@ -184,5 +186,30 @@ public class SettingsActivity extends Activity {
         build();
       }
     }
+  }
+
+  /** Downloads the release APK and hands it to the Android installer. */
+  private void startUpdate(final int version, final String apkUrl, final TextView status, final Button act) {
+    if (!Update.canInstall(this)) {
+      status.setText("أول مرة أندرويد بيطلب منك تسمح للتطبيق بتثبيت تطبيقات. دوست الزرّار ده هيفتح الإعدادات، سمح وارجع.");
+      act.setText("اسمح للتطبيق بتثبيت التطبيقات");
+      act.setEnabled(true);
+      act.setOnClickListener(v -> Update.askInstallPermission(this));
+      Update.askInstallPermission(this);
+      return;
+    }
+    act.setEnabled(false);
+    status.setText("بنزّل التحديث... 0%");
+    Update.download(this, apkUrl, version, new Update.Progress() {
+      public void onProgress(int percent, long bytes) {
+        status.setText(percent < 0 ? "بنزّل التحديث... " + (bytes / (1024 * 1024)) + " ميجا" : "بنزّل التحديث... " + percent + "%");
+      }
+      public void onDone(java.io.File apk, String error) {
+        act.setEnabled(true);
+        if (error != null) { status.setText(error); act.setText("جرّب تاني"); return; }
+        status.setText("خلص التنزيل. هتفتح شاشة التثبيت، دوس \"تثبيت\".");
+        Update.install(SettingsActivity.this, apk);
+      }
+    });
   }
 }
