@@ -20,6 +20,7 @@ class ProgressAndBackupTests(unittest.TestCase):
         self.assertIn('key.startsWith("hifz|")', log)
         self.assertIn('key.startsWith("tajweed_done_")', log)
         self.assertIn("ليست اختبارًا آليًا", log)
+        self.assertIn("corrupt historical day", log)
 
     def test_backup_exports_all_preference_types_and_is_bounded(self):
         backup = read("BackupRestoreActivity.java")
