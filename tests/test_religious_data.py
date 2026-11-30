@@ -409,7 +409,7 @@ class Cache(unittest.TestCase):
         basmalas = {}
         with open(quran_path, encoding="utf-8") as stream:
             for line in stream:
-                line = line.rstrip("\\n")
+                line = line.rstrip("\n")
                 if line.startswith("#b|"):
                     parts = line.split("|", 2)
                     basmalas[int(parts[1])] = parts[2]
@@ -423,7 +423,7 @@ class Cache(unittest.TestCase):
             value = value.replace("ٰ", "ا").replace("ۥ", "و").replace("ۦ", "ي")
             value = "".join(ch for ch in value if not unicodedata.category(ch).startswith("M"))
             value = value.translate(str.maketrans({"ٱ": "ا", "أ": "ا", "إ": "ا", "آ": "ا", "ء": "", "ى": "ي"}))
-            return re.sub(r"\\s+", "", value.replace("﴿", "").replace("﴾", ""))
+            return re.sub(r"\s+", "", value.replace("﴿", "").replace("﴾", ""))
 
         full_specs = {
             "q100": (1, 1, 7, False),
@@ -437,7 +437,7 @@ class Cache(unittest.TestCase):
         for item_id, (surah, first, last, include_basmala) in full_specs.items():
             expected = (basmalas.get(surah, "") if include_basmala else "")
             expected += "".join(verses[(surah, ayah)] for ayah in range(first, last + 1))
-            actual = re.sub(r"^[^:]+:\\s*", "", by_id[item_id]["text"], count=1)
+            actual = re.sub(r"^[^:]+:\s*", "", by_id[item_id]["text"], count=1)
             self.assertEqual(normalize_arabic(actual), normalize_arabic(expected), item_id)
 
         excerpt_specs = {
@@ -453,7 +453,7 @@ class Cache(unittest.TestCase):
         }
         for item_id, (surah, ayahs) in excerpt_specs.items():
             source = "".join(verses[(surah, ayah)] for ayah in ayahs)
-            actual = re.sub(r"\\s*\\[[^\\]]+\\]\\s*$", "", by_id[item_id]["text"])
+            actual = re.sub(r"\s*\[[^\]]+\]\s*$, "", by_id[item_id]["text"])
             self.assertIn(normalize_arabic(actual), normalize_arabic(source), item_id)
 
 
