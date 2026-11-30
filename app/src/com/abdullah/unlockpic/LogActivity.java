@@ -41,7 +41,7 @@ public class LogActivity extends Activity {
       cal.add(Calendar.DAY_OF_YEAR, -1);
     }
     daily.addView(Ui.tv(this, "المجموع الأسبوعي: أذكار " + azkar + " | تسبيح " + tasbeeh
-        + " | أجزاء ورد " + readParts + " | آيات " + readAyat + " | صفحات " + readPages.size(),
+        + " | أجزاء ورد " + readParts + " | آيات " + readAyat + " | صفحات فريدة " + readPages.size(),
         15, Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1], true));
     daily.addView(Ui.tv(this, "يُحسب من البيانات المحلية المتاحة في هذا الجهاز فقط.", 12, Color.GRAY, false));
 
@@ -68,5 +68,6 @@ public class LogActivity extends Activity {
     LinearLayout tajweed = Ui.card(this, root, "تعلم التجويد");
     tajweed.addView(Ui.tv(this, "دروس تمت مراجعتها: " + tajweedReviewed, 15, Store.tx(this), true));
     tajweed.addView(Ui.tv(this, "علامة المراجعة لا تعني إتقان الحكم أو صحة التطبيق الصوتي.", 12, Color.GRAY, false));
+    Ui.tint(root, this);
   }
 }
