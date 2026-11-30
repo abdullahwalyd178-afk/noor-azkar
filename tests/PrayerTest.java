@@ -74,6 +74,10 @@ public class PrayerTest {
     try { PrayerCalc.compute(2026, 11, 30, 30, 31, 2, 99, 1); ok(false, "accepted bad method"); } catch (IllegalArgumentException e) { ok(true, ""); }
     try { PrayerCalc.compute(2026, 11, 30, 30, 31, Double.NaN, 0, 1); ok(false, "accepted NaN tz"); } catch (IllegalArgumentException e) { ok(true, ""); }
     try { PrayerCalc.compute(2026, 13, 30, 30, 31, 2, 0, 1); ok(false, "accepted month 13"); } catch (IllegalArgumentException e) { ok(true, ""); }
+    try { PrayerCalc.compute(2026, 2, 30, 30, 31, 2, 0, 1); ok(false, "accepted impossible date Feb 30"); } catch (IllegalArgumentException e) { ok(true, ""); }
+    try { PrayerCalc.compute(2026, 4, 31, 30, 31, 2, 0, 1); ok(false, "accepted impossible date Apr 31"); } catch (IllegalArgumentException e) { ok(true, ""); }
+    try { PrayerCalc.computeIn("Not/A_Real_Zone", 2026, 11, 30, 30, 31, 0, 1); ok(false, "accepted unknown timezone"); } catch (IllegalArgumentException e) { ok(true, ""); }
+    try { PrayerCalc.computeIn("", 2026, 11, 30, 30, 31, 0, 1); ok(false, "accepted empty timezone"); } catch (IllegalArgumentException e) { ok(true, ""); }
 
     // Next prayer logic (Cairo, 30 Nov 2026 local)
     TimeZone cz = TimeZone.getTimeZone("Africa/Cairo");
