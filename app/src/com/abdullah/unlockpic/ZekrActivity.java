@@ -62,6 +62,27 @@ public class ZekrActivity extends Activity {
       TextView meta = Ui.tv(this, "العدد: " + cnt + (cnt == 1 ? " مرة (أو كما في النص)" : " مرات") + (o.optBoolean("quran") ? "  •  من القرآن الكريم" : ""), 12, Store.tx2(this), false);
       meta.setPadding(0, Store.dp(this, 6), 0, 0);
       c.addView(meta);
+      String auditStatus = o.optString("status", "needs_review");
+      String auditLabel;
+      int auditColor;
+      if ("verified".equals(auditStatus)) {
+        auditLabel = o.optBoolean("quran") || o.optString("quran_ref").length() > 0
+            ? "مطابقة نصية مع المصحف؛ لا تعني توثيق فضل أو عدد التكرار."
+            : "مطابقة آلية أولية؛ لا تعني مراجعة علمية.";
+        auditColor = 0xFF2E7D32;
+      } else if ("disputed".equals(auditStatus)) {
+        auditLabel = "فيه خلاف أو تضعيف مسجل في بعض الطرق أو الألفاظ؛ راجع الأحكام.";
+        auditColor = 0xFFC0392B;
+      } else if ("unverified".equals(auditStatus)) {
+        auditLabel = "غير موثّق؛ لا يُعرض على أنه حديث ثابت.";
+        auditColor = 0xFFC0392B;
+      } else {
+        auditLabel = "يحتاج مراجعة بشرية للمصدر واللفظ والسياق.";
+        auditColor = 0xFFB26A00;
+      }
+      TextView auditBadge = Ui.tv(this, "حالة المراجعة: " + auditLabel, 12, auditColor, true);
+      auditBadge.setPadding(0, Store.dp(this, 6), 0, 0);
+      c.addView(auditBadge);
       if (cnt > 1) { TextView cn = Ui.tv(this, "العدد (" + cnt + ") لم يُتحقق منه من مصدر بعد؛ راجع الحديث.", 11, Color.GRAY, false); c.addView(cn); }
       if (o.optString("status").equals("unverified") && !o.optBoolean("quran") && o.optString("quran_ref").length() == 0) c.addView(Ui.tv(this, "حالة التوثيق: غير موثّق", 11, 0xFFC0392B, true));
       if (o.optBoolean("weak")) {
