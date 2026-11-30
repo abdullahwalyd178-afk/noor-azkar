@@ -9,10 +9,10 @@ import os
 import re
 import unittest
 import sys
-sys.path.insert(0, os.path.join(ROOT, "tests"))
-from test_content_schema import schema_error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tests"))
+from test_content_schema import schema_error
 LESSONS = os.path.join(ROOT, "app", "assets", "tajweed_lessons_v1.json")
 QURAN = os.path.join(ROOT, "app", "assets", "quran_uthmani.txt")
 
