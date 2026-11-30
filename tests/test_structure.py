@@ -177,7 +177,7 @@ class OnlineAndAlarms(unittest.TestCase):
         self.assertIn("cdn.islamic.network/quran/audio", audio)
         self.assertIn("MediaPlayer", audio)
         upd = read(os.path.join(SRC, "Update.java"))
-        self.assertIn("raw.githubusercontent.com/abdullahwalyd178-afk/noor-azkar/main/app/build.gradle", upd)
+        self.assertIn("api.github.com/repos/abdullahwalyd178-afk/noor-azkar/releases/latest", upd)
         geo = read(os.path.join(SRC, "Geo.java"))
         self.assertIn("Geocoder", geo)
         self.assertIn("nearest(", geo)          # offline fallback
@@ -327,6 +327,46 @@ class AskIslam(unittest.TestCase):
     def test_fatwa_links_are_tested(self):
         self.assertIn("bash tests/test_fatwa.sh", read(os.path.join(ROOT, "tests", "run_all.sh")))
         self.assertIn("tests/FatwaTest.java", read(os.path.join(ROOT, "tests", "test_fatwa.sh")))
+
+    def test_update_reads_github_releases_and_nothing_else(self):
+        upd = read(os.path.join(SRC, "Update.java"))
+        rel = read(os.path.join(SRC, "ReleaseInfo.java"))
+        self.assertIn("releases/latest", upd)
+        self.assertIn("api.github.com/repos/abdullahwalyd178-afk/noor-azkar", upd)
+        self.assertIn("browser_download_url", rel)
+        for banned in ("raw.githubusercontent.com", "latest.json", "jsdelivr"):
+            self.assertNotIn(banned, upd)
+        # The app must never install quietly: the installer intent is an ACTION_VIEW the user confirms.
+        self.assertIn("application/vnd.android.package-archive", upd)
+        self.assertIn("ACTION_MANAGE_UNKNOWN_APP_SOURCES", upd)
+
+    def test_install_permission_and_provider(self):
+        root = ET.parse(MANIFEST).getroot()
+        perms = [e.get(ANDROID + "name") for e in root.iter("uses-permission")]
+        self.assertIn("android.permission.REQUEST_INSTALL_PACKAGES", perms)
+        providers = list(root.iter("provider"))
+        self.assertEqual(len(providers), 1)
+        self.assertEqual(providers[0].get(ANDROID + "name"), ".ApkProvider")
+        self.assertEqual(providers[0].get(ANDROID + "exported"), "false")
+        self.assertEqual(providers[0].get(ANDROID + "grantUriPermissions"), "true")
+        prov = read(os.path.join(SRC, "ApkProvider.java"))
+        self.assertIn("content://", prov)
+        self.assertIn("read only", prov)
+        for banned in ("getExternalStorageDirectory", "Environment.getExternalStoragePublicDirectory", "openOrCreate"):
+            self.assertNotIn(banned, prov)
+
+    def test_release_version_matches_ci_build(self):
+        gradle = read(os.path.join(ROOT, "app", "build.gradle"))
+        ci = read(os.path.join(ROOT, ".github", "workflows", "ci.yml"))
+        code = re.search(r"versionCode\s+(\d+)", gradle).group(1)
+        name = re.search(r"versionName\s+'([^']+)'", gradle).group(1)
+        self.assertIn("bash build.sh %s %s" % (code, name), ci)
+        self.assertGreaterEqual(int(code), 18)
+
+    def test_update_is_tested(self):
+        self.assertIn("bash tests/test_release.sh", read(os.path.join(ROOT, "tests", "run_all.sh")))
+        self.assertIn("tests/ReleaseTest.java", read(os.path.join(ROOT, "tests", "test_release.sh")))
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "docs", "UPDATES.md")))
 
 
 if __name__ == "__main__":
