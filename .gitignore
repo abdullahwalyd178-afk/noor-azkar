@@ -1,6 +1,8 @@
 *.jks
+*.keystore
 *.apk
-out/
-cls/
-gen/
-res.zip
+build/
+.gradle/
+local.properties
+*.class
+__pycache__/
