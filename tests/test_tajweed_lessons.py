@@ -8,6 +8,9 @@ import json
 import os
 import re
 import unittest
+import sys
+sys.path.insert(0, os.path.join(ROOT, "tests"))
+from test_content_schema import schema_error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LESSONS = os.path.join(ROOT, "app", "assets", "tajweed_lessons_v1.json")
@@ -42,6 +45,12 @@ class TajweedLessonTests(unittest.TestCase):
         with open(LESSONS, encoding="utf-8") as stream:
             cls.doc = json.load(stream)
         cls.verses = load_verses()
+        with open(os.path.join(ROOT, "schemas", "tajweed-lessons-v1.schema.json"), encoding="utf-8") as stream:
+            cls.schema = json.load(stream)
+
+    def test_lesson_document_matches_machine_schema(self):
+        error = schema_error(self.doc, self.schema, self.schema)
+        self.assertIsNone(error, error)
 
     def test_metadata_is_explicitly_a_teacher_review_draft(self):
         meta = self.doc["meta"]
