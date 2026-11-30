@@ -454,7 +454,7 @@ class Cache(unittest.TestCase):
         }
         for item_id, (surah, ayahs) in excerpt_specs.items():
             source = "".join(verses[(surah, ayah)] for ayah in ayahs)
-            actual = re.sub(r"\s*\[[^\]]+\]\s*$, "", by_id[item_id]["text"])
+            actual = re.sub(r"\s*\[[^\]]+\]\s*$", "", by_id[item_id]["text"])
             self.assertIn(normalize_arabic(actual), normalize_arabic(source), item_id)
 
 
