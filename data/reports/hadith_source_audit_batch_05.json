@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "batch": "hadith-source-cross-check-05",
+  "scope": [
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32"
+  ],
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "n25",
+      "references": [
+        {
+          "url": "https://dorar.net/h/y3CMm3SQ/osoul",
+          "supports": [
+            "Muslim 1006",
+            "Abu Dharr"
+          ]
+        },
+        {
+          "url": "https://dorar.net/hadith/sharh/20089",
+          "supports": [
+            "Muslim primary text and narrator"
+          ]
+        }
+      ],
+      "finding": "Core route matches; other grade candidates identify other narrators.",
+      "safe_action": "Keep Abu Dharr/Muslim route separate.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n26",
+      "references": [
+        {
+          "url": "https://dorar.net/h/u0ULOpCM/osoul",
+          "supports": [
+            "Bukhari 2707",
+            "Muslim 1009",
+            "Abu Hurayrah",
+            "source-specific extent"
+          ]
+        }
+      ],
+      "finding": "Core source/narrator match; source texts have different extents.",
+      "safe_action": "Preserve source-specific wording.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n27",
+      "references": [
+        {
+          "url": "https://dorar.net/hadith/sharh/21821",
+          "supports": [
+            "Muslim 2553",
+            "al-Nawwas ibn Sam'an"
+          ]
+        },
+        {
+          "url": "https://www.islam.museum/ar/passage/muslim-2553/",
+          "supports": [
+            "Two distinct reports grouped in Nawawi no. 27; Wabisah report separately"
+          ]
+        }
+      ],
+      "finding": "Two separate hadiths are merged under one record; second is Wabisah ibn Ma'bad, not part of Muslim 2553.",
+      "safe_action": "Split into two independent records with separate grading.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n28",
+      "references": [
+        {
+          "url": "https://ar.assabile.com/hadith/tirmidhi/2676",
+          "supports": [
+            "Tirmidhi 2676",
+            "al-Irbad ibn Sariyah"
+          ]
+        },
+        {
+          "url": "https://ar.assabile.com/hadith/abu-dawud/4607",
+          "supports": [
+            "Abu Dawud 4607"
+          ]
+        }
+      ],
+      "finding": "App Tirmidhi reference 266 is incorrect; primary number is 2676.",
+      "safe_action": "Flag correction and preserve source-specific wording.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n29",
+      "references": [
+        {
+          "url": "https://dorar.net/h/HpjeAGO4/osoul",
+          "supports": [
+            "Tirmidhi 2616",
+            "Muadh ibn Jabal"
+          ]
+        }
+      ],
+      "finding": "Core route matches; some grade candidates belong to other routes.",
+      "safe_action": "Keep Muadh route distinct.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n30",
+      "references": [
+        {
+          "url": "https://dorar.net/hadith/sharh/151568",
+          "supports": [
+            "Abu Tha'labah",
+            "Daraqutni 4/183",
+            "hasan through supporting routes"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/rmcurL9p?osoul=1",
+          "supports": [
+            "al-Hakim 7114",
+            "al-Bayhaqi 20218",
+            "source variant"
+          ]
+        }
+      ],
+      "finding": "App page reference 4/184 differs from indexed 4/183; grading is route/supporting-chain qualified.",
+      "safe_action": "Flag page discrepancy; preserve qualified grade scope.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n31",
+      "references": [
+        {
+          "url": "https://dorar.net/h/GcZuljNx?osoul=1",
+          "supports": [
+            "Ibn Majah 4102",
+            "Sahl ibn Sad"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/exVUA64Y/osoul",
+          "supports": [
+            "Ibn Majah 4102 chain"
+          ]
+        }
+      ],
+      "finding": "Abu Hurayrah/Muslim 14 candidate is unrelated to Sahl's report.",
+      "safe_action": "Keep Sahl route; isolate unrelated grade candidate.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n32",
+      "references": [
+        {
+          "url": "https://dorar.net/h/WDtiOw00/osoul",
+          "supports": [
+            "Ibn Abbas route",
+            "Ibn Majah 2341",
+            "Daraqutni 4/228"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/PKPTgWgP/osoul",
+          "supports": [
+            "Ibn Abbas route",
+            "mursal grading"
+          ]
+        }
+      ],
+      "finding": "App sole narrator Abu Sa'id does not match the cited Ibn Majah route (Ibn Abbas); Muwatta mursal route and Abu Sa'id supporting narrations must be separated.",
+      "safe_action": "Keep unverified; model each route independently after review.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index and primary-text comparison only; not scholarly authentication or human approval."
+}

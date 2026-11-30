@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "batch": "qudsi-source-cross-check-03",
+  "scope": [
+    "q17",
+    "q18",
+    "q19",
+    "q20",
+    "q21",
+    "q22",
+    "q23",
+    "q24",
+    "q25"
+  ],
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "q17",
+      "references": [
+        {
+          "url": "https://dorar.net/h/kUubJmRB?osoul=1",
+          "supports": [
+            "Muslim 2577",
+            "Abu Dharr"
+          ]
+        }
+      ],
+      "finding": "Other grade candidates belong to Abu Hurayrah, Anas or al-Hasan routes.",
+      "safe_action": "Keep Abu Dharr/Muslim chain separate.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q18",
+      "references": [
+        {
+          "url": "https://dorar.net/h/VHbtHltg/osoul",
+          "supports": [
+            "Muslim 2569",
+            "Abu Hurayrah"
+          ]
+        }
+      ],
+      "finding": "Core source matches; weak-grade candidates name other narrators/routes.",
+      "safe_action": "Keep routes distinct.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q19",
+      "references": [
+        {
+          "url": "https://dorar.net/h/COrScDuA/osoul",
+          "supports": [
+            "Abu Dawud 4090",
+            "Ibn Majah 4174",
+            "Abu Hurayrah",
+            "parallel Muslim route"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/COrScDuA/osoul",
+          "supports": [
+            "source route and variants"
+          ]
+        }
+      ],
+      "finding": "Takhrij lacks exact numbers; Ibn Abbas candidate is another route.",
+      "safe_action": "Add precise refs and separate route candidates.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q20",
+      "references": [
+        {
+          "url": "https://dorar.net/h/hbubemo1?osoul=1",
+          "supports": [
+            "Muslim 2565",
+            "Abu Hurayrah",
+            "Prophetic report, not Qudsi"
+          ]
+        }
+      ],
+      "finding": "Record is already kind=nabawi and flagged nabawi_inside_qudsi_collection; no divine quotation.",
+      "safe_action": "Keep Nabawi and hide from Qudsi section.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q21",
+      "references": [
+        {
+          "url": "https://dorar.net/h/7y4TZeLv/osoul",
+          "supports": [
+            "Bukhari 2270",
+            "Abu Hurayrah"
+          ]
+        }
+      ],
+      "finding": "Primary Bukhari route is authentic; weak candidates need route/text matching.",
+      "safe_action": "Keep primary route and separate secondary assessments.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q22",
+      "references": [
+        {
+          "url": "https://dorar.net/h/5VeYLBjx/osoul",
+          "supports": [
+            "Ibn Majah 4008",
+            "Abu Said",
+            "Ahmad parallel"
+          ]
+        }
+      ],
+      "finding": "App claims sound chain while grading candidates disagree; Ahmad candidate names Anas route.",
+      "safe_action": "Keep disputed and scope grades by route.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q23",
+      "references": [
+        {
+          "url": "https://dorar.net/h/155wMGCZ/osoul",
+          "supports": [
+            "Muslim 2566",
+            "Abu Hurayrah",
+            "unique to Muslim"
+          ]
+        }
+      ],
+      "finding": "App claims Bukhari; source says Muslim-only (not in Bukhari).",
+      "safe_action": "Flag takhrij correction to Muslim 2566.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q24",
+      "references": [
+        {
+          "url": "https://dorar.net/h/40VAfkuj/osoul",
+          "supports": [
+            "Bukhari 3209",
+            "Muslim 2637",
+            "Abu Hurayrah",
+            "different text extents"
+          ]
+        }
+      ],
+      "finding": "Main route matches; Muslim has longer dislike section than Bukhari.",
+      "safe_action": "Preserve source-specific extents.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q25",
+      "references": [
+        {
+          "url": "https://dorar.net/h/wQQEQADi?osoul=1",
+          "supports": [
+            "Bukhari 6502",
+            "Abu Hurayrah"
+          ]
+        }
+      ],
+      "finding": "Duplicates Nawawi n38 with different text extents.",
+      "safe_action": "Canonicalize record and retain both collection memberships.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index and primary-text comparison only; not scholarly authentication or human approval."
+}

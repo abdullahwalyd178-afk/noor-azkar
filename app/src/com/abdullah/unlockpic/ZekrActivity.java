@@ -24,7 +24,14 @@ public class ZekrActivity extends Activity {
       JSONObject db = new JSONObject(Store.asset(this, "azkar_v2.json"));
       title = db.getJSONObject("cats").optString(cat, "الأذكار");
       JSONArray all = db.getJSONArray("items");
-      for (int i = 0; i < all.length(); i++) if (cat.equals(all.getJSONObject(i).optString("cat"))) items.put(all.getJSONObject(i));
+      for (int i = 0; i < all.length(); i++) {
+        JSONObject item = all.getJSONObject(i);
+        if (!cat.equals(item.optString("cat"))) continue;
+        if (item.optString("duplicate_of").length() > 0) continue;
+        String eveningPolicy = item.optString("evening_policy");
+        if (cat.equals("me") && ev && ("morning_only".equals(eveningPolicy) || "daily_general".equals(eveningPolicy))) continue;
+        items.put(item);
+      }
     } catch (Exception e) {}
     if (cat.equals("me")) title = ev ? "🌙 أذكار المساء" : "☀ أذكار الصباح";
     final int[] T = Store.theme(this);
@@ -62,7 +69,38 @@ public class ZekrActivity extends Activity {
       TextView meta = Ui.tv(this, "العدد: " + cnt + (cnt == 1 ? " مرة (أو كما في النص)" : " مرات") + (o.optBoolean("quran") ? "  •  من القرآن الكريم" : ""), 12, Store.tx2(this), false);
       meta.setPadding(0, Store.dp(this, 6), 0, 0);
       c.addView(meta);
-      if (cnt > 1) { TextView cn = Ui.tv(this, "العدد (" + cnt + ") لم يُتحقق منه من مصدر بعد؛ راجع الحديث.", 11, Color.GRAY, false); c.addView(cn); }
+      String auditStatus = o.optString("status", "needs_review");
+      String auditLabel;
+      int auditColor;
+      if ("verified".equals(auditStatus)) {
+        auditLabel = o.optBoolean("quran") || o.optString("quran_ref").length() > 0
+            ? "مطابقة نصية مع المصحف؛ لا تعني توثيق فضل أو عدد التكرار."
+            : "مطابقة آلية أولية؛ لا تعني مراجعة علمية.";
+        auditColor = 0xFF2E7D32;
+      } else if ("disputed".equals(auditStatus)) {
+        auditLabel = "فيه خلاف أو تضعيف مسجل في بعض الطرق أو الألفاظ؛ راجع الأحكام.";
+        auditColor = 0xFFC0392B;
+      } else if ("unverified".equals(auditStatus)) {
+        auditLabel = "غير موثّق؛ لا يُعرض على أنه حديث ثابت.";
+        auditColor = 0xFFC0392B;
+      } else {
+        auditLabel = "يحتاج مراجعة بشرية للمصدر واللفظ والسياق.";
+        auditColor = 0xFFB26A00;
+      }
+      TextView auditBadge = Ui.tv(this, "حالة المراجعة: " + auditLabel, 12, auditColor, true);
+      auditBadge.setPadding(0, Store.dp(this, 6), 0, 0);
+      c.addView(auditBadge);
+      String eveningPolicy = o.optString("evening_policy");
+      if (ev && cat.equals("me") && "pending".equals(eveningPolicy)) {
+        c.addView(Ui.tv(this, "تنبيه: صلاحية عرض نفس صيغة الصباح مساءً لم تُحسم بعد؛ النص معروض مؤقتًا للمراجعة.", 11, 0xFFB26A00, true));
+      } else if (ev && cat.equals("me") && "variant_review".equals(eveningPolicy)) {
+        c.addView(Ui.tv(this, "تنبيه: صيغة المساء مسجلة لكنها تحتاج مراجعة خاصة للمصدر واللفظ.", 11, 0xFFB26A00, true));
+      } else if ("daily_general".equals(eveningPolicy)) {
+        c.addView(Ui.tv(this, "ذكر عام خلال اليوم، وليس مخصوصًا بوقت الصباح أو المساء.", 11, Color.GRAY, false));
+      } else if ("morning_only".equals(eveningPolicy)) {
+        c.addView(Ui.tv(this, "ورد في سياق الصباح؛ لا يُدرج ضمن ورد المساء.", 11, Color.GRAY, false));
+      }
+      TextView cn = Ui.tv(this, "عدد التكرار المعروض غير معتمد آليًا من المصدر في هذه النسخة.", 11, Color.GRAY, false); c.addView(cn);
       if (o.optString("status").equals("unverified") && !o.optBoolean("quran") && o.optString("quran_ref").length() == 0) c.addView(Ui.tv(this, "حالة التوثيق: غير موثّق", 11, 0xFFC0392B, true));
       if (o.optBoolean("weak")) {
         TextView w = Ui.tv(this, "⚠ بعض المحدثين ضعّفوا هذا الذكر أو بعض ألفاظه/طرقه (راجع الأحكام أدناه) - ذُكر هنا للتوثيق ولا نجزم بثبوته بهذا اللفظ.", 12, 0xFFC0392B, true);

@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "batch": "azkar-source-cross-check-01",
+  "scope": [
+    "z0",
+    "z1",
+    "z2",
+    "z3",
+    "z4",
+    "z5",
+    "z6",
+    "z7",
+    "z8",
+    "z9",
+    "z10",
+    "z11",
+    "z12",
+    "z13",
+    "z14",
+    "z15"
+  ],
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "z0",
+      "references": [
+        {
+          "url": "https://quran.com/2/255",
+          "supports": [
+            "Exact Quranic text of Ayat al-Kursi (2:255)"
+          ]
+        }
+      ],
+      "finding": "The stored text is the Quranic verse preceded by an isti'adha phrase. The verse itself is independently identifiable as Quran 2:255, but the attached grading candidates concern reported merits/wording and do not, by themselves, establish this exact prefixed text as a time-specific morning/evening Sunnah. The item has no separate evening text.",
+      "safe_action": "Keep Quran-text verification separate from hadith/virtue verification. Identify the exact report behind every attached grade and do not present the added isti'adha or a specific morning/evening virtue as part of the ayah.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z1",
+      "references": [
+        {
+          "url": "https://sunnah.com/abudawud/43/310",
+          "supports": [
+            "Abu Dawud 5082; Abdullah ibn Khubayb; reciting al-Ikhlas and al-Mu'awwidhatayn three times morning and evening"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/riyadussalihin/15",
+          "supports": [
+            "Riyad as-Salihin 1456; same combined instruction and narrator"
+          ]
+        }
+      ],
+      "finding": "This record is one component of a single combined report with z2 and z3. The primary wording instructs reciting al-Ikhlas plus al-Falaq and al-Nas three times in the morning and evening, narrated by Abdullah ibn Khubayb. The stored grade candidates are repeated across all three records and should not be mistaken for three independent narrations.",
+      "safe_action": "Keep separate display cards if useful, but link them to one canonical source event and preserve the combined narration/narrator; avoid duplicate source/grade entries.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z2",
+      "references": [
+        {
+          "url": "https://sunnah.com/abudawud/43/310",
+          "supports": [
+            "Abu Dawud 5082; al-Falaq is one of the three surahs in the combined instruction"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/riyadussalihin/15",
+          "supports": [
+            "Riyad as-Salihin 1456; combined three-surah wording"
+          ]
+        }
+      ],
+      "finding": "Same combined Abdullah ibn Khubayb report as z1 and z3. The record's three repetitions are supported by the combined report, not by a distinct standalone narration.",
+      "safe_action": "Represent the three surahs as one grouped remembrance or link the records to one shared narration; retain exact surah text and source-level wording.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z3",
+      "references": [
+        {
+          "url": "https://sunnah.com/abudawud/43/310",
+          "supports": [
+            "Abu Dawud 5082; al-Nas is one of the three surahs in the combined instruction"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/riyadussalihin/15",
+          "supports": [
+            "Riyad as-Salihin 1456; combined three-surah wording"
+          ]
+        }
+      ],
+      "finding": "Same combined Abdullah ibn Khubayb report as z1 and z2. All three records currently repeat the same set of grade candidates.",
+      "safe_action": "Link the three records to a canonical combined narration and avoid treating copied grading rows as independent corroboration.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z4",
+      "references": [
+        {
+          "url": "https://sunnah.com/muslim/48/101",
+          "supports": [
+            "Muslim 2723b; Abdullah ibn Mas'ud; morning/evening wording"
+          ]
+        }
+      ],
+      "finding": "The source is Muslim 2723 from Abdullah ibn Mas'ud. The report's morning/evening forms are asymmetric: the morning wording begins «أصبحنا» while the evening wording begins «أمسينا» and includes the night-specific supplication. The stored morning/evening text broadly follows this pattern; retain source-specific extent and do not attach the full evening text to the morning version without labelling the variant.",
+      "safe_action": "Add narrator/source metadata after review and preserve the morning/evening forms as a paired route-specific variant.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z5",
+      "references": [
+        {
+          "url": "https://sunnah.com/mishkat:2389",
+          "supports": [
+            "Mishkat 2389; Abu Hurairah route and morning/evening forms with different closing words"
+          ]
+        }
+      ],
+      "finding": "Mishkat 2389 from Abu Hurairah gives the morning form ending «وإليك المصير» and the evening form ending «وإليك النشور». The app currently stores the opposite pairing: the morning text ends «النشور» and the evening text ends «المصير». This is not merely a general wording variant; it is a direct morning/evening ending inversion against this indexed source. Other routes/editions may preserve variants, so verify the exact intended source before changing the stored text.",
+      "safe_action": "Flag the morning/evening endings as a high-priority likely inversion. Confirm the chosen primary route and edition, then correct the pairing or preserve separate route variants; do not silently normalize.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z6",
+      "references": [
+        {
+          "url": "https://sunnah.com/bukhari:6306",
+          "supports": [
+            "Bukhari 6306; Shaddad ibn Aws; exact Sayyid al-Istighfar text"
+          ]
+        }
+      ],
+      "finding": "The core text matches the well-known Sayyid al-Istighfar narration from Shaddad ibn Aws, but the stored Bukhari reference 6323 is inconsistent with the primary index, which identifies it as Bukhari 6306. The record's order «أبوء لك بنعمتك علي وأبوء بذنبي» matches the Bukhari wording.",
+      "safe_action": "Correct the Bukhari reference only after edition/numbering confirmation; retain source-specific wording variants and identify Shaddad ibn Aws as narrator.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z7",
+      "references": [
+        {
+          "url": "https://sunnah.com/abudawud:5069",
+          "supports": [
+            "Abu Dawud 5069; Anas; four repetitions morning or evening; Al-Albani grades weak"
+          ]
+        }
+      ],
+      "finding": "The four-times count and morning/evening applicability are present in Abu Dawud 5069, narrated from Anas. However, the same indexed page records Al-Albani's grading as weak, while other stored scholars' assessments differ. The app's status as disputed is therefore important and must not be obscured by the count being source-matched.",
+      "safe_action": "Keep the count 4 but show the grading disagreement transparently; retain the exact narrator/route and do not label it unqualifiedly authentic.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z8",
+      "references": [
+        {
+          "url": "https://sunnah.com/abudawud/43/301",
+          "supports": [
+            "Abu Dawud 5073; Abdullah ibn Ghannam; morning/evening wording; Al-Albani grades weak"
+          ]
+        }
+      ],
+      "finding": "The exact source is Abu Dawud 5073, narrated by Abdullah ibn Ghannam through Abdullah ibn Anbasa. The stored grading candidates include a strong-looking Ibn Hibban/Shu'ayb assessment and a weak Al-Albani assessment; preserve the disagreement. The source wording supports a morning and evening form, each once.",
+      "safe_action": "Record the narrator and route, keep the grade disagreement visible, and do not collapse the route's differing evaluations.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z9",
+      "references": [
+        {
+          "url": "https://sunnah.com/abudawud:5090",
+          "supports": [
+            "Abu Dawud 5090; Abu Bakrah route; three repetitions morning and evening"
+          ]
+        }
+      ],
+      "finding": "This wording is part of the same Abu Dawud 5090 report that also contains z10. The narrator route is Abu Bakrah through his son Abd al-Rahman; the report explicitly says three times in the morning and three in the evening. The stored grades are route- and scholar-specific and should remain distinct.",
+      "safe_action": "Link z9 and z10 to the same source narration while retaining each supplication as a distinct phrase; record Abu Bakrah as the Companion narrator.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z10",
+      "references": [
+        {
+          "url": "https://sunnah.com/abudawud:5090",
+          "supports": [
+            "Abu Dawud 5090; second supplication in the same Abu Bakrah report"
+          ]
+        }
+      ],
+      "finding": "The source for this phrase is bundled in Abu Dawud 5090 with z9 and is repeated three times morning and evening. The stored text says «وأعوذ بك من عذاب القبر» while the indexed route text has «اللهم إني أعوذ بك من عذاب القبر»; this is a wording difference that must be checked against the chosen edition, not silently edited.",
+      "safe_action": "Preserve the source's exact phrase as a separate variant; link to z9's shared narration and record Abu Bakrah as narrator.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z11",
+      "references": [
+        {
+          "url": "https://sunnah.com/abudawud:5081",
+          "supports": [
+            "Abu Dawud 5081; Abu al-Darda's mawquf statement; Al-Albani grades fabricated"
+          ]
+        }
+      ],
+      "finding": "Abu Dawud 5081's displayed chain ends with Abu al-Darda saying «من قال إذا أصبح وإذا أمسى...»، i.e. the report is presented as a Companion statement (mawquf), not a direct Prophetic quotation. The page also displays Al-Albani's grade as mawdu'. Another stored assessment discusses a problematic added wording. This is a high-priority attribution and grading issue.",
+      "safe_action": "Do not present this as an unqualified Prophetic hadith. Display the Companion attribution and the disagreement/weakness status only after exact route review; assess whether the virtue text belongs in the main authenticated adhkar list.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z12",
+      "references": [
+        {
+          "url": "https://sunnah.com/abudawud:5074",
+          "supports": [
+            "Abu Dawud 5074; Abdullah ibn Umar; morning/evening supplication"
+          ]
+        }
+      ],
+      "finding": "The source wording is included in Abu Dawud 5074 from Abdullah ibn Umar and explicitly applies when morning and evening arrive. The app stores one shared text with no separate evening text; this can be valid if the UI clearly marks the same wording as applicable to both times. Some wording variants exist («عورتي/عوراتي»).",
+      "safe_action": "Record Abdullah ibn Umar and Abu Dawud 5074; model this as shared morning/evening wording or provide an explicit shared-variant flag rather than inventing a separate evening text.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z13",
+      "references": [
+        {
+          "url": "https://sunnah.com/urn/8449775",
+          "supports": [
+            "Nasa'i al-Kubra 9955; Anas ibn Malik; instruction to Fatimah to say it morning and evening"
+          ]
+        }
+      ],
+      "finding": "The wording is reported to Fatimah with explicit morning and evening applicability, narrated from Anas. The stored record has no separate evening text, but the wording itself contains no time-dependent verb, so a shared wording is plausible; the app should express that rather than treating absence of ev as missing evening text.",
+      "safe_action": "Add a shared-morning-evening applicability marker and narrator/source metadata after review; do not duplicate identical text unnecessarily.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z14",
+      "references": [
+        {
+          "url": "https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?MainID=165881",
+          "supports": [
+            "Musnad Ahmad 15596; morning-only wording from Abd al-Rahman ibn Abza"
+          ]
+        },
+        {
+          "url": "https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?MainID=165884",
+          "supports": [
+            "Musnad Ahmad 15599; a separate route explicitly states morning and evening"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/UmfBtY3p/osoul",
+          "supports": [
+            "Dorar index; records a morning/evening route and notes Nasa'i 9745 omits the evening addition"
+          ]
+        }
+      ],
+      "finding": "The source record Ahmad 15596 is a morning-only wording («أصبحنا...»). However, a separate Ahmad route numbered 15599 explicitly says the Prophet used it morning and evening, and the Dorar index records another morning/evening route while noting that Nasa'i 9745 omits the evening addition. The app's stored Al-Albani grading note flags the evening addition as anomalous/weak in a particular route. This is a route-specific grading dispute; it would be inaccurate to claim that no evening route exists.",
+      "safe_action": "Preserve morning-only and morning/evening source routes separately; attach the grading note only to the route it evaluates. Do not globally suppress the evening form or present all routes as equally graded.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z15",
+      "references": [
+        {
+          "url": "https://sunnah.com/abudawud/43/316",
+          "supports": [
+            "Abu Dawud 5088; Uthman ibn Affan; three repetitions morning and evening"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/riyadussalihin/15/50",
+          "supports": [
+            "Riyad as-Salihin 1457; same report and wording"
+          ]
+        }
+      ],
+      "finding": "The text and count of three morning/evening repetitions match the report from Uthman ibn Affan. Primary indexing also identifies Abu Dawud 5088 and Tirmidhi 3388; the app's current grade rows should be tied to the exact route/edition rather than treated as interchangeable citations.",
+      "safe_action": "Add Uthman ibn Affan as narrator and map Abu Dawud 5088/Tirmidhi 3388 as exact references after edition confirmation.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index and primary-text comparison only; not scholarly authentication or human approval. All records remain pending. No Azkar wording, repetition count, narrator, grade, or status was changed."
+}

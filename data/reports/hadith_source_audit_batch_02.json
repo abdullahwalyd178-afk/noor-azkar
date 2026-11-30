@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "batch": "hadith-source-cross-check-02",
+  "scope": [
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+  ],
+  "review_level": "source_index_cross_check_only",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "n5",
+      "references": [
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/n7SCiQRh/osoul",
+          "supports": [
+            "Aisha",
+            "al-Bukhari 2697",
+            "Muslim 1718",
+            "Bukhari wording variant"
+          ]
+        },
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/JBC48qIa",
+          "supports": [
+            "Muslim 1718"
+          ]
+        }
+      ],
+      "finding": "The app wording corresponds to Muslim's version; Bukhari has a minor wording variant.",
+      "safe_action": "Keep source-specific wording.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n6",
+      "references": [
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/3ItFLlck?osoul=1",
+          "supports": [
+            "al-Nu'man ibn Bashir",
+            "Muslim 1599",
+            "al-Bukhari 52"
+          ]
+        },
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/kbZKWXl6?osoul=1",
+          "supports": [
+            "Bukhari 52",
+            "Muslim 1599"
+          ]
+        }
+      ],
+      "finding": "Canonical references are 52 and 1599; current candidate list should expose them explicitly.",
+      "safe_action": "Add primary-source refs after human review; preserve wording variants.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n7",
+      "references": [
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/EsvPuuoh?osoul=1",
+          "supports": [
+            "Tamim al-Dari",
+            "Muslim 55",
+            "Abu Dawud 4944",
+            "al-Nasa'i 4197"
+          ]
+        }
+      ],
+      "finding": "Muslim 55 is consistent with Tamim; candidates for Abu Hurayrah are separate routes.",
+      "safe_action": "Keep narrator routes distinct.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n8",
+      "references": [
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/7rExYKiW?osoul=1",
+          "supports": [
+            "Abdullah ibn Umar",
+            "al-Bukhari 25",
+            "Muslim 22"
+          ]
+        },
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/iXInQQSI/osoul",
+          "supports": [
+            "source text and isnad for Bukhari 25 and Muslim 22"
+          ]
+        }
+      ],
+      "finding": "Queue candidates with Abu Hurayrah/Aws ibn Abi Aws do not match the displayed Ibn Umar route.",
+      "safe_action": "Treat those as non-matching routes; do not transfer their grades to this record.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index cross-check only; not scholarly authentication or human approval."
+}

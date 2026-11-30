@@ -135,8 +135,377 @@ class Quran(unittest.TestCase):
         Q = json.load(open(vq.CACHE, encoding='utf-8')); it = dict(next(z for z in Z if z['id'] == 'z64')); it['text'] = it['text'].replace('زِدْنِي', 'أَعْطِنِي')
         self.assertEqual(vq.check(it, Q)['status'], 'mismatch')
 
+
+    def test_partial_quran_quotes_are_not_fully_verified(self):
+        findings, _ = audit.build()
+        partial_ids = {r['id'] for r in vq.run() if r['status'] == 'partial'}
+        self.assertEqual(partial_ids, {'z62', 'z63', 'z64', 'z65', 'z66', 'z67', 'z69', 'z70'})
+        for rid in partial_ids:
+            self.assertEqual(findings['azkar'][rid]['status'], 'needs_review', rid)
+
+
+class ContentReviewQueue(unittest.TestCase):
+    def test_queue_covers_every_record_and_never_preapproves(self):
+        import build_review_queue
+        queue = build_review_queue.build()
+        self.assertEqual(queue["summary"]["hadith"], 82)
+        self.assertEqual(queue["summary"]["azkar"], 77)
+        self.assertEqual(queue["summary"]["total_records"], 159)
+        keys = [(x["collection"], x["id"]) for x in queue["records"]]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertTrue(all(x["record_review_status"] == "pending" for x in queue["records"]))
+        for item in queue["records"]:
+            for source in item["source_checks"]:
+                self.assertEqual(source["verification_status"], "pending_exact_source_and_route_match")
+                self.assertIsNone(source["reviewer"])
+                self.assertIsNone(source["reviewed_at"])
+
+    def test_partial_quran_records_are_never_verified(self):
+        queue = __import__("build_review_queue").build()
+        partial = [x for x in queue["records"] if x.get("quran_match_status") == "partial"]
+        self.assertEqual(len(partial), 8)
+        self.assertTrue(all(x["existing_status"] == "needs_review" for x in partial))
+
+
+    def test_generated_queue_matches_committed_manifest(self):
+        import build_review_queue
+        self.assertEqual(build_review_queue.build(), J("data", "reports", "content_review_queue.json"))
+
+
+class HadithSourceAuditReports(unittest.TestCase):
+    def test_source_audit_batches_are_evidence_only_and_pending(self):
+        for path, expected in (
+            ("hadith_source_audit_batch_01.json", {"n1", "n2", "n3", "n4"}),
+            ("hadith_source_audit_batch_02.json", {"n5", "n6", "n7", "n8"}),
+        ):
+            report = J("data", "reports", path)
+            self.assertFalse(report["scholarly_authentication"])
+            self.assertFalse(report["human_approval"])
+            self.assertEqual({x["id"] for x in report["records"]}, expected)
+            for item in report["records"]:
+                self.assertEqual(item["record_status"], "pending")
+                self.assertTrue(item["references"])
+                for ref in item["references"]:
+                    self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+
+    def test_source_audit_batch_03_is_pending_and_complete(self):
+        report = J("data", "reports", "hadith_source_audit_batch_03.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"n{i}" for i in range(9, 17)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending")
+            self.assertTrue(item["references"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_source_audit_batch_04_is_pending_and_complete(self):
+        report = J("data", "reports", "hadith_source_audit_batch_04.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"n{i}" for i in range(17, 25)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending")
+            self.assertTrue(item["references"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_source_audit_batch_05_is_pending_and_complete(self):
+        report = J("data", "reports", "hadith_source_audit_batch_05.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"n{i}" for i in range(25, 33)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending")
+            self.assertTrue(item["references"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_source_audit_batch_06_is_pending_and_complete(self):
+        report = J("data", "reports", "hadith_source_audit_batch_06.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"n{i}" for i in range(33, 41)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending")
+            self.assertTrue(item["references"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_source_audit_batch_07_is_pending_and_complete(self):
+        report = J("data", "reports", "hadith_source_audit_batch_07.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {"n41", "n42"})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending")
+            self.assertTrue(item["references"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_source_audit_batches_05_to_07_and_qudsi_01_are_pending(self):
+        specs = (
+            ("hadith_source_audit_batch_05.json", {f"n{i}" for i in range(25, 33)}),
+            ("hadith_source_audit_batch_06.json", {f"n{i}" for i in range(33, 41)}),
+            ("hadith_source_audit_batch_07.json", {"n41", "n42"}),
+            ("qudsi_source_audit_batch_01.json", {f"q{i}" for i in range(1, 9)}),
+        )
+        for filename, expected in specs:
+            report = J("data", "reports", filename)
+            self.assertFalse(report["scholarly_authentication"], filename)
+            self.assertFalse(report["human_approval"], filename)
+            self.assertEqual({x["id"] for x in report["records"]}, expected, filename)
+            for item in report["records"]:
+                self.assertEqual(item["record_status"], "pending", item["id"])
+                self.assertTrue(item["references"], item["id"])
+                for ref in item["references"]:
+                    self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_qudsi_source_audit_batches_01_and_02_are_pending(self):
+        specs = (
+            ("qudsi_source_audit_batch_01.json", {f"q{i}" for i in range(1, 9)}),
+            ("qudsi_source_audit_batch_02.json", {f"q{i}" for i in range(9, 17)}),
+        )
+        for filename, expected in specs:
+            report = J("data", "reports", filename)
+            self.assertFalse(report["scholarly_authentication"], filename)
+            self.assertFalse(report["human_approval"], filename)
+            self.assertEqual({x["id"] for x in report["records"]}, expected, filename)
+            for item in report["records"]:
+                self.assertEqual(item["record_status"], "pending", item["id"])
+                self.assertTrue(item["references"], item["id"])
+                for ref in item["references"]:
+                    self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_qudsi_source_audit_batch_03_is_pending_and_complete(self):
+        report = J("data", "reports", "qudsi_source_audit_batch_03.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"q{i}" for i in range(17, 26)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending", item["id"])
+            self.assertTrue(item["references"], item["id"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_qudsi_source_audit_batch_04_is_pending_and_complete(self):
+        report = J("data", "reports", "qudsi_source_audit_batch_04.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"q{i}" for i in range(26, 34)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending", item["id"])
+            self.assertTrue(item["references"], item["id"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_qudsi_source_audit_batch_05_is_pending_and_complete(self):
+        report = J("data", "reports", "qudsi_source_audit_batch_05.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"q{i}" for i in range(34, 41)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending", item["id"])
+            self.assertTrue(item["references"], item["id"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+    def test_azkar_source_audit_batch_01_is_complete_and_pending(self):
+        report = J("data", "reports", "azkar_source_audit_batch_01.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"z{i}" for i in range(16)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending", item["id"])
+            self.assertTrue(item["references"], item["id"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_azkar_source_audit_batch_02_is_complete_and_pending(self):
+        report = J("data", "reports", "azkar_source_audit_batch_02.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"z{i}" for i in range(16, 31)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending", item["id"])
+            self.assertTrue(item["references"], item["id"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_azkar_source_audit_batch_03_is_complete_and_pending(self):
+        report = J("data", "reports", "azkar_source_audit_batch_03.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"z{i}" for i in range(31, 46)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending", item["id"])
+            self.assertTrue(item["references"], item["id"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_azkar_source_audit_batch_04_is_complete_and_pending(self):
+        report = J("data", "reports", "azkar_source_audit_batch_04.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"z{i}" for i in range(46, 61)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending", item["id"])
+            self.assertTrue(item["references"], item["id"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
+    def test_azkar_quran_text_audit_batch_05_is_complete_and_pending(self):
+        report = J("data", "reports", "azkar_quran_text_audit_batch_05.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        expected = {f"z{i}" for i in range(61, 71)} | {f"q{i}" for i in range(100, 106)}
+        self.assertEqual({x["id"] for x in report["records"]}, expected)
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending", item["id"])
+            self.assertTrue(item["references"], item["id"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
 class Cache(unittest.TestCase):
     def test_reports_exist_and_summary(self):
         r = J('data', 'reports', 'audit.json'); self.assertEqual(sum(r['summary']['hadith'].values()), 82); self.assertEqual(sum(r['summary']['azkar'].values()), 77)
+
+
+    def test_azkar_quran_excerpts_match_bundled_uthmani_text(self):
+        import unicodedata
+        quran_path = os.path.join(ROOT, "app", "assets", "quran_uthmani.txt")
+        verses = {}
+        basmalas = {}
+        with open(quran_path, encoding="utf-8") as stream:
+            for line in stream:
+                line = line.rstrip("\n")
+                if line.startswith("#b|"):
+                    parts = line.split("|", 2)
+                    basmalas[int(parts[1])] = parts[2]
+                elif line and not line.startswith("#"):
+                    parts = line.split("|", 4)
+                    if len(parts) == 5:
+                        verses[(int(parts[0]), int(parts[1]))] = parts[4]
+
+        def normalize_arabic(value):
+            value = unicodedata.normalize("NFD", value)
+            value = value.replace("ٰ", "ا").replace("ۥ", "و").replace("ۦ", "ي")
+            value = "".join(ch for ch in value if not unicodedata.category(ch).startswith("M"))
+            value = value.translate(str.maketrans({"ٱ": "ا", "أ": "ا", "إ": "ا", "آ": "ا", "ء": "", "ى": "ي"}))
+            return re.sub(r"\s+", "", value.replace("﴿", "").replace("﴾", ""))
+
+        full_specs = {
+            "q100": (1, 1, 7, False),
+            "q101": (2, 255, 255, False),
+            "q102": (2, 285, 286, False),
+            "q103": (112, 1, 4, True),
+            "q104": (113, 1, 5, True),
+            "q105": (114, 1, 6, True),
+        }
+        by_id = {item["id"]: item for item in A["items"]}
+        for item_id, (surah, first, last, include_basmala) in full_specs.items():
+            expected = (basmalas.get(surah, "") if include_basmala else "")
+            expected += "".join(verses[(surah, ayah)] for ayah in range(first, last + 1))
+            actual = by_id[item_id]["text"].replace("\ufeff", "")
+            actual = re.sub(r"^[^:]+:\s*", "", actual, count=1)
+            self.assertEqual(normalize_arabic(actual), normalize_arabic(expected), item_id)
+
+        excerpt_specs = {
+            "z62": (2, [201]),
+            "z63": (20, [25, 26]),
+            "z64": (20, [114]),
+            "z65": (2, [286]),
+            "z66": (17, [24]),
+            "z67": (25, [74]),
+            "z68": (3, [8]),
+            "z69": (7, [23]),
+            "z70": (2, [127]),
+        }
+        for item_id, (surah, ayahs) in excerpt_specs.items():
+            source = "".join(verses[(surah, ayah)] for ayah in ayahs)
+            actual = re.sub(r"\s*\[[^\]]+\]\s*$", "", by_id[item_id]["text"])
+            self.assertIn(normalize_arabic(actual), normalize_arabic(source), item_id)
+
+
+
+    def test_azkar_source_audit_index_covers_all_77_records(self):
+        index = J("data", "reports", "azkar_source_audit_index.json")
+        self.assertFalse(index["scholarly_authentication"])
+        self.assertFalse(index["human_approval"])
+        self.assertEqual(index["scope"]["total"], 77)
+        specs = (
+            ("azkar_source_audit_batch_01.json", {f"z{i}" for i in range(16)}),
+            ("azkar_source_audit_batch_02.json", {f"z{i}" for i in range(16, 31)}),
+            ("azkar_source_audit_batch_03.json", {f"z{i}" for i in range(31, 46)}),
+            ("azkar_source_audit_batch_04.json", {f"z{i}" for i in range(46, 61)}),
+            ("azkar_quran_text_audit_batch_05.json", {f"z{i}" for i in range(61, 71)} | {f"q{i}" for i in range(100, 106)}),
+        )
+        covered = set()
+        for filename, expected in specs:
+            report = J("data", "reports", filename)
+            ids = {item["id"] for item in report["records"]}
+            self.assertEqual(ids, expected, filename)
+            self.assertTrue(covered.isdisjoint(ids), filename)
+            covered.update(ids)
+            for item in report["records"]:
+                self.assertEqual(item["record_status"], "pending", item["id"])
+        self.assertEqual(covered, {f"z{i}" for i in range(71)} | {f"q{i}" for i in range(100, 106)})
+
+
+
+
+    def test_morning_evening_policies_are_explicit_and_mirrored(self):
+        data = J("data", "azkar_v2.json")
+        asset = J("app", "assets", "azkar_v2.json")
+        self.assertEqual(data, asset)
+        by_id = {item["id"]: item for item in data["items"]}
+        expected = {
+            "z0": "pending",
+            "z1": "same", "z2": "same", "z3": "same",
+            "z4": "variant", "z5": "variant_review", "z6": "same",
+            "z7": "variant", "z8": "variant",
+            "z9": "same", "z10": "same", "z11": "same",
+            "z12": "same", "z13": "same", "z14": "variant_review",
+            "z15": "same", "z16": "same", "z17": "morning_only",
+            "z18": "same", "z19": "daily_general", "z20": "same",
+            "z21": "same", "z22": "duplicate",
+        }
+        for item_id, policy in expected.items():
+            self.assertEqual(by_id[item_id].get("evening_policy"), policy, item_id)
+        self.assertEqual(by_id["z22"].get("duplicate_of"), "z46")
+        self.assertEqual(by_id["z46"]["cat"], "travel")
+
+
 
 if __name__ == '__main__': unittest.main(verbosity=1)

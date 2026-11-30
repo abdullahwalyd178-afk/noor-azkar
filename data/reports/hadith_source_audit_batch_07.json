@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "batch": "hadith-source-cross-check-07",
+  "scope": [
+    "n41",
+    "n42"
+  ],
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "n41",
+      "references": [
+        {
+          "url": "https://dorar.net/h/Atzhzld9?osoul=1",
+          "supports": [
+            "Abdullah ibn Amr",
+            "Shuayb al-Arnaut weak grading",
+            "Ibn Abi Asim al-Sunnah 15",
+            "al-Khatib 4/368",
+            "al-Bayhaqi al-Madkhal 209"
+          ]
+        }
+      ],
+      "finding": "Takhrij field empty; significant scholarly disagreement; index reports weak chain from Shuayb al-Arnaut.",
+      "safe_action": "Keep disputed; verify exact al-Hujjah chain before adding reference.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n42",
+      "references": [
+        {
+          "url": "https://dorar.net/h/WdNvDb9Y?osoul=1",
+          "supports": [
+            "Tirmidhi 3540",
+            "Anas",
+            "primary text"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/JtnDNW8D?osoul=1",
+          "supports": [
+            "Tirmidhi 3540",
+            "exact wording",
+            "grading"
+          ]
+        }
+      ],
+      "finding": "App wording differs from Tirmidhi at «فيك/منك» and omits repeated «ولا أبالي».",
+      "safe_action": "Keep source-specific wording variants and grading scope.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index and primary-text comparison only; not scholarly authentication or human approval."
+}

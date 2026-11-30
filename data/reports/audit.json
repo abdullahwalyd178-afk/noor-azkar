@@ -7,9 +7,9 @@
   },
   "azkar": {
    "disputed": 24,
-   "needs_review": 37,
+   "needs_review": 45,
    "unverified": 1,
-   "verified": 15
+   "verified": 7
   }
  },
  "findings": {
@@ -760,37 +760,37 @@
     ]
    },
    "z62": {
-    "status": "verified",
+    "status": "needs_review",
     "issues": [
      "quran_text_matches_mushaf:partial"
     ]
    },
    "z63": {
-    "status": "verified",
+    "status": "needs_review",
     "issues": [
      "quran_text_matches_mushaf:partial"
     ]
    },
    "z64": {
-    "status": "verified",
+    "status": "needs_review",
     "issues": [
      "quran_text_matches_mushaf:partial"
     ]
    },
    "z65": {
-    "status": "verified",
+    "status": "needs_review",
     "issues": [
      "quran_text_matches_mushaf:partial"
     ]
    },
    "z66": {
-    "status": "verified",
+    "status": "needs_review",
     "issues": [
      "quran_text_matches_mushaf:partial"
     ]
    },
    "z67": {
-    "status": "verified",
+    "status": "needs_review",
     "issues": [
      "quran_text_matches_mushaf:partial"
     ]
@@ -802,13 +802,13 @@
     ]
    },
    "z69": {
-    "status": "verified",
+    "status": "needs_review",
     "issues": [
      "quran_text_matches_mushaf:partial"
     ]
    },
    "z70": {
-    "status": "verified",
+    "status": "needs_review",
     "issues": [
      "quran_text_matches_mushaf:partial"
     ]

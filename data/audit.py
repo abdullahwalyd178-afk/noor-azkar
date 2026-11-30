@@ -118,8 +118,11 @@ def build(apply=False):
         if z['cat'] == 'me' and not z.get('ev'): iss.append('no_separate_evening_wording')
         if z.get('ev') and ('صبح' not in nd(z['text']) or 'مس' not in nd(z['ev'])): iss.append('ev_variant_not_recognisable')
         iss += grade_issues(z, None) + c.get('extra_issues', [])
-        if q and q['status'] in ('exact', 'exact_alif_orthography', 'partial') and not z.get('grades'):
+        if q and q['status'] in ('exact', 'exact_alif_orthography') and not z.get('grades'):
             st = 'verified'
+        elif q and q['status'] == 'partial' and not z.get('grades'):
+            # A matching excerpt is not proof that the complete stored text is an exact Quran quotation.
+            st = 'needs_review'
         elif c.get('reviewed_by') and c.get('status') == 'verified': st = 'verified'
         elif z.get('weak') or any('negative_grade' in i or 'mixed_grades' in i for i in iss) or any(is_neg(g['grade']) for g in z.get('grades', [])): st = 'disputed'
         elif not z.get('grades'): st = 'unverified'

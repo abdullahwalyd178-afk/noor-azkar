@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "batch": "hadith-source-cross-check-04",
+  "scope": [
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24"
+  ],
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "n17",
+      "references": [
+        {
+          "url": "https://dorar.net/h/3YJZrxM6/osoul",
+          "supports": [
+            "Muslim 1955",
+            "Abu Dawud 2815",
+            "Tirmidhi 1409",
+            "Shaddad ibn Aws"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/zJB1WCUU?osoul=1",
+          "supports": [
+            "Muslim 1955 primary text"
+          ]
+        }
+      ],
+      "finding": "Source and narrator match; preserve exact source wording variants.",
+      "safe_action": "Retain Muslim 1955 and separate parallel references.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n18",
+      "references": [
+        {
+          "url": "https://dorar.net/h/RTPTe2ya/osoul",
+          "supports": [
+            "Tirmidhi 1987",
+            "Abu Dharr primary route",
+            "Muadh parallel route"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/v1DIUsXZ/osoul",
+          "supports": [
+            "Tirmidhi text prefers Abu Dharr route"
+          ]
+        }
+      ],
+      "finding": "App combines Abu Dharr and Muadh as joint narrators; Tirmidhi text prefers Abu Dharr's route.",
+      "safe_action": "Model Abu Dharr and Muadh as separate routes.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n19",
+      "references": [
+        {
+          "url": "https://dorar.net/h/HGu0xrey/osoul",
+          "supports": [
+            "Tirmidhi 2516",
+            "Ibn Abbas",
+            "short and extended variants"
+          ]
+        }
+      ],
+      "finding": "Extended ending is a variant in other transmissions, not the exact Tirmidhi text.",
+      "safe_action": "Split source-specific short and long matn variants.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n20",
+      "references": [
+        {
+          "url": "https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?BookID=1&mainId=9483",
+          "supports": [
+            "Bukhari 6120",
+            "Abu Masud al-Badri",
+            "primary text"
+          ]
+        }
+      ],
+      "finding": "Primary source, number and narrator match.",
+      "safe_action": "Retain; no correction indicated.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n21",
+      "references": [
+        {
+          "url": "https://dorar.net/hadith/sharh/26734",
+          "supports": [
+            "Muslim 38",
+            "Sufyan ibn Abdullah al-Thaqafi"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/8aXAIyTx?osoul=1",
+          "supports": [
+            "Muslim 38 source"
+          ]
+        }
+      ],
+      "finding": "Primary route matches; several candidates belong to other reports/routes.",
+      "safe_action": "Keep Sufyan's route and isolate unrelated candidates.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n22",
+      "references": [
+        {
+          "url": "https://dorar.net/hadith/sharh/25553",
+          "supports": [
+            "Muslim 15",
+            "Jabir ibn Abdullah",
+            "al-Nu'man ibn Qawqal as questioner in parallel wording"
+          ]
+        }
+      ],
+      "finding": "Jabir is the narrator; al-Nu'man may be the questioner in a parallel wording, not a separate narrator route.",
+      "safe_action": "Model narrator and questioner separately; do not mark mismatch automatically.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n23",
+      "references": [
+        {
+          "url": "https://islam.museum/ar/passage/arbaun-23/",
+          "supports": [
+            "Muslim 223",
+            "Abu Malik al-Ash'ari",
+            "isnad discussion",
+            "الصبر/الصيام variant"
+          ]
+        }
+      ],
+      "finding": "Known route discussion and text variant require edition/commentary review.",
+      "safe_action": "Preserve selected Muslim text; document variant and isnad discussion.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n24",
+      "references": [
+        {
+          "url": "https://dorar.net/h/kUubJmRB?osoul=1",
+          "supports": [
+            "Muslim 2577",
+            "Abu Dharr",
+            "primary text"
+          ]
+        }
+      ],
+      "finding": "Primary route matches; other grade candidates are parallel narrations by other Companions.",
+      "safe_action": "Keep Abu Dharr/Muslim route distinct.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index and primary-text comparison only; not scholarly authentication or human approval."
+}

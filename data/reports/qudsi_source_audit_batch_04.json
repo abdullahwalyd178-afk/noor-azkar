@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "batch": "qudsi-source-cross-check-04",
+  "scope": [
+    "q26",
+    "q27",
+    "q28",
+    "q29",
+    "q30",
+    "q31",
+    "q32",
+    "q33"
+  ],
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "q26",
+      "references": [
+        {
+          "url": "https://dorar.net/h/4WUCH6yT/osoul",
+          "supports": [
+            "Tirmidhi 2347",
+            "Abu Umamah",
+            "Prophetic framing without قال الله"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/DRTxZ9et/osoul",
+          "supports": [
+            "exact Tirmidhi wording and route"
+          ]
+        }
+      ],
+      "finding": "App inserts قال الله عز وجل but source frames text as Prophetic saying; likely Nabawi, not Qudsi.",
+      "safe_action": "Verify exact edition and remove unsupported divine attribution after review.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q27",
+      "references": [
+        {
+          "url": "https://dorar.net/h/j4Gcurgo?osoul=1",
+          "supports": [
+            "Muslim 1887",
+            "Abdullah ibn Masud through Masruq",
+            "divine dialogue"
+          ]
+        }
+      ],
+      "finding": "Root narrator blank; chain identifies Abdullah ibn Masud and intermediate Masruq.",
+      "safe_action": "Populate Companion narrator after source review; retain divine dialogue.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q28",
+      "references": [
+        {
+          "url": "https://dorar.net/h/XnkmMEC4/osoul",
+          "supports": [
+            "Bukhari 3463",
+            "Jundub ibn Abdullah"
+          ]
+        },
+        {
+          "url": "https://hadeethenc.com/ar/browse/hadith/2981",
+          "supports": [
+            "Bukhari 3463",
+            "Muslim 113 parallel"
+          ]
+        }
+      ],
+      "finding": "Core source/narrator match; Muslim 113 parallel source omitted from takhrij.",
+      "safe_action": "Add parallel reference after edition review.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q29",
+      "references": [
+        {
+          "url": "https://dorar.net/h/DdPP6cve/osoul",
+          "supports": [
+            "Bukhari 6424",
+            "Abu Hurayrah",
+            "exact wording"
+          ]
+        }
+      ],
+      "finding": "Core source/narrator match.",
+      "safe_action": "Preserve exact wording.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q30",
+      "references": [
+        {
+          "url": "https://dorar.net/h/FMEtP7sd/osoul",
+          "supports": [
+            "Bukhari 7504",
+            "Abu Hurayrah",
+            "Qudsi wording"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/1UnxiNwa/osoul",
+          "supports": [
+            "Bukhari 7504",
+            "Muslim 2685 related Prophetic report"
+          ]
+        }
+      ],
+      "finding": "Qudsi statement and related Prophetic report/Aisha explanation merged.",
+      "safe_action": "Split records/speech layers and cross-link.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q31",
+      "references": [
+        {
+          "url": "https://dorar.net/h/UljE4D0I",
+          "supports": [
+            "Muslim 2621",
+            "Jundub ibn Abdullah"
+          ]
+        }
+      ],
+      "finding": "Candidate grades from Abu Hurayrah and Abu Ubaydah are other routes.",
+      "safe_action": "Keep Jundub route separate.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q32",
+      "references": [
+        {
+          "url": "https://sunnah.com/bukhari:3481",
+          "supports": [
+            "Bukhari 3481",
+            "Abu Hurayrah"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/muslim:2756",
+          "supports": [
+            "Muslim 2756",
+            "Abu Hurayrah"
+          ]
+        }
+      ],
+      "finding": "Primary sources match; keep divine command distinct from Prophetic narrative framing.",
+      "safe_action": "Preserve speech attribution boundaries.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q33",
+      "references": [
+        {
+          "url": "https://sunnah.com/muslim:2758",
+          "supports": [
+            "Muslim 2758",
+            "Abu Hurayrah",
+            "repeated repentance context"
+          ]
+        }
+      ],
+      "finding": "Core source/narrator match; concluding phrase must remain in context.",
+      "safe_action": "Preserve full matn context.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index and primary-text comparison only; not scholarly authentication or human approval."
+}
