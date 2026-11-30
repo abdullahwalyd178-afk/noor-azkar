@@ -56,12 +56,11 @@ public class MainActivity extends Activity {
     final boolean morning = hr >= 4 && hr < 15;
     LinearLayout g = new LinearLayout(this);
     g.setOrientation(LinearLayout.VERTICAL);
-    g.setBackground(morning ? Store.grad(0xFFFFE9A8, 0xFFFFC857, 22, this, 0xFFF0A500, 2)
-                            : Store.grad(0xFF4B3F9E, 0xFF1D2A6B, 22, this, 0xFFF0C43C, 2));
+    g.setBackground(Store.grad(T[0], T[1], 22, this, T[2], 1));
     g.setPadding(Store.dp(this, 20), Store.dp(this, 20), Store.dp(this, 20), Store.dp(this, 20));
     LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(-1, -2);
     gl.setMargins(Store.dp(this, 14), Store.dp(this, 14), Store.dp(this, 14), 0);
-    int gc = morning ? 0xFF4A3300 : Color.WHITE;
+    int gc = Color.WHITE;
     g.addView(Ui.tv(this, (morning ? "☀ صباح الخير" : "🌙 مساء الخير"), 26, gc, true));
     g.addView(Ui.tv(this, morning ? "ابدأ يومك بأذكار الصباح  ◂" : "اختم يومك بأذكار المساء  ◂", 17, gc, false));
     g.setOnClickListener(v -> Ui.openCat(this, "me", !morning));
@@ -163,9 +162,23 @@ public class MainActivity extends Activity {
     root.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 20)));
   }
   private void addTile(LinearLayout row, String ic, String lb, int c1, int c2, int tc, final Runnable r) {
-    LinearLayout t = Ui.tile(this, ic, lb, c1, c2, tc);
+    LinearLayout t = new LinearLayout(this);
+    t.setOrientation(LinearLayout.VERTICAL);
+    t.setGravity(Gravity.CENTER);
+    int stroke = Store.dark(this) ? 0xFF343B4D : 0xFFE3D9B8;
+    t.setBackground(Store.box(Store.cardBg(this), 18, this, stroke, 1));
+    int pad = Store.dp(this, 12);
+    t.setPadding(pad, pad, pad, pad);
+    TextView icon = Ui.tv(this, ic, 30, Store.theme(this)[1], false);
+    icon.setGravity(Gravity.CENTER);
+    t.addView(icon);
+    TextView label = Ui.tv(this, lb, 14, Store.tx(this), true);
+    label.setGravity(Gravity.CENTER);
+    label.setMaxLines(2);
+    t.addView(label);
+    t.setContentDescription(lb);
     t.setOnClickListener(v -> r.run());
-    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Store.dp(this, 104), 1f);
     lp.setMargins(Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4));
     row.addView(t, lp);
   }
