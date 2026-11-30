@@ -12,10 +12,12 @@ public class ZekrActivity extends Activity {
   private TextView prog;
   private LinearLayout root;
   private final List<View> cards = new ArrayList<View>();
+  private View target;
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     final String cat = getIntent().getStringExtra("cat");
     final boolean ev = getIntent().getBooleanExtra("ev", false);
+    final String zid = getIntent().getStringExtra("zid");
     String title = "";
     JSONArray items = new JSONArray();
     try {
@@ -85,11 +87,17 @@ public class ZekrActivity extends Activity {
         if (r[0] == 0) { left--; String zk = "zd|" + Store.today(); Store.p(this).edit().putInt(zk, Store.p(this).getInt(zk, 0) + 1).apply(); upd(); next(idx); }
       });
       cards.add(c);
+      if (zid != null && zid.equals(o.optString("id"))) target = c;
       root.addView(c, lp);
     }
     root.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 24)));
     Ui.tint(root, this);
     upd();
+    if (target != null) {
+      final View tg = target;
+      tg.setBackground(Store.box(Store.cardBg(this), 18, this, Store.theme(this)[2], 4));
+      tg.post(new Runnable() { public void run() { if (root.getParent() instanceof ScrollView) ((ScrollView) root.getParent()).scrollTo(0, Math.max(0, tg.getTop() - Store.dp(ZekrActivity.this, 8))); } });
+    }
   }
   private void paint(Button bn, int r, int cnt, View c) {
     if (r == 0) { bn.setText("✓ تم"); bn.setBackground(Store.box(0xFF2E9E5B, 22, this, 0, 0)); c.setAlpha(0.6f); }

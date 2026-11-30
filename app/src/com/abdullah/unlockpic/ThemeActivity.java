@@ -17,7 +17,7 @@ public class ThemeActivity extends Activity {
       t.setPadding(0, Store.dp(this, 34), 0, Store.dp(this, 34));
       LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
       lp.setMargins(Store.dp(this, 14), Store.dp(this, 12), Store.dp(this, 14), 0);
-      t.setOnClickListener(v -> { Store.p(this).edit().putInt("theme", k).apply(); build(); });
+      t.setOnClickListener(v -> { Store.p(this).edit().putInt("theme", k).apply(); WatchService.refresh(); ZekrWidget.refresh(this); build(); });
       root.addView(t, lp);
     }
     TextView n = Ui.tv(this, "الشكل بيتغير في الرئيسية والبطاقات والنوافذ الصغيرة.", 13, Color.GRAY, false);
