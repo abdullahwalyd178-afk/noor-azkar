@@ -37,6 +37,11 @@ public class WirdActivity extends Activity {
     build();
   }
 
+  protected void onPause() {
+    QuranAudio.stop();
+    super.onPause();
+  }
+
   private void build() {
     final int[] T = Store.theme(this);
     LinearLayout root = Ui.page(this, "ورد القرآن", -1);
@@ -64,6 +69,13 @@ public class WirdActivity extends Activity {
     if (cur < 0) {
       pc.addView(Ui.tv(this, "خلصت ورد اليوم. بكرة تبدأ من صفحة " + Wird.tomorrowStart(this) + ".", 15, T[0], true));
     }
+    int ppd = Wird.pagesPerDay(this);
+    int left = Math.max(0, QuranIndex.PAGES - d.endPage);
+    long daysLeft = (long) Math.ceil(left / (double) Math.max(1, ppd));
+    java.util.Calendar fin = java.util.Calendar.getInstance();
+    fin.add(java.util.Calendar.DAY_OF_YEAR, (int) daysLeft);
+    pc.addView(Ui.tv(this, "على الخطة دي هتختم يوم " + new java.text.SimpleDateFormat("d MMMM yyyy", new java.util.Locale("ar", "EG")).format(fin.getTime())
+        + " (فاضل " + left + " صفحة)", 14, T[0], true));
     pc.addView(Ui.tv(this, "الخطة بالصفحات زي المصحف، والجزء اللي مش بتقرأه مش بيضيع: بيفضل مكانه لحد ما تقرأه.",
         12, Color.GRAY, false));
 
@@ -113,6 +125,16 @@ public class WirdActivity extends Activity {
     bl.topMargin = Store.dp(this, 10);
     rc.addView(body, bl);
     rc.addView(Ui.tv(this, "حجم الخط: " + Wird.textSize(this) + "  •  نص عثماني كما هو من مصدره (بدون تعديل)", 11, Color.GRAY, false));
+    LinearLayout ar = new LinearLayout(this);
+    ar.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    Button play = Ui.btn(this, "▶ تلاوة الجزء", 0xFF3E8E5A, Color.WHITE);
+    Button stopA = Ui.btn(this, "■ إيقاف", 0xFFE6DCC3, T[0]);
+    ar.addView(play, new LinearLayout.LayoutParams(0, Store.dp(this, 48), 1f));
+    ar.addView(stopA, new LinearLayout.LayoutParams(0, Store.dp(this, 48), 1f));
+    rc.addView(ar);
+    play.setOnClickListener(v -> playPart(part[0], part[1]));
+    stopA.setOnClickListener(v -> QuranAudio.stop());
+    rc.addView(Ui.tv(this, "التلاوة بصوت مشاري العفاسي من CDN مجاني (islamic.network) وبتشتغل بالإنترنت.", 11, Color.GRAY, false));
 
     // ---- status buttons ----
     LinearLayout br = new LinearLayout(this);
@@ -266,6 +288,17 @@ public class WirdActivity extends Activity {
     }
 
     Ui.tint(root, this);
+  }
+
+  /** Plays the part ayah by ayah (streaming), stopping at the end of the part. */
+  private void playPart(final int from, final int to) {
+    final int[] cur = {from};
+    QuranAudio.play(this, cur[0], new Runnable() {
+      public void run() {
+        cur[0]++;
+        if (cur[0] <= to) QuranAudio.play(WirdActivity.this, cur[0], this);
+      }
+    });
   }
 
   private Button navButton(String label, View.OnClickListener l) {

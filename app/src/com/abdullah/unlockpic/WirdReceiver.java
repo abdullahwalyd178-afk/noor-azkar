@@ -17,11 +17,29 @@ public class WirdReceiver extends BroadcastReceiver {
     String action = in == null ? "" : String.valueOf(in.getAction());
     int i = in == null ? 0 : in.getIntExtra("i", 0);
     try { Alarms.scheduleAll(c); } catch (Throwable e) { }
+    if (Alarms.A_RING.equals(action)) { RingService.start(c); return; } // a real alarm: not silenced by quiet mode
+    if (Alarms.A_KAHF.equals(action)) {
+      if (!Alarms.kahfDone(c)) RingService.start(c);
+      return;
+    }
     if (Alarms.quiet(c)) return; // quiet mode: no notification, the schedule is already refreshed
+    if (Alarms.A_MORNING.equals(action)) { azkar(c, false); return; }
+    if (Alarms.A_EVENING.equals(action)) { azkar(c, true); return; }
     if (Alarms.A_PRAYER.equals(action)) prayer(c, i);
     else if (Alarms.A_AFTER.equals(action)) afterPrayer(c, i);
     else if (Alarms.A_FAST.equals(action)) fasting(c);
     else wird(c, Alarms.A_BUSY.equals(action));
+  }
+
+  private boolean alarmMode(Context c) { return Store.p(c).getBoolean("alarm_all", false); }
+
+  private void azkar(Context c, boolean evening) {
+    Intent o = new Intent(c, ZekrActivity.class);
+    o.putExtra("cat", "me");
+    o.putExtra("ev", evening);
+    String title = evening ? "أذكار المساء" : "أذكار الصباح";
+    if (alarmMode(c)) { RingService.start(c, title, "وقت الأذكار"); return; }
+    post(c, "rem", "تذكير الأذكار", title, "اضغط لقراءتها", o, evening ? 810 : 811);
   }
 
   private void wird(Context c, boolean deferred) {
@@ -33,11 +51,13 @@ public class WirdReceiver extends BroadcastReceiver {
         ? "خلصت ورد اليوم. تقبّل الله."
         : "صفحة " + d.startPage + "–" + d.endPage + " • الجزء " + (cur + 1) + " من " + d.partCount()
           + " • " + WirdProgress.percent(st) + "%";
+    if (alarmMode(c)) { RingService.start(c, title, text); return; }
     post(c, "wird", "ورد القرآن", title, text, new Intent(c, WirdActivity.class), 800);
   }
 
   private void prayer(Context c, int i) {
     if (i < 0 || i >= PrayerTimes.NAMES.length || i == PrayerCalc.SUNRISE) return;
+    if (alarmMode(c)) { RingService.start(c, "حان وقت " + PrayerTimes.NAMES[i], "اضغط لإيقاف التنبيه"); return; }
     post(c, "prayer", "مواقيت الصلاة", "حان وقت " + PrayerTimes.NAMES[i],
         "اضغط لمواقيت اليوم", new Intent(c, PrayerActivity.class), 900 + i);
   }
@@ -47,6 +67,7 @@ public class WirdReceiver extends BroadcastReceiver {
     Intent o = new Intent(c, ZekrActivity.class);
     o.putExtra("cat", "after_prayer");
     o.putExtra("ev", false);
+    if (alarmMode(c)) { RingService.start(c, "أذكار بعد صلاة " + PrayerTimes.NAMES[i], "اضغط لإيقاف التنبيه"); return; }
     post(c, "prayer", "مواقيت الصلاة", "أذكار بعد صلاة " + PrayerTimes.NAMES[i], "اضغط لقراءتها", o, 950 + i);
   }
 
@@ -57,6 +78,7 @@ public class WirdReceiver extends BroadcastReceiver {
     List<FastingPlan.Occasion> o = FastingPlan.occasions(y, m, d);
     if (o.isEmpty()) return;
     int[] h = HijriDate.toHijri(y, m, d);
+    if (alarmMode(c)) { RingService.start(c, "غدًا: " + FastingPlan.describe(y, m, d), HijriDate.label(h)); return; }
     post(c, "fast", "تذكير الصيام", "غدًا: " + FastingPlan.describe(y, m, d),
         HijriDate.label(h) + " (تاريخ محسوب، قد يختلف يومًا عن الرؤية)", new Intent(c, RemindersActivity.class), 980);
   }

@@ -112,6 +112,59 @@ public class RemindersActivity extends Activity {
     fc.addView(Ui.tv(this, "ينبّهك بالاثنين والخميس والأيام البيض (13-15) وعرفة وعاشوراء. النهارده " + HijriDate.label(todayHijri)
         + ". التاريخ الهجري محسوب حسابيًا، وممكن يختلف يوم عن الرؤية، فاتأكد من تقويم بلدك.", 12, Color.GRAY, false));
 
+    // ---- Surat al-Kahf (Friday) ----
+    LinearLayout kc = Ui.card(this, root, "سورة الكهف يوم الجمعة");
+    Switch ks = new Switch(this);
+    ks.setText("منبّه سورة الكهف");
+    ks.setTextColor(Store.tx(this));
+    ks.setChecked(sp.getBoolean("kahf_on", true));
+    ks.setOnCheckedChangeListener((v, on) -> { sp.edit().putBoolean("kahf_on", on).apply(); Alarms.scheduleAll(this); });
+    kc.addView(ks);
+    final Button ktime = Ui.btn(this, "", 0xFFE6DCC3, T[0]);
+    final Runnable klab = () -> ktime.setText(String.format(java.util.Locale.US, "أول منبّه: %02d:%02d (اضغط للتغيير)", sp.getInt("kahf_h", 9), sp.getInt("kahf_m", 0)));
+    klab.run();
+    ktime.setOnClickListener(v -> new TimePickerDialog(this, (tp, h, m) -> {
+      sp.edit().putInt("kahf_h", h).putInt("kahf_m", m).apply();
+      klab.run();
+      Alarms.scheduleAll(this);
+    }, sp.getInt("kahf_h", 9), sp.getInt("kahf_m", 0), true).show());
+    kc.addView(ktime);
+    Button openKahf = Ui.btn(this, "افتح سورة الكهف", T[1], Color.WHITE);
+    openKahf.setOnClickListener(v -> startActivity(new Intent(this, KahfActivity.class)));
+    kc.addView(openKahf);
+    kc.addView(Ui.tv(this, "منبّه حقيقي (setAlarmClock) بيرنّ على قناة المنبّه، يعني بيصوّت حتى لو صوت الإشعارات مقفول، وبيعرض شاشة منبّه بملء الشاشة فيها إيقاف وتأجيل. بيفضل يرنّ كل 3 ساعات يوم الجمعة لحد ما تخلّصها، وآخر تنبيه قبل 9 مساءً.", 12, Color.GRAY, false));
+
+    // ---- alarm style and azkar after prayers ----
+    LinearLayout ac = Ui.card(this, root, "شكل التنبيه وأذكار بعد الصلاة");
+    Switch aa = new Switch(this);
+    aa.setText("كل التذكيرات تبقى منبّه حقيقي (صوت المنبّه)");
+    aa.setTextColor(Store.tx(this));
+    aa.setChecked(sp.getBoolean("alarm_all", false));
+    aa.setOnCheckedChangeListener((v, on) -> { sp.edit().putBoolean("alarm_all", on).apply(); Alarms.scheduleAll(this); });
+    ac.addView(aa);
+    ac.addView(Ui.tv(this, "لما يكون مقفول، التذكيرات بتيجي كإشعار عادي (أهدى). لما يتفتح، بتزوّد صوت منبّه على قناة المنبّه.", 12, Color.GRAY, false));
+    Switch am = new Switch(this);
+    am.setText("أذكار الصباح بعد الفجر");
+    am.setTextColor(Store.tx(this));
+    am.setChecked(sp.getBoolean("az_morning", true));
+    am.setOnCheckedChangeListener((v, on) -> { sp.edit().putBoolean("az_morning", on).apply(); Alarms.scheduleAll(this); });
+    ac.addView(am);
+    Switch ae = new Switch(this);
+    ae.setText("أذكار المساء بعد العصر");
+    ae.setTextColor(Store.tx(this));
+    ae.setChecked(sp.getBoolean("az_evening", true));
+    ae.setOnCheckedChangeListener((v, on) -> { sp.edit().putBoolean("az_evening", on).apply(); Alarms.scheduleAll(this); });
+    ac.addView(ae);
+    ac.addView(Ui.tv(this, "بعد الصلاة بكام دقيقة؟", 13, Store.tx(this), true));
+    LinearLayout azchips = new LinearLayout(this);
+    azchips.setLayoutDirection(android.view.View.LAYOUT_DIRECTION_RTL);
+    for (final int mins : new int[]{10, 20, 30, 60}) {
+      Button b = Ui.btn(this, String.valueOf(mins), sp.getInt("az_delay", 20) == mins ? T[2] : 0xFFE6DCC3, T[0]);
+      b.setOnClickListener(v -> { sp.edit().putInt("az_delay", mins).apply(); Alarms.scheduleAll(this); build(); });
+      azchips.addView(b, new LinearLayout.LayoutParams(0, Store.dp(this, 46), 1f));
+    }
+    ac.addView(azchips);
+
     // ---- quiet mode ----
     LinearLayout qc = Ui.card(this, root, "وضع الهدوء");
     Switch qs = new Switch(this);

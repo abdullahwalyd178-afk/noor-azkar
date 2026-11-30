@@ -6,6 +6,8 @@
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
   <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+  <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
@@ -36,6 +38,8 @@
     <activity android:name=".PrayerActivity" android:exported="false"/>
     <activity android:name=".BackupRestoreActivity" android:exported="false"/>
     <activity android:name=".WirdActivity" android:exported="false"/>
+    <activity android:name=".AlarmActivity" android:exported="false" android:showOnLockScreen="true" android:turnScreenOn="true"/>
+    <activity android:name=".KahfActivity" android:exported="false"/>
     <receiver android:name=".ReminderReceiver" android:exported="false"/>
     <receiver android:name=".WirdReceiver" android:exported="false"/>
     <receiver android:name=".TasbeehWidget" android:exported="false">
@@ -47,6 +51,7 @@
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
     </receiver>
     <service android:name=".WatchService" android:exported="false"/>
+    <service android:name=".RingService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
     <receiver android:name=".BootReceiver" android:exported="false">
       <intent-filter>
         <action android:name="android.intent.action.BOOT_COMPLETED"/>

@@ -30,6 +30,30 @@ public class SettingsActivity extends Activity {
     Switch dk = new Switch(this); dk.setText("الوضع الليلي"); dk.setChecked(Store.dark(this));
     dk.setTextColor(Store.tx(this)); ds.addView(dk);
     dk.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("dark", c).apply(); build(); });
+    Switch warm = new Switch(this);
+    warm.setText("وضع ليلي مريح (ألوان دافئة أقل إزعاجًا)");
+    warm.setTextColor(Store.tx(this));
+    warm.setChecked(Store.warm(this));
+    warm.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("warm", c).putBoolean("dark", c || Store.dark(this)).apply(); build(); });
+    ds.addView(warm);
+    LinearLayout up = Ui.card(this, root, "التحديث");
+    final TextView upT = Ui.tv(this, "التطبيق بيقارن إصداره بآخر إصدار في المستودع.", 13, Store.tx2(this), false);
+    up.addView(upT);
+    Button chk = Ui.btn(this, "تحقق من وجود تحديث", T[1], Color.WHITE);
+    chk.setOnClickListener(v -> {
+      upT.setText("بتحقق...");
+      Update.check(this, (newer, remote, err) -> {
+        if (err != null) { upT.setText(err); return; }
+        upT.setText(newer ? "في نسخة أحدث في المستودع (إصدار " + remote + "). التحديث بيتنزّل من صفحة المستودع." : "إنت على آخر إصدار (" + Update.localVersionCode(this) + ").");
+      });
+    });
+    up.addView(chk);
+    Button repo = Ui.btn(this, "افتح صفحة المستودع", 0xFFE6DCC3, T[0]);
+    repo.setOnClickListener(v -> {
+      try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Update.REPO))); }
+      catch (Exception e) { Toast.makeText(this, "تعذّر فتح المتصفح", Toast.LENGTH_SHORT).show(); }
+    });
+    up.addView(repo);
     ds.addView(Ui.tv(this, "حجم الخط", 15, Color.DKGRAY, true));
     RadioGroup fg = new RadioGroup(this); fg.setOrientation(RadioGroup.HORIZONTAL);
     String[] fn = {"صغير", "عادي", "كبير", "كبير جدًا"};

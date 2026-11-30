@@ -64,11 +64,13 @@ public class Store {
         .replaceAll("\\s+", " ").trim();
   }
   static boolean dark(Context c) { return p(c).getBoolean("dark", false); }
+  /** Comfortable night mode: the dark theme with a warm, low-blue palette. */
+  static boolean warm(Context c) { return p(c).getBoolean("warm", false); }
   static float fs(Context c) { int k = p(c).getInt("fs", 1); return k == 0 ? 0.9f : (k == 2 ? 1.2f : (k == 3 ? 1.4f : 1f)); }
-  static int bg(Context c) { return dark(c) ? 0xFF14171F : 0xFFF4EFE4; }
-  static int cardBg(Context c) { return dark(c) ? 0xFF222733 : Color.WHITE; }
-  static int tx(Context c) { return dark(c) ? 0xFFEDEDF2 : 0xFF222222; }
-  static int tx2(Context c) { return dark(c) ? 0xFFB4B9C6 : 0xFF666666; }
+  static int bg(Context c) { return dark(c) ? (warm(c) ? 0xFF17130F : 0xFF14171F) : (warm(c) ? 0xFFF6EFE2 : 0xFFF4EFE4); }
+  static int cardBg(Context c) { return dark(c) ? (warm(c) ? 0xFF231D17 : 0xFF222733) : Color.WHITE; }
+  static int tx(Context c) { return dark(c) ? (warm(c) ? 0xFFF2E7D6 : 0xFFEDEDF2) : 0xFF222222; }
+  static int tx2(Context c) { return dark(c) ? (warm(c) ? 0xFFC9B9A2 : 0xFFB4B9C6) : 0xFF666666; }
   static String asset(Context c, String name) {
     try {
       java.io.InputStream in = c.getAssets().open(name);

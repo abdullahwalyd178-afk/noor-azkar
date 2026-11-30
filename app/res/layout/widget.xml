@@ -4,6 +4,8 @@
     android:padding="12dp" android:gravity="center" android:layoutDirection="rtl">
   <TextView android:id="@+id/wtitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
       android:textColor="#F0C43C" android:textSize="12sp" android:text="نور الأذكار"/>
+  <TextView android:id="@+id/wnext" android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:textColor="#F0C43C" android:textSize="12sp" android:gravity="center" android:text=""/>
   <TextView android:id="@+id/wtext" android:layout_width="match_parent" android:layout_height="wrap_content"
       android:textColor="#FFFFFF" android:textSize="16sp" android:gravity="center" android:maxLines="4"/>
 </LinearLayout>

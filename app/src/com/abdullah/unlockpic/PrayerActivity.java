@@ -38,7 +38,9 @@ public class PrayerActivity extends Activity {
     countdownView = Ui.tv(this, "جارٍ حساب الوقت المتبقي...", 19, Store.tx(this), true);
     countdownView.setLineSpacing(0, 1.25f);
     nextCard.addView(countdownView);
-    String where = sp.getBoolean("pcustom", false) ? "إحداثيات يدوية" : PrayerTimes.CITY[sp.getInt("city", 0)];
+    String where = sp.getBoolean("pcustom", false)
+        ? (sp.getString("pname", "").length() > 0 ? sp.getString("pname", "") : "إحداثيات يدوية")
+        : PrayerTimes.CITY[sp.getInt("city", 0)];
     LinearLayout c = Ui.card(this, root, "اليوم - " + where);
     for (int i = 0; i < 6; i++) {
       TextView r = Ui.tv(this, PrayerTimes.NAMES[i] + "      " + PrayerTimes.fmt(t[i]) + (i == nx ? (pnx.tomorrow ? "   ◂ التالية (غدًا)" : "   ◂ التالية") : "") + (res.flag[i] == PrayerCalc.F_ADJUSTED ? "  *" : ""), 19, i == nx ? (Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]) : Store.tx(this), i == nx);
@@ -61,8 +63,12 @@ public class PrayerActivity extends Activity {
         public void onLocation(double la, double lo, float acc, String src) {
           sp.edit().putLong("plat", Double.doubleToLongBits(la)).putLong("plng", Double.doubleToLongBits(lo))
               .putBoolean("pcustom", true).putInt("pmethod", -1).apply();
-          Toast.makeText(PrayerActivity.this, "تم تحديد الموقع (" + src + "، دقة ±" + Math.round(acc) + " متر)", Toast.LENGTH_LONG).show();
-          build();
+          Toast.makeText(PrayerActivity.this, "تم تحديد الموقع (" + src + "، دقة ±" + Math.round(acc) + " متر)", Toast.LENGTH_SHORT).show();
+          Geo.resolve(PrayerActivity.this, la, lo, (name, online) -> {
+            sp.edit().putString("pname", name).putBoolean("pname_online", online).apply();
+            Toast.makeText(PrayerActivity.this, "موقعك: " + name + (online ? "" : " (من غير إنترنت)"), Toast.LENGTH_LONG).show();
+            build();
+          });
         }
         public void onError(String msg) { gstat.setText(msg); }
       });

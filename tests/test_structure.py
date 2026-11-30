@@ -141,6 +141,62 @@ class RepairPass(unittest.TestCase):
         self.assertIn("com.abdullah.unlockpic", m)
 
 
+class OnlineAndAlarms(unittest.TestCase):
+    """The owner approved the network for optional features and asked for real (ringing) alarms."""
+
+    def test_network_permissions_and_components(self):
+        m = read(MANIFEST)
+        for perm in ("android.permission.INTERNET", "android.permission.SCHEDULE_EXACT_ALARM",
+                     "android.permission.USE_FULL_SCREEN_INTENT", "android.permission.ACCESS_FINE_LOCATION"):
+            self.assertIn(perm, m, perm)
+        for comp in (".AlarmActivity", ".KahfActivity", ".RingService", ".WirdReceiver", ".TasbeehWidget"):
+            self.assertIn('android:name="%s"' % comp, m, comp)
+
+    def test_alarm_is_a_real_alarm(self):
+        a = read(os.path.join(SRC, "Alarms.java"))
+        self.assertIn("setAlarmClock", a)
+        self.assertIn("AlarmClockInfo", a)
+        r = read(os.path.join(SRC, "RingService.java"))
+        self.assertIn("AudioManager.STREAM_ALARM", r)      # rings on the alarm stream, not the notification stream
+        self.assertIn("setFullScreenIntent", r)
+        act = read(os.path.join(SRC, "AlarmActivity.java"))
+        self.assertIn("setShowWhenLocked", act)
+        self.assertIn("snooze", act)
+
+    def test_friday_kahf_uses_the_same_asset_and_resumes(self):
+        k = read(os.path.join(SRC, "KahfActivity.java"))
+        self.assertIn("firstOfSurah(SURAH)", k)
+        self.assertIn('"kahf_i"', k)
+        self.assertIn("markKahfDone", k)
+        a = read(os.path.join(SRC, "Alarms.java"))
+        self.assertIn("scheduleKahf", a)
+        self.assertIn("Calendar.FRIDAY", a)
+
+    def test_online_sources_are_named_and_keyless(self):
+        audio = read(os.path.join(SRC, "QuranAudio.java"))
+        self.assertIn("cdn.islamic.network/quran/audio", audio)
+        self.assertIn("MediaPlayer", audio)
+        upd = read(os.path.join(SRC, "Update.java"))
+        self.assertIn("raw.githubusercontent.com/abdullahwalyd178-afk/noor-azkar/main/app/build.gradle", upd)
+        geo = read(os.path.join(SRC, "Geo.java"))
+        self.assertIn("Geocoder", geo)
+        self.assertIn("nearest(", geo)          # offline fallback
+        for f in (audio, upd, geo):
+            self.assertNotRegex(f, r"(?i)api[_-]?key|token\s*=")
+
+    def test_core_still_works_offline(self):
+        # every religious text is bundled; no screen may depend on a request
+        for f in ("azkar_v2.json", "hadith_v2.json", "quran_uthmani.txt"):
+            self.assertTrue(os.path.exists(os.path.join(ROOT, "app", "assets", f)), f)
+
+    def test_night_mode_and_widget(self):
+        st = read(os.path.join(SRC, "Store.java"))
+        self.assertIn("static boolean warm(", st)
+        w = read(os.path.join(SRC, "ZekrWidget.java"))
+        self.assertIn("R.id.wnext", w)
+        self.assertIn("nextPrayer", w)
+
+
 class WidgetAndCiRegression(unittest.TestCase):
     def test_widget_uses_enabled_user_azkar_not_builtin_array(self):
         widget = read(os.path.join(SRC, "ZekrWidget.java"))
