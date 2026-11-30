@@ -71,6 +71,11 @@ jobs:
       - name: Quran reader and Tajweed integration tests
         run: python3 tests/test_quran_reader.py
 
+      - name: Shared design system and theme contrast tests
+        run: |
+          python3 tests/test_design_system.py
+          bash tests/test_color_contrast.sh
+
       - name: Quran wird tests (text, plan, hijri, quiet hours, fasting)
         run: python3 tests/test_quran_wird.py
 
@@ -123,6 +128,7 @@ jobs:
             app/src/com/abdullah/unlockpic/ArabicSearch.java \
             app/src/com/abdullah/unlockpic/AzkarDisplayPolicy.java \
             app/src/com/abdullah/unlockpic/HadithCollectionPresentation.java \
+            app/src/com/abdullah/unlockpic/ColorContrast.java \
             2>&1 | tee build/lint/javac-lint.txt | tail -50
 
       - name: Build debug APK (build.sh, plain SDK tools)
