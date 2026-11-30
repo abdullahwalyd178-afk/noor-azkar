@@ -51,3 +51,7 @@ Structural validation does not establish religious authenticity. A `verified` UI
 - `tests/test_content_schema.py` validates both v2 contracts and confirms packaged copies remain identical.
 - `tests/test_canonical_preview.py` verifies all 159 source records, original payloads, hashes, collection membership, and route/multi-part fields survive conversion.
 - CI runs both tests. The generated preview is a build artifact, not an app runtime asset.
+
+## Canonical content authoring and packaging
+
+The authoring source of truth is `data/hadith_v2.json` and `data/azkar_v2.json`. The matching `app/assets/` files are generated/package mirrors. Run `python3 data/sync_content_assets.py --check` to verify exact parity; use `--write` only to intentionally regenerate the mirrors. The review queue now reads from `data/` directly. CI enforces parity.
