@@ -1,0 +1,259 @@
+{
+ "total_files": 42,
+ "total_size_bytes": 9086135,
+ "total_duration_s": 1444.3,
+ "files": [
+  {
+   "file": "haramayn/01/01-debut.ogg",
+   "size_bytes": 124795,
+   "duration_s": 29.21,
+   "style": "haramayn"
+  },
+  {
+   "file": "haramayn/01/01-fajr.ogg",
+   "size_bytes": 136555,
+   "duration_s": 32.35,
+   "style": "haramayn"
+  },
+  {
+   "file": "haramayn/01/01-fin.ogg",
+   "size_bytes": 98706,
+   "duration_s": 23.0,
+   "style": "haramayn"
+  },
+  {
+   "file": "haramayn/01/01-milieu.ogg",
+   "size_bytes": 627891,
+   "duration_s": 149.95,
+   "style": "haramayn"
+  },
+  {
+   "file": "haramayn/02/02-debut.ogg",
+   "size_bytes": 122480,
+   "duration_s": 28.65,
+   "style": "haramayn"
+  },
+  {
+   "file": "haramayn/02/02-fajr.ogg",
+   "size_bytes": 157212,
+   "duration_s": 36.81,
+   "style": "haramayn"
+  },
+  {
+   "file": "haramayn/02/02-fin.ogg",
+   "size_bytes": 131044,
+   "duration_s": 30.62,
+   "style": "haramayn"
+  },
+  {
+   "file": "haramayn/02/02-milieu.ogg",
+   "size_bytes": 720088,
+   "duration_s": 171.35,
+   "style": "haramayn"
+  },
+  {
+   "file": "maghrebi/01/01-debut.ogg",
+   "size_bytes": 51642,
+   "duration_s": 14.05,
+   "style": "maghrebi"
+  },
+  {
+   "file": "maghrebi/01/01-fajr.ogg",
+   "size_bytes": 85304,
+   "duration_s": 24.5,
+   "style": "maghrebi"
+  },
+  {
+   "file": "maghrebi/01/01-fin.ogg",
+   "size_bytes": 85851,
+   "duration_s": 26.01,
+   "style": "maghrebi"
+  },
+  {
+   "file": "maghrebi/01/01-milieu.ogg",
+   "size_bytes": 1707736,
+   "duration_s": 101.19,
+   "style": "maghrebi"
+  },
+  {
+   "file": "maghrebi/02/02-debut.ogg",
+   "size_bytes": 56136,
+   "duration_s": 16.58,
+   "style": "maghrebi"
+  },
+  {
+   "file": "maghrebi/02/02-fajr.ogg",
+   "size_bytes": 75087,
+   "duration_s": 21.5,
+   "style": "maghrebi"
+  },
+  {
+   "file": "maghrebi/02/02-fin.ogg",
+   "size_bytes": 111226,
+   "duration_s": 32.83,
+   "style": "maghrebi"
+  },
+  {
+   "file": "maghrebi/02/02-milieu.ogg",
+   "size_bytes": 1403339,
+   "duration_s": 88.99,
+   "style": "maghrebi"
+  },
+  {
+   "file": "reminders/02_default_shahada.m4a",
+   "size_bytes": 132986,
+   "duration_s": 13.51,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/03_default_7ay3alaSalah.m4a",
+   "size_bytes": 129133,
+   "duration_s": 13.05,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/05_makkah_shahada.m4a",
+   "size_bytes": 122221,
+   "duration_s": 12.7,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/06_makkah_7ay3alaSalah.m4a",
+   "size_bytes": 115222,
+   "duration_s": 11.91,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/08_madina_shahada.m4a",
+   "size_bytes": 129607,
+   "duration_s": 12.33,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/09_madina_7ay3alaSalah.m4a",
+   "size_bytes": 141727,
+   "duration_s": 14.04,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/13_bird_1.m4a",
+   "size_bytes": 26886,
+   "duration_s": 2.39,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/14_bird_2.m4a",
+   "size_bytes": 15150,
+   "duration_s": 2.93,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/15_bird_3.m4a",
+   "size_bytes": 38773,
+   "duration_s": 3.54,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/16_ringtone.m4a",
+   "size_bytes": 52296,
+   "duration_s": 4.95,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/17_bird_long_1.ogg",
+   "size_bytes": 178094,
+   "duration_s": 16.68,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/18_bird_long_2.ogg",
+   "size_bytes": 98207,
+   "duration_s": 20.15,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/19_bird_long_3.ogg",
+   "size_bytes": 157641,
+   "duration_s": 18.26,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/20_ringtone_long.ogg",
+   "size_bytes": 133938,
+   "duration_s": 19.63,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/iqama_haram_full.ogg",
+   "size_bytes": 289241,
+   "duration_s": 37.56,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/iqama_haram_short.ogg",
+   "size_bytes": 60519,
+   "duration_s": 7.47,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/iqama_nabawi_short.ogg",
+   "size_bytes": 54810,
+   "duration_s": 6.64,
+   "style": "reminders"
+  },
+  {
+   "file": "reminders/iqama_nabwai_full.ogg",
+   "size_bytes": 275363,
+   "duration_s": 35.29,
+   "style": "reminders"
+  },
+  {
+   "file": "standard/01/01-debut.ogg",
+   "size_bytes": 50227,
+   "duration_s": 14.05,
+   "style": "standard"
+  },
+  {
+   "file": "standard/01/01-fajr.ogg",
+   "size_bytes": 90846,
+   "duration_s": 26.47,
+   "style": "standard"
+  },
+  {
+   "file": "standard/01/01-fin.ogg",
+   "size_bytes": 117950,
+   "duration_s": 33.81,
+   "style": "standard"
+  },
+  {
+   "file": "standard/01/01-milieu.ogg",
+   "size_bytes": 357186,
+   "duration_s": 105.74,
+   "style": "standard"
+  },
+  {
+   "file": "standard/02/02-debut.ogg",
+   "size_bytes": 55216,
+   "duration_s": 15.49,
+   "style": "standard"
+  },
+  {
+   "file": "standard/02/02-fajr.ogg",
+   "size_bytes": 90956,
+   "duration_s": 26.26,
+   "style": "standard"
+  },
+  {
+   "file": "standard/02/02-fin.ogg",
+   "size_bytes": 111598,
+   "duration_s": 31.72,
+   "style": "standard"
+  },
+  {
+   "file": "standard/02/02-milieu.ogg",
+   "size_bytes": 365250,
+   "duration_s": 110.11,
+   "style": "standard"
+  }
+ ]
+}

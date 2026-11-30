@@ -1,0 +1,1871 @@
+{
+ "note": "UI images from res/ (obfuscated 1-2 char names). Staged as files under data/salatuk/images/ per Abdullah 30 Nov 20:52.",
+ "total_files": 465,
+ "total_size_bytes": 8919867,
+ "by_extension": {
+  ".png": 448,
+  ".jpg": 17
+ },
+ "files": [
+  {
+   "file": "-1.png",
+   "size_bytes": 13200
+  },
+  {
+   "file": "-6.png",
+   "size_bytes": 2187
+  },
+  {
+   "file": "-B.png",
+   "size_bytes": 281
+  },
+  {
+   "file": "-H.png",
+   "size_bytes": 71311
+  },
+  {
+   "file": "-N.png",
+   "size_bytes": 318
+  },
+  {
+   "file": "-Y.png",
+   "size_bytes": 167
+  },
+  {
+   "file": "-l.png",
+   "size_bytes": 762
+  },
+  {
+   "file": "-p.png",
+   "size_bytes": 982
+  },
+  {
+   "file": "-w.png",
+   "size_bytes": 41769
+  },
+  {
+   "file": "0C.png",
+   "size_bytes": 778
+  },
+  {
+   "file": "0H.png",
+   "size_bytes": 598
+  },
+  {
+   "file": "0Q.png",
+   "size_bytes": 389
+  },
+  {
+   "file": "0T.png",
+   "size_bytes": 32997
+  },
+  {
+   "file": "0c.9.png",
+   "size_bytes": 267
+  },
+  {
+   "file": "0i.png",
+   "size_bytes": 411
+  },
+  {
+   "file": "0x.9.png",
+   "size_bytes": 209
+  },
+  {
+   "file": "1I.9.png",
+   "size_bytes": 2305
+  },
+  {
+   "file": "1J.9.png",
+   "size_bytes": 1731
+  },
+  {
+   "file": "1P.png",
+   "size_bytes": 83260
+  },
+  {
+   "file": "1a.png",
+   "size_bytes": 1032
+  },
+  {
+   "file": "1e.9.png",
+   "size_bytes": 171
+  },
+  {
+   "file": "1w.png",
+   "size_bytes": 29759
+  },
+  {
+   "file": "1w1.png",
+   "size_bytes": 218581
+  },
+  {
+   "file": "2B.jpg",
+   "size_bytes": 131645
+  },
+  {
+   "file": "2H.png",
+   "size_bytes": 1809
+  },
+  {
+   "file": "2K.9.png",
+   "size_bytes": 225
+  },
+  {
+   "file": "2O.png",
+   "size_bytes": 330
+  },
+  {
+   "file": "2P.png",
+   "size_bytes": 262
+  },
+  {
+   "file": "2d.png",
+   "size_bytes": 145
+  },
+  {
+   "file": "33.9.png",
+   "size_bytes": 541
+  },
+  {
+   "file": "3I.png",
+   "size_bytes": 470
+  },
+  {
+   "file": "3O.png",
+   "size_bytes": 76502
+  },
+  {
+   "file": "3U.png",
+   "size_bytes": 27043
+  },
+  {
+   "file": "3f.png",
+   "size_bytes": 10293
+  },
+  {
+   "file": "3u.9.png",
+   "size_bytes": 258
+  },
+  {
+   "file": "42.9.png",
+   "size_bytes": 214
+  },
+  {
+   "file": "49.png",
+   "size_bytes": 595
+  },
+  {
+   "file": "4E.png",
+   "size_bytes": 576
+  },
+  {
+   "file": "4Y.png",
+   "size_bytes": 899
+  },
+  {
+   "file": "4d.png",
+   "size_bytes": 57376
+  },
+  {
+   "file": "4k.png",
+   "size_bytes": 1159
+  },
+  {
+   "file": "4k1.png",
+   "size_bytes": 201
+  },
+  {
+   "file": "4s.jpg",
+   "size_bytes": 100045
+  },
+  {
+   "file": "5D.9.png",
+   "size_bytes": 272
+  },
+  {
+   "file": "5D.png",
+   "size_bytes": 74476
+  },
+  {
+   "file": "5O.png",
+   "size_bytes": 1986
+  },
+  {
+   "file": "5Q.png",
+   "size_bytes": 242
+  },
+  {
+   "file": "5R.png",
+   "size_bytes": 8641
+  },
+  {
+   "file": "5U.png",
+   "size_bytes": 396
+  },
+  {
+   "file": "5c.png",
+   "size_bytes": 138
+  },
+  {
+   "file": "5d.png",
+   "size_bytes": 307
+  },
+  {
+   "file": "62.9.png",
+   "size_bytes": 210
+  },
+  {
+   "file": "65.9.png",
+   "size_bytes": 235
+  },
+  {
+   "file": "6A.png",
+   "size_bytes": 714
+  },
+  {
+   "file": "6K.png",
+   "size_bytes": 403
+  },
+  {
+   "file": "6N.png",
+   "size_bytes": 72817
+  },
+  {
+   "file": "6T.png",
+   "size_bytes": 65237
+  },
+  {
+   "file": "6c.png",
+   "size_bytes": 150994
+  },
+  {
+   "file": "6l.png",
+   "size_bytes": 557
+  },
+  {
+   "file": "6n.png",
+   "size_bytes": 31338
+  },
+  {
+   "file": "6t.png",
+   "size_bytes": 227
+  },
+  {
+   "file": "7C.9.png",
+   "size_bytes": 430
+  },
+  {
+   "file": "7I.9.png",
+   "size_bytes": 345
+  },
+  {
+   "file": "7R.png",
+   "size_bytes": 516
+  },
+  {
+   "file": "7V.png",
+   "size_bytes": 99
+  },
+  {
+   "file": "7_.9.png",
+   "size_bytes": 813
+  },
+  {
+   "file": "7c.png",
+   "size_bytes": 26073
+  },
+  {
+   "file": "7i.png",
+   "size_bytes": 464
+  },
+  {
+   "file": "7o.9.png",
+   "size_bytes": 525
+  },
+  {
+   "file": "7t.png",
+   "size_bytes": 79559
+  },
+  {
+   "file": "7w.png",
+   "size_bytes": 31025
+  },
+  {
+   "file": "8E.png",
+   "size_bytes": 1503
+  },
+  {
+   "file": "8N.png",
+   "size_bytes": 736
+  },
+  {
+   "file": "8V.png",
+   "size_bytes": 570
+  },
+  {
+   "file": "8h.9.png",
+   "size_bytes": 207
+  },
+  {
+   "file": "8h.png",
+   "size_bytes": 946
+  },
+  {
+   "file": "8p.png",
+   "size_bytes": 3080
+  },
+  {
+   "file": "8z.png",
+   "size_bytes": 4597
+  },
+  {
+   "file": "95.png",
+   "size_bytes": 514
+  },
+  {
+   "file": "98.png",
+   "size_bytes": 487
+  },
+  {
+   "file": "9N.9.png",
+   "size_bytes": 187
+  },
+  {
+   "file": "9T.png",
+   "size_bytes": 760
+  },
+  {
+   "file": "9T1.png",
+   "size_bytes": 475
+  },
+  {
+   "file": "9X.9.png",
+   "size_bytes": 192
+  },
+  {
+   "file": "9m.png",
+   "size_bytes": 9385
+  },
+  {
+   "file": "9n.9.png",
+   "size_bytes": 178
+  },
+  {
+   "file": "9x.png",
+   "size_bytes": 1472
+  },
+  {
+   "file": "9z.png",
+   "size_bytes": 593
+  },
+  {
+   "file": "A2.png",
+   "size_bytes": 331
+  },
+  {
+   "file": "AN.png",
+   "size_bytes": 1987
+  },
+  {
+   "file": "AR.png",
+   "size_bytes": 487
+  },
+  {
+   "file": "AZ.png",
+   "size_bytes": 569
+  },
+  {
+   "file": "An.png",
+   "size_bytes": 487
+  },
+  {
+   "file": "BE.png",
+   "size_bytes": 1252
+  },
+  {
+   "file": "BG.9.png",
+   "size_bytes": 190
+  },
+  {
+   "file": "BL.9.png",
+   "size_bytes": 229
+  },
+  {
+   "file": "BM.png",
+   "size_bytes": 159
+  },
+  {
+   "file": "BX.png",
+   "size_bytes": 369
+  },
+  {
+   "file": "BX1.png",
+   "size_bytes": 150
+  },
+  {
+   "file": "C-.png",
+   "size_bytes": 25231
+  },
+  {
+   "file": "C2.png",
+   "size_bytes": 31025
+  },
+  {
+   "file": "C4.png",
+   "size_bytes": 734
+  },
+  {
+   "file": "CK.9.png",
+   "size_bytes": 244
+  },
+  {
+   "file": "CS.png",
+   "size_bytes": 1965
+  },
+  {
+   "file": "C_.9.png",
+   "size_bytes": 215
+  },
+  {
+   "file": "Cc.png",
+   "size_bytes": 13211
+  },
+  {
+   "file": "DD.png",
+   "size_bytes": 7895
+  },
+  {
+   "file": "DF.png",
+   "size_bytes": 598
+  },
+  {
+   "file": "DL.9.png",
+   "size_bytes": 178
+  },
+  {
+   "file": "DM.png",
+   "size_bytes": 864
+  },
+  {
+   "file": "DV.jpg",
+   "size_bytes": 185062
+  },
+  {
+   "file": "D_.9.png",
+   "size_bytes": 178
+  },
+  {
+   "file": "Dd.png",
+   "size_bytes": 281
+  },
+  {
+   "file": "Dn.png",
+   "size_bytes": 2786
+  },
+  {
+   "file": "Ds.jpg",
+   "size_bytes": 31622
+  },
+  {
+   "file": "E-.png",
+   "size_bytes": 514
+  },
+  {
+   "file": "EA.9.png",
+   "size_bytes": 200
+  },
+  {
+   "file": "EM.png",
+   "size_bytes": 59075
+  },
+  {
+   "file": "EO.png",
+   "size_bytes": 324
+  },
+  {
+   "file": "EP.png",
+   "size_bytes": 310
+  },
+  {
+   "file": "Eh.png",
+   "size_bytes": 410
+  },
+  {
+   "file": "FW.png",
+   "size_bytes": 307
+  },
+  {
+   "file": "Fk.png",
+   "size_bytes": 741
+  },
+  {
+   "file": "Fm.png",
+   "size_bytes": 460696
+  },
+  {
+   "file": "Fz.png",
+   "size_bytes": 772
+  },
+  {
+   "file": "G2.9.png",
+   "size_bytes": 1243
+  },
+  {
+   "file": "GE.jpg",
+   "size_bytes": 30014
+  },
+  {
+   "file": "GT.png",
+   "size_bytes": 313
+  },
+  {
+   "file": "GX.png",
+   "size_bytes": 399740
+  },
+  {
+   "file": "GZ.png",
+   "size_bytes": 746
+  },
+  {
+   "file": "Gf.png",
+   "size_bytes": 984
+  },
+  {
+   "file": "Gt.9.png",
+   "size_bytes": 202
+  },
+  {
+   "file": "H-.png",
+   "size_bytes": 203
+  },
+  {
+   "file": "HA.png",
+   "size_bytes": 3059
+  },
+  {
+   "file": "I-.png",
+   "size_bytes": 25776
+  },
+  {
+   "file": "IF.jpg",
+   "size_bytes": 183964
+  },
+  {
+   "file": "IR.png",
+   "size_bytes": 3050
+  },
+  {
+   "file": "IX.9.png",
+   "size_bytes": 1544
+  },
+  {
+   "file": "IX.png",
+   "size_bytes": 331
+  },
+  {
+   "file": "Ic.png",
+   "size_bytes": 3848
+  },
+  {
+   "file": "JJ.9.png",
+   "size_bytes": 280
+  },
+  {
+   "file": "JQ.png",
+   "size_bytes": 586
+  },
+  {
+   "file": "Je.png",
+   "size_bytes": 1083
+  },
+  {
+   "file": "Jn.png",
+   "size_bytes": 194
+  },
+  {
+   "file": "KH.9.png",
+   "size_bytes": 618
+  },
+  {
+   "file": "KI.png",
+   "size_bytes": 1142
+  },
+  {
+   "file": "KM.png",
+   "size_bytes": 415
+  },
+  {
+   "file": "K_.9.png",
+   "size_bytes": 216
+  },
+  {
+   "file": "Kr.png",
+   "size_bytes": 1498
+  },
+  {
+   "file": "LJ.png",
+   "size_bytes": 41769
+  },
+  {
+   "file": "LM.png",
+   "size_bytes": 271176
+  },
+  {
+   "file": "LQ.png",
+   "size_bytes": 241
+  },
+  {
+   "file": "Lc.png",
+   "size_bytes": 480
+  },
+  {
+   "file": "Li.9.png",
+   "size_bytes": 1779
+  },
+  {
+   "file": "Lo.png",
+   "size_bytes": 1502
+  },
+  {
+   "file": "Lt.png",
+   "size_bytes": 609
+  },
+  {
+   "file": "Lw.png",
+   "size_bytes": 732
+  },
+  {
+   "file": "M9.png",
+   "size_bytes": 646
+  },
+  {
+   "file": "MF.9.png",
+   "size_bytes": 2816
+  },
+  {
+   "file": "MG.png",
+   "size_bytes": 271
+  },
+  {
+   "file": "MM.png",
+   "size_bytes": 547
+  },
+  {
+   "file": "MN.png",
+   "size_bytes": 576
+  },
+  {
+   "file": "MQ.png",
+   "size_bytes": 513
+  },
+  {
+   "file": "MS.jpg",
+   "size_bytes": 23030
+  },
+  {
+   "file": "Ma.9.png",
+   "size_bytes": 247
+  },
+  {
+   "file": "Md.png",
+   "size_bytes": 14693
+  },
+  {
+   "file": "Mu.png",
+   "size_bytes": 1950
+  },
+  {
+   "file": "N9.png",
+   "size_bytes": 1438
+  },
+  {
+   "file": "NA.9.png",
+   "size_bytes": 2505
+  },
+  {
+   "file": "NE.png",
+   "size_bytes": 1599
+  },
+  {
+   "file": "NF.png",
+   "size_bytes": 1095
+  },
+  {
+   "file": "NG.png",
+   "size_bytes": 322
+  },
+  {
+   "file": "NP.png",
+   "size_bytes": 12565
+  },
+  {
+   "file": "NR.png",
+   "size_bytes": 1497
+  },
+  {
+   "file": "NZ.9.png",
+   "size_bytes": 182
+  },
+  {
+   "file": "Nk.9.png",
+   "size_bytes": 776
+  },
+  {
+   "file": "No.9.png",
+   "size_bytes": 199
+  },
+  {
+   "file": "Ns.png",
+   "size_bytes": 65769
+  },
+  {
+   "file": "OI.png",
+   "size_bytes": 354
+  },
+  {
+   "file": "OX.png",
+   "size_bytes": 1527
+  },
+  {
+   "file": "Ob.png",
+   "size_bytes": 201
+  },
+  {
+   "file": "Ok.png",
+   "size_bytes": 598
+  },
+  {
+   "file": "Os.png",
+   "size_bytes": 23668
+  },
+  {
+   "file": "Ot.png",
+   "size_bytes": 68542
+  },
+  {
+   "file": "P5.png",
+   "size_bytes": 13583
+  },
+  {
+   "file": "P8.png",
+   "size_bytes": 10452
+  },
+  {
+   "file": "PA.png",
+   "size_bytes": 16650
+  },
+  {
+   "file": "PO.png",
+   "size_bytes": 30423
+  },
+  {
+   "file": "Pa.9.png",
+   "size_bytes": 738
+  },
+  {
+   "file": "Pa.png",
+   "size_bytes": 100
+  },
+  {
+   "file": "Pb.png",
+   "size_bytes": 631
+  },
+  {
+   "file": "Pg.9.png",
+   "size_bytes": 207
+  },
+  {
+   "file": "Q6.png",
+   "size_bytes": 38830
+  },
+  {
+   "file": "QJ.9.png",
+   "size_bytes": 189
+  },
+  {
+   "file": "QM.png",
+   "size_bytes": 37941
+  },
+  {
+   "file": "Qe.png",
+   "size_bytes": 619
+  },
+  {
+   "file": "Qf.png",
+   "size_bytes": 514
+  },
+  {
+   "file": "Qq.png",
+   "size_bytes": 44346
+  },
+  {
+   "file": "Qq1.png",
+   "size_bytes": 1588
+  },
+  {
+   "file": "RD.png",
+   "size_bytes": 153
+  },
+  {
+   "file": "RU.png",
+   "size_bytes": 80026
+  },
+  {
+   "file": "RV.png",
+   "size_bytes": 563
+  },
+  {
+   "file": "Rk.png",
+   "size_bytes": 2805
+  },
+  {
+   "file": "Rn.png",
+   "size_bytes": 3848
+  },
+  {
+   "file": "S1.png",
+   "size_bytes": 14928
+  },
+  {
+   "file": "S5.png",
+   "size_bytes": 487
+  },
+  {
+   "file": "S9.png",
+   "size_bytes": 281885
+  },
+  {
+   "file": "SV.9.png",
+   "size_bytes": 211
+  },
+  {
+   "file": "Su.9.png",
+   "size_bytes": 178
+  },
+  {
+   "file": "T-.png",
+   "size_bytes": 1503
+  },
+  {
+   "file": "TD.png",
+   "size_bytes": 65756
+  },
+  {
+   "file": "TN.png",
+   "size_bytes": 1503
+  },
+  {
+   "file": "Tg.png",
+   "size_bytes": 236084
+  },
+  {
+   "file": "Th.png",
+   "size_bytes": 785
+  },
+  {
+   "file": "Tj.9.png",
+   "size_bytes": 327
+  },
+  {
+   "file": "Tm.png",
+   "size_bytes": 349
+  },
+  {
+   "file": "Tt.png",
+   "size_bytes": 575
+  },
+  {
+   "file": "U-.9.png",
+   "size_bytes": 223
+  },
+  {
+   "file": "UE.9.png",
+   "size_bytes": 222
+  },
+  {
+   "file": "UK.png",
+   "size_bytes": 717
+  },
+  {
+   "file": "UP.png",
+   "size_bytes": 58670
+  },
+  {
+   "file": "UR.png",
+   "size_bytes": 422
+  },
+  {
+   "file": "US.png",
+   "size_bytes": 137630
+  },
+  {
+   "file": "UW.png",
+   "size_bytes": 209
+  },
+  {
+   "file": "Uo.png",
+   "size_bytes": 195
+  },
+  {
+   "file": "Ux.jpg",
+   "size_bytes": 44568
+  },
+  {
+   "file": "VK.png",
+   "size_bytes": 487
+  },
+  {
+   "file": "Vk.png",
+   "size_bytes": 1772
+  },
+  {
+   "file": "Vm.png",
+   "size_bytes": 737
+  },
+  {
+   "file": "Vx.png",
+   "size_bytes": 72037
+  },
+  {
+   "file": "W1.png",
+   "size_bytes": 938
+  },
+  {
+   "file": "W4.9.png",
+   "size_bytes": 217
+  },
+  {
+   "file": "WA.png",
+   "size_bytes": 65273
+  },
+  {
+   "file": "WC.jpg",
+   "size_bytes": 5302
+  },
+  {
+   "file": "W_.png",
+   "size_bytes": 36725
+  },
+  {
+   "file": "Wh.png",
+   "size_bytes": 171
+  },
+  {
+   "file": "Wr.png",
+   "size_bytes": 335
+  },
+  {
+   "file": "Wz.png",
+   "size_bytes": 196
+  },
+  {
+   "file": "X3.9.png",
+   "size_bytes": 221
+  },
+  {
+   "file": "X4.9.png",
+   "size_bytes": 187
+  },
+  {
+   "file": "XD.jpg",
+   "size_bytes": 21249
+  },
+  {
+   "file": "XY.png",
+   "size_bytes": 22297
+  },
+  {
+   "file": "Xa.png",
+   "size_bytes": 354
+  },
+  {
+   "file": "Xd.png",
+   "size_bytes": 660
+  },
+  {
+   "file": "Xf.png",
+   "size_bytes": 1489
+  },
+  {
+   "file": "Y7.9.png",
+   "size_bytes": 212
+  },
+  {
+   "file": "YG.9.png",
+   "size_bytes": 203
+  },
+  {
+   "file": "Yt.9.png",
+   "size_bytes": 209
+  },
+  {
+   "file": "Yw.9.png",
+   "size_bytes": 186
+  },
+  {
+   "file": "Z-.png",
+   "size_bytes": 42459
+  },
+  {
+   "file": "Z7.png",
+   "size_bytes": 83252
+  },
+  {
+   "file": "Z8.png",
+   "size_bytes": 420
+  },
+  {
+   "file": "ZD.jpg",
+   "size_bytes": 91268
+  },
+  {
+   "file": "ZG.png",
+   "size_bytes": 264
+  },
+  {
+   "file": "ZI.png",
+   "size_bytes": 681
+  },
+  {
+   "file": "ZM.png",
+   "size_bytes": 1517
+  },
+  {
+   "file": "ZN.9.png",
+   "size_bytes": 229
+  },
+  {
+   "file": "Zc.png",
+   "size_bytes": 1322
+  },
+  {
+   "file": "Zl.png",
+   "size_bytes": 487
+  },
+  {
+   "file": "Zx.png",
+   "size_bytes": 23550
+  },
+  {
+   "file": "_0.png",
+   "size_bytes": 331
+  },
+  {
+   "file": "_7.png",
+   "size_bytes": 58731
+  },
+  {
+   "file": "_B.png",
+   "size_bytes": 259
+  },
+  {
+   "file": "_C.png",
+   "size_bytes": 112819
+  },
+  {
+   "file": "_O.jpg",
+   "size_bytes": 282219
+  },
+  {
+   "file": "_Q.png",
+   "size_bytes": 273091
+  },
+  {
+   "file": "_X.png",
+   "size_bytes": 9385
+  },
+  {
+   "file": "_d.png",
+   "size_bytes": 18703
+  },
+  {
+   "file": "_h.png",
+   "size_bytes": 1218
+  },
+  {
+   "file": "_n.png",
+   "size_bytes": 1489
+  },
+  {
+   "file": "_p.png",
+   "size_bytes": 1441
+  },
+  {
+   "file": "_q.png",
+   "size_bytes": 173
+  },
+  {
+   "file": "a2.png",
+   "size_bytes": 424
+  },
+  {
+   "file": "a4.png",
+   "size_bytes": 1489
+  },
+  {
+   "file": "aU.9.png",
+   "size_bytes": 448
+  },
+  {
+   "file": "aa.png",
+   "size_bytes": 16903
+  },
+  {
+   "file": "al.jpg",
+   "size_bytes": 38377
+  },
+  {
+   "file": "ap.png",
+   "size_bytes": 5236
+  },
+  {
+   "file": "ar.png",
+   "size_bytes": 391
+  },
+  {
+   "file": "aw.png",
+   "size_bytes": 396
+  },
+  {
+   "file": "aw1.png",
+   "size_bytes": 36228
+  },
+  {
+   "file": "b7.png",
+   "size_bytes": 153
+  },
+  {
+   "file": "bJ.png",
+   "size_bytes": 448
+  },
+  {
+   "file": "bX.9.png",
+   "size_bytes": 244
+  },
+  {
+   "file": "bY.png",
+   "size_bytes": 594
+  },
+  {
+   "file": "c4.png",
+   "size_bytes": 8913
+  },
+  {
+   "file": "c7.png",
+   "size_bytes": 1406
+  },
+  {
+   "file": "cQ.png",
+   "size_bytes": 1022
+  },
+  {
+   "file": "ct.png",
+   "size_bytes": 4329
+  },
+  {
+   "file": "d3.png",
+   "size_bytes": 432
+  },
+  {
+   "file": "d4.png",
+   "size_bytes": 159
+  },
+  {
+   "file": "d5.9.png",
+   "size_bytes": 851
+  },
+  {
+   "file": "dA.png",
+   "size_bytes": 18708
+  },
+  {
+   "file": "dL.png",
+   "size_bytes": 257
+  },
+  {
+   "file": "dQ.png",
+   "size_bytes": 969
+  },
+  {
+   "file": "dW.png",
+   "size_bytes": 267
+  },
+  {
+   "file": "dY.png",
+   "size_bytes": 404
+  },
+  {
+   "file": "dx.png",
+   "size_bytes": 662
+  },
+  {
+   "file": "eH.png",
+   "size_bytes": 56554
+  },
+  {
+   "file": "eN.png",
+   "size_bytes": 1862
+  },
+  {
+   "file": "eR.png",
+   "size_bytes": 356
+  },
+  {
+   "file": "eT.9.png",
+   "size_bytes": 318
+  },
+  {
+   "file": "eU.png",
+   "size_bytes": 1140
+  },
+  {
+   "file": "eW.png",
+   "size_bytes": 112819
+  },
+  {
+   "file": "ej.9.png",
+   "size_bytes": 167
+  },
+  {
+   "file": "et.png",
+   "size_bytes": 681
+  },
+  {
+   "file": "ev.9.png",
+   "size_bytes": 228
+  },
+  {
+   "file": "f4.png",
+   "size_bytes": 179
+  },
+  {
+   "file": "f9.png",
+   "size_bytes": 562
+  },
+  {
+   "file": "fF.png",
+   "size_bytes": 1503
+  },
+  {
+   "file": "fM.9.png",
+   "size_bytes": 825
+  },
+  {
+   "file": "fU.png",
+   "size_bytes": 38344
+  },
+  {
+   "file": "fs.png",
+   "size_bytes": 1641
+  },
+  {
+   "file": "g-.png",
+   "size_bytes": 585
+  },
+  {
+   "file": "g5.png",
+   "size_bytes": 619
+  },
+  {
+   "file": "gI.png",
+   "size_bytes": 589
+  },
+  {
+   "file": "gK.9.png",
+   "size_bytes": 215
+  },
+  {
+   "file": "gZ.9.png",
+   "size_bytes": 524
+  },
+  {
+   "file": "gc.png",
+   "size_bytes": 253
+  },
+  {
+   "file": "gj.9.png",
+   "size_bytes": 237
+  },
+  {
+   "file": "gt.9.png",
+   "size_bytes": 205
+  },
+  {
+   "file": "h7.9.png",
+   "size_bytes": 1096
+  },
+  {
+   "file": "hZ.9.png",
+   "size_bytes": 167
+  },
+  {
+   "file": "hh.9.png",
+   "size_bytes": 212
+  },
+  {
+   "file": "hl.png",
+   "size_bytes": 514
+  },
+  {
+   "file": "hr.png",
+   "size_bytes": 259856
+  },
+  {
+   "file": "hu.png",
+   "size_bytes": 1900
+  },
+  {
+   "file": "i1.png",
+   "size_bytes": 1503
+  },
+  {
+   "file": "i4.png",
+   "size_bytes": 479
+  },
+  {
+   "file": "i6.9.png",
+   "size_bytes": 186
+  },
+  {
+   "file": "iF.png",
+   "size_bytes": 618
+  },
+  {
+   "file": "iO.png",
+   "size_bytes": 228
+  },
+  {
+   "file": "iQ.png",
+   "size_bytes": 489
+  },
+  {
+   "file": "iR.9.png",
+   "size_bytes": 484
+  },
+  {
+   "file": "iS.png",
+   "size_bytes": 74700
+  },
+  {
+   "file": "iW.png",
+   "size_bytes": 808
+  },
+  {
+   "file": "in.png",
+   "size_bytes": 30984
+  },
+  {
+   "file": "io.9.png",
+   "size_bytes": 1526
+  },
+  {
+   "file": "j4.png",
+   "size_bytes": 785
+  },
+  {
+   "file": "jH.jpg",
+   "size_bytes": 106888
+  },
+  {
+   "file": "jS.9.png",
+   "size_bytes": 236
+  },
+  {
+   "file": "jS1.9.png",
+   "size_bytes": 167
+  },
+  {
+   "file": "jW.png",
+   "size_bytes": 753
+  },
+  {
+   "file": "je.9.png",
+   "size_bytes": 212
+  },
+  {
+   "file": "jn.png",
+   "size_bytes": 568
+  },
+  {
+   "file": "k4.png",
+   "size_bytes": 838
+  },
+  {
+   "file": "kJ.9.png",
+   "size_bytes": 208
+  },
+  {
+   "file": "kp.png",
+   "size_bytes": 224
+  },
+  {
+   "file": "l4.png",
+   "size_bytes": 16208
+  },
+  {
+   "file": "l41.png",
+   "size_bytes": 487
+  },
+  {
+   "file": "lD.png",
+   "size_bytes": 4539
+  },
+  {
+   "file": "lK.png",
+   "size_bytes": 347
+  },
+  {
+   "file": "lM.png",
+   "size_bytes": 122
+  },
+  {
+   "file": "lP.9.png",
+   "size_bytes": 194
+  },
+  {
+   "file": "lr.png",
+   "size_bytes": 320
+  },
+  {
+   "file": "lw.png",
+   "size_bytes": 44592
+  },
+  {
+   "file": "ly.png",
+   "size_bytes": 272
+  },
+  {
+   "file": "m0.png",
+   "size_bytes": 267
+  },
+  {
+   "file": "m5.png",
+   "size_bytes": 136
+  },
+  {
+   "file": "mH.png",
+   "size_bytes": 26073
+  },
+  {
+   "file": "mH1.png",
+   "size_bytes": 1148
+  },
+  {
+   "file": "mR.png",
+   "size_bytes": 619
+  },
+  {
+   "file": "mY.png",
+   "size_bytes": 191
+  },
+  {
+   "file": "mm.9.png",
+   "size_bytes": 345
+  },
+  {
+   "file": "mm.png",
+   "size_bytes": 380
+  },
+  {
+   "file": "mv.png",
+   "size_bytes": 1559
+  },
+  {
+   "file": "nD.jpg",
+   "size_bytes": 78068
+  },
+  {
+   "file": "nE.png",
+   "size_bytes": 1252
+  },
+  {
+   "file": "nI.9.png",
+   "size_bytes": 207
+  },
+  {
+   "file": "nf.png",
+   "size_bytes": 1208
+  },
+  {
+   "file": "nx.png",
+   "size_bytes": 1489
+  },
+  {
+   "file": "o2.png",
+   "size_bytes": 594
+  },
+  {
+   "file": "o9.9.png",
+   "size_bytes": 260
+  },
+  {
+   "file": "o_.9.png",
+   "size_bytes": 252
+  },
+  {
+   "file": "o_.png",
+   "size_bytes": 651
+  },
+  {
+   "file": "oc.png",
+   "size_bytes": 162016
+  },
+  {
+   "file": "op.9.png",
+   "size_bytes": 286
+  },
+  {
+   "file": "or.png",
+   "size_bytes": 70916
+  },
+  {
+   "file": "pX.jpg",
+   "size_bytes": 274005
+  },
+  {
+   "file": "pY.png",
+   "size_bytes": 107
+  },
+  {
+   "file": "p_.png",
+   "size_bytes": 57975
+  },
+  {
+   "file": "pk.png",
+   "size_bytes": 275
+  },
+  {
+   "file": "ps.9.png",
+   "size_bytes": 178
+  },
+  {
+   "file": "pu.png",
+   "size_bytes": 909
+  },
+  {
+   "file": "py.9.png",
+   "size_bytes": 217
+  },
+  {
+   "file": "qD.9.png",
+   "size_bytes": 2834
+  },
+  {
+   "file": "ql.png",
+   "size_bytes": 195
+  },
+  {
+   "file": "qp.png",
+   "size_bytes": 197
+  },
+  {
+   "file": "r8.png",
+   "size_bytes": 3709
+  },
+  {
+   "file": "rD.png",
+   "size_bytes": 1733
+  },
+  {
+   "file": "rW.png",
+   "size_bytes": 514
+  },
+  {
+   "file": "rb.png",
+   "size_bytes": 372
+  },
+  {
+   "file": "rf.png",
+   "size_bytes": 594
+  },
+  {
+   "file": "rj.9.png",
+   "size_bytes": 1098
+  },
+  {
+   "file": "ry.png",
+   "size_bytes": 294
+  },
+  {
+   "file": "s0.png",
+   "size_bytes": 403
+  },
+  {
+   "file": "s3.9.png",
+   "size_bytes": 245
+  },
+  {
+   "file": "s4.png",
+   "size_bytes": 98
+  },
+  {
+   "file": "sA.9.png",
+   "size_bytes": 212
+  },
+  {
+   "file": "sK.png",
+   "size_bytes": 69104
+  },
+  {
+   "file": "sO.png",
+   "size_bytes": 223784
+  },
+  {
+   "file": "sg.9.png",
+   "size_bytes": 226
+  },
+  {
+   "file": "sy.png",
+   "size_bytes": 338
+  },
+  {
+   "file": "sy1.png",
+   "size_bytes": 194
+  },
+  {
+   "file": "tG.png",
+   "size_bytes": 476
+  },
+  {
+   "file": "tK.png",
+   "size_bytes": 576
+  },
+  {
+   "file": "tQ.png",
+   "size_bytes": 31441
+  },
+  {
+   "file": "tS.png",
+   "size_bytes": 321
+  },
+  {
+   "file": "tU.9.png",
+   "size_bytes": 208
+  },
+  {
+   "file": "tZ.9.png",
+   "size_bytes": 198
+  },
+  {
+   "file": "te.png",
+   "size_bytes": 278
+  },
+  {
+   "file": "tk.png",
+   "size_bytes": 551
+  },
+  {
+   "file": "tl.jpg",
+   "size_bytes": 20960
+  },
+  {
+   "file": "to.png",
+   "size_bytes": 659
+  },
+  {
+   "file": "u2.png",
+   "size_bytes": 17251
+  },
+  {
+   "file": "u3.png",
+   "size_bytes": 513
+  },
+  {
+   "file": "uK.png",
+   "size_bytes": 569
+  },
+  {
+   "file": "uL.9.png",
+   "size_bytes": 966
+  },
+  {
+   "file": "ud.png",
+   "size_bytes": 5831
+  },
+  {
+   "file": "uj.9.png",
+   "size_bytes": 196
+  },
+  {
+   "file": "ut.9.png",
+   "size_bytes": 754
+  },
+  {
+   "file": "uu.9.png",
+   "size_bytes": 204
+  },
+  {
+   "file": "v4.9.png",
+   "size_bytes": 208
+  },
+  {
+   "file": "v8.png",
+   "size_bytes": 65756
+  },
+  {
+   "file": "v9.png",
+   "size_bytes": 555
+  },
+  {
+   "file": "vC.png",
+   "size_bytes": 623
+  },
+  {
+   "file": "vL.9.png",
+   "size_bytes": 223
+  },
+  {
+   "file": "vN.png",
+   "size_bytes": 43912
+  },
+  {
+   "file": "vZ.png",
+   "size_bytes": 573
+  },
+  {
+   "file": "vo.png",
+   "size_bytes": 727
+  },
+  {
+   "file": "vz.9.png",
+   "size_bytes": 181
+  },
+  {
+   "file": "wC.png",
+   "size_bytes": 76161
+  },
+  {
+   "file": "wJ.png",
+   "size_bytes": 244174
+  },
+  {
+   "file": "wL.9.png",
+   "size_bytes": 437
+  },
+  {
+   "file": "wN.9.png",
+   "size_bytes": 225
+  },
+  {
+   "file": "w_.png",
+   "size_bytes": 214
+  },
+  {
+   "file": "wb.png",
+   "size_bytes": 153831
+  },
+  {
+   "file": "wq.png",
+   "size_bytes": 191
+  },
+  {
+   "file": "x3.9.png",
+   "size_bytes": 212
+  },
+  {
+   "file": "x9.png",
+   "size_bytes": 77412
+  },
+  {
+   "file": "xH.png",
+   "size_bytes": 186
+  },
+  {
+   "file": "xP.png",
+   "size_bytes": 1489
+  },
+  {
+   "file": "xR.9.png",
+   "size_bytes": 194
+  },
+  {
+   "file": "xY.png",
+   "size_bytes": 202
+  },
+  {
+   "file": "xa.9.png",
+   "size_bytes": 221
+  },
+  {
+   "file": "xl.png",
+   "size_bytes": 560
+  },
+  {
+   "file": "xo.png",
+   "size_bytes": 71774
+  },
+  {
+   "file": "y-.png",
+   "size_bytes": 14706
+  },
+  {
+   "file": "yH.9.png",
+   "size_bytes": 184
+  },
+  {
+   "file": "yW.png",
+   "size_bytes": 623
+  },
+  {
+   "file": "yY.9.png",
+   "size_bytes": 186
+  },
+  {
+   "file": "y_.png",
+   "size_bytes": 71865
+  },
+  {
+   "file": "yg.9.png",
+   "size_bytes": 395
+  },
+  {
+   "file": "yj.png",
+   "size_bytes": 2209
+  },
+  {
+   "file": "yr.png",
+   "size_bytes": 8641
+  },
+  {
+   "file": "z-.9.png",
+   "size_bytes": 221
+  },
+  {
+   "file": "z1.png",
+   "size_bytes": 520
+  },
+  {
+   "file": "z9.9.png",
+   "size_bytes": 417
+  },
+  {
+   "file": "zE.png",
+   "size_bytes": 324
+  },
+  {
+   "file": "zG.png",
+   "size_bytes": 37937
+  },
+  {
+   "file": "zN.png",
+   "size_bytes": 438
+  },
+  {
+   "file": "zV.9.png",
+   "size_bytes": 2463
+  },
+  {
+   "file": "za.png",
+   "size_bytes": 717
+  },
+  {
+   "file": "zq.png",
+   "size_bytes": 94036
+  },
+  {
+   "file": "zx.png",
+   "size_bytes": 63756
+  }
+ ]
+}

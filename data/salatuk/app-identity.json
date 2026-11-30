@@ -1,0 +1,30 @@
+{
+ "app_name": "Salatuk",
+ "app_name_ar": "صلواتي (Salatuk)",
+ "package": "com.masarat.salati",
+ "version_name": "3.7.73",
+ "version_code": 438,
+ "developer": "MASARAT APP (masaratapp.com)",
+ "apk_file": "base_0_mdbe.apk",
+ "apk_size_bytes": 34211916,
+ "apk_sha256": "0387b0fcb92731e5bbce2695b365955d3554266b092925afbf1defd2118eeabe",
+ "apk_md5": "bc9a2fbc5fad537c1a0e6cf53fe19ce8",
+ "platform": "native Android (Java/Kotlin, classes.dex + classes2.dex, multidex)",
+ "db_zip": "assets/databases/SalatukDB_v7.zip",
+ "db_file": "SalatukDB.db",
+ "db_size_bytes": 26515456,
+ "db_sha256": "3fd4562be6c4d056ba5cde57eeb41571dea6eae97e2f733f1ff08a37e77e6bd7",
+ "db_sqlite_user_version": 151,
+ "tables": {
+  "android_metadata": 3,
+  "cities": 218034,
+  "countries": 251,
+  "day_events": 59,
+  "prayer_events": 21,
+  "prayer_times_compare_libs": 0,
+  "qibla": 112,
+  "staticprayertimes": 20862,
+  "timezone": 28522,
+  "zone": 416
+ }
+}

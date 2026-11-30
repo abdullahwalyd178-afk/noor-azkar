@@ -1,0 +1,1132 @@
+{
+ "note": "Full cities table (218,034 rows) lives in SalatukDB.db; not duplicated as text (CSV export is 20.7 MB).",
+ "total_rows": 218034,
+ "by_country": [
+  {
+   "country_code": "IQ",
+   "n": 19144
+  },
+  {
+   "country_code": "US",
+   "n": 16467
+  },
+  {
+   "country_code": "CN",
+   "n": 16018
+  },
+  {
+   "country_code": "IT",
+   "n": 15015
+  },
+  {
+   "country_code": "DE",
+   "n": 13670
+  },
+  {
+   "country_code": "YE",
+   "n": 12578
+  },
+  {
+   "country_code": "ID",
+   "n": 9008
+  },
+  {
+   "country_code": "FR",
+   "n": 8633
+  },
+  {
+   "country_code": "ES",
+   "n": 6918
+  },
+  {
+   "country_code": "MX",
+   "n": 6563
+  },
+  {
+   "country_code": "SY",
+   "n": 6501
+  },
+  {
+   "country_code": "IN",
+   "n": 6056
+  },
+  {
+   "country_code": "RU",
+   "n": 5326
+  },
+  {
+   "country_code": "PH",
+   "n": 5156
+  },
+  {
+   "country_code": "RO",
+   "n": 4717
+  },
+  {
+   "country_code": "GB",
+   "n": 3858
+  },
+  {
+   "country_code": "EG",
+   "n": 3614
+  },
+  {
+   "country_code": "PL",
+   "n": 2828
+  },
+  {
+   "country_code": "DZ",
+   "n": 2673
+  },
+  {
+   "country_code": "SA",
+   "n": 2204
+  },
+  {
+   "country_code": "TR",
+   "n": 2148
+  },
+  {
+   "country_code": "BR",
+   "n": 2111
+  },
+  {
+   "country_code": "AU",
+   "n": 1971
+  },
+  {
+   "country_code": "OM",
+   "n": 1917
+  },
+  {
+   "country_code": "AT",
+   "n": 1802
+  },
+  {
+   "country_code": "GR",
+   "n": 1695
+  },
+  {
+   "country_code": "CH",
+   "n": 1438
+  },
+  {
+   "country_code": "PE",
+   "n": 1398
+  },
+  {
+   "country_code": "UA",
+   "n": 1372
+  },
+  {
+   "country_code": "CZ",
+   "n": 1297
+  },
+  {
+   "country_code": "JP",
+   "n": 1242
+  },
+  {
+   "country_code": "NG",
+   "n": 1131
+  },
+  {
+   "country_code": "LB",
+   "n": 1071
+  },
+  {
+   "country_code": "TH",
+   "n": 1035
+  },
+  {
+   "country_code": "CO",
+   "n": 1015
+  },
+  {
+   "country_code": "AR",
+   "n": 989
+  },
+  {
+   "country_code": "HU",
+   "n": 891
+  },
+  {
+   "country_code": "CA",
+   "n": 840
+  },
+  {
+   "country_code": "SE",
+   "n": 758
+  },
+  {
+   "country_code": "VN",
+   "n": 682
+  },
+  {
+   "country_code": "NL",
+   "n": 682
+  },
+  {
+   "country_code": "PS",
+   "n": 677
+  },
+  {
+   "country_code": "NO",
+   "n": 637
+  },
+  {
+   "country_code": "IR",
+   "n": 616
+  },
+  {
+   "country_code": "PT",
+   "n": 597
+  },
+  {
+   "country_code": "FI",
+   "n": 589
+  },
+  {
+   "country_code": "IL",
+   "n": 588
+  },
+  {
+   "country_code": "PK",
+   "n": 578
+  },
+  {
+   "country_code": "BE",
+   "n": 548
+  },
+  {
+   "country_code": "RS",
+   "n": 544
+  },
+  {
+   "country_code": "JO",
+   "n": 514
+  },
+  {
+   "country_code": "MA",
+   "n": 499
+  },
+  {
+   "country_code": "HN",
+   "n": 438
+  },
+  {
+   "country_code": "HR",
+   "n": 437
+  },
+  {
+   "country_code": "LY",
+   "n": 426
+  },
+  {
+   "country_code": "AF",
+   "n": 395
+  },
+  {
+   "country_code": "KZ",
+   "n": 385
+  },
+  {
+   "country_code": "GT",
+   "n": 383
+  },
+  {
+   "country_code": "VE",
+   "n": 378
+  },
+  {
+   "country_code": "IE",
+   "n": 363
+  },
+  {
+   "country_code": "AL",
+   "n": 356
+  },
+  {
+   "country_code": "PA",
+   "n": 345
+  },
+  {
+   "country_code": "DK",
+   "n": 345
+  },
+  {
+   "country_code": "MN",
+   "n": 344
+  },
+  {
+   "country_code": "TN",
+   "n": 341
+  },
+  {
+   "country_code": "SI",
+   "n": 336
+  },
+  {
+   "country_code": "ZA",
+   "n": 330
+  },
+  {
+   "country_code": "AM",
+   "n": 326
+  },
+  {
+   "country_code": "TZ",
+   "n": 314
+  },
+  {
+   "country_code": "BY",
+   "n": 296
+  },
+  {
+   "country_code": "BA",
+   "n": 288
+  },
+  {
+   "country_code": "BG",
+   "n": 285
+  },
+  {
+   "country_code": "SD",
+   "n": 279
+  },
+  {
+   "country_code": "MK",
+   "n": 265
+  },
+  {
+   "country_code": "AZ",
+   "n": 248
+  },
+  {
+   "country_code": "PR",
+   "n": 225
+  },
+  {
+   "country_code": "DO",
+   "n": 222
+  },
+  {
+   "country_code": "CL",
+   "n": 222
+  },
+  {
+   "country_code": "EC",
+   "n": 212
+  },
+  {
+   "country_code": "BO",
+   "n": 205
+  },
+  {
+   "country_code": "CU",
+   "n": 202
+  },
+  {
+   "country_code": "AE",
+   "n": 199
+  },
+  {
+   "country_code": "BD",
+   "n": 195
+  },
+  {
+   "country_code": "KR",
+   "n": 186
+  },
+  {
+   "country_code": "TD",
+   "n": 175
+  },
+  {
+   "country_code": "MY",
+   "n": 167
+  },
+  {
+   "country_code": "HT",
+   "n": 166
+  },
+  {
+   "country_code": "UZ",
+   "n": 162
+  },
+  {
+   "country_code": "CM",
+   "n": 154
+  },
+  {
+   "country_code": "SL",
+   "n": 151
+  },
+  {
+   "country_code": "PY",
+   "n": 151
+  },
+  {
+   "country_code": "NZ",
+   "n": 151
+  },
+  {
+   "country_code": "MG",
+   "n": 149
+  },
+  {
+   "country_code": "CY",
+   "n": 149
+  },
+  {
+   "country_code": "UG",
+   "n": 144
+  },
+  {
+   "country_code": "SK",
+   "n": 144
+  },
+  {
+   "country_code": "ET",
+   "n": 144
+  },
+  {
+   "country_code": "CR",
+   "n": 143
+  },
+  {
+   "country_code": "UY",
+   "n": 138
+  },
+  {
+   "country_code": "LU",
+   "n": 138
+  },
+  {
+   "country_code": "LV",
+   "n": 132
+  },
+  {
+   "country_code": "NI",
+   "n": 126
+  },
+  {
+   "country_code": "MD",
+   "n": 125
+  },
+  {
+   "country_code": "LT",
+   "n": 122
+  },
+  {
+   "country_code": "KE",
+   "n": 120
+  },
+  {
+   "country_code": "MM",
+   "n": 118
+  },
+  {
+   "country_code": "MR",
+   "n": 115
+  },
+  {
+   "country_code": "CD",
+   "n": 114
+  },
+  {
+   "country_code": "SO",
+   "n": 110
+  },
+  {
+   "country_code": "ER",
+   "n": 109
+  },
+  {
+   "country_code": "GE",
+   "n": 105
+  },
+  {
+   "country_code": "SV",
+   "n": 103
+  },
+  {
+   "country_code": "JM",
+   "n": 103
+  },
+  {
+   "country_code": "TJ",
+   "n": 100
+  },
+  {
+   "country_code": "MU",
+   "n": 100
+  },
+  {
+   "country_code": "EE",
+   "n": 99
+  },
+  {
+   "country_code": "KM",
+   "n": 98
+  },
+  {
+   "country_code": "BW",
+   "n": 90
+  },
+  {
+   "country_code": "KG",
+   "n": 85
+  },
+  {
+   "country_code": "GH",
+   "n": 81
+  },
+  {
+   "country_code": "KP",
+   "n": 80
+  },
+  {
+   "country_code": "MT",
+   "n": 79
+  },
+  {
+   "country_code": "ML",
+   "n": 78
+  },
+  {
+   "country_code": "LK",
+   "n": 76
+  },
+  {
+   "country_code": "LA",
+   "n": 75
+  },
+  {
+   "country_code": "BF",
+   "n": 75
+  },
+  {
+   "country_code": "SN",
+   "n": 74
+  },
+  {
+   "country_code": "CI",
+   "n": 74
+  },
+  {
+   "country_code": "GM",
+   "n": 72
+  },
+  {
+   "country_code": "ZM",
+   "n": 71
+  },
+  {
+   "country_code": "NP",
+   "n": 71
+  },
+  {
+   "country_code": "ZW",
+   "n": 68
+  },
+  {
+   "country_code": "PG",
+   "n": 62
+  },
+  {
+   "country_code": "XK",
+   "n": 61
+  },
+  {
+   "country_code": "GN",
+   "n": 56
+  },
+  {
+   "country_code": "FM",
+   "n": 54
+  },
+  {
+   "country_code": "NE",
+   "n": 51
+  },
+  {
+   "country_code": "IS",
+   "n": 45
+  },
+  {
+   "country_code": "NA",
+   "n": 43
+  },
+  {
+   "country_code": "PF",
+   "n": 42
+  },
+  {
+   "country_code": "AO",
+   "n": 42
+  },
+  {
+   "country_code": "KH",
+   "n": 41
+  },
+  {
+   "country_code": "CF",
+   "n": 41
+  },
+  {
+   "country_code": "TW",
+   "n": 39
+  },
+  {
+   "country_code": "QA",
+   "n": 39
+  },
+  {
+   "country_code": "MW",
+   "n": 38
+  },
+  {
+   "country_code": "GU",
+   "n": 38
+  },
+  {
+   "country_code": "TM",
+   "n": 37
+  },
+  {
+   "country_code": "ME",
+   "n": 36
+  },
+  {
+   "country_code": "BJ",
+   "n": 36
+  },
+  {
+   "country_code": "DJ",
+   "n": 35
+  },
+  {
+   "country_code": "SS",
+   "n": 32
+  },
+  {
+   "country_code": "NC",
+   "n": 31
+  },
+  {
+   "country_code": "LR",
+   "n": 31
+  },
+  {
+   "country_code": "GA",
+   "n": 31
+  },
+  {
+   "country_code": "CV",
+   "n": 31
+  },
+  {
+   "country_code": "TT",
+   "n": 30
+  },
+  {
+   "country_code": "KW",
+   "n": 30
+  },
+  {
+   "country_code": "BS",
+   "n": 30
+  },
+  {
+   "country_code": "MZ",
+   "n": 28
+  },
+  {
+   "country_code": "MV",
+   "n": 27
+  },
+  {
+   "country_code": "TG",
+   "n": 26
+  },
+  {
+   "country_code": "GP",
+   "n": 26
+  },
+  {
+   "country_code": "MH",
+   "n": 25
+  },
+  {
+   "country_code": "BT",
+   "n": 25
+  },
+  {
+   "country_code": "WS",
+   "n": 24
+  },
+  {
+   "country_code": "SZ",
+   "n": 23
+  },
+  {
+   "country_code": "RE",
+   "n": 23
+  },
+  {
+   "country_code": "GQ",
+   "n": 23
+  },
+  {
+   "country_code": "CG",
+   "n": 22
+  },
+  {
+   "country_code": "MQ",
+   "n": 21
+  },
+  {
+   "country_code": "GY",
+   "n": 21
+  },
+  {
+   "country_code": "GW",
+   "n": 21
+  },
+  {
+   "country_code": "YT",
+   "n": 20
+  },
+  {
+   "country_code": "PW",
+   "n": 20
+  },
+  {
+   "country_code": "GF",
+   "n": 20
+  },
+  {
+   "country_code": "DM",
+   "n": 20
+  },
+  {
+   "country_code": "KI",
+   "n": 19
+  },
+  {
+   "country_code": "HK",
+   "n": 19
+  },
+  {
+   "country_code": "BI",
+   "n": 18
+  },
+  {
+   "country_code": "RW",
+   "n": 16
+  },
+  {
+   "country_code": "KN",
+   "n": 16
+  },
+  {
+   "country_code": "BH",
+   "n": 16
+  },
+  {
+   "country_code": "AX",
+   "n": 16
+  },
+  {
+   "country_code": "TL",
+   "n": 15
+  },
+  {
+   "country_code": "BZ",
+   "n": 15
+  },
+  {
+   "country_code": "LC",
+   "n": 14
+  },
+  {
+   "country_code": "GL",
+   "n": 14
+  },
+  {
+   "country_code": "FO",
+   "n": 14
+  },
+  {
+   "country_code": "AS",
+   "n": 14
+  },
+  {
+   "country_code": "SR",
+   "n": 13
+  },
+  {
+   "country_code": "LI",
+   "n": 13
+  },
+  {
+   "country_code": "LS",
+   "n": 12
+  },
+  {
+   "country_code": "VU",
+   "n": 11
+  },
+  {
+   "country_code": "VC",
+   "n": 11
+  },
+  {
+   "country_code": "TO",
+   "n": 11
+  },
+  {
+   "country_code": "BB",
+   "n": 11
+  },
+  {
+   "country_code": "SM",
+   "n": 10
+  },
+  {
+   "country_code": "GD",
+   "n": 10
+  },
+  {
+   "country_code": "AG",
+   "n": 10
+  },
+  {
+   "country_code": "AD",
+   "n": 10
+  },
+  {
+   "country_code": "NR",
+   "n": 9
+  },
+  {
+   "country_code": "TV",
+   "n": 8
+  },
+  {
+   "country_code": "SC",
+   "n": 8
+  },
+  {
+   "country_code": "SB",
+   "n": 8
+  },
+  {
+   "country_code": "MC",
+   "n": 7
+  },
+  {
+   "country_code": "FJ",
+   "n": 7
+  },
+  {
+   "country_code": "BQ",
+   "n": 7
+  },
+  {
+   "country_code": "BN",
+   "n": 7
+  },
+  {
+   "country_code": "KY",
+   "n": 6
+  },
+  {
+   "country_code": "IM",
+   "n": 6
+  },
+  {
+   "country_code": "MP",
+   "n": 5
+  },
+  {
+   "country_code": "CW",
+   "n": 5
+  },
+  {
+   "country_code": "AI",
+   "n": 5
+  },
+  {
+   "country_code": "AW",
+   "n": 4
+  },
+  {
+   "country_code": "WF",
+   "n": 3
+  },
+  {
+   "country_code": "VI",
+   "n": 3
+  },
+  {
+   "country_code": "VG",
+   "n": 3
+  },
+  {
+   "country_code": "TK",
+   "n": 3
+  },
+  {
+   "country_code": "ST",
+   "n": 3
+  },
+  {
+   "country_code": "SJ",
+   "n": 3
+  },
+  {
+   "country_code": "SH",
+   "n": 3
+  },
+  {
+   "country_code": "PM",
+   "n": 3
+  },
+  {
+   "country_code": "MS",
+   "n": 3
+  },
+  {
+   "country_code": "BM",
+   "n": 3
+  },
+  {
+   "country_code": "SX",
+   "n": 2
+  },
+  {
+   "country_code": "MO",
+   "n": 2
+  },
+  {
+   "country_code": "VA",
+   "n": 1
+  },
+  {
+   "country_code": "TF",
+   "n": 1
+  },
+  {
+   "country_code": "TC",
+   "n": 1
+  },
+  {
+   "country_code": "SG",
+   "n": 1
+  },
+  {
+   "country_code": "PN",
+   "n": 1
+  },
+  {
+   "country_code": "PK -AJK",
+   "n": 1
+  },
+  {
+   "country_code": "NU",
+   "n": 1
+  },
+  {
+   "country_code": "NF",
+   "n": 1
+  },
+  {
+   "country_code": "MF",
+   "n": 1
+  },
+  {
+   "country_code": "JE",
+   "n": 1
+  },
+  {
+   "country_code": "GS",
+   "n": 1
+  },
+  {
+   "country_code": "GI",
+   "n": 1
+  },
+  {
+   "country_code": "GG",
+   "n": 1
+  },
+  {
+   "country_code": "FK",
+   "n": 1
+  },
+  {
+   "country_code": "CX",
+   "n": 1
+  },
+  {
+   "country_code": "CK",
+   "n": 1
+  },
+  {
+   "country_code": "CC",
+   "n": 1
+  },
+  {
+   "country_code": "BL",
+   "n": 1
+  },
+  {
+   "country_code": "AQ",
+   "n": 1
+  }
+ ],
+ "egypt_sample_10": [
+  {
+   "city_name": "Siwa Oasis",
+   "city_name_ar": "واحة سيوة",
+   "city_name_fr": "Siwa Oasis",
+   "latitude": 29.2032,
+   "longitude": 25.51965,
+   "country_code": "EG",
+   "altitude": -15,
+   "timezone": "Africa/Cairo",
+   "utc_offset": 2,
+   "state_id": null,
+   "id": 41013,
+   "calc_method": "egypt"
+  },
+  {
+   "city_name": "Tamiyah",
+   "city_name_ar": "طامية",
+   "city_name_fr": "Tamiyah",
+   "latitude": 29.47639,
+   "longitude": 30.96119,
+   "country_code": "EG",
+   "altitude": -6,
+   "timezone": "Africa/Cairo",
+   "utc_offset": 2,
+   "state_id": null,
+   "id": 41014,
+   "calc_method": "egypt"
+  },
+  {
+   "city_name": "Alexandria",
+   "city_name_ar": "الإسكندرية",
+   "city_name_fr": "Alexandrie",
+   "latitude": 31.21564,
+   "longitude": 29.95527,
+   "country_code": "EG",
+   "altitude": -1,
+   "timezone": "Africa/Cairo",
+   "utc_offset": 2,
+   "state_id": null,
+   "id": 41015,
+   "calc_method": "egypt"
+  },
+  {
+   "city_name": "Kafr ad Dawwar",
+   "city_name_ar": "كفر الدوار",
+   "city_name_fr": "Kafr ad Dawwar",
+   "latitude": 31.13385,
+   "longitude": 30.12843,
+   "country_code": "EG",
+   "altitude": 0,
+   "timezone": "Africa/Cairo",
+   "utc_offset": 2,
+   "state_id": null,
+   "id": 41016,
+   "calc_method": "egypt"
+  },
+  {
+   "city_name": "Abu al Matamir",
+   "city_name_ar": "أبو المطامير",
+   "city_name_fr": "Abu al Matamir",
+   "latitude": 30.91018,
+   "longitude": 30.17438,
+   "country_code": "EG",
+   "altitude": 0,
+   "timezone": "Africa/Cairo",
+   "utc_offset": 2,
+   "state_id": null,
+   "id": 41017,
+   "calc_method": "egypt"
+  },
+  {
+   "city_name": "Ibshaway",
+   "city_name_ar": "ابشواى",
+   "city_name_fr": "Ibshaway",
+   "latitude": 29.35805,
+   "longitude": 30.68142,
+   "country_code": "EG",
+   "altitude": 2,
+   "timezone": "Africa/Cairo",
+   "utc_offset": 2,
+   "state_id": null,
+   "id": 41018,
+   "calc_method": "egypt"
+  },
+  {
+   "city_name": "Az Zarqa",
+   "city_name_ar": "الزرقاء",
+   "city_name_fr": "Az Zarqa",
+   "latitude": 31.20864,
+   "longitude": 31.63528,
+   "country_code": "EG",
+   "altitude": 4,
+   "timezone": "Africa/Cairo",
+   "utc_offset": 2,
+   "state_id": null,
+   "id": 41019,
+   "calc_method": "egypt"
+  },
+  {
+   "city_name": "Minyat an Nasr",
+   "city_name_ar": "منية النصر",
+   "city_name_fr": "Minyat an Nasr",
+   "latitude": 31.12624,
+   "longitude": 31.64313,
+   "country_code": "EG",
+   "altitude": 4,
+   "timezone": "Africa/Cairo",
+   "utc_offset": 2,
+   "state_id": null,
+   "id": 41020,
+   "calc_method": "egypt"
+  },
+  {
+   "city_name": "Ad Dilinjat",
+   "city_name_ar": "الدلنجات",
+   "city_name_fr": "Ad Dilinjat",
+   "latitude": 30.82791,
+   "longitude": 30.53633,
+   "country_code": "EG",
+   "altitude": 5,
+   "timezone": "Africa/Cairo",
+   "utc_offset": 2,
+   "state_id": null,
+   "id": 41021,
+   "calc_method": "egypt"
+  },
+  {
+   "city_name": "Al Hamul",
+   "city_name_ar": "الحامول",
+   "city_name_fr": "Al Hamul",
+   "latitude": 31.31146,
+   "longitude": 31.14766,
+   "country_code": "EG",
+   "altitude": 5,
+   "timezone": "Africa/Cairo",
+   "utc_offset": 2,
+   "state_id": null,
+   "id": 41022,
+   "calc_method": "egypt"
+  }
+ ]
+}
