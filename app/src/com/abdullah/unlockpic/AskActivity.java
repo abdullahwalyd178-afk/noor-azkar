@@ -12,6 +12,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -27,6 +28,7 @@ import java.util.List;
 public class AskActivity extends Activity {
   private static final int MAX_RESULTS = 25;
   private LinearLayout results;
+  private EditText question;
   private boolean built;
   private String[] norm, label, body, source, id, cat;
   private int[] kind; // 0 = hadith, 1 = zekr
@@ -37,6 +39,7 @@ public class AskActivity extends Activity {
     LinearLayout about = Ui.card(this, root, "بحث جوه التطبيق");
     about.addView(Ui.tv(this, "بيدور على أقرب أذكار وأحاديث موجودة جوه التطبيق وبيعرضها بنصها ومصدرها. مفيش فتاوى ولا إجابات مولّدة، ولو ملقاش حاجة هيقولك.", 14, Store.tx2(this), false));
     final EditText q = new EditText(this);
+    question = q;
     q.setHint("اكتب سؤالك… مثال: النية في العمل");
     q.setTextSize(15 * Store.fs(this));
     q.setMinLines(2);
@@ -52,6 +55,7 @@ public class AskActivity extends Activity {
     root.addView(go, gl);
     results = new LinearLayout(this);
     results.setOrientation(LinearLayout.VERTICAL);
+    fatwaCard(root);
     root.addView(results);
     go.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { run(q.getText().toString()); } });
     q.setOnEditorActionListener(new TextView.OnEditorActionListener() {
@@ -62,6 +66,31 @@ public class AskActivity extends Activity {
     });
     Ui.tint(root, this);
     results.addView(Ui.tv(this, "اكتب كلمتين عن اللي بتدور عليه.", 14, Color.GRAY, false));
+  }
+
+  /** Official fatwa search in the browser: the answer comes from the site, never from this app. */
+  private void fatwaCard(LinearLayout root) {
+    LinearLayout card = Ui.card(this, root, "فتوى من موقع رسمي");
+    card.addView(Ui.tv(this, "التطبيق مابيفتيش ومابيلخصش ومابيعدّلش كلامهم: بيفتح لك البحث في الموقع الرسمي بسؤالك، والإجابة من الموقع نفسه.", 14, Store.tx2(this), false));
+    Button dar = Ui.btn(this, "دار الإفتاء المصرية", Store.theme(this)[1], Color.WHITE);
+    dar.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openFatwa(FatwaLinks.darAlifta(question.getText().toString())); } });
+    LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(-1, Store.dp(this, 46));
+    dl.topMargin = Store.dp(this, 8);
+    card.addView(dar, dl);
+    Button iw = Ui.btn(this, "إسلام ويب", Store.theme(this)[0], Color.WHITE);
+    iw.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openFatwa(FatwaLinks.islamweb(question.getText().toString())); } });
+    LinearLayout.LayoutParams il = new LinearLayout.LayoutParams(-1, Store.dp(this, 46));
+    il.topMargin = Store.dp(this, 6);
+    card.addView(iw, il);
+    card.addView(Ui.tv(this, "في دار الإفتاء سؤالك بيتكتب لوحده في خانة البحث، ولو النتايج مظهرتش اضغط بحث في الصفحة.", 12, Store.tx2(this), false));
+  }
+
+  private void openFatwa(String url) {
+    try {
+      startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+    } catch (Exception e) {
+      Toast.makeText(this, "مفيش متصفح متاح على الجهاز", Toast.LENGTH_LONG).show();
+    }
   }
 
   private void run(String question) {
