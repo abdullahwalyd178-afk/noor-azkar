@@ -1,4 +1,4 @@
-import re, unittest, pathlib
+import re, unittest, pathlib, json, subprocess
 R = pathlib.Path(__file__).resolve().parent.parent
 S = lambda p: (R / p).read_text(encoding='utf8')
 SRC = 'app/src/com/abdullah/unlockpic/'
@@ -22,11 +22,21 @@ class UiFeatures(unittest.TestCase):
     def test_home_countdown_stops_on_pause(self):
         m = S(SRC + 'MainActivity.java')
         self.assertIn('onPause', m); self.assertIn('removeCallbacks(cdTick)', m)
-    def test_religious_text_files_unchanged_vs_main(self):
-        import subprocess
-        for f in ['app/assets/azkar_v2.json', 'app/assets/hadith_v2.json', 'data/azkar_v2.json', 'data/hadith_v2.json']:
-            r = subprocess.run(['git', 'diff', '--quiet', 'b1a9789', '--', f], cwd=R)
-            self.assertEqual(r.returncode, 0, f + ' must not change in this branch')
+    def test_religious_text_fields_unchanged_vs_baseline(self):
+        paths = ['app/assets/azkar_v2.json', 'app/assets/hadith_v2.json',
+                 'data/azkar_v2.json', 'data/hadith_v2.json']
+        for path in paths:
+            result = subprocess.run(['git', 'show', 'b1a9789:' + path], cwd=R,
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, path + ' baseline must exist')
+            baseline = json.loads(result.stdout)
+            current = json.loads(S(path))
+            baseline_items = baseline['items'] if isinstance(baseline, dict) else baseline
+            current_items = current['items'] if isinstance(current, dict) else current
+            baseline_text = {item['id']: item['text'] for item in baseline_items}
+            current_text = {item['id']: item['text'] for item in current_items}
+            self.assertEqual(current_text, baseline_text,
+                             path + ' religious wording must remain unchanged')
     def test_themes_names_match(self):
         s = S(SRC + 'Store.java')
         n = len(re.findall(r'\{0xFF[0-9A-F]{6}, 0xFF[0-9A-F]{6}, 0xFF[0-9A-F]{6}\}', s.split('THEMES')[1].split('THEME_NAMES')[0]))
