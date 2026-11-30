@@ -15,7 +15,7 @@ public class SettingsActivity extends Activity {
   private void build() {
     final SharedPreferences sp = Store.p(this);
     final int[] T = Store.theme(this);
-    root = Ui.page(this, "⚙ الإعدادات", 3);
+    root = Ui.page(this, "⚙ المزيد والإعدادات", 4);
     LinearLayout pw = Ui.card(this, root, "التشغيل");
     final boolean on = sp.getBoolean("on", false);
     pw.addView(Ui.tv(this, (on ? "شغّال ✓" : "متوقف") + "  |  الإذن: " + (Settings.canDrawOverlays(this) ? "تمام" : "ناقص"), 15, Color.DKGRAY, false));
@@ -46,6 +46,11 @@ public class SettingsActivity extends Activity {
       }
     });
     ds.addView(fg);
+    LinearLayout backup = Ui.card(this, root, "النسخ الاحتياطي والاستعادة");
+    backup.addView(Ui.tv(this, "احفظ إعداداتك وأذكارك المخصصة والمفضلة والتقدم اليومي في ملف JSON محلي، أو استعدها على هذا الجهاز. لا يتضمن النسخ صورة الخلفية الشخصية.", 13, Store.tx2(this), false));
+    Button backupButton = Ui.btn(this, "فتح النسخ الاحتياطي والاستعادة", T[1], Color.WHITE);
+    backup.addView(backupButton);
+    backupButton.setOnClickListener(v -> startActivity(new Intent(this, BackupRestoreActivity.class)));
     // unlock
     LinearLayout u = Ui.card(this, root, "عند فتح الهاتف");
     Switch us = new Switch(this); us.setText("إظهار شاشة كاملة عند فتح القفل"); us.setChecked(sp.getBoolean("unlock_on", true));

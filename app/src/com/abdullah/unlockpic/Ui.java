@@ -56,8 +56,8 @@ public class Ui {
     if (tab >= 0) {
       LinearLayout bar = new LinearLayout(a);
       bar.setBackgroundColor(T[0]);
-      String[] ic = {"🏠", "📿", "✅", "⚙"};
-      String[] nm = {"الرئيسية", "الأذكار", "أعمالي", "الإعدادات"};
+      String[] ic = {"⌂", "📿", "🕌", "☆", "⚙"};
+      String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"};
       for (int i = 0; i < 4; i++) {
         final int k = i;
         TextView t = tv(a, ic[i] + "\n" + nm[i], 12, i == tab ? T[2] : 0xFFB8C7E6, i == tab);
@@ -81,8 +81,9 @@ public class Ui {
     return 0;
   }
   static void go(Activity a, int tab) {
-    Class<?>[] cl = {MainActivity.class, AzkarActivity.class, DeedsActivity.class, SettingsActivity.class};
+    Class<?>[] cl = {MainActivity.class, AzkarActivity.class, PrayerActivity.class, SearchActivity.class, SettingsActivity.class};
     Intent i = new Intent(a, cl[tab]);
+    if (tab == 3) i.putExtra("fav", true);
     i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION | Intent.FLAG_ACTIVITY_SINGLE_TOP);
     a.startActivity(i);
     if (!(a instanceof MainActivity)) a.finish();

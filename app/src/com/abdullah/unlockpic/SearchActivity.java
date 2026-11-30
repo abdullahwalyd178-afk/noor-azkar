@@ -12,11 +12,11 @@ public class SearchActivity extends Activity {
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     favOnly = getIntent().getBooleanExtra("fav", false);
-    LinearLayout root = Ui.page(this, favOnly ? "★ المفضلة" : "🔎 بحث في الأحاديث والأذكار", -1);
+    LinearLayout root = Ui.page(this, favOnly ? "☆ المحفوظات" : "🔎 بحث في الأحاديث والأذكار", 3);
     try { H = new JSONArray(Store.asset(this, "hadith_v2.json")); Z = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONArray("items"); } catch (Exception e) { H = new JSONArray(); Z = new JSONArray(); }
     final EditText s = new EditText(this); s.setHint("اكتب كلمة (بدون تشكيل)"); s.setSingleLine(true);
     LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-1, -2); sl.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
-    if (!favOnly) root.addView(s, sl);
+    root.addView(s, sl);
     list = new LinearLayout(this); list.setOrientation(LinearLayout.VERTICAL); root.addView(list);
     s.addTextChangedListener(new TextWatcher() {
       public void beforeTextChanged(CharSequence x, int y, int z, int w) {}
@@ -34,21 +34,26 @@ public class SearchActivity extends Activity {
     for (int i = 0; i < H.length() && shown < 60; i++) {
       final JSONObject o = H.optJSONObject(i);
       String id = o.optString("id");
-      boolean hit = favOnly ? Store.isFav(this, id) : HadithActivity.norm(o.optString("text") + " " + o.optString("narrator")).contains(key);
+      String searchable = o.optString("text") + " " + o.optString("narrator") + " " + o.optString("takhrij");
+      boolean textMatch = key.length() == 0 || Store.normArabic(searchable).contains(key);
+      boolean hit = favOnly ? Store.isFav(this, id) && textMatch : key.length() >= 2 && textMatch;
       if (!hit) continue; shown++;
       String k = o.optString("kind");
       add((k.equals("nawawi") ? "نووية " : (k.equals("qudsi") ? "قدسية " : "نبوي (خارج الأربعين) ")) + o.optInt("num"), o.optString("text"), v -> { Intent it = new Intent(this, HadithDetailActivity.class); it.putExtra("id", id); startActivity(it); });
     }
-    if (!favOnly) for (int i = 0; i < Z.length() && shown < 60; i++) {
+    for (int i = 0; i < Z.length() && shown < 60; i++) {
       final JSONObject o = Z.optJSONObject(i);
-      boolean inMorning = HadithActivity.norm(o.optString("text")).contains(key);
-      boolean inEvening = !o.isNull("ev") && o.optString("ev").length() > 0 && HadithActivity.norm(o.optString("ev")).contains(key);
-      if (!inMorning && !inEvening) continue; shown++;
       final String cat = o.optString("cat"); final String zid = o.optString("id");
-      final boolean evOpen = !inMorning && inEvening; // evening wording matched only: open the evening page
+      String zekrText = o.optString("text") + " " + o.optString("ev");
+      boolean textMatch = key.length() == 0 || Store.normArabic(zekrText).contains(key);
+      boolean hit = favOnly ? Store.isFav(this, "zekr:" + zid) && textMatch : textMatch;
+      if (!hit) continue; shown++;
+      boolean inMorning = Store.normArabic(o.optString("text")).contains(key);
+      boolean inEvening = !o.isNull("ev") && o.optString("ev").length() > 0 && Store.normArabic(o.optString("ev")).contains(key);
+      final boolean evOpen = key.length() > 0 && !inMorning && inEvening; // evening wording matched only: open the evening page
       add("ذكر (" + catName(cat) + (evOpen ? " - المساء" : "") + ")", evOpen ? o.optString("ev") : o.optString("text"), v -> { Intent it = new Intent(this, ZekrActivity.class); it.putExtra("cat", cat); it.putExtra("ev", evOpen); it.putExtra("zid", zid); startActivity(it); });
     }
-    if (shown == 0) list.addView(Ui.tv(this, favOnly ? "لا توجد مفضلة بعد. افتح حديثًا واضغط ☆" : "لا نتائج", 14, Color.GRAY, false));
+    if (shown == 0) list.addView(Ui.tv(this, favOnly ? "لا توجد عناصر محفوظة بعد. افتح ذكرًا أو حديثًا واضغط ☆" : "لا نتائج مطابقة", 14, Color.GRAY, false));
   }
   private JSONObject cats;
   private String catName(String cat) { try { if (cats == null) cats = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONObject("cats"); return cats.optString(cat, cat); } catch (Exception e) { return cat; } }

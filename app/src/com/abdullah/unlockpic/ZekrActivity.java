@@ -48,6 +48,13 @@ public class ZekrActivity extends Activity {
       lp.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
       TextView t = Ui.tv(this, txt, 20, Store.tx(this), false); t.setLineSpacing(0, 1.35f);
       c.addView(t);
+      final String favId = "zekr:" + o.optString("id");
+      final Button fav = Ui.btn(this, Store.isFav(this, favId) ? "★ محفوظ" : "☆ حفظ الذكر", Store.theme(this)[2], Store.theme(this)[0]);
+      fav.setOnClickListener(v -> {
+        Store.toggleFav(this, favId);
+        fav.setText(Store.isFav(this, favId) ? "★ محفوظ" : "☆ حفظ الذكر");
+      });
+      c.addView(fav);
       TextView meta = Ui.tv(this, "العدد: " + cnt + (cnt == 1 ? " مرة (أو كما في النص)" : " مرات") + (o.optBoolean("quran") ? "  •  من القرآن الكريم" : ""), 12, Color.GRAY, false);
       meta.setPadding(0, Store.dp(this, 6), 0, 0);
       c.addView(meta);

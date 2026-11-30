@@ -123,7 +123,7 @@ public class MainActivity extends Activity {
     pb.getProgressDrawable().setColorFilter(0xFF2E9E5B, PorterDuff.Mode.SRC_IN);
     dc.addView(Ui.tv(this, "أنجزت " + done + " من " + d.length() + " اليوم", 15, Color.DKGRAY, false));
     dc.addView(pb);
-    dc.setOnClickListener(v -> Ui.go(this, 2));
+    dc.setOnClickListener(v -> startActivity(new Intent(this, DeedsActivity.class)));
     // tiles grid
     LinearLayout r1 = new LinearLayout(this), r2 = new LinearLayout(this);
     LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);

@@ -10,7 +10,7 @@ public class DeedsActivity extends Activity {
   protected void onResume() { super.onResume(); build(); }
   private void build() {
     final int[] T = Store.theme(this);
-    LinearLayout root = Ui.page(this, "✅ أعمالي الخاصة", 2);
+    LinearLayout root = Ui.page(this, "✅ أعمالي الخاصة", -1);
     a = Store.deeds(this);
     int done = 0;
     for (int i = 0; i < a.length(); i++) if (a.optJSONObject(i).optBoolean("d")) done++;

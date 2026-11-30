@@ -5,15 +5,39 @@ import android.graphics.*;
 import android.os.Bundle;
 import android.text.InputType;
 import android.widget.*;
+import android.os.Handler;
+import android.os.Looper;
 public class PrayerActivity extends Activity {
+  private final Handler countdownHandler = new Handler(Looper.getMainLooper());
+  private TextView countdownView;
+  private final Runnable countdownTick = new Runnable() {
+    public void run() { updateCountdown(); countdownHandler.postDelayed(this, 1000L); }
+  };
   protected void onCreate(Bundle b) { super.onCreate(b); build(); }
+  protected void onResume() { super.onResume(); countdownHandler.removeCallbacks(countdownTick); countdownHandler.post(countdownTick); }
+  protected void onPause() { countdownHandler.removeCallbacks(countdownTick); super.onPause(); }
+  private void updateCountdown() {
+    if (countdownView == null) return;
+    PrayerCalc.Next next = PrayerTimes.next(this);
+    if (next == null) { countdownView.setText("تعذر تحديد الصلاة القادمة لهذه الإعدادات."); return; }
+    long ms = Math.max(0L, next.millis - System.currentTimeMillis());
+    long seconds = ms / 1000L;
+    long hours = seconds / 3600L, minutes = (seconds % 3600L) / 60L, secs = seconds % 60L;
+    String when = next.tomorrow ? "غدًا" : "اليوم";
+    countdownView.setText("الصلاة القادمة: " + PrayerTimes.NAMES[next.index] + " — " + when
+        + "\nمتبقي " + String.format(java.util.Locale.US, "%02d:%02d:%02d", hours, minutes, secs));
+  }
   private void build() {
     final SharedPreferences sp = Store.p(this);
-    LinearLayout root = Ui.page(this, "🕌 مواقيت الصلاة", -1);
+    LinearLayout root = Ui.page(this, "🕌 مواقيت الصلاة", 2);
     PrayerCalc.Result res = PrayerTimes.today(this);
     double[] t = res.t;
     PrayerCalc.Next pnx = PrayerTimes.next(this);
     int nx = pnx == null ? -1 : pnx.index; // sunrise is never "next"; after Isha it is tomorrow's Fajr
+    LinearLayout nextCard = Ui.card(this, root, "الصلاة القادمة");
+    countdownView = Ui.tv(this, "جارٍ حساب الوقت المتبقي...", 19, Store.tx(this), true);
+    countdownView.setLineSpacing(0, 1.25f);
+    nextCard.addView(countdownView);
     String where = sp.getBoolean("pcustom", false) ? "إحداثيات يدوية" : PrayerTimes.CITY[sp.getInt("city", 0)];
     LinearLayout c = Ui.card(this, root, "اليوم - " + where);
     for (int i = 0; i < 6; i++) {
