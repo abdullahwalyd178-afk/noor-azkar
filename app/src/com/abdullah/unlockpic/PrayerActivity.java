@@ -29,7 +29,7 @@ public class PrayerActivity extends Activity {
   }
   private void build() {
     final SharedPreferences sp = Store.p(this);
-    LinearLayout root = Ui.page(this, "🕌 مواقيت الصلاة", 2);
+    LinearLayout root = Ui.page(this, "مواقيت الصلاة", 2);
     PrayerCalc.Result res = PrayerTimes.today(this);
     double[] t = res.t;
     PrayerCalc.Next pnx = PrayerTimes.next(this);
