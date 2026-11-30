@@ -54,6 +54,9 @@ jobs:
       - name: Lossless canonical migration preview tests
         run: python3 tests/test_canonical_preview.py
 
+      - name: Generate lossless canonical migration preview artifact
+        run: python3 data/canonical_content_preview.py --output build/logs/canonical-content-preview-v1.json
+
       - name: Quran verification report
         run: python3 data/verify_quran.py
 
