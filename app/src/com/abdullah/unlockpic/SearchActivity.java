@@ -47,7 +47,7 @@ public class SearchActivity extends Activity {
       boolean hit = favOnly ? Store.isFav(this, id) && textMatch : key.length() >= 2 && textMatch;
       if (!hit) continue; shown++;
       String k = o.optString("kind");
-      add((k.equals("nawawi") ? "نووية " : (k.equals("qudsi") ? "قدسية " : "نبوي ملحق بالمجموعة (ليس قدسيًا) ")) + o.optInt("num"), o.optString("text"), v -> { Intent it = new Intent(this, HadithDetailActivity.class); it.putExtra("id", id); startActivity(it); });
+      add(HadithCollectionPresentation.recordLabel(k) + " " + o.optInt("num"), o.optString("text"), v -> { Intent it = new Intent(this, HadithDetailActivity.class); it.putExtra("id", id); startActivity(it); });
     }
     for (int i = 0; i < Z.length() && shown < 60; i++) {
       final JSONObject o = Z.optJSONObject(i);
