@@ -102,8 +102,10 @@ public class Store {
     for (int i = 0; i < a.length(); i++) {
       JSONObject o = a.optJSONObject(i);
       if (o == null || !o.optBoolean("on", true)) continue;
+      String text = o.optString("t", "").trim();
+      if (text.length() == 0) continue;
       int n = Math.max(1, Math.min(50, o.optInt("n", 1)));
-      for (int k = 0; k < n; k++) out.add(o.optString("t"));
+      for (int k = 0; k < n; k++) out.add(text);
     }
     return out;
   }
