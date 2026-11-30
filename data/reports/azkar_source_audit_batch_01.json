@@ -121,8 +121,8 @@
           ]
         }
       ],
-      "finding": "The text has known source variants in the order of morning/evening phrases and in the closing words («النشور»/«المصير»). The stored morning and evening forms should not be silently normalized to a single composite version. The source candidates point to more than one route/wording.",
-      "safe_action": "Preserve each exact source wording as a variant, with its narrator and reference; choose the displayed morning/evening pair only after checking the precise source edition.",
+      "finding": "Mishkat 2389 from Abu Hurairah gives the morning form ending «وإليك المصير» and the evening form ending «وإليك النشور». The app currently stores the opposite pairing: the morning text ends «النشور» and the evening text ends «المصير». This is not merely a general wording variant; it is a direct morning/evening ending inversion against this indexed source. Other routes/editions may preserve variants, so verify the exact intended source before changing the stored text.",
+      "safe_action": "Flag the morning/evening endings as a high-priority likely inversion. Confirm the chosen primary route and edition, then correct the pairing or preserve separate route variants; do not silently normalize.",
       "record_status": "pending"
     },
     {
