@@ -75,6 +75,7 @@ public class Ui {
     sv.setClipToPadding(false);
     LinearLayout content = new LinearLayout(a);
     content.setOrientation(LinearLayout.VERTICAL);
+    content.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
     content.setPadding(0, 0, 0, Store.dp(a, 14));
     sv.addView(content);
     all.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
