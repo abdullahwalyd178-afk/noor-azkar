@@ -129,7 +129,7 @@ public class MainActivity extends Activity {
             "الصلاة القادمة: " + PrayerTimes.NAMES[next.index] + (next.tomorrow ? " — غدًا" : ""),
             18, accent, true);
         prayer.addView(nextName);
-        TextView nextTime = Ui.tv(this, PrayerTimes.fmt(times[next.index]), 25, ink, true);
+        TextView nextTime = Ui.tv(this, new java.text.SimpleDateFormat("h:mm a", Locale.getDefault()).format(new java.util.Date(next.millis)), 25, ink, true);
         LinearLayout.LayoutParams ntp = new LinearLayout.LayoutParams(-1, -2);
         ntp.topMargin = Store.dp(this, 3);
         prayer.addView(nextTime, ntp);
