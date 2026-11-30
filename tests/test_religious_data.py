@@ -437,7 +437,8 @@ class Cache(unittest.TestCase):
         for item_id, (surah, first, last, include_basmala) in full_specs.items():
             expected = (basmalas.get(surah, "") if include_basmala else "")
             expected += "".join(verses[(surah, ayah)] for ayah in range(first, last + 1))
-            actual = re.sub(r"^[^:]+:\s*", "", by_id[item_id]["text"], count=1)
+            actual = by_id[item_id]["text"].replace("\ufeff", "")
+            actual = re.sub(r"^[^:]+:\s*", "", actual, count=1)
             self.assertEqual(normalize_arabic(actual), normalize_arabic(expected), item_id)
 
         excerpt_specs = {
