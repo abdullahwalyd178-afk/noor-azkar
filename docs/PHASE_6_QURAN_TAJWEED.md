@@ -55,4 +55,4 @@ These are reference material for the introductory explanations, not a substitute
 - No TajweedMate proprietary or unclear-license assets were copied.
 - No model-based pronunciation scoring was added.
 - The app does not claim to judge recitation accuracy.
-- Full Android build, UI/device testing, audio network behavior, and teacher review remain required before this phase is considered fully accepted.
+- The full plain-SDK debug build, Gradle assembleDebug, and Android Lint passed in CI on PR #15. UI/device testing, audio network behavior, and qualified teacher review remain required before this phase is considered fully accepted.
