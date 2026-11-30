@@ -21,6 +21,9 @@ Each city has a zone id (`PrayerTimes.ZONE`): Egyptian cities `Africa/Cairo`, Sa
 `PrayerCalc.next` returns Fajr, Dhuhr, Asr, Maghrib or Isha, never sunrise. After Isha it returns tomorrow's Fajr (computed for tomorrow's date and offset). Around midnight it uses the city's local date.
 
 ## Validation
+
+`PrayerCalc.compute` now rejects impossible Gregorian dates (for example, 30 February), not just out-of-range month/day numbers. `computeIn` and `offsetHours` reject empty or unknown IANA timezone IDs instead of silently accepting `TimeZone.getTimeZone`'s fallback to GMT. These checks are covered by plain-JDK regression cases.
+
 Reference: https://api.aladhan.com (methods 5 Egyptian, 4 Umm al-Qura, 3 MWL; `latitudeAdjustmentMethod=3` for high latitudes), captured 2026-11-30 in `tests/prayer_reference.tsv`: Cairo, Giza, Alexandria (Egyptian), Makkah, Madinah, Riyadh (Umm al-Qura), London (MWL, high latitude) on 7 dates each for the Saudi/Egyptian cities, including both sides of the Egypt DST changes. Tolerance: 2 minutes (3 above 50 N where the low-precision formula drifts). Aladhan is a reference implementation, **not an official timetable**; it was not compared to any official calendar. Tromso (polar) was excluded from the comparison because the reference returned meaningless identical times; polar behaviour is tested for "undefined, not clamped" instead.
 
 Test results: see `docs/BUILD_AND_TESTING.md`. Known limits: low-precision sun model (about 1-3 min error), no elevation correction, no Ramadan Isha rule, tz database comes from the JDK/device (Egypt DST rules need an up-to-date tzdata).
