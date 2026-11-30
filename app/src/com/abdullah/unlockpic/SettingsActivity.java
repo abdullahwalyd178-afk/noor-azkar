@@ -16,7 +16,10 @@ public class SettingsActivity extends Activity {
     final SharedPreferences sp = Store.p(this);
     final int[] T = Store.theme(this);
     root = Ui.page(this, "المزيد والإعدادات", 4);
+    final LinearLayout hub = Ui.card(this, root, "الأقسام");
+    final java.util.LinkedHashMap<String, View> sec = new java.util.LinkedHashMap<String, View>();
     LinearLayout pw = Ui.card(this, root, "التشغيل");
+    sec.put("pw", pw);
     final boolean on = sp.getBoolean("on", false);
     pw.addView(Ui.tv(this, (on ? "شغّال ✓" : "متوقف") + "  |  الإذن: " + (Settings.canDrawOverlays(this) ? "تمام" : "ناقص"), 15, Color.DKGRAY, false));
     Button tg = Ui.btn(this, on ? "إيقاف" : "تشغيل", T[2], T[0]); pw.addView(tg);
@@ -27,6 +30,7 @@ public class SettingsActivity extends Activity {
       } else { sp.edit().putBoolean("on", false).apply(); stopService(new Intent(this, WatchService.class)); }
       build(); });
     LinearLayout ds = Ui.card(this, root, "المظهر");
+    sec.put("ds", ds);
     Switch dk = new Switch(this); dk.setText("الوضع الليلي"); dk.setChecked(Store.dark(this));
     dk.setTextColor(Store.tx(this)); ds.addView(dk);
     dk.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("dark", c).apply(); build(); });
@@ -37,6 +41,7 @@ public class SettingsActivity extends Activity {
     warm.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("warm", c).putBoolean("dark", c || Store.dark(this)).apply(); build(); });
     ds.addView(warm);
     LinearLayout up = Ui.card(this, root, "التحديث");
+    sec.put("up", up);
     final TextView upT = Ui.tv(this, "التطبيق بيقارن نفسه بآخر إصدار منشور على GitHub، وبيقدر ينزّل التحديث ويثبّته من جواه.", 13, Store.tx2(this), false);
     up.addView(upT);
     final Button chk = Ui.btn(this, "تحقق من وجود تحديث", T[1], Color.WHITE);
@@ -73,12 +78,14 @@ public class SettingsActivity extends Activity {
     });
     ds.addView(fg);
     LinearLayout backup = Ui.card(this, root, "النسخ الاحتياطي والاستعادة");
+    sec.put("bk", backup);
     backup.addView(Ui.tv(this, "احفظ إعداداتك وأذكارك المخصصة والمفضلة والتقدم اليومي في ملف JSON محلي، أو استعدها على هذا الجهاز. لا يتضمن النسخ صورة الخلفية الشخصية.", 13, Store.tx2(this), false));
     Button backupButton = Ui.btn(this, "فتح النسخ الاحتياطي والاستعادة", T[1], Color.WHITE);
     backup.addView(backupButton);
     backupButton.setOnClickListener(v -> startActivity(new Intent(this, BackupRestoreActivity.class)));
     // unlock
     LinearLayout u = Ui.card(this, root, "عند فتح الهاتف");
+    sec.put("u", u);
     Switch us = new Switch(this); us.setText("إظهار شاشة كاملة عند فتح القفل"); us.setChecked(sp.getBoolean("unlock_on", true));
     u.addView(us);
     us.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("unlock_on", c).apply(); WatchService.refresh(); });
@@ -104,6 +111,7 @@ public class SettingsActivity extends Activity {
     tu.setOnClickListener(v -> test("TEST_UNLOCK"));
     // popup
     LinearLayout p = Ui.card(this, root, "الأذكار الصغيرة");
+    sec.put("p", p);
     Switch ps = new Switch(this); ps.setText("نافذة ذكر صغيرة كل فترة (ربع الشاشة)"); ps.setChecked(sp.getBoolean("popup_on", true));
     p.addView(ps);
     ps.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("popup_on", c).apply(); reload(); });
@@ -139,14 +147,81 @@ public class SettingsActivity extends Activity {
     az.setOnClickListener(v -> Ui.go(this, 1));
     // permissions
     LinearLayout g = Ui.card(this, root, "الصلاحيات (مهم)");
+    sec.put("g", g);
     g.addView(Ui.tv(this, "1) اسمح بالظهور فوق التطبيقات.\n2) إعدادات التطبيق > استخدام البطارية > اسمح بالنشاط في الخلفية.\n3) فعّل التشغيل التلقائي (Auto-launch).\n4) في الريسنت اضغط على القفل 🔒 فوق التطبيق.", 14, Color.DKGRAY, false));
     Button o = Ui.btn(this, "السماح بالظهور فوق التطبيقات", 0xFFE6DCC3, T[0]); g.addView(o);
     o.setOnClickListener(v -> askOverlay());
     Button ap = Ui.btn(this, "إعدادات التطبيق (بطارية / تشغيل تلقائي)", 0xFFE6DCC3, T[0]); g.addView(ap);
     ap.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))));
+    String[][] rows = {
+      {"\u26A1", "التشغيل", "تشغيل أو إيقاف خدمة الأذكار", "pw"},
+      {"\uD83C\uDFA8", "المظهر والقراءة", "الوضع الليلي والدافئ وحجم الخط", "ds"},
+      {"\uD83D\uDD14", "شاشة القفل", "الذكر لما تفتح الهاتف واختيار الصورة", "u"},
+      {"\uD83D\uDCAC", "الأذكار الصغيرة", "نذكرة كل فترة وحجمها ومكانها", "p"},
+      {"\uD83D\uDCBE", "النسخ الاحتياطي", "احفظ إعداداتك أو استعدها على نفس الجهاز", "bk"},
+      {"\u2B06", "التحديث", "التحقق من إصدار جديد وتنزيله", "up"},
+      {"\uD83D\uDD10", "الصلاحيات", "الظهور فوق التطبيقات والبطارية", "g"},
+    };
+    for (int i = 0; i < rows.length; i++) {
+      final View target = sec.get(rows[i][3]);
+      if (target == null) continue;
+      hub.addView(sectionRow(rows[i][0], rows[i][1], rows[i][2], () -> jumpTo(target)));
+      if (i < rows.length - 1) {
+        View line = new View(this);
+        line.setBackgroundColor(Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC);
+        LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(-1, Math.max(1, Store.dp(this, 0.7f)));
+        ll.setMargins(Store.dp(this, 4), 0, Store.dp(this, 4), 0);
+        hub.addView(line, ll);
+      }
+    }
+
     root.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 20)));
     Ui.tint(root, this);
   }
+  /** One settings section: round icon on the right (RTL), title, one-line description, chevron on the left. */
+  private LinearLayout sectionRow(String icon, String title, String desc, Runnable onClick) {
+    final int[] T = Store.theme(this);
+    LinearLayout row = new LinearLayout(this);
+    row.setOrientation(LinearLayout.HORIZONTAL);
+    row.setGravity(Gravity.CENTER_VERTICAL);
+    row.setMinimumHeight(Store.dp(this, 62));
+    row.setPadding(0, Store.dp(this, 8), 0, Store.dp(this, 8));
+
+    TextView ic = Ui.tv(this, icon, 17, Color.WHITE, false);
+    ic.setGravity(Gravity.CENTER);
+    ic.setBackground(Store.box(T[1], 22, this, 0, 0));
+    LinearLayout.LayoutParams il = new LinearLayout.LayoutParams(Store.dp(this, 44), Store.dp(this, 44));
+    il.setMargins(Store.dp(this, 2), 0, Store.dp(this, 14), 0);
+    row.addView(ic, il);
+
+    LinearLayout texts = new LinearLayout(this);
+    texts.setOrientation(LinearLayout.VERTICAL);
+    TextView t1 = Ui.tv(this, title, 15, Store.tx(this), true);
+    TextView t2 = Ui.tv(this, desc, 11, Store.tx2(this), false);
+    t2.setPadding(0, Store.dp(this, 2), 0, 0);
+    texts.addView(t1);
+    texts.addView(t2);
+    row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+
+    TextView chev = Ui.tv(this, "\u2039", 24, Store.tx2(this), false);
+    chev.setPadding(Store.dp(this, 8), 0, Store.dp(this, 4), 0);
+    row.addView(chev);
+
+    row.setOnClickListener(v -> onClick.run());
+    return row;
+  }
+
+  /** Scrolls the page to the card this section stands for. */
+  private void jumpTo(View target) {
+    if (root == null || target == null) return;
+    android.view.ViewParent par = root.getParent();
+    if (par instanceof android.widget.ScrollView) {
+      ((android.widget.ScrollView) par).smoothScrollTo(0, Math.max(0, target.getTop() - Store.dp(this, 10)));
+    } else {
+      target.requestFocus();
+    }
+  }
+
   private void askOverlay() { startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))); }
   private void test(String action) {
     if (!Settings.canDrawOverlays(this)) { askOverlay(); return; }
