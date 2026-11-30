@@ -1,0 +1,382 @@
+package com.abdullah.zadriad;
+
+import android.app.Activity;
+import android.content.res.AssetManager;
+import android.media.MediaPlayer;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * التجويد: الحفظ (نص السورة + تلاوتها) والمقاطع الصوتية للدروس.
+ * كل الملفات محلية جوّه التطبيق؛ مفيش أي طلب شبكة.
+ */
+public class Tajweed extends Activity {
+  private static final String MEM = "tj/mem";
+  private static final String COURSE = "tj/course";
+
+  private String tab = "mem";
+  private LinearLayout tabsRow;
+  private LinearLayout body;
+  private ScrollView scroll;
+  private TextView head;
+  private MediaPlayer player;
+  private String playing;
+
+  protected void onCreate(Bundle b) {
+    super.onCreate(b);
+    LinearLayout all = new LinearLayout(this);
+    all.setOrientation(LinearLayout.VERTICAL);
+    all.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    all.setBackgroundColor(Ui0.BG);
+
+    LinearLayout band = new LinearLayout(this);
+    band.setOrientation(LinearLayout.VERTICAL);
+    band.setBackground(Ui0.band(this, "").getBackground());
+    band.setPadding(Ui0.dp(this, 8), Ui0.dp(this, 8), Ui0.dp(this, 8), Ui0.dp(this, 8));
+    LinearLayout top = new LinearLayout(this);
+    top.setGravity(Gravity.CENTER_VERTICAL);
+    Button back = flat("رجوع", 0xFFFFFFFF);
+    back.setOnClickListener(v -> finish());
+    top.addView(back);
+    head = Ui0.tv(this, "التجويد", 15, 0xFFFFFFFF, true);
+    head.setGravity(Gravity.CENTER);
+    top.addView(head, new LinearLayout.LayoutParams(0, -2, 1f));
+    band.addView(top);
+    all.addView(band);
+
+    tabsRow = new LinearLayout(this);
+    tabsRow.setGravity(Gravity.CENTER);
+    tabsRow.setBackgroundColor(Ui0.CARD);
+    tabsRow.setPadding(Ui0.dp(this, 4), Ui0.dp(this, 8), Ui0.dp(this, 4), Ui0.dp(this, 8));
+    all.addView(tabsRow);
+
+    scroll = new ScrollView(this);
+    scroll.setFillViewport(true);
+    body = new LinearLayout(this);
+    body.setOrientation(LinearLayout.VERTICAL);
+    int p = Ui0.dp(this, 12);
+    body.setPadding(p, p, p, Ui0.dp(this, 20));
+    scroll.addView(body);
+    all.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+    setContentView(all);
+    buildTabs();
+    render();
+  }
+
+  private void buildTabs() {
+    tabsRow.removeAllViews();
+    String[][] defs = {{"mem", "الحفظ"}, {"course", "المقاطع الصوتية"}};
+    for (final String[] d : defs) {
+      final boolean on = d[0].equals(tab);
+      Button b = flat(d[1], on ? 0xFFFFFFFF : Ui0.TX);
+      b.setTextSize(13);
+      b.setBackground(Ui0.round(on ? Ui0.ACC : Ui0.CARD, 12, on ? 0 : Ui0.LINE, this));
+      b.setOnClickListener(v -> {
+        tab = d[0];
+        buildTabs();
+        render();
+      });
+      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui0.dp(this, 42), 1f);
+      lp.setMargins(Ui0.dp(this, 4), 0, Ui0.dp(this, 4), 0);
+      tabsRow.addView(b, lp);
+    }
+  }
+
+  private void render() {
+    body.removeAllViews();
+    if ("course".equals(tab)) renderCourse();
+    else renderMem();
+  }
+
+  private void renderMem() {
+    String[] names = names(MEM, ".txt");
+    if (names.length == 0) {
+      body.addView(Ui0.tv(this, "مفيش نصوص حفظ مضافة.", 15, Ui0.TX2, false));
+      return;
+    }
+    TextView note = Ui0.tv(this, "اضغط على السورة تشوف نصّها وتسمع تلاوتها لو موجودة.", 12, Ui0.TX2, false);
+    note.setPadding(0, 0, 0, Ui0.dp(this, 8));
+    body.addView(note);
+    for (String f : names) {
+      int num = leadingNumber(f);
+      String label = surahName(num);
+      String part = partLabel(f);
+      LinearLayout card = Ui0.card(this);
+      card.addView(Ui0.tv(this, label, 17, Ui0.TX, true));
+      String sub = part.length() == 0 ? "سورة " + num : "سورة " + num + " · " + part;
+      TextView s = Ui0.tv(this, sub, 12, Ui0.TX2, false);
+      s.setPadding(0, Ui0.dp(this, 3), 0, 0);
+      card.addView(s);
+      card.setOnClickListener(v -> openMemo(f, label, part));
+      body.addView(card);
+    }
+  }
+
+  private void openMemo(String file, String label, String part) {
+    body.removeAllViews();
+    LinearLayout card = Ui0.card(this);
+    card.addView(Ui0.tv(this, label + (part.length() == 0 ? "" : " · " + part), 17, Ui0.TX, true));
+    TextView text = Ui0.tv(this, readText(MEM + "/" + file), 20, Ui0.TX, false);
+    text.setLineSpacing(Ui0.dp(this, 6), 1.7f);
+    text.setTextIsSelectable(true);
+    text.setPadding(0, Ui0.dp(this, 10), 0, Ui0.dp(this, 6));
+    card.addView(text);
+
+    String audio = memoAudio(leadingNumber(file));
+    if (audio != null) {
+      Button play = flat("شغّل التلاوة", 0xFFFFFFFF);
+      play.setBackground(Ui0.round(Ui0.ACC, 12, 0, this));
+      play.setOnClickListener(v -> playAsset(MEM + "/" + audio, "التلاوة"));
+      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Ui0.dp(this, 46));
+      lp.setMargins(0, Ui0.dp(this, 10), 0, 0);
+      card.addView(play, lp);
+    } else {
+      TextView no = Ui0.tv(this, "التلاوة مش مرفقة للسورة دي في النسخة المحلية.", 12, Ui0.TX2, false);
+      no.setPadding(0, Ui0.dp(this, 10), 0, 0);
+      card.addView(no);
+    }
+    body.addView(card);
+    scroll.scrollTo(0, 0);
+  }
+
+  private String memoAudio(int num) {
+    String[] names = names(MEM, null);
+    String want = String.format("mem%03d", num);
+    for (String n : names) {
+      if (n.equalsIgnoreCase(want + ".mp3") || n.equalsIgnoreCase(want + ".m4a")) return n;
+    }
+    return null;
+  }
+
+  private void renderCourse() {
+    String[] names = names(COURSE, null);
+    if (names.length == 0) {
+      body.addView(Ui0.tv(this, "مفيش مقاطع صوتية مضافة.", 15, Ui0.TX2, false));
+      return;
+    }
+    TextView note = Ui0.tv(this, "مقاطع التدريب زي ما هي في التطبيق الأصلي، مجمّعة برقم الدرس.", 12, Ui0.TX2, false);
+    note.setPadding(0, 0, 0, Ui0.dp(this, 8));
+    body.addView(note);
+
+    Map<String, List<String>> groups = new LinkedHashMap<String, List<String>>();
+    for (String n : names) {
+      String g = groupOf(n);
+      List<String> l = groups.get(g);
+      if (l == null) {
+        l = new ArrayList<String>();
+        groups.put(g, l);
+      }
+      l.add(n);
+    }
+    for (Map.Entry<String, List<String>> e : groups.entrySet()) {
+      LinearLayout card = Ui0.card(this);
+      card.addView(Ui0.tv(this, "الدرس " + e.getKey(), 16, Ui0.TX, true));
+      TextView c = Ui0.tv(this, e.getValue().size() + " مقطع", 12, Ui0.TX2, false);
+      c.setPadding(0, Ui0.dp(this, 3), 0, Ui0.dp(this, 8));
+      card.addView(c);
+      LinearLayout row = null;
+      int i = 0;
+      for (final String name : e.getValue()) {
+        if (i % 4 == 0) {
+          row = new LinearLayout(this);
+          row.setOrientation(LinearLayout.HORIZONTAL);
+          card.addView(row);
+        }
+        final String label = String.valueOf(i + 1);
+        Button b = flat(label, Ui0.TX);
+        b.setTextSize(12);
+        b.setBackground(Ui0.round(Ui0.BG, 10, Ui0.LINE, this));
+        b.setOnClickListener(v -> playAsset(COURSE + "/" + name, "الدرس " + e.getKey() + " · مقطع " + label));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui0.dp(this, 42), 1f);
+        lp.setMargins(Ui0.dp(this, 3), Ui0.dp(this, 3), Ui0.dp(this, 3), Ui0.dp(this, 3));
+        row.addView(b, lp);
+        i++;
+      }
+      body.addView(card);
+    }
+  }
+
+  private static String groupOf(String name) {
+    int i = name.indexOf('_');
+    if (i < 0) i = name.indexOf('.');
+    String g = i > 0 ? name.substring(0, i) : name;
+    if (g.startsWith("aud")) g = g.substring(3);
+    return g;
+  }
+
+  private void playAsset(String assetPath, String what) {
+    if (assetPath.equals(playing) && player != null && player.isPlaying()) {
+      player.pause();
+      playing = null;
+      toast("اتوقف: " + what);
+      return;
+    }
+    stopPlayer();
+    try {
+      File out = new File(getCacheDir(), "tj_" + Math.abs(assetPath.hashCode()) + assetPath.substring(assetPath.lastIndexOf('.')));
+      if (!out.exists() || out.length() == 0) {
+        InputStream in = getAssets().open(assetPath);
+        FileOutputStream fo = new FileOutputStream(out);
+        byte[] buf = new byte[65536];
+        int n;
+        while ((n = in.read(buf)) > 0) fo.write(buf, 0, n);
+        fo.close();
+        in.close();
+      }
+      player = new MediaPlayer();
+      player.setDataSource(out.getPath());
+      player.prepare();
+      player.start();
+      playing = assetPath;
+      toast("بيشتغل: " + what);
+    } catch (Exception e) {
+      toast("مش قادر يشغّل الملف ده");
+      stopPlayer();
+    }
+  }
+
+  private void stopPlayer() {
+    if (player != null) {
+      try {
+        player.stop();
+      } catch (Exception ignored) {
+      }
+      player.release();
+      player = null;
+    }
+    playing = null;
+  }
+
+  protected void onDestroy() {
+    stopPlayer();
+    super.onDestroy();
+  }
+
+  private String[] names(String dir, String suffix) {
+    try {
+      AssetManager am = getAssets();
+      String[] all = am.list(dir);
+      if (all == null) return new String[0];
+      List<String> out = new ArrayList<String>();
+      for (String n : all) {
+        if (suffix == null || n.endsWith(suffix)) out.add(n);
+      }
+      String[] arr = out.toArray(new String[0]);
+      Arrays.sort(arr);
+      return arr;
+    } catch (Exception e) {
+      return new String[0];
+    }
+  }
+
+  private String readText(String assetPath) {
+    try {
+      InputStream in = getAssets().open(assetPath);
+      ByteArrayOutputStream bo = new ByteArrayOutputStream();
+      byte[] buf = new byte[8192];
+      int n;
+      while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+      in.close();
+      String s = new String(bo.toByteArray(), "UTF-8");
+      if (s.startsWith("\ufeff")) s = s.substring(1);
+      return s;
+    } catch (Exception e) {
+      return "مش قادر أقرا النص.";
+    }
+  }
+
+  private static int leadingNumber(String name) {
+    int i = name.indexOf('_');
+    if (i < 0) i = name.indexOf('.');
+    String s = i > 0 ? name.substring(0, i) : name;
+    StringBuilder d = new StringBuilder();
+    for (int k = 0; k < s.length(); k++) {
+      char c = s.charAt(k);
+      if (c >= '0' && c <= '9') d.append(c);
+      else if (d.length() > 0) break;
+    }
+    try {
+      return Integer.parseInt(d.toString());
+    } catch (Exception e) {
+      return 0;
+    }
+  }
+
+  private static String partLabel(String name) {
+    String base = name.endsWith(".txt") ? name.substring(0, name.length() - 4) : name;
+    int i = base.lastIndexOf('_');
+    if (i < 0) return "";
+    String tail = base.substring(i + 1);
+    try {
+      return "الجزء " + Integer.parseInt(tail);
+    } catch (Exception e) {
+      return "";
+    }
+  }
+
+  private static String surahName(int n) {
+    switch (n) {
+      case 1: return "الفاتحة";
+      case 36: return "يس";
+      case 48: return "الفتح";
+      case 67: return "الملك";
+      case 68: return "القلم";
+      case 78: return "النبأ";
+      case 93: return "الضحى";
+      case 94: return "الشرح";
+      case 95: return "التين";
+      case 96: return "العلق";
+      case 97: return "القدر";
+      case 98: return "البينة";
+      case 99: return "الزلزلة";
+      case 100: return "العاديات";
+      case 101: return "القارعة";
+      case 102: return "التكاثر";
+      case 103: return "العصر";
+      case 104: return "الهمزة";
+      case 105: return "الفيل";
+      case 106: return "قريش";
+      case 107: return "الماعون";
+      case 108: return "الكوثر";
+      case 109: return "الكافرون";
+      case 110: return "النصر";
+      case 111: return "المسد";
+      case 112: return "الإخلاص";
+      case 113: return "الفلق";
+      case 114: return "الناس";
+      default: return "سورة رقم " + n;
+    }
+  }
+
+  private Button flat(String label, int fg) {
+    Button b = new Button(this);
+    b.setText(label);
+    b.setAllCaps(false);
+    b.setTextSize(13);
+    b.setTextColor(fg);
+    b.setBackgroundColor(0x00000000);
+    b.setMinWidth(Ui0.dp(this, 56));
+    b.setMinHeight(Ui0.dp(this, 42));
+    return b;
+  }
+
+  private void toast(String m) {
+    android.widget.Toast.makeText(this, m, android.widget.Toast.LENGTH_SHORT).show();
+  }
+}
