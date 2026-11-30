@@ -48,6 +48,20 @@ jobs:
       - name: Religious data tests (structure, consistency, Quran)
         run: python3 tests/test_religious_data.py
 
+      - name: Canonical content schema tests (Hadith and Azkar)
+        run: python3 tests/test_content_schema.py
+
+      - name: Canonical content asset synchronization tests
+        run: |
+          python3 tests/test_content_asset_sync.py
+          python3 data/sync_content_assets.py --check
+
+      - name: Lossless canonical migration preview tests
+        run: python3 tests/test_canonical_preview.py
+
+      - name: Generate lossless canonical migration preview artifact
+        run: python3 data/canonical_content_preview.py --output build/logs/canonical-content-preview-v1.json
+
       - name: Quran verification report
         run: python3 data/verify_quran.py
 
