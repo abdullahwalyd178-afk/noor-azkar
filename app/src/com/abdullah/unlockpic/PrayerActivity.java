@@ -50,6 +50,25 @@ public class PrayerActivity extends Activity {
       + (hasAdj(res) ? " * الوقت معدّل بطريقة خطوط العرض العالية (حسب الليل)." : "")
       + (hasUndef(res) ? " «غير متاح»: الوقت غير موجود فلكيًا في هذا المكان والتاريخ." : "");
     c.addView(Ui.tv(this, note, 11, Color.GRAY, false));
+    LinearLayout gc = Ui.card(this, root, "موقعي (GPS)");
+    gc.addView(Ui.tv(this, "يحدد الموقع من الجهاز ويحسب المواقيت عليه. الحساب كله على الجهاز، مفيش إنترنت. الطريقة تتحدد تلقائيًا حسب البلد وتقدر تغيّرها تحت.", 12, Color.GRAY, false));
+    final TextView gstat = Ui.tv(this, "", 13, Store.tx2(this), false);
+    Button gb = Ui.btn(this, "📍 استخدم موقعي الحالي", Store.theme(this)[2], Store.theme(this)[0]);
+    gb.setOnClickListener(v -> {
+      if (!LocFix.granted(this)) { LocFix.request(this); gstat.setText("اسمح بالوصول للموقع، وبعدها اضغط الزر تاني."); return; }
+      gstat.setText("بجيب الموقع...");
+      LocFix.get(this, new LocFix.Callback() {
+        public void onLocation(double la, double lo, float acc, String src) {
+          sp.edit().putLong("plat", Double.doubleToLongBits(la)).putLong("plng", Double.doubleToLongBits(lo))
+              .putBoolean("pcustom", true).putInt("pmethod", -1).apply();
+          Toast.makeText(PrayerActivity.this, "تم تحديد الموقع (" + src + "، دقة ±" + Math.round(acc) + " متر)", Toast.LENGTH_LONG).show();
+          build();
+        }
+        public void onError(String msg) { gstat.setText(msg); }
+      });
+    });
+    gc.addView(gb);
+    gc.addView(gstat);
     LinearLayout mc = Ui.card(this, root, "طريقة الحساب");
     String[] mn = {"تلقائي (حسب المدينة)", PrayerCalc.METHOD_NAMES[0], PrayerCalc.METHOD_NAMES[1], PrayerCalc.METHOD_NAMES[2]};
     for (int i = 0; i < mn.length; i++) {
@@ -83,4 +102,8 @@ public class PrayerActivity extends Activity {
   private static boolean hasAdj(PrayerCalc.Result r) { for (int f : r.flag) if (f == PrayerCalc.F_ADJUSTED) return true; return false; }
   private static boolean hasUndef(PrayerCalc.Result r) { for (int f : r.flag) if (f == PrayerCalc.F_UNDEFINED) return true; return false; }
   private void root_rebuild() { build(); }
+  public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+    super.onRequestPermissionsResult(req, perms, res);
+    if (req == LocFix.REQ) Toast.makeText(this, LocFix.granted(this) ? "تم السماح بالموقع، اضغط زر الموقع." : "لم يُسمح بالموقع، تقدر تحدد المدينة يدويًا.", Toast.LENGTH_LONG).show();
+  }
 }

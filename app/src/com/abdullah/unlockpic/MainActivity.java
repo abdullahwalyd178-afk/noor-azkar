@@ -79,6 +79,22 @@ public class MainActivity extends Activity {
       hero.setOnClickListener(v -> startActivity(new Intent(this, PrayerActivity.class)));
       root.addView(hero, hl);
     } catch (Exception e) {}
+    // Quran wird card (reads only the stored plan: the text itself is loaded in the wird screen)
+    try {
+      int[] wp = Wird.planPages(this);
+      LinearLayout wc = Ui.card(this, root, "📖 ورد القرآن اليوم");
+      if (wp == null) {
+        wc.addView(Ui.tv(this, "لسه مبدأتش وردك. اضغط عشان تختار بدايتك وعدد الأيام.", 14, Color.DKGRAY, false));
+      } else {
+        int[] wst = Wird.statuses(this, Store.today(), wp[2]);
+        wc.addView(Ui.tv(this, "صفحة " + wp[0] + " – " + wp[1] + "  •  قرأت " + WirdProgress.readCount(wst) + " من " + wp[2] + " أجزاء", 14, Color.DKGRAY, false));
+        ProgressBar wpr = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        wpr.setMax(wp[2]); wpr.setProgress(WirdProgress.readCount(wst));
+        wpr.getProgressDrawable().setColorFilter(T[2], PorterDuff.Mode.SRC_IN);
+        wc.addView(wpr);
+      }
+      wc.setOnClickListener(v -> startActivity(new Intent(this, WirdActivity.class)));
+    } catch (Throwable e) {}
     // daily wird: 5 groups
     try {
       JSONArray ZI = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONArray("items");
@@ -193,6 +209,8 @@ public class MainActivity extends Activity {
     addTile(r6, "📚", "مصطلحات الحديث", 0xFFA9B8FF, 0xFF5C6FD6, Color.WHITE, () -> startActivity(new Intent(this, GlossaryActivity.class)));
     addTile(r6, "🧩", "ودجت: اضغط مطولًا على الشاشة الرئيسية", 0xFFCFCFCF, 0xFF8E8E8E, 0xFF222222, () -> Toast.makeText(this, "من الشاشة الرئيسية: اضغط مطولًا > الودجات > نور الأذكار", Toast.LENGTH_LONG).show());
     LinearLayout r7 = new LinearLayout(this); root.addView(r7, rl);
+    addTile(r7, "📖", "ورد القرآن", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, WirdActivity.class)));
+    addTile(r7, "⏰", "التنبيهات", 0xFF7FD8D8, 0xFF2AA3A3, 0xFF063333, () -> startActivity(new Intent(this, RemindersActivity.class)));
     addTile(r7, "🌙", "الصلاة على النبي ﷺ", 0xFF8EC5FF, 0xFF3F7FD8, Color.WHITE, () -> startActivity(new Intent(this, SalawatActivity.class)));
     addTile(r7, "🔋", "إعدادات البطارية", 0xFFE8E0C8, 0xFFB5A77A, 0xFF2B2410, () -> { try { startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Exception e) {} });
     try {
