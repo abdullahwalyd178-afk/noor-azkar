@@ -72,7 +72,7 @@ def build():
                 "record_review_decision_and_named_reviewer"
             ]
         })
-    records.sort(key=lambda x: (x["collection"], x["id"]))
+    records.sort(key=lambda x: (x["collection"], x["id"][0], int(x["id"][1:])))
     return {
         "schema_version": 1,
         "generated_by": "data/build_review_queue.py",
