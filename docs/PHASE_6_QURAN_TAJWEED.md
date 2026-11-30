@@ -27,6 +27,14 @@
    - `tests/test_tajweed_lessons.py` reads the bundled Tanzil asset and checks that every lesson excerpt exists in the exact referenced ayah after orthographic normalization.
    - CI runs this check after the Quran asset verification.
 
+
+4. **Memorization and revision tracker**
+   - Added a local per-ayah tracker for a selected surah and a range of up to 50 ayat.
+   - Each ayah can be marked as in progress, memorized, or needing revision; status is self-reported and stored in app preferences.
+   - Each ayah can be played from the existing recitation CDN and opened in the Quran reader.
+   - The existing backup/restore serializes all app preferences, so the new progress keys are included automatically.
+   - No voice recognition or automated memorization scoring is claimed.
+
 ## TajweedMate assets deliberately not imported
 
 The existing audit documents a separate `zadapp` application and a divergent `data/tajweedmate-import` branch with 612 audio files, 213 inferred links, 146 generic `LessonXXX` mappings, and a model requiring on-device calibration. The reviewed paths do not establish redistribution rights for the audio, model, or all course assets.
