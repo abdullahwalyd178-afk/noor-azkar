@@ -93,6 +93,7 @@ public final class Update {
             apk = ReleaseInfo.apkUrl(json);
             if (remote <= 0) err = "آخر إصدار مالوش رقم واضح.";
             else if (apk.length() == 0) err = "آخر إصدار مالوش ملف APK مرفق.";
+            else if (!ReleaseInfo.isAllowedApkUrl(apk)) err = "رابط ملف التحديث غير موثوق؛ لن يتم تنزيله.";
           }
         } catch (Throwable e) {
           err = "تعذّر الاتصال بـ GitHub. اتأكد من الإنترنت.";
@@ -152,7 +153,7 @@ public final class Update {
         String err = null;
         HttpURLConnection connection = null;
         try {
-          if (!ReleaseInfo.isAllowedApkUrl(apkUrl)) throw new SecurityException("invalid release URL");
+          if (version <= 0 || !ReleaseInfo.isAllowedApkUrl(apkUrl)) throw new SecurityException("invalid release URL or version");
           if (!dir.isDirectory() && !dir.mkdirs()) throw new Exception("no dir");
           File[] old = dir.listFiles();
           if (old != null) for (File file : old) {
@@ -164,6 +165,12 @@ public final class Update {
           connection.setRequestProperty("Accept", "application/octet-stream");
           int code = connection.getResponseCode();
           if (code != 200) throw new Exception("http " + code);
+          String finalHost = connection.getURL().getHost();
+          if (!"https".equalsIgnoreCase(connection.getURL().getProtocol())
+              || !("github.com".equalsIgnoreCase(finalHost)
+                  || (finalHost != null && finalHost.toLowerCase(java.util.Locale.ROOT).endsWith(".githubusercontent.com")))) {
+            throw new SecurityException("unexpected download redirect");
+          }
           long total = connection.getContentLengthLong();
           if (total > ReleaseInfo.MAX_APK_BYTES) throw new Exception("apk too large");
 
