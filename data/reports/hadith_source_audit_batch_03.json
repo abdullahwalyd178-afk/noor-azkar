@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "batch": "hadith-source-cross-check-03",
+  "scope": [
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16"
+  ],
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "n9",
+      "references": [
+        {
+          "url": "https://dorar.net/h/pJgCEzSV/osoul",
+          "supports": [
+            "Bukhari 7288",
+            "Muslim 1337",
+            "Abu Hurayrah"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/3vCXIvUG/osoul",
+          "supports": [
+            "primary source texts"
+          ]
+        }
+      ],
+      "finding": "Current app takhrij omits exact numbers; Bukhari and Muslim wordings differ.",
+      "safe_action": "Keep source-specific wordings and references.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n10",
+      "references": [
+        {
+          "url": "https://dorar.net/h/QsWdQUuL/osoul",
+          "supports": [
+            "Muslim 1015",
+            "Abu Hurayrah",
+            "primary text"
+          ]
+        }
+      ],
+      "finding": "Primary source and narrator match; app text should be checked against chosen edition for verbatim status.",
+      "safe_action": "Retain reference; mark excerpt/normalized if applicable.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n11",
+      "references": [
+        {
+          "url": "https://dorar.net/h/9ehtGiQB/osoul",
+          "supports": [
+            "Tirmidhi 2518",
+            "Nasa'i 5711",
+            "Hasan ibn Ali"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/e2izjqtc/osoul",
+          "supports": [
+            "Tirmidhi 2518"
+          ]
+        }
+      ],
+      "finding": "App says Tirmidhi 2520; source index confirms 2518. Other candidate narrators are separate routes.",
+      "safe_action": "Flag numbering correction for human review; keep alternate routes separate.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n12",
+      "references": [
+        {
+          "url": "https://dorar.net/h/pQMYre7I/osoul",
+          "supports": [
+            "Tirmidhi 2317",
+            "Abu Hurayrah",
+            "Tirmidhi gharīb wording"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/jn6F7m24/osoul",
+          "supports": [
+            "Tirmidhi 2317",
+            "Ibn Majah 3976",
+            "Ibn Hibban 2689"
+          ]
+        }
+      ],
+      "finding": "Stored takhrij says 2318 and is truncated; source page identifies Abu Hurayrah route as Tirmidhi 2317. Mursal routes are separate.",
+      "safe_action": "Flag numbering and truncation; separate routes.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n13",
+      "references": [
+        {
+          "url": "https://dorar.net/h/VTvsz3LI/osoul",
+          "supports": [
+            "Anas",
+            "Bukhari 13",
+            "Muslim 45"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/Q14yVqsa/osoul",
+          "supports": [
+            "primary source variants"
+          ]
+        }
+      ],
+      "finding": "Primary route is Anas; several grade candidates identify different narrators.",
+      "safe_action": "Keep Anas route; separate other narrators.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n14",
+      "references": [
+        {
+          "url": "https://dorar.net/h/4UgDArBS/osoul",
+          "supports": [
+            "Ibn Masud",
+            "Bukhari 6878",
+            "Muslim 1676",
+            "wording/order variants"
+          ]
+        }
+      ],
+      "finding": "Primary source and narrator match; source wordings/order differ.",
+      "safe_action": "Preserve edition-specific variants.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n15",
+      "references": [
+        {
+          "url": "https://dorar.net/h/rpp1S6uX/osoul",
+          "supports": [
+            "Abu Hurayrah",
+            "Bukhari 6475 wording",
+            "Muslim 47 wording"
+          ]
+        }
+      ],
+      "finding": "Bukhari says فلا يؤذ جاره; Muslim says فليكرم جاره. Abdullah ibn Amr grade candidate is another route.",
+      "safe_action": "Separate Bukhari/Muslim matn and isolate other route.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n16",
+      "references": [
+        {
+          "url": "https://dorar.net/h/otlGuKMz/osoul",
+          "supports": [
+            "Bukhari 6116",
+            "Abu Hurayrah"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/YsUk7RDs/osoul",
+          "supports": [
+            "source text and narrator"
+          ]
+        }
+      ],
+      "finding": "Primary source and narrator match.",
+      "safe_action": "Retain Bukhari 6116; await route/edition review.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index and primary-text comparison only; not scholarly authentication or human approval."
+}
