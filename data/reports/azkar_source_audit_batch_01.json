@@ -265,12 +265,6 @@
           "supports": [
             "Abu Dawud 5074; Abdullah ibn Umar; morning and evening wording"
           ]
-        },
-        {
-          "url": "https://dorar.net/h/hVMx",
-          "supports": [
-            "Not used; verify exact source identifier before adding"
-          ]
         }
       ],
       "finding": "The source wording is included in Abu Dawud 5074 from Abdullah ibn Umar and explicitly applies when morning and evening arrive. The app stores one shared text with no separate evening text; this can be valid if the UI clearly marks the same wording as applicable to both times. Some wording variants exist («عورتي/عوراتي»).",
