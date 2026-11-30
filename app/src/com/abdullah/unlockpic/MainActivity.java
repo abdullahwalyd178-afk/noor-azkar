@@ -56,28 +56,27 @@ public class MainActivity extends Activity {
     final boolean morning = hr >= 4 && hr < 15;
     LinearLayout g = new LinearLayout(this);
     g.setOrientation(LinearLayout.VERTICAL);
-    g.setBackground(morning ? Store.grad(0xFFFFE9A8, 0xFFFFC857, 22, this, 0xFFF0A500, 2)
-                            : Store.grad(0xFF4B3F9E, 0xFF1D2A6B, 22, this, 0xFFF0C43C, 2));
+    g.setBackground(Store.grad(T[0], T[1], 22, this, T[2], 1));
     g.setPadding(Store.dp(this, 20), Store.dp(this, 20), Store.dp(this, 20), Store.dp(this, 20));
     LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(-1, -2);
     gl.setMargins(Store.dp(this, 14), Store.dp(this, 14), Store.dp(this, 14), 0);
-    int gc = morning ? 0xFF4A3300 : Color.WHITE;
+    int gc = Color.WHITE;
     g.addView(Ui.tv(this, (morning ? "☀ صباح الخير" : "🌙 مساء الخير"), 26, gc, true));
     g.addView(Ui.tv(this, morning ? "ابدأ يومك بأذكار الصباح  ◂" : "اختم يومك بأذكار المساء  ◂", 17, gc, false));
     g.setOnClickListener(v -> Ui.openCat(this, "me", !morning));
     root.addView(g, gl);
     // prayer strip
     try {
-      double[] pt = PrayerTimes.today(this);
-      Calendar pk = Calendar.getInstance(); double pn = pk.get(Calendar.HOUR_OF_DAY) + pk.get(Calendar.MINUTE) / 60.0;
-      int nx = -1; for (int i = 0; i < 6; i++) if (pt[i] > pn && nx < 0) nx = i;
+      double[] pt = PrayerTimes.today(this).t;
+      PrayerCalc.Next pnx = PrayerTimes.next(this);
+      int nx = pnx == null ? -1 : pnx.index; // never the sunrise; after Isha this is tomorrow's Fajr
       LinearLayout ps = new LinearLayout(this);
       ps.setBackground(Store.box(Store.cardBg(this), 18, this, Store.dark(this) ? 0xFF343B4D : 0xFFE3D9B8, 1));
       ps.setPadding(Store.dp(this, 6), Store.dp(this, 10), Store.dp(this, 6), Store.dp(this, 10));
       for (int i = 0; i < 6; i++) {
         if (i == 1) continue;
         LinearLayout col = new LinearLayout(this); col.setOrientation(LinearLayout.VERTICAL); col.setGravity(Gravity.CENTER);
-        boolean curP = i == nx || (nx < 0 && i == 0);
+        boolean curP = i == nx;
         col.addView(Ui.tv(this, PrayerTimes.NAMES[i], 13, curP ? (Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]) : Color.GRAY, true));
         col.addView(Ui.tv(this, PrayerTimes.fmt(pt[i]), 12, curP ? Store.tx(this) : Color.GRAY, curP));
         ps.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
@@ -123,7 +122,7 @@ public class MainActivity extends Activity {
     pb.getProgressDrawable().setColorFilter(0xFF2E9E5B, PorterDuff.Mode.SRC_IN);
     dc.addView(Ui.tv(this, "أنجزت " + done + " من " + d.length() + " اليوم", 15, Color.DKGRAY, false));
     dc.addView(pb);
-    dc.setOnClickListener(v -> Ui.go(this, 2));
+    dc.setOnClickListener(v -> startActivity(new Intent(this, DeedsActivity.class)));
     // tiles grid
     LinearLayout r1 = new LinearLayout(this), r2 = new LinearLayout(this);
     LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
@@ -163,9 +162,23 @@ public class MainActivity extends Activity {
     root.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 20)));
   }
   private void addTile(LinearLayout row, String ic, String lb, int c1, int c2, int tc, final Runnable r) {
-    LinearLayout t = Ui.tile(this, ic, lb, c1, c2, tc);
+    LinearLayout t = new LinearLayout(this);
+    t.setOrientation(LinearLayout.VERTICAL);
+    t.setGravity(Gravity.CENTER);
+    int stroke = Store.dark(this) ? 0xFF343B4D : 0xFFE3D9B8;
+    t.setBackground(Store.box(Store.cardBg(this), 18, this, stroke, 1));
+    int pad = Store.dp(this, 12);
+    t.setPadding(pad, pad, pad, pad);
+    TextView icon = Ui.tv(this, ic, 30, Store.theme(this)[1], false);
+    icon.setGravity(Gravity.CENTER);
+    t.addView(icon);
+    TextView label = Ui.tv(this, lb, 14, Store.tx(this), true);
+    label.setGravity(Gravity.CENTER);
+    label.setMaxLines(2);
+    t.addView(label);
+    t.setContentDescription(lb);
     t.setOnClickListener(v -> r.run());
-    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Store.dp(this, 104), 1f);
     lp.setMargins(Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4));
     row.addView(t, lp);
   }

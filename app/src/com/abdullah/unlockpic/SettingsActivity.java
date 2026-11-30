@@ -15,7 +15,7 @@ public class SettingsActivity extends Activity {
   private void build() {
     final SharedPreferences sp = Store.p(this);
     final int[] T = Store.theme(this);
-    root = Ui.page(this, "⚙ الإعدادات", 3);
+    root = Ui.page(this, "⚙ المزيد والإعدادات", 4);
     LinearLayout pw = Ui.card(this, root, "التشغيل");
     final boolean on = sp.getBoolean("on", false);
     pw.addView(Ui.tv(this, (on ? "شغّال ✓" : "متوقف") + "  |  الإذن: " + (Settings.canDrawOverlays(this) ? "تمام" : "ناقص"), 15, Color.DKGRAY, false));
@@ -33,20 +33,43 @@ public class SettingsActivity extends Activity {
     ds.addView(Ui.tv(this, "حجم الخط", 15, Color.DKGRAY, true));
     RadioGroup fg = new RadioGroup(this); fg.setOrientation(RadioGroup.HORIZONTAL);
     String[] fn = {"صغير", "عادي", "كبير", "كبير جدًا"};
-    for (int i = 0; i < 4; i++) { RadioButton rb = new RadioButton(this); rb.setText(fn[i]); rb.setTextColor(Store.tx(this)); rb.setId(200 + i); fg.addView(rb); }
-    fg.check(200 + sp.getInt("fs", 1));
-    fg.setOnCheckedChangeListener((g2, id) -> { sp.edit().putInt("fs", id - 200).apply(); build(); });
+    final int[] fontIds = new int[fn.length];
+    for (int i = 0; i < fn.length; i++) {
+      RadioButton rb = new RadioButton(this); rb.setText(fn[i]); rb.setTextColor(Store.tx(this));
+      fontIds[i] = View.generateViewId(); rb.setId(fontIds[i]); fg.addView(rb);
+    }
+    int fontChoice = Math.max(0, Math.min(fn.length - 1, sp.getInt("fs", 1)));
+    fg.check(fontIds[fontChoice]);
+    fg.setOnCheckedChangeListener((g2, id) -> {
+      for (int i = 0; i < fontIds.length; i++) {
+        if (fontIds[i] == id) { sp.edit().putInt("fs", i).apply(); build(); break; }
+      }
+    });
     ds.addView(fg);
+    LinearLayout backup = Ui.card(this, root, "النسخ الاحتياطي والاستعادة");
+    backup.addView(Ui.tv(this, "احفظ إعداداتك وأذكارك المخصصة والمفضلة والتقدم اليومي في ملف JSON محلي، أو استعدها على هذا الجهاز. لا يتضمن النسخ صورة الخلفية الشخصية.", 13, Store.tx2(this), false));
+    Button backupButton = Ui.btn(this, "فتح النسخ الاحتياطي والاستعادة", T[1], Color.WHITE);
+    backup.addView(backupButton);
+    backupButton.setOnClickListener(v -> startActivity(new Intent(this, BackupRestoreActivity.class)));
     // unlock
     LinearLayout u = Ui.card(this, root, "عند فتح الهاتف");
     Switch us = new Switch(this); us.setText("إظهار شاشة كاملة عند فتح القفل"); us.setChecked(sp.getBoolean("unlock_on", true));
     u.addView(us);
-    us.setOnCheckedChangeListener((v, c) -> sp.edit().putBoolean("unlock_on", c).apply());
+    us.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("unlock_on", c).apply(); WatchService.refresh(); });
     RadioGroup rg = new RadioGroup(this);
     String[] names = {"بطاقة ذكر (تتغير كل مرة)", "صورة: اللهم صل وسلم على نبينا محمد", "صورة: صل على النبي (سوداء)", "صورتي أنا"};
-    for (int i = 0; i < 4; i++) { RadioButton rb = new RadioButton(this); rb.setText(names[i]); rb.setId(100 + i); rg.addView(rb); }
-    rg.check(100 + sp.getInt("mode", 0));
-    rg.setOnCheckedChangeListener((g, id) -> sp.edit().putInt("mode", id - 100).apply());
+    final int[] modeIds = new int[names.length];
+    for (int i = 0; i < names.length; i++) {
+      RadioButton rb = new RadioButton(this); rb.setText(names[i]);
+      modeIds[i] = View.generateViewId(); rb.setId(modeIds[i]); rg.addView(rb);
+    }
+    int modeChoice = Math.max(0, Math.min(names.length - 1, sp.getInt("mode", 0)));
+    rg.check(modeIds[modeChoice]);
+    rg.setOnCheckedChangeListener((g, id) -> {
+      for (int i = 0; i < modeIds.length; i++) {
+        if (modeIds[i] == id) { sp.edit().putInt("mode", i).apply(); WatchService.refresh(); break; }
+      }
+    });
     u.addView(rg);
     Button pick = Ui.btn(this, "اختار صورتي من المعرض", 0xFFE6DCC3, T[0]); u.addView(pick);
     pick.setOnClickListener(v -> { Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE);
@@ -67,11 +90,11 @@ public class SettingsActivity extends Activity {
       Toast.makeText(this, "تم: كل " + m + " دقيقة", Toast.LENGTH_SHORT).show(); });
     p.addView(Ui.tv(this, "مكان النافذة الصغيرة على الشاشة", 15, Color.DKGRAY, true));
     RadioGroup pg = new RadioGroup(this); pg.setOrientation(RadioGroup.HORIZONTAL);
-    RadioButton r1 = new RadioButton(this); r1.setText("أعلى الشاشة"); r1.setTextColor(Store.tx(this)); r1.setId(300);
-    RadioButton r2 = new RadioButton(this); r2.setText("أسفل الشاشة"); r2.setTextColor(Store.tx(this)); r2.setId(301);
+    RadioButton r1 = new RadioButton(this); r1.setText("أعلى الشاشة"); r1.setTextColor(Store.tx(this)); r1.setId(View.generateViewId());
+    RadioButton r2 = new RadioButton(this); r2.setText("أسفل الشاشة"); r2.setTextColor(Store.tx(this)); r2.setId(View.generateViewId());
     pg.addView(r1); pg.addView(r2);
-    pg.check("bottom".equals(sp.getString("popup_pos", "top")) ? 301 : 300);
-    pg.setOnCheckedChangeListener((g2, id) -> sp.edit().putString("popup_pos", id == 301 ? "bottom" : "top").apply());
+    pg.check("bottom".equals(sp.getString("popup_pos", "top")) ? r2.getId() : r1.getId());
+    pg.setOnCheckedChangeListener((g2, id) -> sp.edit().putString("popup_pos", id == r2.getId() ? "bottom" : "top").apply());
     p.addView(pg);
     Button az = Ui.btn(this, "إدارة الأذكار والأدعية", T[1], Color.WHITE); p.addView(az);
     az.setOnClickListener(v -> Ui.go(this, 1));
@@ -94,16 +117,37 @@ public class SettingsActivity extends Activity {
   }
   private void reload() { if (Store.p(this).getBoolean("on", false)) startForegroundService(new Intent(this, WatchService.class)); }
   protected void onActivityResult(int rq, int rs, Intent d) {
-    if (rq == 7 && rs == RESULT_OK && d != null) {
+    if (rq == 7 && rs == RESULT_OK && d != null && d.getData() != null) {
+      File tmp = new File(getFilesDir(), "pic.tmp");
+      boolean ok = false;
+      InputStream in = null; OutputStream out = null;
       try {
-        InputStream in = getContentResolver().openInputStream(d.getData());
-        OutputStream out = new FileOutputStream(new File(getFilesDir(), "pic"));
-        byte[] buf = new byte[8192]; int n;
-        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-        in.close(); out.close();
+        in = getContentResolver().openInputStream(d.getData());
+        if (in == null) throw new IOException("no input stream");
+        out = new FileOutputStream(tmp);
+        byte[] buf = new byte[8192]; int n; long total = 0;
+        while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); total += n; if (total > 40L * 1024 * 1024) throw new IOException("file too large"); }
+        out.flush(); out.close(); out = null;
+        BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(tmp.getPath(), o);
+        if (o.outWidth <= 0 || o.outHeight <= 0) throw new IOException("not a valid image");
+        File dst = new File(getFilesDir(), "pic");
+        if (dst.exists() && !dst.delete()) throw new IOException("cannot replace old image");
+        if (!tmp.renameTo(dst)) throw new IOException("cannot save image");
+        ok = true;
+      } catch (Exception e) {
+        Toast.makeText(this, "فشل حفظ الصورة: " + e.getMessage(), Toast.LENGTH_LONG).show();
+      } finally {
+        try { if (in != null) in.close(); } catch (IOException e) {}
+        try { if (out != null) out.close(); } catch (IOException e) {}
+        if (!ok && tmp.exists()) tmp.delete();
+      }
+      if (ok) {
         Store.p(this).edit().putInt("mode", 3).apply();
+        WatchService.refresh();
         Toast.makeText(this, "تم حفظ الصورة", Toast.LENGTH_SHORT).show();
-      } catch (Exception e) { Toast.makeText(this, "فشل: " + e, Toast.LENGTH_LONG).show(); }
+        build();
+      }
     }
   }
 }

@@ -10,6 +10,9 @@ import android.widget.*;
 import java.io.File;
 public class WatchService extends Service {
   private View unlockView, popupView;
+  private boolean destroyed;
+  private static WatchService instance;
+  static void refresh() { final WatchService w = instance; if (w != null) w.h.post(new Runnable() { public void run() { w.preView = null; w.preP = null; if (!w.destroyed && Store.p(w).getBoolean("unlock_on", true)) w.prebuild(); } }); }
   private final Handler h = new Handler(Looper.getMainLooper());
   private final Runnable tick = new Runnable() { public void run() { onTick(); } };
   private final Runnable autoHide = new Runnable() { public void run() { hidePopup(); } };
@@ -22,11 +25,12 @@ public class WatchService extends Service {
   };
   public void onCreate() {
     super.onCreate();
+    instance = this;
     fg();
     IntentFilter fl = new IntentFilter(Intent.ACTION_USER_PRESENT);
     fl.addAction(Intent.ACTION_SCREEN_OFF); fl.addAction(Intent.ACTION_SCREEN_ON);
     registerReceiver(r, fl);
-    h.post(new Runnable() { public void run() { if (Store.p(WatchService.this).getBoolean("unlock_on", true)) prebuild(); } });
+    h.post(new Runnable() { public void run() { if (!destroyed && Store.p(WatchService.this).getBoolean("unlock_on", true)) prebuild(); } });
   }
   private void fg() {
     NotificationChannel ch = new NotificationChannel("w", "نور الأذكار", NotificationManager.IMPORTANCE_MIN);
@@ -52,7 +56,8 @@ public class WatchService extends Service {
     if (Store.p(this).getBoolean("popup_on", true)) h.postDelayed(tick, intervalMs());
   }
   private void onTick() {
-    if (!Store.p(this).getBoolean("popup_on", true)) return;
+    if (destroyed || !Store.p(this).getBoolean("popup_on", true)) return;
+    if (!Settings.canDrawOverlays(this)) { hidePopup(); hideUnlock(); preView = null; h.postDelayed(tick, 60000L); return; }
     PowerManager pm = getSystemService(PowerManager.class);
     KeyguardManager km = getSystemService(KeyguardManager.class);
     boolean ok = pm.isInteractive() && !km.isKeyguardLocked() && unlockView == null && popupView == null;
@@ -65,18 +70,27 @@ public class WatchService extends Service {
     }
   }
   private View preView; private WindowManager.LayoutParams preP;
+  private Bitmap decode(String path, int res) {
+    DisplayMetrics dm = getResources().getDisplayMetrics();
+    int target = Math.max(dm.widthPixels, dm.heightPixels);
+    BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true;
+    if (path != null) BitmapFactory.decodeFile(path, o); else BitmapFactory.decodeResource(getResources(), res, o);
+    if (o.outWidth <= 0 || o.outHeight <= 0) return null;
+    int ss = 1; while ((o.outWidth / (ss * 2)) >= target && (o.outHeight / (ss * 2)) >= target) ss *= 2;
+    BitmapFactory.Options d = new BitmapFactory.Options(); d.inSampleSize = ss;
+    try { return path != null ? BitmapFactory.decodeFile(path, d) : BitmapFactory.decodeResource(getResources(), res, d); }
+    catch (OutOfMemoryError e) { return null; }
+  }
   private void prebuild() {
-    if (preView != null || unlockView != null || !Settings.canDrawOverlays(this)) return;
+    if (destroyed || preView != null || unlockView != null || !Settings.canDrawOverlays(this)) return;
     try {
       int mode = Store.p(this).getInt("mode", 0);
       View v = null;
-      if (mode == 1) v = imageView(BitmapFactory.decodeResource(getResources(), R.drawable.img_beige));
-      else if (mode == 2) v = imageView(BitmapFactory.decodeResource(getResources(), R.drawable.img_black));
-      else if (mode == 3) {
-        File f = new File(getFilesDir(), "pic");
-        Bitmap b = f.exists() ? BitmapFactory.decodeFile(f.getPath()) : null;
-        if (b != null) v = imageView(b);
-      }
+      Bitmap bm = null;
+      if (mode == 1) bm = decode(null, R.drawable.img_beige);
+      else if (mode == 2) bm = decode(null, R.drawable.img_black);
+      else if (mode == 3) { File f = new File(getFilesDir(), "pic"); if (f.exists()) bm = decode(f.getPath(), 0); }
+      if (bm != null) v = imageView(bm);
       if (v == null) v = cardView();
       v.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { hideUnlock(); } });
       DisplayMetrics rm = new DisplayMetrics();
@@ -89,26 +103,29 @@ public class WatchService extends Service {
       p.gravity = Gravity.TOP | Gravity.LEFT;
       p.x = 0; p.y = 0;
       p.windowAnimations = 0;
-      p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
-      try { p.setFitInsetsTypes(0); } catch (Throwable t) {}
+      if (Build.VERSION.SDK_INT >= 28) p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+      if (Build.VERSION.SDK_INT >= 30) { try { p.setFitInsetsTypes(0); } catch (Throwable t) {} }
       v.setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
           | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
           | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
       preView = v; preP = p;
-    } catch (Throwable t) { preView = null; }
+    } catch (Throwable t) { preView = null; preP = null; }
   }
   private void showUnlock() {
-    if (unlockView != null || !Settings.canDrawOverlays(this)) return;
+    if (destroyed || unlockView != null || !Settings.canDrawOverlays(this)) return;
+    hidePopup();
     if (preView == null) prebuild();
     if (preView == null) return;
     View v = preView; WindowManager.LayoutParams p = preP;
     preView = null; preP = null;
-    unlockView = v;
-    getSystemService(WindowManager.class).addView(v, p);
+    try { getSystemService(WindowManager.class).addView(v, p); unlockView = v; }
+    catch (Throwable t) { unlockView = null; }
   }
   private View imageView(Bitmap b) {
     ImageView iv = new ImageView(this);
-    iv.setBackgroundColor(b.getPixel(2, 2));
+    int bgc = Color.BLACK;
+    try { if (b.getWidth() > 2 && b.getHeight() > 2) bgc = b.getPixel(2, 2); } catch (Throwable t) {}
+    iv.setBackgroundColor(bgc);
     iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
     iv.setImageBitmap(b);
     return iv;
@@ -142,7 +159,7 @@ public class WatchService extends Service {
     return l;
   }
   private void showPopup(String z) {
-    if (popupView != null || !Settings.canDrawOverlays(this)) return;
+    if (destroyed || popupView != null || unlockView != null || !Settings.canDrawOverlays(this)) return;
     DisplayMetrics dm = getResources().getDisplayMetrics();
     FrameLayout f = new FrameLayout(this);
     f.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
@@ -161,18 +178,24 @@ public class WatchService extends Service {
     boolean bottom = "bottom".equals(Store.p(this).getString("popup_pos", "top"));
     p.gravity = (bottom ? Gravity.BOTTOM : Gravity.TOP) | Gravity.CENTER_HORIZONTAL;
     p.y = Store.dp(this, bottom ? 48 : 40);
-    popupView = f;
-    getSystemService(WindowManager.class).addView(f, p);
+    try { getSystemService(WindowManager.class).addView(f, p); popupView = f; }
+    catch (Throwable ex) { popupView = null; return; }
     h.removeCallbacks(autoHide);
     h.postDelayed(autoHide, 25000L);
   }
   private void hideUnlock() {
     if (unlockView != null) { try { getSystemService(WindowManager.class).removeView(unlockView); } catch (Exception e) {} unlockView = null; }
-    h.postDelayed(new Runnable() { public void run() { if (Store.p(WatchService.this).getBoolean("unlock_on", true)) prebuild(); } }, 1500);
+    if (!destroyed) h.postDelayed(new Runnable() { public void run() { if (!destroyed && Store.p(WatchService.this).getBoolean("unlock_on", true)) prebuild(); } }, 1500);
   }
   private void hidePopup() {
+    h.removeCallbacks(autoHide);
     if (popupView != null) { try { getSystemService(WindowManager.class).removeView(popupView); } catch (Exception e) {} popupView = null; }
   }
-  public void onDestroy() { h.removeCallbacksAndMessages(null); hideUnlock(); hidePopup(); unregisterReceiver(r); super.onDestroy(); }
+  public void onDestroy() {
+    destroyed = true; instance = null;
+    h.removeCallbacksAndMessages(null); hideUnlock(); hidePopup(); preView = null; preP = null;
+    try { unregisterReceiver(r); } catch (Exception e) {}
+    super.onDestroy();
+  }
   public IBinder onBind(Intent i) { return null; }
 }

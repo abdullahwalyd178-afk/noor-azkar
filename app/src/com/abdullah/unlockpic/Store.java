@@ -55,6 +55,14 @@ public class Store {
     "اللَّهُمَّ أَحْسِنْ عَاقِبَتَنَا فِي الْأُمُورِ كُلِّهَا، وَأَجِرْنَا مِنْ خِزْيِ الدُّنْيَا وَعَذَابِ الْآخِرَةِ",
     "اللَّهُمَّ ثَبِّتْنِي بِالْقَوْلِ الثَّابِتِ فِي الْحَيَاةِ الدُّنْيَا وَفِي الْآخِرَةِ"
   };
+  static String normArabic(String value) {
+    if (value == null) return "";
+    return value.toLowerCase(Locale.ROOT)
+        .replaceAll("[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640\\u200B-\\u200F\\uFEFF]", "")
+        .replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ٱ', 'ا')
+        .replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
+        .replaceAll("\\s+", " ").trim();
+  }
   static boolean dark(Context c) { return p(c).getBoolean("dark", false); }
   static float fs(Context c) { int k = p(c).getInt("fs", 1); return k == 0 ? 0.9f : (k == 2 ? 1.2f : (k == 3 ? 1.4f : 1f)); }
   static int bg(Context c) { return dark(c) ? 0xFF14171F : 0xFFF4EFE4; }
@@ -97,15 +105,15 @@ public class Store {
   }
   static void saveAzkar(Context c, JSONArray a) { p(c).edit().putString("azkar2", a.toString()).apply(); }
   static List<String> expanded(Context c) {
-    List<String> out = new ArrayList<String>();
+    List<AzkarExpansion.Entry> entries = new ArrayList<AzkarExpansion.Entry>();
     JSONArray a = azkar(c);
     for (int i = 0; i < a.length(); i++) {
       JSONObject o = a.optJSONObject(i);
-      if (o == null || !o.optBoolean("on", true)) continue;
-      int n = Math.max(1, Math.min(50, o.optInt("n", 1)));
-      for (int k = 0; k < n; k++) out.add(o.optString("t"));
+      if (o == null) continue;
+      entries.add(new AzkarExpansion.Entry(
+          o.optString("t", ""), o.optBoolean("on", true), o.optInt("n", 1)));
     }
-    return out;
+    return AzkarExpansion.expand(entries);
   }
   static String nextPopupZekr(Context c) {
     List<String> l = expanded(c);
@@ -140,7 +148,7 @@ public class Store {
     {0xFF2A1450, 0xFF6A3FC8, 0xFFFFC857}, {0xFF101418, 0xFF2B3A55, 0xFFF0C43C},
     {0xFF4A0F1E, 0xFF7A1F36, 0xFFE8C068}};
   static final String[] THEME_NAMES = {"أزرق وذهبي", "أخضر", "بنفسجي", "داكن", "عنابي وذهبي"};
-  static int[] theme(Context c) { return THEMES[Math.max(0, Math.min(THEMES.length - 1, p(c).getInt("theme", 4)))]; }
+  static int[] theme(Context c) { return THEMES[Math.max(0, Math.min(THEMES.length - 1, p(c).getInt("theme", 1)))]; }
   static org.json.JSONArray deeds(Context c) {
     String today = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
     org.json.JSONArray a;

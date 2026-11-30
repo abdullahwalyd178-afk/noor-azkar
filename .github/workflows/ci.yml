@@ -1,0 +1,102 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install SDK packages (runner image ships an Android SDK)
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          # sdkmanager may close stdin before yes exits; tolerate only yes's SIGPIPE,
+          # while preserving and checking sdkmanager's actual exit status.
+          set +e
+          yes | "$SDKMANAGER" --licenses > /dev/null
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          yes_status="${statuses[0]}"
+          sdkmanager_status="${statuses[1]}"
+          if [ "$sdkmanager_status" -ne 0 ]; then
+            echo "sdkmanager --licenses failed with status $sdkmanager_status" >&2
+            exit "$sdkmanager_status"
+          fi
+          # GNU yes may exit 1 (or 141) when sdkmanager closes the pipe after
+          # accepting all licenses. That is not a failure if sdkmanager succeeded.
+          if [ "$yes_status" -ne 0 ]; then
+            echo "yes exited with status $yes_status after sdkmanager closed its input; checking sdkmanager status only."
+          fi
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Data tests (hadith, azkar, loaders)
+        run: python3 tests/test_data.py
+
+      - name: Religious data tests (structure, consistency, Quran)
+        run: python3 tests/test_religious_data.py
+
+      - name: Quran verification report
+        run: python3 data/verify_quran.py
+
+      - name: Structure tests
+        run: python3 tests/test_structure.py
+
+      - name: Prayer-time tests (real PrayerCalc.java)
+        run: bash tests/test_prayer.sh
+
+      - name: Custom azkar expansion runtime tests
+        run: bash tests/test_azkar_expansion.sh
+
+      - name: Static analysis (javac -Xlint:all)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/lint
+          # Compile the platform-independent logic in isolation. Android app sources
+          # reference the generated R class and must be compiled by the Android Gradle
+          # plugin below, which also runs Android Lint.
+          javac -encoding UTF-8 -source 8 -target 8 -Xlint:all -Xlint:-options \
+            -d build/lint \
+            app/src/com/abdullah/unlockpic/PrayerCalc.java \
+            app/src/com/abdullah/unlockpic/AzkarExpansion.java \
+            2>&1 | tee build/lint/javac-lint.txt | tail -50
+
+      - name: Build debug APK (build.sh, plain SDK tools)
+        env:
+          BUILD_MODE: debug
+          BUILD_TOOLS_VERSION: 34.0.0
+        run: bash build.sh 13 13.0
+
+      - name: Build debug APK and run Android lint (Gradle wrapper)
+        run: bash gradlew --no-daemon :app:assembleDebug :app:lintDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoorAzkar-debug-apk
+          path: build/NoorAzkar-debug-*.apk
+          if-no-files-found: error
+
+      - name: Upload logs and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build/logs/
+            build/lint/
+            app/build/reports/
+          if-no-files-found: ignore

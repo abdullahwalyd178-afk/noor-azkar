@@ -29,16 +29,19 @@
     <activity android:name=".GlossaryActivity" android:exported="false"/>
     <activity android:name=".LogActivity" android:exported="false"/>
     <activity android:name=".PrayerActivity" android:exported="false"/>
+    <activity android:name=".BackupRestoreActivity" android:exported="false"/>
     <receiver android:name=".ReminderReceiver" android:exported="false"/>
     <receiver android:name=".ZekrWidget" android:exported="false">
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
     </receiver>
     <service android:name=".WatchService" android:exported="false"/>
-    <receiver android:name=".BootReceiver" android:exported="true">
+    <receiver android:name=".BootReceiver" android:exported="false">
       <intent-filter>
         <action android:name="android.intent.action.BOOT_COMPLETED"/>
         <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+        <action android:name="android.intent.action.TIME_SET"/>
+        <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
       </intent-filter>
     </receiver>
   </application>

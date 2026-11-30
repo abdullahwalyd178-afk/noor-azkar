@@ -1,0 +1,134 @@
+{
+ "edition": "quran-simple",
+ "source": "https://api.alquran.cloud/v1/surah/<n>/quran-simple",
+ "results": [
+  {
+   "id": "z0",
+   "ref": "2:255",
+   "quran_flag": false,
+   "status": "exact_alif_orthography"
+  },
+  {
+   "id": "z1",
+   "ref": "112:1-4",
+   "quran_flag": false,
+   "status": "exact"
+  },
+  {
+   "id": "z2",
+   "ref": "113:1-5",
+   "quran_flag": false,
+   "status": "exact"
+  },
+  {
+   "id": "z3",
+   "ref": "114:1-6",
+   "quran_flag": false,
+   "status": "exact_alif_orthography"
+  },
+  {
+   "id": "z24",
+   "ref": "2:255",
+   "quran_flag": false,
+   "status": "exact_alif_orthography"
+  },
+  {
+   "id": "z62",
+   "ref": "2:201",
+   "quran_flag": true,
+   "status": "partial",
+   "note": "item is a part of the cited ayat"
+  },
+  {
+   "id": "z63",
+   "ref": "20:25-26",
+   "quran_flag": true,
+   "status": "partial",
+   "note": "item is a part of the cited ayat"
+  },
+  {
+   "id": "z64",
+   "ref": "20:114",
+   "quran_flag": true,
+   "status": "partial",
+   "note": "item is a part of the cited ayat"
+  },
+  {
+   "id": "z65",
+   "ref": "2:286",
+   "quran_flag": true,
+   "status": "partial",
+   "note": "item is a part of the cited ayat"
+  },
+  {
+   "id": "z66",
+   "ref": "17:24",
+   "quran_flag": true,
+   "status": "partial",
+   "note": "item is a part of the cited ayat"
+  },
+  {
+   "id": "z67",
+   "ref": "25:74",
+   "quran_flag": true,
+   "status": "partial",
+   "note": "item is a part of the cited ayat"
+  },
+  {
+   "id": "z68",
+   "ref": "3:8",
+   "quran_flag": true,
+   "status": "exact"
+  },
+  {
+   "id": "z69",
+   "ref": "7:23",
+   "quran_flag": true,
+   "status": "partial",
+   "note": "item is a part of the cited ayat"
+  },
+  {
+   "id": "z70",
+   "ref": "2:127",
+   "quran_flag": true,
+   "status": "partial",
+   "note": "item is a part of the cited ayat"
+  },
+  {
+   "id": "q100",
+   "ref": "1:1-7",
+   "quran_flag": true,
+   "status": "exact"
+  },
+  {
+   "id": "q101",
+   "ref": "2:255",
+   "quran_flag": true,
+   "status": "exact_alif_orthography"
+  },
+  {
+   "id": "q102",
+   "ref": "2:285-286",
+   "quran_flag": true,
+   "status": "exact"
+  },
+  {
+   "id": "q103",
+   "ref": "112:1-4",
+   "quran_flag": true,
+   "status": "exact"
+  },
+  {
+   "id": "q104",
+   "ref": "113:1-5",
+   "quran_flag": true,
+   "status": "exact"
+  },
+  {
+   "id": "q105",
+   "ref": "114:1-6",
+   "quran_flag": true,
+   "status": "exact"
+  }
+ ]
+}

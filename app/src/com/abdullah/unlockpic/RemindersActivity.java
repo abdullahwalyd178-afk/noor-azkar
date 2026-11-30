@@ -9,8 +9,13 @@ public class RemindersActivity extends Activity {
     super.onCreate(b);
     final SharedPreferences sp = Store.p(this);
     LinearLayout root = Ui.page(this, "⏰ التذكيرات", -1);
+    try {
+      NotificationManager nmm = getSystemService(NotificationManager.class);
+      if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 11);
+      if (nmm != null && !nmm.areNotificationsEnabled()) root.addView(Ui.tv(this, "⚠ الإشعارات مغلقة لهذا التطبيق، فلن تظهر التذكيرات. فعّلها من إعدادات الهاتف.", 14, 0xFFC0392B, true));
+    } catch (Throwable e) {}
     LinearLayout c = Ui.card(this, root, "تذكير بالأذكار (إشعار)");
-    c.addView(Ui.tv(this, "إشعار يومي يفتح القسم المناسب. اسمح بالإشعارات من إعدادات الهاتف إن لم تظهر. قد توقف بعض أنظمة الهاتف الإشعارات في وضع توفير البطارية.", 12, Color.GRAY, false));
+    c.addView(Ui.tv(this, "إشعار يومي يفتح القسم المناسب. تنبيه: توقيت التذكير غير دقيق، وقد يتأخر دقائق أو أكثر بسبب قيود أندرويد (Doze) وتوفير البطارية. اسمح بالإشعارات من إعدادات الهاتف إن لم تظهر.", 12, Color.GRAY, false));
     for (int k = 0; k < 3; k++) {
       final int kk = k; final String key = Remind.KEYS[k];
       Switch sw = new Switch(this); sw.setText(Remind.NAMES[k]); sw.setTextColor(Store.tx(this));

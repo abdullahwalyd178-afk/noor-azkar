@@ -12,11 +12,16 @@ public class SearchActivity extends Activity {
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     favOnly = getIntent().getBooleanExtra("fav", false);
-    LinearLayout root = Ui.page(this, favOnly ? "★ المفضلة" : "🔎 بحث في الأحاديث والأذكار", -1);
+    LinearLayout root = Ui.page(this, favOnly ? "☆ المحفوظات" : "🔎 بحث في الأحاديث والأذكار", 3);
     try { H = new JSONArray(Store.asset(this, "hadith_v2.json")); Z = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONArray("items"); } catch (Exception e) { H = new JSONArray(); Z = new JSONArray(); }
     final EditText s = new EditText(this); s.setHint("اكتب كلمة (بدون تشكيل)"); s.setSingleLine(true);
     LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-1, -2); sl.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
-    if (!favOnly) root.addView(s, sl);
+    root.addView(s, sl);
+    Button switchView = Ui.btn(this, favOnly ? "البحث في كل الأذكار والأحاديث" : "عرض المحفوظات ☆", Store.theme(this)[1], Color.WHITE);
+    switchView.setOnClickListener(v -> startActivity(new Intent(this, SearchActivity.class).putExtra("fav", !favOnly)));
+    LinearLayout.LayoutParams switchLp = new LinearLayout.LayoutParams(-1, Store.dp(this, 44));
+    switchLp.setMargins(Store.dp(this, 14), Store.dp(this, 6), Store.dp(this, 14), 0);
+    root.addView(switchView, switchLp);
     list = new LinearLayout(this); list.setOrientation(LinearLayout.VERTICAL); root.addView(list);
     s.addTextChangedListener(new TextWatcher() {
       public void beforeTextChanged(CharSequence x, int y, int z, int w) {}
@@ -28,25 +33,35 @@ public class SearchActivity extends Activity {
   protected void onResume() { super.onResume(); if (favOnly && list != null) render(""); }
   private void render(String q) {
     list.removeAllViews();
-    String key = HadithActivity.norm(q.trim());
+    String key = Store.normArabic(q.trim());
     if (!favOnly && key.length() < 2) { list.addView(Ui.tv(this, "اكتب حرفين على الأقل", 14, Color.GRAY, false)); return; }
     int shown = 0;
     for (int i = 0; i < H.length() && shown < 60; i++) {
       final JSONObject o = H.optJSONObject(i);
       String id = o.optString("id");
-      boolean hit = favOnly ? Store.isFav(this, id) : HadithActivity.norm(o.optString("text") + " " + o.optString("narrator")).contains(key);
+      String searchable = o.optString("text") + " " + o.optString("narrator") + " " + o.optString("takhrij");
+      boolean textMatch = key.length() == 0 || Store.normArabic(searchable).contains(key);
+      boolean hit = favOnly ? Store.isFav(this, id) && textMatch : key.length() >= 2 && textMatch;
       if (!hit) continue; shown++;
       String k = o.optString("kind");
-      add((k.equals("nawawi") ? "نووية " : "قدسية ") + o.optInt("num"), o.optString("text"), v -> { Intent it = new Intent(this, HadithDetailActivity.class); it.putExtra("id", id); startActivity(it); });
+      add((k.equals("nawawi") ? "نووية " : (k.equals("qudsi") ? "قدسية " : "نبوي (خارج الأربعين) ")) + o.optInt("num"), o.optString("text"), v -> { Intent it = new Intent(this, HadithDetailActivity.class); it.putExtra("id", id); startActivity(it); });
     }
-    if (!favOnly) for (int i = 0; i < Z.length() && shown < 60; i++) {
+    for (int i = 0; i < Z.length() && shown < 60; i++) {
       final JSONObject o = Z.optJSONObject(i);
-      if (!HadithActivity.norm(o.optString("text")).contains(key)) continue; shown++;
-      final String cat = o.optString("cat");
-      add("ذكر", o.optString("text"), v -> Ui.openCat(this, cat, false));
+      final String cat = o.optString("cat"); final String zid = o.optString("id");
+      String zekrText = o.optString("text") + " " + o.optString("ev");
+      boolean textMatch = key.length() == 0 || Store.normArabic(zekrText).contains(key);
+      boolean hit = favOnly ? Store.isFav(this, "zekr:" + zid) && textMatch : textMatch;
+      if (!hit) continue; shown++;
+      boolean inMorning = Store.normArabic(o.optString("text")).contains(key);
+      boolean inEvening = !o.isNull("ev") && o.optString("ev").length() > 0 && Store.normArabic(o.optString("ev")).contains(key);
+      final boolean evOpen = key.length() > 0 && !inMorning && inEvening; // evening wording matched only: open the evening page
+      add("ذكر (" + catName(cat) + (evOpen ? " - المساء" : "") + ")", evOpen ? o.optString("ev") : o.optString("text"), v -> { Intent it = new Intent(this, ZekrActivity.class); it.putExtra("cat", cat); it.putExtra("ev", evOpen); it.putExtra("zid", zid); startActivity(it); });
     }
-    if (shown == 0) list.addView(Ui.tv(this, favOnly ? "لا توجد مفضلة بعد. افتح حديثًا واضغط ☆" : "لا نتائج", 14, Color.GRAY, false));
+    if (shown == 0) list.addView(Ui.tv(this, favOnly ? "لا توجد عناصر محفوظة بعد. افتح ذكرًا أو حديثًا واضغط ☆" : "لا نتائج مطابقة", 14, Color.GRAY, false));
   }
+  private JSONObject cats;
+  private String catName(String cat) { try { if (cats == null) cats = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONObject("cats"); return cats.optString(cat, cat); } catch (Exception e) { return cat; } }
   private void add(String head, String text, View.OnClickListener l) {
     LinearLayout c = new LinearLayout(this); c.setOrientation(LinearLayout.VERTICAL);
     c.setBackground(Store.box(Store.cardBg(this), 16, this, Store.dark(this) ? 0xFF343B4D : 0xFFE3D9B8, 1));

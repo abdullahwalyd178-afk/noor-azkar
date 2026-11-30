@@ -12,10 +12,12 @@ public class ZekrActivity extends Activity {
   private TextView prog;
   private LinearLayout root;
   private final List<View> cards = new ArrayList<View>();
+  private View target;
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     final String cat = getIntent().getStringExtra("cat");
     final boolean ev = getIntent().getBooleanExtra("ev", false);
+    final String zid = getIntent().getStringExtra("zid");
     String title = "";
     JSONArray items = new JSONArray();
     try {
@@ -46,9 +48,18 @@ public class ZekrActivity extends Activity {
       lp.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
       TextView t = Ui.tv(this, txt, 20, Store.tx(this), false); t.setLineSpacing(0, 1.35f);
       c.addView(t);
+      final String favId = "zekr:" + o.optString("id");
+      final Button fav = Ui.btn(this, Store.isFav(this, favId) ? "★ محفوظ" : "☆ حفظ الذكر", Store.theme(this)[2], Store.theme(this)[0]);
+      fav.setOnClickListener(v -> {
+        Store.toggleFav(this, favId);
+        fav.setText(Store.isFav(this, favId) ? "★ محفوظ" : "☆ حفظ الذكر");
+      });
+      c.addView(fav);
       TextView meta = Ui.tv(this, "العدد: " + cnt + (cnt == 1 ? " مرة (أو كما في النص)" : " مرات") + (o.optBoolean("quran") ? "  •  من القرآن الكريم" : ""), 12, Color.GRAY, false);
       meta.setPadding(0, Store.dp(this, 6), 0, 0);
       c.addView(meta);
+      if (cnt > 1) { TextView cn = Ui.tv(this, "العدد (" + cnt + ") لم يُتحقق منه من مصدر بعد؛ راجع الحديث.", 11, Color.GRAY, false); c.addView(cn); }
+      if (o.optString("status").equals("unverified") && !o.optBoolean("quran") && o.optString("quran_ref").length() == 0) c.addView(Ui.tv(this, "حالة التوثيق: غير موثّق", 11, 0xFFC0392B, true));
       if (o.optBoolean("weak")) {
         TextView w = Ui.tv(this, "⚠ بعض المحدثين ضعّفوا هذا الذكر أو بعض ألفاظه/طرقه (راجع الأحكام أدناه) - ذُكر هنا للتوثيق ولا نجزم بثبوته بهذا اللفظ.", 12, 0xFFC0392B, true);
         w.setPadding(0, Store.dp(this, 6), 0, 0); c.addView(w);
@@ -85,11 +96,17 @@ public class ZekrActivity extends Activity {
         if (r[0] == 0) { left--; String zk = "zd|" + Store.today(); Store.p(this).edit().putInt(zk, Store.p(this).getInt(zk, 0) + 1).apply(); upd(); next(idx); }
       });
       cards.add(c);
+      if (zid != null && zid.equals(o.optString("id"))) target = c;
       root.addView(c, lp);
     }
     root.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 24)));
     Ui.tint(root, this);
     upd();
+    if (target != null) {
+      final View tg = target;
+      tg.setBackground(Store.box(Store.cardBg(this), 18, this, Store.theme(this)[2], 4));
+      tg.post(new Runnable() { public void run() { if (root.getParent() instanceof ScrollView) ((ScrollView) root.getParent()).scrollTo(0, Math.max(0, tg.getTop() - Store.dp(ZekrActivity.this, 8))); } });
+    }
   }
   private void paint(Button bn, int r, int cnt, View c) {
     if (r == 0) { bn.setText("✓ تم"); bn.setBackground(Store.box(0xFF2E9E5B, 22, this, 0, 0)); c.setAlpha(0.6f); }

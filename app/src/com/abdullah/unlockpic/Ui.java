@@ -47,7 +47,8 @@ public class Ui {
       h.setPadding(Store.dp(a, 20), Store.dp(a, 26), Store.dp(a, 20), Store.dp(a, 18));
       all.addView(h);
     }
-    ScrollView sv = new ScrollView(a);
+    final int keepY = savedScroll(a);
+    final ScrollView sv = new ScrollView(a);
     LinearLayout content = new LinearLayout(a);
     content.setOrientation(LinearLayout.VERTICAL);
     sv.addView(content);
@@ -55,9 +56,9 @@ public class Ui {
     if (tab >= 0) {
       LinearLayout bar = new LinearLayout(a);
       bar.setBackgroundColor(T[0]);
-      String[] ic = {"🏠", "📿", "✅", "⚙"};
-      String[] nm = {"الرئيسية", "الأذكار", "أعمالي", "الإعدادات"};
-      for (int i = 0; i < 4; i++) {
+      String[] ic = {"⌂", "📿", "🕌", "☆", "⚙"};
+      String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"};
+      for (int i = 0; i < ic.length; i++) {
         final int k = i;
         TextView t = tv(a, ic[i] + "\n" + nm[i], 12, i == tab ? T[2] : 0xFFB8C7E6, i == tab);
         t.setGravity(Gravity.CENTER); t.setPadding(0, Store.dp(a, 8), 0, Store.dp(a, 8));
@@ -67,12 +68,22 @@ public class Ui {
       all.addView(bar);
     }
     a.setContentView(all);
+    if (keepY > 0) sv.post(new Runnable() { public void run() { sv.scrollTo(0, keepY); } });
     autoTint(all, a);
     return content;
   }
+  private static int savedScroll(Activity a) {
+    try { View c = a.findViewById(android.R.id.content); return c == null ? 0 : findScroll(c); } catch (Throwable t) { return 0; }
+  }
+  private static int findScroll(View v) {
+    if (v instanceof ScrollView) return v.getScrollY();
+    if (v instanceof ViewGroup) { ViewGroup g = (ViewGroup) v; for (int i = 0; i < g.getChildCount(); i++) { int y = findScroll(g.getChildAt(i)); if (y > 0) return y; } }
+    return 0;
+  }
   static void go(Activity a, int tab) {
-    Class<?>[] cl = {MainActivity.class, AzkarActivity.class, DeedsActivity.class, SettingsActivity.class};
+    Class<?>[] cl = {MainActivity.class, AzkarActivity.class, PrayerActivity.class, SearchActivity.class, SettingsActivity.class};
     Intent i = new Intent(a, cl[tab]);
+    if (tab == 3) i.putExtra("fav", true);
     i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION | Intent.FLAG_ACTIVITY_SINGLE_TOP);
     a.startActivity(i);
     if (!(a instanceof MainActivity)) a.finish();
@@ -108,11 +119,19 @@ public class Ui {
     }
     if (v instanceof ViewGroup) { ViewGroup g = (ViewGroup) v; for (int i = 0; i < g.getChildCount(); i++) tint(g.getChildAt(i), c); }
   }
+  // Tints the tree once, then again only when a view is added/removed anywhere under root (debounced).
   static void autoTint(final View root, final Context c) {
-    root.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
-      long last = 0;
-      public void onGlobalLayout() { long n = System.currentTimeMillis(); if (n - last < 300) return; last = n; tint(root, c); }
+    final Runnable run = new Runnable() { public void run() { tint(root, c); hook(root, root, c, this); } };
+    run.run();
+  }
+  private static void hook(final View root, View v, final Context c, final Runnable run) {
+    if (!(v instanceof ViewGroup)) return;
+    ViewGroup g = (ViewGroup) v;
+    g.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
+      public void onChildViewAdded(View p, View ch) { root.removeCallbacks(run); root.postDelayed(run, 60); }
+      public void onChildViewRemoved(View p, View ch) {}
     });
+    for (int i = 0; i < g.getChildCount(); i++) hook(root, g.getChildAt(i), c, run);
   }
   static void shareImage(Activity a, String text, String foot) {
     try {
@@ -130,13 +149,25 @@ public class Ui {
       cv.drawText("نور الأذكار", W / 2f, 90, hp);
       cv.save(); cv.translate(pad, 140); sl.draw(cv); cv.restore();
       hp.setTextSize(32); hp.setFakeBoldText(false); cv.drawText(foot, W / 2f, H - 60, hp);
-      android.content.ContentValues cvs = new android.content.ContentValues();
-      cvs.put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, "noor_" + System.currentTimeMillis() + ".png");
-      cvs.put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/png");
-      cvs.put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures/NoorAzkar");
-      android.net.Uri uri = a.getContentResolver().insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cvs);
-      java.io.OutputStream os = a.getContentResolver().openOutputStream(uri);
-      bm.compress(Bitmap.CompressFormat.PNG, 100, os); os.close();
+      android.net.Uri uri = null; java.io.OutputStream os = null; boolean ok = false;
+      try {
+        android.content.ContentValues cvs = new android.content.ContentValues();
+        cvs.put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, "noor_" + System.currentTimeMillis() + ".png");
+        cvs.put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/png");
+        if (android.os.Build.VERSION.SDK_INT >= 29) cvs.put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures/NoorAzkar");
+        uri = a.getContentResolver().insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cvs);
+        if (uri != null) os = a.getContentResolver().openOutputStream(uri);
+        if (os != null) ok = bm.compress(Bitmap.CompressFormat.PNG, 100, os);
+      } catch (Exception e) { ok = false; }
+      finally { try { if (os != null) os.close(); } catch (Exception e) {} }
+      if (!ok) {
+        if (uri != null) { try { a.getContentResolver().delete(uri, null, null); } catch (Exception e) {} }
+        // fallback (e.g. Android 8/9 without storage permission): share the text instead of an image
+        Intent ti = new Intent(Intent.ACTION_SEND); ti.setType("text/plain"); ti.putExtra(Intent.EXTRA_TEXT, text + "\n\n" + foot);
+        a.startActivity(Intent.createChooser(ti, "مشاركة"));
+        Toast.makeText(a, "تعذر حفظ الصورة، تمت المشاركة كنص", Toast.LENGTH_LONG).show();
+        return;
+      }
       Intent i = new Intent(Intent.ACTION_SEND); i.setType("image/png"); i.putExtra(Intent.EXTRA_STREAM, uri); i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
       a.startActivity(Intent.createChooser(i, "مشاركة كصورة"));
     } catch (Exception e) { Toast.makeText(a, "تعذر إنشاء الصورة: " + e, Toast.LENGTH_LONG).show(); }

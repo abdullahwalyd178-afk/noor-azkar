@@ -1,0 +1,854 @@
+{
+ "summary": {
+  "hadith": {
+   "disputed": 26,
+   "needs_review": 53,
+   "unverified": 3
+  },
+  "azkar": {
+   "disputed": 24,
+   "needs_review": 37,
+   "unverified": 1,
+   "verified": 15
+  }
+ },
+ "findings": {
+  "hadith": {
+   "n1": {
+    "status": "disputed",
+    "issues": []
+   },
+   "n2": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n3": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: جرير بن عبدالله | عبدالله بن عباس"
+    ]
+   },
+   "n4": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n5": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n6": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n7": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أبو هريرة"
+    ]
+   },
+   "n8": {
+    "status": "needs_review",
+    "issues": [
+     "grade_for_other_narrator_route: أبو هريرة | أوس بن أبي أوس وقيل أوس بن أوس والد عمرو"
+    ]
+   },
+   "n9": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n10": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n11": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أبو رافع | عبدالله بن عمر | نميلة الفزاري والد عيسى"
+    ]
+   },
+   "n12": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: علي بن الحسين بن علي"
+    ]
+   },
+   "n13": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أبو بكر الصديق | الضحاك بن مزاحم الهلالي | المغيرة بن شعبة | جابر بن عبدالله"
+    ]
+   },
+   "n14": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n15": {
+    "status": "needs_review",
+    "issues": [
+     "grade_for_other_narrator_route: عبدالله بن عمرو"
+    ]
+   },
+   "n16": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n17": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n18": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أبو ذر الغفاري"
+    ]
+   },
+   "n19": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n20": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n21": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: عائشة أم المؤمنين | عبدالله بن عباس | كبيشة"
+    ]
+   },
+   "n22": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: النعمان بن قوقل"
+    ]
+   },
+   "n23": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n24": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أبو ذر | أبو هريرة | عياض بن حمار | نعيم بن همار الغطفاني"
+    ]
+   },
+   "n25": {
+    "status": "needs_review",
+    "issues": [
+     "grade_for_other_narrator_route: أبو هريرة | رجل من بني ثعلبة بن يربوع"
+    ]
+   },
+   "n26": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n27": {
+    "status": "needs_review",
+    "issues": [
+     "no_takhrij_text"
+    ]
+   },
+   "n28": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n29": {
+    "status": "needs_review",
+    "issues": [
+     "grade_for_other_narrator_route: أبو عبدالله الخزاعي | الصلت بن راشد"
+    ]
+   },
+   "n30": {
+    "status": "disputed",
+    "issues": []
+   },
+   "n31": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أبو هريرة"
+    ]
+   },
+   "n32": {
+    "status": "unverified",
+    "issues": [
+     "no_grades",
+     "not_matched_to_dorar"
+    ]
+   },
+   "n33": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n34": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n35": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n36": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n37": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أبو ذر الغفاري | أبو هريرة | عياض بن حمار"
+    ]
+   },
+   "n38": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: معاذ بن جبل"
+    ]
+   },
+   "n39": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n40": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "n41": {
+    "status": "disputed",
+    "issues": [
+     "no_takhrij_text"
+    ]
+   },
+   "n42": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q1": {
+    "status": "needs_review",
+    "issues": [
+     "qudsi_without_attribution_phrase"
+    ]
+   },
+   "q2": {
+    "status": "needs_review",
+    "issues": [
+     "grade_for_other_narrator_route: عبدالله بن عباس"
+    ]
+   },
+   "q3": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q4": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q5": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q6": {
+    "status": "disputed",
+    "issues": [
+     "qudsi_without_attribution_phrase"
+    ]
+   },
+   "q7": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q8": {
+    "status": "needs_review",
+    "issues": [
+     "grade_for_other_narrator_route: عائشة أم المؤمنين"
+    ]
+   },
+   "q9": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q10": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: واثلة بن الأسقع الليثي أبو فسيلة"
+    ]
+   },
+   "q11": {
+    "status": "needs_review",
+    "issues": [
+     "no_takhrij_text"
+    ]
+   },
+   "q12": {
+    "status": "needs_review",
+    "issues": [
+     "grade_for_other_narrator_route: أبو هريرة"
+    ]
+   },
+   "q13": {
+    "status": "needs_review",
+    "issues": [
+     "qudsi_without_attribution_phrase",
+     "classification_doubtful"
+    ]
+   },
+   "q14": {
+    "status": "needs_review",
+    "issues": [
+     "classification_doubtful"
+    ]
+   },
+   "q15": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q16": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أبو هريرة | جندب بن عبد الله البجلي"
+    ]
+   },
+   "q17": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أبو هريرة | أنس بن مالك | الحسن البصري"
+    ]
+   },
+   "q18": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: الشريد بن سويد الثقفي | معاذ بن جبل"
+    ]
+   },
+   "q19": {
+    "status": "needs_review",
+    "issues": [
+     "grade_for_other_narrator_route: عبدالله بن عباس"
+    ]
+   },
+   "q20": {
+    "status": "needs_review",
+    "issues": [
+     "nabawi_inside_qudsi_collection"
+    ]
+   },
+   "q21": {
+    "status": "disputed",
+    "issues": []
+   },
+   "q22": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أنس بن مالك"
+    ]
+   },
+   "q23": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q24": {
+    "status": "needs_review",
+    "issues": [
+     "qudsi_without_attribution_phrase"
+    ]
+   },
+   "q25": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: عبدالله بن عباس"
+    ]
+   },
+   "q26": {
+    "status": "unverified",
+    "issues": [
+     "no_grades",
+     "not_matched_to_dorar"
+    ]
+   },
+   "q27": {
+    "status": "unverified",
+    "issues": [
+     "no_grades",
+     "not_matched_to_dorar",
+     "qudsi_without_attribution_phrase"
+    ]
+   },
+   "q28": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q29": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q30": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أبو أمامة الباهلي",
+     "no_takhrij_text",
+     "two_narrations_in_one_record"
+    ]
+   },
+   "q31": {
+    "status": "needs_review",
+    "issues": [
+     "grade_for_other_narrator_route: أبو عبيدة | أبو هريرة",
+     "qudsi_without_attribution_phrase"
+    ]
+   },
+   "q32": {
+    "status": "needs_review",
+    "issues": [
+     "qudsi_without_attribution_phrase"
+    ]
+   },
+   "q33": {
+    "status": "disputed",
+    "issues": []
+   },
+   "q34": {
+    "status": "disputed",
+    "issues": [
+     "grade_for_other_narrator_route: أبو هريرة"
+    ]
+   },
+   "q35": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q36": {
+    "status": "needs_review",
+    "issues": [
+     "qudsi_without_attribution_phrase"
+    ]
+   },
+   "q37": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "q38": {
+    "status": "needs_review",
+    "issues": [
+     "qudsi_without_attribution_phrase"
+    ]
+   },
+   "q39": {
+    "status": "needs_review",
+    "issues": [
+     "grade_for_other_narrator_route: أبو هريرة",
+     "qudsi_without_attribution_phrase"
+    ]
+   },
+   "q40": {
+    "status": "needs_review",
+    "issues": [
+     "qudsi_without_attribution_phrase"
+    ]
+   }
+  },
+  "azkar": {
+   "z0": {
+    "status": "disputed",
+    "issues": [
+     "quran_text_matches_mushaf:exact_alif_orthography",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z1": {
+    "status": "needs_review",
+    "issues": [
+     "quran_text_matches_mushaf:exact",
+     "count_not_source_verified:3",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z2": {
+    "status": "needs_review",
+    "issues": [
+     "quran_text_matches_mushaf:exact",
+     "count_not_source_verified:3",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z3": {
+    "status": "needs_review",
+    "issues": [
+     "quran_text_matches_mushaf:exact_alif_orthography",
+     "count_not_source_verified:3",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z4": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z5": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z6": {
+    "status": "needs_review",
+    "issues": [
+     "no_separate_evening_wording"
+    ]
+   },
+   "z7": {
+    "status": "disputed",
+    "issues": [
+     "count_not_source_verified:4"
+    ]
+   },
+   "z8": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z9": {
+    "status": "disputed",
+    "issues": [
+     "count_not_source_verified:3",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z10": {
+    "status": "disputed",
+    "issues": [
+     "count_not_source_verified:3",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z11": {
+    "status": "disputed",
+    "issues": [
+     "count_not_source_verified:7",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z12": {
+    "status": "disputed",
+    "issues": [
+     "no_separate_evening_wording"
+    ]
+   },
+   "z13": {
+    "status": "needs_review",
+    "issues": [
+     "no_separate_evening_wording"
+    ]
+   },
+   "z14": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z15": {
+    "status": "needs_review",
+    "issues": [
+     "count_not_source_verified:3",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z16": {
+    "status": "disputed",
+    "issues": [
+     "count_not_source_verified:3",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z17": {
+    "status": "needs_review",
+    "issues": [
+     "count_not_source_verified:3",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z18": {
+    "status": "disputed",
+    "issues": [
+     "count_not_source_verified:100",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z19": {
+    "status": "needs_review",
+    "issues": [
+     "count_not_source_verified:100",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z20": {
+    "status": "disputed",
+    "issues": [
+     "count_not_source_verified:10",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z21": {
+    "status": "disputed",
+    "issues": [
+     "count_not_source_verified:10",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z22": {
+    "status": "disputed",
+    "issues": [
+     "count_not_source_verified:3",
+     "no_separate_evening_wording"
+    ]
+   },
+   "z23": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z24": {
+    "status": "needs_review",
+    "issues": [
+     "quran_text_matches_mushaf:exact_alif_orthography"
+    ]
+   },
+   "z25": {
+    "status": "needs_review",
+    "issues": [
+     "count_not_source_verified:3"
+    ]
+   },
+   "z26": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z27": {
+    "status": "disputed",
+    "issues": [
+     "count_not_source_verified:3"
+    ]
+   },
+   "z28": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z29": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z30": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z31": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z32": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z33": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z34": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z35": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z36": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z37": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z38": {
+    "status": "needs_review",
+    "issues": [
+     "count_not_source_verified:3"
+    ]
+   },
+   "z39": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z40": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z41": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z42": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z43": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z44": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z45": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z46": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z47": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z48": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z49": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z50": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z51": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z52": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z53": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z54": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z55": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z56": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z57": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z58": {
+    "status": "disputed",
+    "issues": []
+   },
+   "z59": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z60": {
+    "status": "needs_review",
+    "issues": []
+   },
+   "z61": {
+    "status": "unverified",
+    "issues": [
+     "no_grades_no_source"
+    ]
+   },
+   "z62": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:partial"
+    ]
+   },
+   "z63": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:partial"
+    ]
+   },
+   "z64": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:partial"
+    ]
+   },
+   "z65": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:partial"
+    ]
+   },
+   "z66": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:partial"
+    ]
+   },
+   "z67": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:partial"
+    ]
+   },
+   "z68": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:exact"
+    ]
+   },
+   "z69": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:partial"
+    ]
+   },
+   "z70": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:partial"
+    ]
+   },
+   "q100": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:exact"
+    ]
+   },
+   "q101": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:exact_alif_orthography"
+    ]
+   },
+   "q102": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:exact"
+    ]
+   },
+   "q103": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:exact"
+    ]
+   },
+   "q104": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:exact"
+    ]
+   },
+   "q105": {
+    "status": "verified",
+    "issues": [
+     "quran_text_matches_mushaf:exact"
+    ]
+   }
+  }
+ }
+}

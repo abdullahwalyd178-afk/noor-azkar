@@ -58,7 +58,13 @@
    "verified": true,
    "weak": true,
    "quran_ref": "2:255",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "disputed",
+   "audit": [
+    "quran_text_matches_mushaf:exact_alif_orthography",
+    "no_separate_evening_wording"
+   ],
+   "disputed": false
   },
   {
    "id": "z1",
@@ -102,7 +108,14 @@
    "verified": true,
    "weak": false,
    "quran_ref": "112:1-4",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "needs_review",
+   "audit": [
+    "quran_text_matches_mushaf:exact",
+    "count_not_source_verified:3",
+    "no_separate_evening_wording"
+   ],
+   "disputed": false
   },
   {
    "id": "z2",
@@ -146,7 +159,14 @@
    "verified": true,
    "weak": false,
    "quran_ref": "113:1-5",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "needs_review",
+   "audit": [
+    "quran_text_matches_mushaf:exact",
+    "count_not_source_verified:3",
+    "no_separate_evening_wording"
+   ],
+   "disputed": false
   },
   {
    "id": "z3",
@@ -190,7 +210,14 @@
    "verified": true,
    "weak": false,
    "quran_ref": "114:1-6",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "needs_review",
+   "audit": [
+    "quran_text_matches_mushaf:exact_alif_orthography",
+    "count_not_source_verified:3",
+    "no_separate_evening_wording"
+   ],
+   "disputed": false
   },
   {
    "id": "z4",
@@ -232,7 +259,10 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": []
   },
   {
    "id": "z5",
@@ -274,7 +304,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z6",
@@ -316,7 +349,12 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [
+    "no_separate_evening_wording"
+   ],
+   "disputed": false
   },
   {
    "id": "z7",
@@ -358,7 +396,12 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": [
+    "count_not_source_verified:4"
+   ]
   },
   {
    "id": "z8",
@@ -400,7 +443,10 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": []
   },
   {
    "id": "z9",
@@ -442,7 +488,13 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": [
+    "count_not_source_verified:3",
+    "no_separate_evening_wording"
+   ]
   },
   {
    "id": "z10",
@@ -484,7 +536,13 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": [
+    "count_not_source_verified:3",
+    "no_separate_evening_wording"
+   ]
   },
   {
    "id": "z11",
@@ -526,7 +584,13 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": [
+    "count_not_source_verified:7",
+    "no_separate_evening_wording"
+   ]
   },
   {
    "id": "z12",
@@ -568,7 +632,12 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": [
+    "no_separate_evening_wording"
+   ]
   },
   {
    "id": "z13",
@@ -610,7 +679,12 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [
+    "no_separate_evening_wording"
+   ],
+   "disputed": false
   },
   {
    "id": "z14",
@@ -652,7 +726,10 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": []
   },
   {
    "id": "z15",
@@ -694,7 +771,13 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [
+    "count_not_source_verified:3",
+    "no_separate_evening_wording"
+   ],
+   "disputed": false
   },
   {
    "id": "z16",
@@ -736,7 +819,13 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": [
+    "count_not_source_verified:3",
+    "no_separate_evening_wording"
+   ]
   },
   {
    "id": "z17",
@@ -778,7 +867,13 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [
+    "count_not_source_verified:3",
+    "no_separate_evening_wording"
+   ],
+   "disputed": false
   },
   {
    "id": "z18",
@@ -820,7 +915,13 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": [
+    "count_not_source_verified:100",
+    "no_separate_evening_wording"
+   ]
   },
   {
    "id": "z19",
@@ -862,7 +963,13 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [
+    "count_not_source_verified:100",
+    "no_separate_evening_wording"
+   ],
+   "disputed": false
   },
   {
    "id": "z20",
@@ -904,7 +1011,13 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": [
+    "count_not_source_verified:10",
+    "no_separate_evening_wording"
+   ]
   },
   {
    "id": "z21",
@@ -946,7 +1059,13 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "status": "disputed",
+   "audit": [
+    "count_not_source_verified:10",
+    "no_separate_evening_wording"
+   ],
+   "disputed": false
   },
   {
    "id": "z22",
@@ -988,7 +1107,13 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": [
+    "count_not_source_verified:3",
+    "no_separate_evening_wording"
+   ]
   },
   {
    "id": "z23",
@@ -1030,7 +1155,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z24",
@@ -1074,7 +1202,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "2:255",
-   "quran_check": "لم يتطابق مع النص: مراجعة"
+   "quran_check": "لم يتطابق مع النص: مراجعة",
+   "status": "needs_review",
+   "audit": [
+    "quran_text_matches_mushaf:exact_alif_orthography"
+   ],
+   "disputed": false
   },
   {
    "id": "z25",
@@ -1116,7 +1249,12 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [
+    "count_not_source_verified:3"
+   ],
+   "disputed": false
   },
   {
    "id": "z26",
@@ -1158,7 +1296,10 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": []
   },
   {
    "id": "z27",
@@ -1200,7 +1341,12 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": [
+    "count_not_source_verified:3"
+   ]
   },
   {
    "id": "z28",
@@ -1242,7 +1388,10 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": []
   },
   {
    "id": "z29",
@@ -1284,7 +1433,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z30",
@@ -1326,7 +1478,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z31",
@@ -1368,7 +1523,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z32",
@@ -1410,7 +1568,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z33",
@@ -1452,7 +1613,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": []
   },
   {
    "id": "z34",
@@ -1494,7 +1658,10 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "status": "disputed",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z35",
@@ -1536,7 +1703,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z36",
@@ -1578,7 +1748,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z37",
@@ -1620,7 +1793,10 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": []
   },
   {
    "id": "z38",
@@ -1662,7 +1838,12 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [
+    "count_not_source_verified:3"
+   ],
+   "disputed": false
   },
   {
    "id": "z39",
@@ -1704,7 +1885,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z40",
@@ -1746,7 +1930,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z41",
@@ -1788,7 +1975,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z42",
@@ -1830,7 +2020,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z43",
@@ -1872,7 +2065,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z44",
@@ -1914,7 +2110,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": []
   },
   {
    "id": "z45",
@@ -1956,7 +2155,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z46",
@@ -1998,7 +2200,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z47",
@@ -2040,7 +2245,10 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": []
   },
   {
    "id": "z48",
@@ -2082,7 +2290,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z49",
@@ -2124,7 +2335,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z50",
@@ -2166,7 +2380,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z51",
@@ -2208,7 +2425,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z52",
@@ -2250,7 +2470,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z53",
@@ -2292,7 +2515,10 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": []
   },
   {
    "id": "z54",
@@ -2334,7 +2560,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z55",
@@ -2376,7 +2605,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z56",
@@ -2418,7 +2650,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z57",
@@ -2460,7 +2695,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z58",
@@ -2502,7 +2740,10 @@
     }
    ],
    "verified": true,
-   "weak": true
+   "weak": true,
+   "disputed": true,
+   "status": "disputed",
+   "audit": []
   },
   {
    "id": "z59",
@@ -2544,7 +2785,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z60",
@@ -2586,7 +2830,10 @@
     }
    ],
    "verified": true,
-   "weak": false
+   "weak": false,
+   "status": "needs_review",
+   "audit": [],
+   "disputed": false
   },
   {
    "id": "z61",
@@ -2598,7 +2845,12 @@
    "grades": [],
    "verified": false,
    "weak": false,
-   "quran_check": "ليست آية؛ لم يُوثَّق مصدرها"
+   "quran_check": "ليست آية؛ لم يُوثَّق مصدرها",
+   "status": "unverified",
+   "audit": [
+    "no_grades_no_source"
+   ],
+   "disputed": false
   },
   {
    "id": "z62",
@@ -2611,7 +2863,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "2:201",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:partial"
+   ],
+   "disputed": false
   },
   {
    "id": "z63",
@@ -2624,7 +2881,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "20:25-26",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:partial"
+   ],
+   "disputed": false
   },
   {
    "id": "z64",
@@ -2637,7 +2899,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "20:114",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:partial"
+   ],
+   "disputed": false
   },
   {
    "id": "z65",
@@ -2650,7 +2917,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "2:286",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:partial"
+   ],
+   "disputed": false
   },
   {
    "id": "z66",
@@ -2663,7 +2935,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "17:24",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:partial"
+   ],
+   "disputed": false
   },
   {
    "id": "z67",
@@ -2676,7 +2953,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "25:74",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:partial"
+   ],
+   "disputed": false
   },
   {
    "id": "z68",
@@ -2689,7 +2971,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "3:8",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:exact"
+   ],
+   "disputed": false
   },
   {
    "id": "z69",
@@ -2702,7 +2989,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "7:23",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:partial"
+   ],
+   "disputed": false
   },
   {
    "id": "z70",
@@ -2715,7 +3007,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "2:127",
-   "quran_check": "مطابق للمصحف (alquran.cloud)"
+   "quran_check": "مطابق للمصحف (alquran.cloud)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:partial"
+   ],
+   "disputed": false
   },
   {
    "id": "q100",
@@ -2728,7 +3025,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "1:1-7",
-   "quran_check": "النص من alquran.cloud (quran-uthmani)"
+   "quran_check": "النص من alquran.cloud (quran-uthmani)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:exact"
+   ],
+   "disputed": false
   },
   {
    "id": "q101",
@@ -2741,7 +3043,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "2:255",
-   "quran_check": "النص من alquran.cloud (quran-uthmani)"
+   "quran_check": "النص من alquran.cloud (quran-uthmani)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:exact_alif_orthography"
+   ],
+   "disputed": false
   },
   {
    "id": "q102",
@@ -2754,7 +3061,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "2:285-286",
-   "quran_check": "النص من alquran.cloud (quran-uthmani)"
+   "quran_check": "النص من alquran.cloud (quran-uthmani)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:exact"
+   ],
+   "disputed": false
   },
   {
    "id": "q103",
@@ -2767,7 +3079,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "112:1-4",
-   "quran_check": "النص من alquran.cloud (quran-uthmani)"
+   "quran_check": "النص من alquran.cloud (quran-uthmani)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:exact"
+   ],
+   "disputed": false
   },
   {
    "id": "q104",
@@ -2780,7 +3097,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "113:1-5",
-   "quran_check": "النص من alquran.cloud (quran-uthmani)"
+   "quran_check": "النص من alquran.cloud (quran-uthmani)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:exact"
+   ],
+   "disputed": false
   },
   {
    "id": "q105",
@@ -2793,7 +3115,12 @@
    "verified": true,
    "weak": false,
    "quran_ref": "114:1-6",
-   "quran_check": "النص من alquran.cloud (quran-uthmani)"
+   "quran_check": "النص من alquran.cloud (quran-uthmani)",
+   "status": "verified",
+   "audit": [
+    "quran_text_matches_mushaf:exact"
+   ],
+   "disputed": false
   }
  ]
 }

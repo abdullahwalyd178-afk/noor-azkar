@@ -45,7 +45,7 @@ public class AzkarActivity extends Activity {
       String t = et.getText().toString().trim();
       if (t.length() == 0) return;
       try { a.put(new JSONObject().put("t", t).put("n", 1).put("on", true).put("b", false)); } catch (Exception ex) {}
-      Store.saveAzkar(this, a); et.setText(""); render(); });
+      Store.saveAzkar(this, a); ZekrWidget.refresh(this); et.setText(""); render(); });
     list = new LinearLayout(this); list.setOrientation(LinearLayout.VERTICAL);
     root.addView(list);
     render();
@@ -68,7 +68,7 @@ public class AzkarActivity extends Activity {
       row.addView(Ui.tv(this, o.optString("t"), 17, Store.dark(this) ? 0xFFEDEDF2 : T[0], false));
       LinearLayout ctl = new LinearLayout(this); ctl.setGravity(Gravity.CENTER_VERTICAL);
       Switch sw = new Switch(this); sw.setChecked(o.optBoolean("on", true));
-      sw.setOnCheckedChangeListener((v, c) -> { try { o.put("on", c); } catch (Exception ex) {} Store.saveAzkar(this, a); });
+      sw.setOnCheckedChangeListener((v, c) -> { try { o.put("on", c); } catch (Exception ex) {} Store.saveAzkar(this, a); ZekrWidget.refresh(this); });
       ctl.addView(sw, new LinearLayout.LayoutParams(0, -2, 1f));
       ctl.addView(new TextView(this) {{ setText("مرات:"); }});
       EditText n = new EditText(this); n.setInputType(InputType.TYPE_CLASS_NUMBER); n.setText(String.valueOf(o.optInt("n", 1)));
@@ -81,12 +81,13 @@ public class AzkarActivity extends Activity {
           try { o.put("n", Math.max(1, Math.min(50, v))); } catch (Exception ex) {}
           Store.saveAzkar(AzkarActivity.this, a); } });
       ctl.addView(n);
+      n.setOnFocusChangeListener((v, hasFocus) -> { if (!hasFocus) ZekrWidget.refresh(this); });
       if (!o.optBoolean("b", false)) {
         Button del = new Button(this); del.setText("حذف"); del.setAllCaps(false);
         del.setOnClickListener(v -> {
           JSONArray na = new JSONArray();
           for (int k = 0; k < a.length(); k++) if (k != idx) na.put(a.opt(k));
-          a = na; Store.saveAzkar(this, a); render(); });
+          a = na; Store.saveAzkar(this, a); ZekrWidget.refresh(this); render(); });
         ctl.addView(del);
       }
       row.addView(ctl);

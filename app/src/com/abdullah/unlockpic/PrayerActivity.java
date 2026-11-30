@@ -5,22 +5,59 @@ import android.graphics.*;
 import android.os.Bundle;
 import android.text.InputType;
 import android.widget.*;
+import android.os.Handler;
+import android.os.Looper;
 public class PrayerActivity extends Activity {
+  private final Handler countdownHandler = new Handler(Looper.getMainLooper());
+  private TextView countdownView;
+  private final Runnable countdownTick = new Runnable() {
+    public void run() { updateCountdown(); countdownHandler.postDelayed(this, 1000L); }
+  };
   protected void onCreate(Bundle b) { super.onCreate(b); build(); }
+  protected void onResume() { super.onResume(); countdownHandler.removeCallbacks(countdownTick); countdownHandler.post(countdownTick); }
+  protected void onPause() { countdownHandler.removeCallbacks(countdownTick); super.onPause(); }
+  private void updateCountdown() {
+    if (countdownView == null) return;
+    PrayerCalc.Next next = PrayerTimes.next(this);
+    if (next == null) { countdownView.setText("تعذر تحديد الصلاة القادمة لهذه الإعدادات."); return; }
+    long ms = Math.max(0L, next.millis - System.currentTimeMillis());
+    long seconds = ms / 1000L;
+    long hours = seconds / 3600L, minutes = (seconds % 3600L) / 60L, secs = seconds % 60L;
+    String when = next.tomorrow ? "غدًا" : "اليوم";
+    countdownView.setText("الصلاة القادمة: " + PrayerTimes.NAMES[next.index] + " — " + when
+        + "\nمتبقي " + String.format(java.util.Locale.US, "%02d:%02d:%02d", hours, minutes, secs));
+  }
   private void build() {
     final SharedPreferences sp = Store.p(this);
-    LinearLayout root = Ui.page(this, "🕌 مواقيت الصلاة", -1);
-    double[] t = PrayerTimes.today(this);
-    java.util.Calendar k = java.util.Calendar.getInstance();
-    double now = k.get(java.util.Calendar.HOUR_OF_DAY) + k.get(java.util.Calendar.MINUTE) / 60.0;
-    int nx = -1; for (int i = 0; i < 6; i++) if (t[i] > now && nx < 0) nx = i;
+    LinearLayout root = Ui.page(this, "🕌 مواقيت الصلاة", 2);
+    PrayerCalc.Result res = PrayerTimes.today(this);
+    double[] t = res.t;
+    PrayerCalc.Next pnx = PrayerTimes.next(this);
+    int nx = pnx == null ? -1 : pnx.index; // sunrise is never "next"; after Isha it is tomorrow's Fajr
+    LinearLayout nextCard = Ui.card(this, root, "الصلاة القادمة");
+    countdownView = Ui.tv(this, "جارٍ حساب الوقت المتبقي...", 19, Store.tx(this), true);
+    countdownView.setLineSpacing(0, 1.25f);
+    nextCard.addView(countdownView);
     String where = sp.getBoolean("pcustom", false) ? "إحداثيات يدوية" : PrayerTimes.CITY[sp.getInt("city", 0)];
     LinearLayout c = Ui.card(this, root, "اليوم - " + where);
     for (int i = 0; i < 6; i++) {
-      TextView r = Ui.tv(this, PrayerTimes.NAMES[i] + "      " + PrayerTimes.fmt(t[i]) + (i == nx ? "   ◂ التالية" : ""), 19, i == nx ? (Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]) : Store.tx(this), i == nx);
+      TextView r = Ui.tv(this, PrayerTimes.NAMES[i] + "      " + PrayerTimes.fmt(t[i]) + (i == nx ? (pnx.tomorrow ? "   ◂ التالية (غدًا)" : "   ◂ التالية") : "") + (res.flag[i] == PrayerCalc.F_ADJUSTED ? "  *" : ""), 19, i == nx ? (Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]) : Store.tx(this), i == nx);
       r.setPadding(0, Store.dp(this, 8), 0, Store.dp(this, 8)); c.addView(r);
     }
-    c.addView(Ui.tv(this, "حساب فلكي بدون إنترنت بطريقة الهيئة المصرية العامة للمساحة (فجر 19.5° وعشاء 17.5°، العصر ظل المثل). قورن بنتائج aladhan.org فكانت متطابقة تقريبًا (فرق دقيقة أحيانًا). قد تختلف عن التقويم الرسمي بدقيقة أو اثنتين؛ تحقق من التقويم المحلي.", 11, Color.GRAY, false));
+    boolean cust = sp.getBoolean("pcustom", false);
+    String note = "حساب فلكي بدون إنترنت. الطريقة: " + PrayerCalc.METHOD_NAMES[PrayerTimes.method(this)] + "؛ المنطقة الزمنية: " + PrayerTimes.zone(this) + (cust ? " (إحداثيات يدوية: منطقة الجهاز)" : "")
+      + ". قد تختلف عن التقويم الرسمي بدقيقة أو اثنتين؛ تحقق من التقويم المحلي."
+      + (hasAdj(res) ? " * الوقت معدّل بطريقة خطوط العرض العالية (حسب الليل)." : "")
+      + (hasUndef(res) ? " «غير متاح»: الوقت غير موجود فلكيًا في هذا المكان والتاريخ." : "");
+    c.addView(Ui.tv(this, note, 11, Color.GRAY, false));
+    LinearLayout mc = Ui.card(this, root, "طريقة الحساب");
+    String[] mn = {"تلقائي (حسب المدينة)", PrayerCalc.METHOD_NAMES[0], PrayerCalc.METHOD_NAMES[1], PrayerCalc.METHOD_NAMES[2]};
+    for (int i = 0; i < mn.length; i++) {
+      final int mv = i - 1;
+      Button mb = Ui.btn(this, mn[i] + (sp.getInt("pmethod", -1) == mv ? "  ✓" : ""), Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+      mb.setOnClickListener(v -> { sp.edit().putInt("pmethod", mv).apply(); root_rebuild(); });
+      mc.addView(mb);
+    }
     LinearLayout cc = Ui.card(this, root, "اختر المدينة");
     for (int i = 0; i < PrayerTimes.CITY.length; i++) {
       final int kk = i;
@@ -37,11 +74,13 @@ public class PrayerActivity extends Activity {
     Button sv = Ui.btn(this, "استخدم هذه الإحداثيات", Store.theme(this)[2], Store.theme(this)[0]);
     sv.setOnClickListener(v -> { try {
       double a = Double.parseDouble(la.getText().toString().trim()), o = Double.parseDouble(lo.getText().toString().trim());
-      if (a < -66 || a > 66 || o < -180 || o > 180) throw new Exception();
+      if (Double.isNaN(a) || Double.isInfinite(a) || Double.isNaN(o) || Double.isInfinite(o) || a < -90 || a > 90 || o < -180 || o > 180) throw new Exception();
       sp.edit().putLong("plat", Double.doubleToLongBits(a)).putLong("plng", Double.doubleToLongBits(o)).putBoolean("pcustom", true).apply(); root_rebuild();
-    } catch (Exception e) { Toast.makeText(this, "أرقام غير صحيحة (العرض حتى 66)", Toast.LENGTH_SHORT).show(); } });
+    } catch (Exception e) { Toast.makeText(this, "أرقام غير صحيحة (العرض من -90 إلى 90 والطول من -180 إلى 180)", Toast.LENGTH_SHORT).show(); } });
     cu.addView(sv);
     Ui.tint(root, this);
   }
+  private static boolean hasAdj(PrayerCalc.Result r) { for (int f : r.flag) if (f == PrayerCalc.F_ADJUSTED) return true; return false; }
+  private static boolean hasUndef(PrayerCalc.Result r) { for (int f : r.flag) if (f == PrayerCalc.F_UNDEFINED) return true; return false; }
   private void root_rebuild() { build(); }
 }

@@ -44,12 +44,14 @@
    }
   ],
   "matched": true,
-  "disputed": false,
-  "note": "",
-  "weak": false,
+  "disputed": true,
+  "note": "تنبيه: سُجّل تقييم سلبي لابن حجر (التلخيص الحبير: «لا يصح لها إسناد، وهو وهم») ولم يتحدد في البيانات اللفظ أو الطريق الذي يخصه، بجانب تصحيح البخاري والألباني والأرناؤوط. يحتاج مراجعة لتحديد ما يقصده.",
+  "weak": true,
   "topics": [
    "الإخلاص والنية"
-  ]
+  ],
+  "status": "disputed",
+  "audit": []
  },
  {
   "id": "n2",
@@ -103,7 +105,9 @@
    "الصلاة والصيام والزكاة والحج",
    "الأخلاق والمعاملات",
    "الإيمان والتوحيد والعقيدة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n3",
@@ -157,6 +161,10 @@
    "الصلاة والصيام والزكاة والحج",
    "الأخلاق والمعاملات",
    "الإيمان والتوحيد والعقيدة"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: جرير بن عبدالله | عبدالله بن عباس"
   ]
  },
  {
@@ -197,7 +205,9 @@
    "الأخلاق والمعاملات",
    "الإيمان والتوحيد والعقيدة",
    "الجنة والنار والآخرة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n5",
@@ -247,7 +257,9 @@
   "disputed": false,
   "note": "",
   "weak": false,
-  "topics": []
+  "topics": [],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n6",
@@ -300,7 +312,9 @@
   "topics": [
    "الأخلاق والمعاملات",
    "العلم والتقوى"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n7",
@@ -352,6 +366,10 @@
   "weak": true,
   "topics": [
    "الأخلاق والمعاملات"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أبو هريرة"
   ]
  },
  {
@@ -405,6 +423,10 @@
   "topics": [
    "الصلاة والصيام والزكاة والحج",
    "الإيمان والتوحيد والعقيدة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "grade_for_other_narrator_route: أبو هريرة | أوس بن أبي أوس وقيل أوس بن أوس والد عمرو"
   ]
  },
  {
@@ -457,7 +479,9 @@
   "weak": false,
   "topics": [
    "الأخلاق والمعاملات"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n10",
@@ -511,7 +535,9 @@
    "الأخلاق والمعاملات",
    "الذكر والدعاء",
    "العلم والتقوى"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n11",
@@ -558,10 +584,14 @@
    }
   ],
   "matched": true,
-  "disputed": false,
+  "disputed": true,
   "note": "",
-  "weak": false,
-  "topics": []
+  "weak": true,
+  "topics": [],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أبو رافع | عبدالله بن عمر | نميلة الفزاري والد عيسى"
+  ]
  },
  {
   "id": "n12",
@@ -608,10 +638,14 @@
    }
   ],
   "matched": true,
-  "disputed": false,
+  "disputed": true,
   "note": "",
-  "weak": false,
-  "topics": []
+  "weak": true,
+  "topics": [],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: علي بن الحسين بن علي"
+  ]
  },
  {
   "id": "n13",
@@ -664,6 +698,10 @@
   "topics": [
    "الأخلاق والمعاملات",
    "الإيمان والتوحيد والعقيدة"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أبو بكر الصديق | الضحاك بن مزاحم الهلالي | المغيرة بن شعبة | جابر بن عبدالله"
   ]
  },
  {
@@ -714,7 +752,9 @@
   "disputed": false,
   "note": "",
   "weak": false,
-  "topics": []
+  "topics": [],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n15",
@@ -766,6 +806,10 @@
   "weak": false,
   "topics": [
    "الإيمان والتوحيد والعقيدة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "grade_for_other_narrator_route: عبدالله بن عمرو"
   ]
  },
  {
@@ -809,7 +853,9 @@
   "disputed": false,
   "note": "",
   "weak": false,
-  "topics": []
+  "topics": [],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n17",
@@ -862,7 +908,9 @@
   "topics": [
    "الأخلاق والمعاملات",
    "الإيمان والتوحيد والعقيدة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n18",
@@ -909,12 +957,16 @@
    }
   ],
   "matched": true,
-  "disputed": false,
+  "disputed": true,
   "note": "",
-  "weak": false,
+  "weak": true,
   "topics": [
    "الأخلاق والمعاملات",
    "العلم والتقوى"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أبو ذر الغفاري"
   ]
  },
  {
@@ -967,7 +1019,9 @@
   "weak": false,
   "topics": [
    "الإيمان والتوحيد والعقيدة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n20",
@@ -1017,7 +1071,9 @@
   "disputed": false,
   "note": "",
   "weak": false,
-  "topics": []
+  "topics": [],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n21",
@@ -1063,6 +1119,10 @@
   "topics": [
    "الإيمان والتوحيد والعقيدة",
    "العلم والتقوى"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: عائشة أم المؤمنين | عبدالله بن عباس | كبيشة"
   ]
  },
  {
@@ -1111,6 +1171,10 @@
    "الأخلاق والمعاملات",
    "الجنة والنار والآخرة",
    "العلم والتقوى"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: النعمان بن قوقل"
   ]
  },
  {
@@ -1167,7 +1231,9 @@
    "الذكر والدعاء",
    "الإيمان والتوحيد والعقيدة",
    "الجنة والنار والآخرة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n24",
@@ -1222,6 +1288,10 @@
    "التوبة والمغفرة والرحمة",
    "الإيمان والتوحيد والعقيدة",
    "العلم والتقوى"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أبو ذر | أبو هريرة | عياض بن حمار | نعيم بن همار الغطفاني"
   ]
  },
  {
@@ -1269,6 +1339,10 @@
    "الصلاة والصيام والزكاة والحج",
    "الذكر والدعاء",
    "العلم والتقوى"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "grade_for_other_narrator_route: أبو هريرة | رجل من بني ثعلبة بن يربوع"
   ]
  },
  {
@@ -1322,7 +1396,9 @@
   "topics": [
    "الصلاة والصيام والزكاة والحج",
    "الأخلاق والمعاملات"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n27",
@@ -1374,6 +1450,10 @@
   "weak": false,
   "topics": [
    "الأخلاق والمعاملات"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "no_takhrij_text"
   ]
  },
  {
@@ -1424,7 +1504,9 @@
   "disputed": false,
   "note": "",
   "weak": false,
-  "topics": []
+  "topics": [],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n29",
@@ -1479,6 +1561,10 @@
    "الأخلاق والمعاملات",
    "الإيمان والتوحيد والعقيدة",
    "الجنة والنار والآخرة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "grade_for_other_narrator_route: أبو عبدالله الخزاعي | الصلت بن راشد"
   ]
  },
  {
@@ -1526,13 +1612,15 @@
    }
   ],
   "matched": true,
-  "disputed": false,
-  "note": "",
-  "weak": false,
+  "disputed": true,
+  "note": "تنبيه: الأحكام المسجلة متباينة: حسن عند النووي (وإسناده حسن) وحسن بشواهده عند الأرناؤوط، وفي إسناده انقطاع عند الألباني.",
+  "weak": true,
   "topics": [
    "الأخلاق والمعاملات",
    "التوبة والمغفرة والرحمة"
-  ]
+  ],
+  "status": "disputed",
+  "audit": []
  },
  {
   "id": "n31",
@@ -1582,7 +1670,11 @@
   "disputed": true,
   "note": "",
   "weak": true,
-  "topics": []
+  "topics": [],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أبو هريرة"
+  ]
  },
  {
   "id": "n32",
@@ -1594,9 +1686,14 @@
   "grades": [],
   "matched": false,
   "disputed": false,
-  "note": "",
+  "note": "لا توجد أحكام علماء مسجلة لهذا الحديث في قاعدة البيانات. يذكر التخريج المسجل أنه رواه ابن ماجه والدارقطني مسندًا ومالك مرسلًا، وأن له طرقًا يقوي بعضها بعضًا؛ والحكم يحتاج مراجعة مصدرية قبل الاعتماد.",
   "weak": false,
-  "topics": []
+  "topics": [],
+  "status": "unverified",
+  "audit": [
+   "no_grades",
+   "not_matched_to_dorar"
+  ]
  },
  {
   "id": "n33",
@@ -1646,7 +1743,9 @@
   "disputed": false,
   "note": "",
   "weak": false,
-  "topics": []
+  "topics": [],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n34",
@@ -1698,7 +1797,9 @@
   "weak": false,
   "topics": [
    "الإيمان والتوحيد والعقيدة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n35",
@@ -1750,7 +1851,9 @@
   "weak": false,
   "topics": [
    "الأخلاق والمعاملات"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n36",
@@ -1806,7 +1909,9 @@
    "الذكر والدعاء",
    "الجنة والنار والآخرة",
    "العلم والتقوى"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n37",
@@ -1858,6 +1963,10 @@
   "weak": true,
   "topics": [
    "الإيمان والتوحيد والعقيدة"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أبو ذر الغفاري | أبو هريرة | عياض بن حمار"
   ]
  },
  {
@@ -1910,6 +2019,10 @@
   "weak": true,
   "topics": [
    "الذكر والدعاء"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: معاذ بن جبل"
   ]
  },
  {
@@ -1962,7 +2075,9 @@
   "weak": false,
   "topics": [
    "التوبة والمغفرة والرحمة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n40",
@@ -2014,7 +2129,9 @@
   "weak": false,
   "topics": [
    "الأخلاق والمعاملات"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "n41",
@@ -2067,6 +2184,10 @@
   "topics": [
    "الصلاة والصيام والزكاة والحج",
    "الإيمان والتوحيد والعقيدة"
+  ],
+  "status": "disputed",
+  "audit": [
+   "no_takhrij_text"
   ]
  },
  {
@@ -2120,7 +2241,9 @@
   "topics": [
    "التوبة والمغفرة والرحمة",
    "الإيمان والتوحيد والعقيدة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q1",
@@ -2174,6 +2297,10 @@
    "الأخلاق والمعاملات",
    "التوبة والمغفرة والرحمة",
    "الإيمان والتوحيد والعقيدة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "qudsi_without_attribution_phrase"
   ]
  },
  {
@@ -2226,6 +2353,10 @@
   "weak": false,
   "topics": [
    "الأخلاق والمعاملات"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "grade_for_other_narrator_route: عبدالله بن عباس"
   ]
  },
  {
@@ -2280,7 +2411,9 @@
    "الصلاة والصيام والزكاة والحج",
    "الأخلاق والمعاملات",
    "الإيمان والتوحيد والعقيدة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q4",
@@ -2330,7 +2463,9 @@
   "disputed": false,
   "note": "",
   "weak": false,
-  "topics": []
+  "topics": [],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q5",
@@ -2382,7 +2517,9 @@
   "weak": false,
   "topics": [
    "الإيمان والتوحيد والعقيدة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q6",
@@ -2424,12 +2561,16 @@
   "matched": true,
   "disputed": true,
   "note": "",
-  "weak": false,
+  "weak": true,
   "topics": [
    "الإخلاص والنية",
    "الصلاة والصيام والزكاة والحج",
    "الجنة والنار والآخرة",
    "العلم والتقوى"
+  ],
+  "status": "disputed",
+  "audit": [
+   "qudsi_without_attribution_phrase"
   ]
  },
  {
@@ -2484,7 +2625,9 @@
    "الصلاة والصيام والزكاة والحج",
    "التوبة والمغفرة والرحمة",
    "الجنة والنار والآخرة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q8",
@@ -2537,6 +2680,10 @@
   "topics": [
    "الصلاة والصيام والزكاة والحج",
    "الأخلاق والمعاملات"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "grade_for_other_narrator_route: عائشة أم المؤمنين"
   ]
  },
  {
@@ -2589,7 +2736,9 @@
   "weak": false,
   "topics": [
    "الجنة والنار والآخرة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q10",
@@ -2641,6 +2790,10 @@
   "weak": true,
   "topics": [
    "الصلاة والصيام والزكاة والحج"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: واثلة بن الأسقع الليثي أبو فسيلة"
   ]
  },
  {
@@ -2693,6 +2846,10 @@
   "weak": false,
   "topics": [
    "الصلاة والصيام والزكاة والحج"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "no_takhrij_text"
   ]
  },
  {
@@ -2745,6 +2902,10 @@
   "weak": false,
   "topics": [
    "التوبة والمغفرة والرحمة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "grade_for_other_narrator_route: أبو هريرة"
   ]
  },
  {
@@ -2783,6 +2944,11 @@
   "weak": false,
   "topics": [
    "الجنة والنار والآخرة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "qudsi_without_attribution_phrase",
+   "classification_doubtful"
   ]
  },
  {
@@ -2823,6 +2989,10 @@
    "الأخلاق والمعاملات",
    "التوبة والمغفرة والرحمة",
    "الذكر والدعاء"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "classification_doubtful"
   ]
  },
  {
@@ -2876,7 +3046,9 @@
   "topics": [
    "الأخلاق والمعاملات",
    "الذكر والدعاء"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q16",
@@ -2928,6 +3100,10 @@
   "weak": true,
   "topics": [
    "الإيمان والتوحيد والعقيدة"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أبو هريرة | جندب بن عبد الله البجلي"
   ]
  },
  {
@@ -2983,6 +3159,10 @@
    "التوبة والمغفرة والرحمة",
    "الإيمان والتوحيد والعقيدة",
    "العلم والتقوى"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أبو هريرة | أنس بن مالك | الحسن البصري"
   ]
  },
  {
@@ -3035,6 +3215,10 @@
   "weak": true,
   "topics": [
    "الجنة والنار والآخرة"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: الشريد بن سويد الثقفي | معاذ بن جبل"
   ]
  },
  {
@@ -3089,6 +3273,10 @@
    "الإخلاص والنية",
    "الأخلاق والمعاملات",
    "الجنة والنار والآخرة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "grade_for_other_narrator_route: عبدالله بن عباس"
   ]
  },
  {
@@ -3143,6 +3331,10 @@
    "الأخلاق والمعاملات",
    "الإيمان والتوحيد والعقيدة",
    "الجنة والنار والآخرة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "nabawi_inside_qudsi_collection"
   ]
  },
  {
@@ -3195,7 +3387,9 @@
   "weak": true,
   "topics": [
    "الجنة والنار والآخرة"
-  ]
+  ],
+  "status": "disputed",
+  "audit": []
  },
  {
   "id": "q22",
@@ -3247,6 +3441,10 @@
   "weak": true,
   "topics": [
    "الجنة والنار والآخرة"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أنس بن مالك"
   ]
  },
  {
@@ -3299,7 +3497,9 @@
   "weak": false,
   "topics": [
    "الجنة والنار والآخرة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q24",
@@ -3351,6 +3551,10 @@
   "weak": false,
   "topics": [
    "الأخلاق والمعاملات"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "qudsi_without_attribution_phrase"
   ]
  },
  {
@@ -3404,6 +3608,10 @@
   "topics": [
    "الذكر والدعاء",
    "الجنة والنار والآخرة"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: عبدالله بن عباس"
   ]
  },
  {
@@ -3421,6 +3629,11 @@
   "topics": [
    "الصلاة والصيام والزكاة والحج",
    "الأخلاق والمعاملات"
+  ],
+  "status": "unverified",
+  "audit": [
+   "no_grades",
+   "not_matched_to_dorar"
   ]
  },
  {
@@ -3437,6 +3650,12 @@
   "weak": false,
   "topics": [
    "الجنة والنار والآخرة"
+  ],
+  "status": "unverified",
+  "audit": [
+   "no_grades",
+   "not_matched_to_dorar",
+   "qudsi_without_attribution_phrase"
   ]
  },
  {
@@ -3475,7 +3694,9 @@
   "weak": false,
   "topics": [
    "الجنة والنار والآخرة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q29",
@@ -3520,7 +3741,9 @@
   "weak": false,
   "topics": [
    "الجنة والنار والآخرة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q30",
@@ -3568,12 +3791,39 @@
   ],
   "matched": true,
   "disputed": true,
-  "note": "",
+  "note": "تنبيه: يجمع هذا السجل روايتين (أبو هريرة، ثم عائشة). والأحكام المسجلة منسوبة لراوٍ هو أبو أمامة (طريق مختلف) أو لأبي هريرة؛ ولا حكم مسجل لرواية عائشة. لا يُعتمد حكم منها على اللفظ كاملًا قبل مراجعة عالم.",
   "weak": true,
   "topics": [
    "الأخلاق والمعاملات",
    "التوبة والمغفرة والرحمة",
    "الجنة والنار والآخرة"
+  ],
+  "parts": [
+   {
+    "label": "أ",
+    "narrator": "أبو هريرة",
+    "source_as_recorded": "رواه البخاري ومالك (حسب نص التخريج في السجل)",
+    "kind": "قدسي (قال الله عز وجل)"
+   },
+   {
+    "label": "ب",
+    "narrator": "عائشة",
+    "source_as_recorded": "رواية مسلم (حسب نص السجل)",
+    "kind": "نبوي، يوضح معنى الحديث ولا يحمل كلامًا منسوبًا إلى الله"
+   }
+  ],
+  "grade_scope": [
+   "طريق راوٍ آخر (أبو أمامة): لا يخص نص أبي هريرة المعروض",
+   "طريق راوٍ آخر (أبو أمامة): لا يخص نص أبي هريرة المعروض",
+   "رواية أبي هريرة (الجزء أ)",
+   "رواية أبي هريرة (الجزء أ)",
+   "طريق راوٍ آخر (أبو أمامة): لا يخص نص أبي هريرة المعروض"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أبو أمامة الباهلي",
+   "no_takhrij_text",
+   "two_narrations_in_one_record"
   ]
  },
  {
@@ -3626,6 +3876,11 @@
   "weak": false,
   "topics": [
    "التوبة والمغفرة والرحمة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "grade_for_other_narrator_route: أبو عبيدة | أبو هريرة",
+   "qudsi_without_attribution_phrase"
   ]
  },
  {
@@ -3678,6 +3933,10 @@
   "weak": false,
   "topics": [
    "الجنة والنار والآخرة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "qudsi_without_attribution_phrase"
   ]
  },
  {
@@ -3730,7 +3989,9 @@
   "weak": true,
   "topics": [
    "التوبة والمغفرة والرحمة"
-  ]
+  ],
+  "status": "disputed",
+  "audit": []
  },
  {
   "id": "q34",
@@ -3783,6 +4044,10 @@
   "topics": [
    "التوبة والمغفرة والرحمة",
    "الإيمان والتوحيد والعقيدة"
+  ],
+  "status": "disputed",
+  "audit": [
+   "grade_for_other_narrator_route: أبو هريرة"
   ]
  },
  {
@@ -3836,7 +4101,9 @@
   "topics": [
    "التوبة والمغفرة والرحمة",
    "الذكر والدعاء"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q36",
@@ -3877,6 +4144,10 @@
    "التوبة والمغفرة والرحمة",
    "الذكر والدعاء",
    "الجنة والنار والآخرة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "qudsi_without_attribution_phrase"
   ]
  },
  {
@@ -3929,7 +4200,9 @@
   "weak": false,
   "topics": [
    "الإيمان والتوحيد والعقيدة"
-  ]
+  ],
+  "status": "needs_review",
+  "audit": []
  },
  {
   "id": "q38",
@@ -3982,6 +4255,10 @@
   "topics": [
    "الأخلاق والمعاملات",
    "الجنة والنار والآخرة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "qudsi_without_attribution_phrase"
   ]
  },
  {
@@ -4036,6 +4313,11 @@
    "الأخلاق والمعاملات",
    "التوبة والمغفرة والرحمة",
    "الجنة والنار والآخرة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "grade_for_other_narrator_route: أبو هريرة",
+   "qudsi_without_attribution_phrase"
   ]
  },
  {
@@ -4089,6 +4371,10 @@
   "topics": [
    "الأخلاق والمعاملات",
    "الجنة والنار والآخرة"
+  ],
+  "status": "needs_review",
+  "audit": [
+   "qudsi_without_attribution_phrase"
   ]
  }
 ]
