@@ -56,6 +56,9 @@ jobs:
       - name: Prayer-time tests (real PrayerCalc.java)
         run: bash tests/test_prayer.sh
 
+      - name: Custom azkar expansion runtime tests
+        run: bash tests/test_azkar_expansion.sh
+
       - name: Static analysis (javac -Xlint:all)
         shell: bash
         run: |
