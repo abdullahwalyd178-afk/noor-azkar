@@ -484,4 +484,28 @@ class Cache(unittest.TestCase):
 
 
 
+
+    def test_morning_evening_policies_are_explicit_and_mirrored(self):
+        data = J("data", "azkar_v2.json")
+        asset = J("app", "assets", "azkar_v2.json")
+        self.assertEqual(data, asset)
+        by_id = {item["id"]: item for item in data["items"]}
+        expected = {
+            "z0": "pending",
+            "z1": "same", "z2": "same", "z3": "same",
+            "z4": "variant", "z5": "variant_review", "z6": "same",
+            "z7": "variant", "z8": "variant",
+            "z9": "same", "z10": "same", "z11": "same",
+            "z12": "same", "z13": "same", "z14": "variant_review",
+            "z15": "same", "z16": "same", "z17": "morning_only",
+            "z18": "same", "z19": "daily_general", "z20": "same",
+            "z21": "same", "z22": "duplicate",
+        }
+        for item_id, policy in expected.items():
+            self.assertEqual(by_id[item_id].get("evening_policy"), policy, item_id)
+        self.assertEqual(by_id["z22"].get("duplicate_of"), "z46")
+        self.assertEqual(by_id["z46"]["cat"], "travel")
+
+
+
 if __name__ == '__main__': unittest.main(verbosity=1)
