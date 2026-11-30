@@ -19,7 +19,7 @@
 | z11 | Abu Dawud 5081; wording is attributed to Abu al-Darda as a Companion statement; Al-Albani grade shown as fabricated; Search index distinguishes Abu Dawud 5081 and the Hisn al-Muslim entry | Abu Dawud 5081's displayed chain ends with Abu al-Darda saying «من قال إذا أصبح وإذا أمسى...»، i.e. the report is presented as a Companion statement (mawquf), not a direct Prophetic quotation. The page also displays Al-Albani's grade as mawdu'. Another stored assessment discusses a problematic added wording. This is a high-priority attribution and grading issue. | Do not present this as an unqualified Prophetic hadith. Display the Companion attribution and the disagreement/weakness status only after exact route review; assess whether the virtue text belongs in the main authenticated adhkar list. |
 | z12 | Abu Dawud 5074; Abdullah ibn Umar; morning and evening wording; Not used; verify exact source identifier before adding | The source wording is included in Abu Dawud 5074 from Abdullah ibn Umar and explicitly applies when morning and evening arrive. The app stores one shared text with no separate evening text; this can be valid if the UI clearly marks the same wording as applicable to both times. Some wording variants exist («عورتي/عوراتي»). | Record Abdullah ibn Umar and Abu Dawud 5074; model this as shared morning/evening wording or provide an explicit shared-variant flag rather than inventing a separate evening text. |
 | z13 | Nasa'i al-Kubra 9955; Anas ibn Malik; instruction to Fatimah to say it morning and evening; Mustadrak al-Hakim 1936; parallel route from Anas | The wording is reported to Fatimah with explicit morning and evening applicability, narrated from Anas. The stored record has no separate evening text, but the wording itself contains no time-dependent verb, so a shared wording is plausible; the app should express that rather than treating absence of ev as missing evening text. | Add a shared-morning-evening applicability marker and narrator/source metadata after review; do not duplicate identical text unnecessarily. |
-| z14 | Musnad Ahmad 15596; report from Abd al-Rahman ibn Abza; wording «أصبحنا على فطرة الإسلام» | The cited source text found in Musnad Ahmad is a morning-only wording («أصبحنا...»). The app's evening variant changes this to «أمسينا...», while its stored grade candidates explicitly include Al-Albani's note that the evening addition is anomalous/weak («قوله وإذا أمسى شاذة»). Do not present the evening form as equally established without a separate route/source supporting it. | Keep the morning text distinct; quarantine the evening variant as disputed until a separate exact source route and grading are documented. |
+| z14 | Musnad Ahmad 15596; report from Abd al-Rahman ibn Abza; wording «أصبحنا على فطرة الإسلام» | Ahmad 15596 is a morning-only route, but Ahmad 15599 and another indexed route explicitly preserve a morning/evening version. The app's Al-Albani note flags the evening addition as anomalous/weak in a particular route. This is route-specific disagreement, not proof that no evening route exists. | Preserve morning-only and morning/evening routes separately; attach each grading note only to the route it evaluates. |
 | z15 | Riyad as-Salihin 1457; Uthman ibn Affan; three times every morning and evening; Sahih Ibn Hibban 9755 and Tirmidhi 3388 parallel source wording | The text and count of three morning/evening repetitions match the report from Uthman ibn Affan. Primary indexing also identifies Abu Dawud 5088 and Tirmidhi 3388; the app's current grade rows should be tied to the exact route/edition rather than treated as interchangeable citations. | Add Uthman ibn Affan as narrator and map Abu Dawud 5088/Tirmidhi 3388 as exact references after edition confirmation. |
 
 ## Evidence links
@@ -28,18 +28,18 @@
 - **z1:** https://sunnah.com/abudawud/43/310 ; https://sunnah.com/riyadussalihin/15
 - **z2:** https://sunnah.com/abudawud/43/310 ; https://sunnah.com/riyadussalihin/15
 - **z3:** https://sunnah.com/abudawud/43/310 ; https://sunnah.com/riyadussalihin/15
-- **z4:** https://dorar.net/h/SUjNATlp/osoul ; https://sunnah.com/muslim/48/101
-- **z5:** https://sunnah.com/mishkat/9/160 ; https://sunnah.com/nasaikubra/58
-- **z6:** https://sunnah.com/bukhari/80 ; https://sunnah.com/urn/6609410
-- **z7:** https://sunnah.com/abudawud/43/297 ; https://sunnah.com/search?q=%D8%A7%D9%84%D9%84%D9%87%D9%85+%D8%A5%D9%86%D9%8A+أصبحت+أشهدك
-- **z8:** https://sunnah.com/abudawud/43/301 ; https://diwanalsunnah.com/ar/hadith/abudawud/4411
-- **z9:** https://sunnah.com/abudawud:5090 ; https://dorar.net/h/X085ab3d?osoul=1
-- **z10:** https://sunnah.com/abudawud:5090 ; https://dorar.net/h/2QLZ9HNN/osoul
-- **z11:** https://sunnah.com/abudawud/43/309 ; https://sunnah.com/search?didyoumean=true&old=%D8%AD%D8%B3%D8%A8%D9%8A+الله+لا+إله+إلا+هو
-- **z12:** https://sunnah.com/abudawud/43/302
-- **z13:** https://sunnah.com/urn/8449775 ; https://sunnah.com/urn/6819360
-- **z14:** https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?MainID=165881
-- **z15:** https://sunnah.com/riyadussalihin/15/50 ; https://sunnah.com/urn/8449745
+- **z4:** https://sunnah.com/muslim/48/101 ; https://sunnah.com/muslim/48/101
+- **z5:** https://sunnah.com/mishkat:2389
+- **z6:** https://sunnah.com/bukhari:6306
+- **z7:** https://sunnah.com/abudawud:5069 ; https://sunnah.com/search?q=%D8%A7%D9%84%D9%84%D9%87%D9%85+%D8%A5%D9%86%D9%8A+أصبحت+أشهدك
+- **z8:** https://sunnah.com/abudawud/43/301
+- **z9:** https://sunnah.com/abudawud:5090
+- **z10:** https://sunnah.com/abudawud:5090
+- **z11:** https://sunnah.com/abudawud:5081https://sunnah.com/abudawud:5081
+- **z12:** https://sunnah.com/abudawud:5074
+- **z13:** https://sunnah.com/urn/8449775
+- **z14:** https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?MainID=165881 ; https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?MainID=165884 ; https://dorar.net/h/UmfBtY3p/osoul
+- **z15:** https://sunnah.com/abudawud/43/316 ; https://sunnah.com/riyadussalihin/15/50https://sunnah.com/abudawud/43/316
 
 ## Priority issues
 
