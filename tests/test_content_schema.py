@@ -6,6 +6,7 @@ verify a narrator/route, or certify a scholar's grading.
 """
 import json
 import os
+import re
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,8 +42,12 @@ def schema_error(value, schema, root, path="$"):
         if not any(matches(kind) for kind in types):
             return "%s: expected %s, got %s" % (path, "|".join(types), type(value).__name__)
 
+    if "const" in schema and value != schema["const"]:
+        return "%s: %r does not equal const %r" % (path, value, schema["const"])
     if "enum" in schema and value not in schema["enum"]:
         return "%s: %r is not in enum %r" % (path, value, schema["enum"])
+    if isinstance(value, str) and "pattern" in schema and not re.search(schema["pattern"], value):
+        return "%s: string does not match pattern %s" % (path, schema["pattern"])
     if isinstance(value, str) and len(value) < schema.get("minLength", 0):
         return "%s: string shorter than minLength" % path
     if isinstance(value, (int, float)) and not isinstance(value, bool) and value < schema.get("minimum", float("-inf")):
@@ -65,6 +70,8 @@ def schema_error(value, schema, root, path="$"):
                 error = schema_error(child, schema["additionalProperties"], root, path + "." + key)
                 if error: return error
 
+    if isinstance(value, list) and len(value) < schema.get("minItems", 0):
+        return "%s: too few array items" % path
     if isinstance(value, list) and "items" in schema:
         for index, child in enumerate(value):
             error = schema_error(child, schema["items"], root, "%s[%d]" % (path, index))
