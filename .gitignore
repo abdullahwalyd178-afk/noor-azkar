@@ -9,3 +9,10 @@ __pycache__/
 
 # The signed APKs published as GitHub Releases are part of the repository on purpose.
 !releases/*.apk
+
+# Private build artifacts and third-party assets: never committed, never published.
+app/assets/riad.sqlite
+app/assets/tj/
+build-nz/
+build-zad/
+zadapp.bak.v5/
