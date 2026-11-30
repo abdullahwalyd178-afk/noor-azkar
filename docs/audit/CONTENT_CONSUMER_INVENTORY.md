@@ -55,3 +55,10 @@ Structural validation does not establish religious authenticity. A `verified` UI
 ## Canonical content authoring and packaging
 
 The authoring source of truth is `data/hadith_v2.json` and `data/azkar_v2.json`. The matching `app/assets/` files are generated/package mirrors. Run `python3 data/sync_content_assets.py --check` to verify exact parity; use `--write` only to intentionally regenerate the mirrors. The review queue now reads from `data/` directly. CI enforces parity.
+
+## Phase 6 Quran/Tajweed consumers
+
+- `TajweedActivity.java` reads `app/assets/tajweed_lessons_v1.json` for lesson cards, rule notes, Quran references, and review progress.
+- `QuranReaderActivity.java` and `HifzActivity.java` read the Tanzil Uthmani Quran through `Wird.q(Context)` / `QuranIndex`; the source text is unchanged.
+- `QuranAudio.java` streams one ayah at a time from the configured Islamic Network CDN; no recitation audio pack is bundled.
+- `data/tajweed_lessons_v1.json` is the canonical authoring file and the packaged asset is generated/checked through `data/sync_content_assets.py`.
