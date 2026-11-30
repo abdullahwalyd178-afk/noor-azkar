@@ -143,6 +143,30 @@ class Quran(unittest.TestCase):
         for rid in partial_ids:
             self.assertEqual(findings['azkar'][rid]['status'], 'needs_review', rid)
 
+
+class ContentReviewQueue(unittest.TestCase):
+    def test_queue_covers_every_record_and_never_preapproves(self):
+        import build_review_queue
+        queue = build_review_queue.build()
+        self.assertEqual(queue["summary"]["hadith"], 82)
+        self.assertEqual(queue["summary"]["azkar"], 77)
+        self.assertEqual(queue["summary"]["total_records"], 159)
+        keys = [(x["collection"], x["id"]) for x in queue["records"]]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertTrue(all(x["record_review_status"] == "pending" for x in queue["records"]))
+        for item in queue["records"]:
+            for source in item["source_checks"]:
+                self.assertEqual(source["verification_status"], "pending_exact_source_and_route_match")
+                self.assertIsNone(source["reviewer"])
+                self.assertIsNone(source["reviewed_at"])
+
+    def test_partial_quran_records_are_never_verified(self):
+        queue = __import__("build_review_queue").build()
+        partial = [x for x in queue["records"] if x.get("quran_match_status") == "partial"]
+        self.assertEqual(len(partial), 8)
+        self.assertTrue(all(x["existing_status"] == "needs_review" for x in partial))
+
+
 class Cache(unittest.TestCase):
     def test_reports_exist_and_summary(self):
         r = J('data', 'reports', 'audit.json'); self.assertEqual(sum(r['summary']['hadith'].values()), 82); self.assertEqual(sum(r['summary']['azkar'].values()), 77)
