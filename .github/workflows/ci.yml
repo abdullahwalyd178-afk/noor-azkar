@@ -88,6 +88,9 @@ jobs:
       - name: Final repository and release safety gate
         run: python3 tests/test_final_release_gate.py
 
+      - name: One-command complete host regression suite
+        run: bash tests/run_all.sh
+
       - name: Quran wird tests (text, plan, hijri, quiet hours, fasting)
         run: python3 tests/test_quran_wird.py
 
