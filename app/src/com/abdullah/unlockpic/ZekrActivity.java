@@ -29,9 +29,9 @@ public class ZekrActivity extends Activity {
     if (cat.equals("me")) title = ev ? "🌙 أذكار المساء" : "☀ أذكار الصباح";
     final int[] T = Store.theme(this);
     root = Ui.page(this, title, -1);
-    prog = Ui.tv(this, "", 15, Color.DKGRAY, true);
-    prog.setPadding(Store.dp(this, 18), Store.dp(this, 10), Store.dp(this, 18), 0);
-    root.addView(prog);
+    LinearLayout progressCard = Ui.card(this, root, "تقدم الورد");
+    prog = Ui.tv(this, "", 15, Store.tx(this), true);
+    progressCard.addView(prog);
     total = items.length(); left = total;
     boolean dk = Store.dark(this);
     for (int i = 0; i < items.length(); i++) {
@@ -42,11 +42,15 @@ public class ZekrActivity extends Activity {
       final int cnt = Math.max(1, o.optInt("count", 1));
       final LinearLayout c = new LinearLayout(this);
       c.setOrientation(LinearLayout.VERTICAL);
-      c.setBackground(Store.box(Store.cardBg(this), 18, this, dk ? 0xFF343B4D : 0xFFE3D9B8, 1));
-      int p = Store.dp(this, 14); c.setPadding(p, p, p, p);
+      c.setBackground(Store.box(Store.cardBg(this), 20, this,
+          dk ? 0xFF394354 : 0xFFE8E5DC, 1));
+      c.setElevation(Store.dp(this, 2));
+      int p = Store.dp(this, 18); c.setPadding(p, p, p, p);
       LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
       lp.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
-      TextView t = Ui.tv(this, txt, 20, Store.tx(this), false); t.setLineSpacing(0, 1.35f);
+      TextView t = Ui.tv(this, txt, 21, Store.tx(this), false);
+      t.setLineSpacing(Store.dp(this, 3), 1.4f);
+      t.setTextIsSelectable(true);
       c.addView(t);
       final String favId = "zekr:" + o.optString("id");
       final Button fav = Ui.btn(this, Store.isFav(this, favId) ? "★ محفوظ" : "☆ حفظ الذكر", Store.theme(this)[2], Store.theme(this)[0]);
@@ -55,7 +59,7 @@ public class ZekrActivity extends Activity {
         fav.setText(Store.isFav(this, favId) ? "★ محفوظ" : "☆ حفظ الذكر");
       });
       c.addView(fav);
-      TextView meta = Ui.tv(this, "العدد: " + cnt + (cnt == 1 ? " مرة (أو كما في النص)" : " مرات") + (o.optBoolean("quran") ? "  •  من القرآن الكريم" : ""), 12, Color.GRAY, false);
+      TextView meta = Ui.tv(this, "العدد: " + cnt + (cnt == 1 ? " مرة (أو كما في النص)" : " مرات") + (o.optBoolean("quran") ? "  •  من القرآن الكريم" : ""), 12, Store.tx2(this), false);
       meta.setPadding(0, Store.dp(this, 6), 0, 0);
       c.addView(meta);
       if (cnt > 1) { TextView cn = Ui.tv(this, "العدد (" + cnt + ") لم يُتحقق منه من مصدر بعد؛ راجع الحديث.", 11, Color.GRAY, false); c.addView(cn); }
