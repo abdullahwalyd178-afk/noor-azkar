@@ -75,6 +75,29 @@ public class RiyadActivity extends Activity {
     head.addView(Ui.tv(this, meta.optString("author"), 13, Store.tx2(this), false));
     head.addView(Ui.tv(this, meta.optInt("hadiths") + " حديث في " + meta.optInt("books") + " كتاب. النص من مصدر مفتوح (MIT) زي ما هو، من غير أي تعديل، ومفيش مراجعة شرعية مننا.", 12, Color.GRAY, false));
 
+    String last = Store.p(this).getString("ry_last", "");
+    if (last.indexOf(':') > 0) {
+      String[] lp = last.split(":");
+      int lb = 0;
+      int lh = 0;
+      try {
+        lb = Integer.parseInt(lp[0]);
+        lh = Integer.parseInt(lp[1]);
+      } catch (Exception e) {
+        lb = 0;
+      }
+      final JSONObject lbk = lb > 0 ? book(lb) : null;
+      if (lbk != null) {
+        LinearLayout cont = Ui.card(this, root, "متابعة القراءة");
+        cont.addView(Ui.tv(this, lbk.optString("title") + " · حديث " + lh, 15, Store.tx(this), true));
+        Button go = Ui.btn(this, "افتح من آخر موضع", Store.theme(this)[1], Color.WHITE);
+        final int fb = lb;
+        final int fh = lh;
+        go.setOnClickListener(v -> startActivity(new Intent(this, RiyadReadActivity.class).putExtra("b", fb).putExtra("h", fh)));
+        cont.addView(go);
+      }
+    }
+
     final EditText s = new EditText(this);
     s.setHint("ابحث في الكتاب كله");
     s.setSingleLine(true);
@@ -180,6 +203,12 @@ public class RiyadActivity extends Activity {
     root.addView(Ui.tv(this, bk.optInt("count") + " حديث · أرقام " + bk.optInt("first") + "–" + bk.optInt("last") + " · النص زي ما هو من المصدر", 12, Color.GRAY, false));
     JSONArray items = bk.optJSONArray("items");
     final int bn = bk.optInt("n");
+    JSONArray firstItem = items == null ? null : items.optJSONArray(0);
+    final int firstH = firstItem == null ? 0 : firstItem.optInt(0);
+    Button one = Ui.btn(this, "اقرأ حديث واحد في الشاشة", Store.theme(this)[1], Color.WHITE);
+    one.setOnClickListener(v -> startActivity(new Intent(this, RiyadReadActivity.class).putExtra("b", bn).putExtra("h", firstH)));
+    root.addView(one);
+    root.addView(Ui.tv(this, "اضغط أي حديث عشان تقرأه لوحده وتتنقّل بين الأحاديث بالسحب.", 12, Color.GRAY, false));
     final Set<String> f = favs();
     for (int k = 0; items != null && k < items.length(); k++) {
       JSONArray it = items.optJSONArray(k);
@@ -196,6 +225,7 @@ public class RiyadActivity extends Activity {
       star.setOnClickListener(v -> toggleFav(bn, hn, star));
       row.addView(star);
       card.addView(row);
+      card.setOnClickListener(v -> startActivity(new Intent(this, RiyadReadActivity.class).putExtra("b", bn).putExtra("h", hn)));
       TextView t = Ui.tv(this, it.optString(1), 18, Store.tx(this), false);
       t.setLineSpacing(0, 1.5f);
       t.setTextIsSelectable(true);

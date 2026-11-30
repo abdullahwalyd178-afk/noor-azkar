@@ -1,0 +1,89 @@
+"""Static checks for the private PDF reader (no device needed).
+
+The reader must stay private: the PDF is picked with the system file picker, kept as a content URI
+with a persisted read grant, drawn with the platform PdfRenderer, and never copied, bundled or sent
+anywhere.
+"""
+import glob
+import os
+import re
+import unittest
+import xml.etree.ElementTree as ET
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "app", "src", "com", "abdullah", "unlockpic")
+MANIFEST = os.path.join(ROOT, "app", "AndroidManifest.xml")
+ASSETS = os.path.join(ROOT, "app", "assets")
+ANDROID = "{http://schemas.android.com/apk/res/android}"
+
+
+def read(name):
+    with open(os.path.join(SRC, name), encoding="utf-8") as f:
+        return f.read()
+
+
+class PdfReader(unittest.TestCase):
+    def setUp(self):
+        self.pdf = read("PdfActivity.java")
+        self.paging = read("PdfPaging.java")
+
+    def test_uses_platform_renderer(self):
+        self.assertIn("PdfRenderer", self.pdf)
+        self.assertIn("RENDER_MODE_FOR_DISPLAY", self.pdf)
+
+    def test_file_is_picked_not_bundled(self):
+        self.assertIn("ACTION_OPEN_DOCUMENT", self.pdf)
+        self.assertIn("takePersistableUriPermission", self.pdf)
+        self.assertIn('openFileDescriptor', self.pdf)
+
+    def test_nothing_is_copied_or_sent(self):
+        for bad in ("FileOutputStream", "http://", "https://", "URLConnection", "HttpClient", "getExternalFilesDir"):
+            self.assertNotIn(bad, self.pdf, "the PDF reader must not copy or send the file: " + bad)
+        pdfs = glob.glob(os.path.join(ASSETS, "**", "*.pdf"), recursive=True)
+        self.assertEqual(pdfs, [], "no PDF may be bundled with the app")
+
+    def test_page_memory_and_controls(self):
+        for part in ("pdf_page|", "انتقل لصفحة", "تكبير", "تصغير", "PdfPaging.progressLabel"):
+            self.assertIn(part, self.pdf, part)
+
+    def test_paging_rules_are_pure_java(self):
+        self.assertNotIn("android.", self.paging, "PdfPaging must stay free of Android so it can be unit-tested")
+        for fn in ("clampPage", "nextPage", "prevPage", "parsePage", "clampZoom", "renderScale", "maxScroll"):
+            self.assertIn(fn, self.paging, fn)
+
+
+class Wiring(unittest.TestCase):
+    def test_activities_declared_private(self):
+        root = ET.parse(MANIFEST).getroot()
+        found = {e.get(ANDROID + "name"): e.get(ANDROID + "exported") for e in root.iter("activity")}
+        self.assertEqual(found.get(".PdfActivity"), "false")
+        self.assertEqual(found.get(".RiyadReadActivity"), "false")
+
+    def test_main_screen_opens_the_reader(self):
+        main = read("MainActivity.java")
+        self.assertIn("PdfActivity.class", main)
+        self.assertIn("قارئ PDF", main)
+
+    def test_riyad_reader_screen_is_wired(self):
+        idx = read("RiyadActivity.java")
+        self.assertIn("RiyadReadActivity.class", idx)
+        self.assertIn("متابعة القراءة", idx)
+        one = read("RiyadReadActivity.java")
+        for part in ("ry_last", "ry_fs", "ry_fav", "onFling"):
+            self.assertIn(part, one, part)
+
+    def test_version_bumped(self):
+        with open(os.path.join(ROOT, "app", "build.gradle"), encoding="utf-8") as f:
+            gradle = f.read()
+        self.assertRegex(gradle, r"versionCode\s+20\b")
+        self.assertIn("versionName '20.0'", gradle)
+
+    def test_ci_runs_the_pdf_tests(self):
+        with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as f:
+            ci = f.read()
+        self.assertIn("tests/test_pdf.py", ci)
+        self.assertIn("tests/test_pdf.sh", ci)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

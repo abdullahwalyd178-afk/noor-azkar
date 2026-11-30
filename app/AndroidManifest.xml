@@ -43,6 +43,8 @@
     <activity android:name=".KahfActivity" android:exported="false"/>
     <activity android:name=".AskActivity" android:exported="false"/>
     <activity android:name=".RiyadActivity" android:exported="false"/>
+    <activity android:name=".RiyadReadActivity" android:exported="false"/>
+    <activity android:name=".PdfActivity" android:exported="false"/>
     <receiver android:name=".ReminderReceiver" android:exported="false"/>
     <receiver android:name=".WirdReceiver" android:exported="false"/>
     <receiver android:name=".TasbeehWidget" android:exported="false">
