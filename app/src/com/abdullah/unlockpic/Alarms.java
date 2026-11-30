@@ -16,8 +16,9 @@ import java.util.List;
  * can arrive a few minutes late. Nothing here needs a network.
  */
 public final class Alarms {
-  public static final String A_WIRD = "wird", A_PRAYER = "prayer", A_AFTER = "after", A_FAST = "fast", A_BUSY = "busy";
-  static final int RC_WIRD = 1000, RC_PRAYER = 1100, RC_AFTER = 1200, RC_FAST = 1300, RC_BUSY = 1400;
+  public static final String A_WIRD = "wird", A_PRAYER = "prayer", A_AFTER = "after", A_FAST = "fast", A_BUSY = "busy",
+      A_RING = "ring", A_KAHF = "kahf", A_MORNING = "morning", A_EVENING = "evening";
+  static final int RC_WIRD = 1000, RC_PRAYER = 1100, RC_AFTER = 1200, RC_FAST = 1300, RC_BUSY = 1400, RC_RING = 1500, RC_KAHF = 1600, RC_MORNING = 1700, RC_EVENING = 1800;
   static final String[] PRAYER_KEYS = {"fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"};
   static final String DEFAULT_TIMES = "06:30,15:00,21:30";
 
@@ -37,6 +38,75 @@ public final class Alarms {
     try { scheduleWird(c); } catch (Throwable e) { /* a restricted alarm must not crash the receiver */ }
     try { schedulePrayers(c); } catch (Throwable e) { }
     try { scheduleFasting(c); } catch (Throwable e) { }
+    try { scheduleKahf(c); } catch (Throwable e) { }
+  }
+
+  // ---- real alarms (setAlarmClock: exact, shows the alarm icon, rings on the alarm stream) ----
+  public static void setExactAlarm(Context c, int rc, long at, Intent in) {
+    AlarmManager am = c.getSystemService(AlarmManager.class);
+    if (am == null) return;
+    PendingIntent pi = PendingIntent.getBroadcast(c, rc, in, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    am.cancel(pi);
+    Intent open = new Intent(c, AlarmActivity.class);
+    open.putExtra("what", in.getStringExtra("what"));
+    open.putExtra("detail", in.getStringExtra("detail"));
+    open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    PendingIntent show = PendingIntent.getActivity(c, rc, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    try {
+      am.setAlarmClock(new AlarmManager.AlarmClockInfo(at, show), pi);
+    } catch (Throwable e) {
+      try { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi); } catch (Throwable ignored) { }
+    }
+  }
+
+  /** Snooze the currently ringing alarm; it rings again after `minutes`. */
+  public static void snooze(Context c, int minutes, String what, String detail) {
+    Intent in = new Intent(c, WirdReceiver.class).setAction(A_RING);
+    in.putExtra("what", what == null ? "تنبيه" : what);
+    in.putExtra("detail", detail == null ? "" : detail);
+    setExactAlarm(c, RC_RING, System.currentTimeMillis() + Math.max(1, minutes) * 60000L, in);
+  }
+
+  // ---- Friday Surat al-Kahf ----
+  static final int KAHF_CHUNKS = 11, KAHF_CHUNK_AYAT = 10;
+
+  static boolean kahfDone(Context c) { return Store.p(c).getBoolean("kahf_done|" + Store.today(), false); }
+
+  public static void markKahfDone(Context c) {
+    Store.p(c).edit().putBoolean("kahf_done|" + Store.today(), true).putInt("kahf_i", 0).apply();
+    scheduleKahf(c);
+  }
+
+  /** Rings through Friday while the surah is not finished, then sets the next Friday. */
+  static void scheduleKahf(Context c) {
+    SharedPreferences p = Store.p(c);
+    if (!p.getBoolean("kahf_on", true)) { cancel(c, RC_KAHF, kahfIntent(c)); return; }
+    long now = System.currentTimeMillis();
+    Calendar t = Calendar.getInstance();
+    int h = Math.max(0, Math.min(23, p.getInt("kahf_h", 9))), m = Math.max(0, Math.min(59, p.getInt("kahf_m", 0)));
+    boolean friday = t.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY;
+    if (friday && !kahfDone(c)) {
+      Calendar at = (Calendar) t.clone();
+      at.set(Calendar.HOUR_OF_DAY, h); at.set(Calendar.MINUTE, m); at.set(Calendar.SECOND, 0); at.set(Calendar.MILLISECOND, 0);
+      long atMs = at.getTimeInMillis();
+      if (atMs > now + 60000L) { setExactAlarm(c, RC_KAHF, atMs, kahfIntent(c)); return; }
+      // already past the set time: keep ringing every 3 hours until 21:00
+      Calendar last = (Calendar) t.clone();
+      last.set(Calendar.HOUR_OF_DAY, 21); last.set(Calendar.MINUTE, 0); last.set(Calendar.SECOND, 0); last.set(Calendar.MILLISECOND, 0);
+      if (now + 3 * 3600000L < last.getTimeInMillis()) { setExactAlarm(c, RC_KAHF, now + 3 * 3600000L, kahfIntent(c)); return; }
+    }
+    // next Friday at the set time
+    Calendar at = (Calendar) t.clone();
+    at.set(Calendar.HOUR_OF_DAY, h); at.set(Calendar.MINUTE, m); at.set(Calendar.SECOND, 0); at.set(Calendar.MILLISECOND, 0);
+    do { at.add(Calendar.DAY_OF_YEAR, 1); } while (at.get(Calendar.DAY_OF_WEEK) != Calendar.FRIDAY);
+    setExactAlarm(c, RC_KAHF, at.getTimeInMillis(), kahfIntent(c));
+  }
+
+  static Intent kahfIntent(Context c) {
+    Intent in = new Intent(c, WirdReceiver.class).setAction(A_KAHF);
+    in.putExtra("what", "سورة الكهف");
+    in.putExtra("detail", "النهاردة جمعة. كمّل سورة الكهف من المكان اللي وقفت عنده.");
+    return in;
   }
 
   // ---- daily wird ----
@@ -90,6 +160,14 @@ public final class Alarms {
       if (p.getBoolean("pa_" + PRAYER_KEYS[i], false) && ms > 0) setAlarm(c, RC_AFTER + i, ms + delay * 60000L, intent(c, A_AFTER, i));
       else cancel(c, RC_AFTER + i, intent(c, A_AFTER, i));
     }
+    // morning azkar after Fajr, evening azkar after Asr
+    int ad = Math.max(0, Math.min(120, p.getInt("az_delay", 20)));
+    long fajr = nextPrayerMillis(c, PrayerCalc.FAJR);
+    if (p.getBoolean("az_morning", true) && fajr > 0) setAlarm(c, RC_MORNING, fajr + ad * 60000L, intent(c, A_MORNING, 0));
+    else cancel(c, RC_MORNING, intent(c, A_MORNING, 0));
+    long asr = nextPrayerMillis(c, PrayerCalc.ASR);
+    if (p.getBoolean("az_evening", true) && asr > 0) setAlarm(c, RC_EVENING, asr + ad * 60000L, intent(c, A_EVENING, 0));
+    else cancel(c, RC_EVENING, intent(c, A_EVENING, 0));
   }
 
   static long nextPrayerMillis(Context c, int index) {
