@@ -260,6 +260,8 @@ public class MainActivity extends Activity {
     LinearLayout r9 = new LinearLayout(this); root.addView(r9, rl);
     addTile(r9, "📖", "المصحف", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, QuranReaderActivity.class)));
     addTile(r9, "🎓", "تعلم التجويد", 0xFFA9B8FF, 0xFF5C6FD6, Color.WHITE, () -> startActivity(new Intent(this, TajweedActivity.class)));
+    LinearLayout r10 = new LinearLayout(this); root.addView(r10, rl);
+    addTile(r10, "📝", "الحفظ والمراجعة", 0xFFFFD35C, 0xFFE0A500, 0xFF3A2A00, () -> startActivity(new Intent(this, HifzActivity.class)));
     LinearLayout r7 = new LinearLayout(this); root.addView(r7, rl);
     addTile(r7, "📖", "ورد القرآن", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, WirdActivity.class)));
     addTile(r7, "🕋", "سورة الكهف", 0xFFA9B8FF, 0xFF5C6FD6, Color.WHITE, () -> startActivity(new Intent(this, KahfActivity.class)));
