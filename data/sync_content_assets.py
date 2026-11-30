@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSET_PAIRS = (
     ("data/hadith_v2.json", "app/assets/hadith_v2.json"),
     ("data/azkar_v2.json", "app/assets/azkar_v2.json"),
+    ("data/tajweed_lessons_v1.json", "app/assets/tajweed_lessons_v1.json"),
 )
 
 

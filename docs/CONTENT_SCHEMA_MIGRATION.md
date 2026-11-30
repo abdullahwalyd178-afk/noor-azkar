@@ -106,3 +106,5 @@ Phase 3 now designates `data/hadith_v2.json` and `data/azkar_v2.json` as the can
 - `data/build_review_queue.py` now reads the canonical `data/` sources, preventing the review workflow from depending on a potentially stale packaged copy.
 
 The source JSON files themselves were not rewritten in this step.
+
+The same authoring/mirror rule now also applies to the original Tajweed lesson catalogue: `data/tajweed_lessons_v1.json` is canonical and `app/assets/tajweed_lessons_v1.json` is its packaged mirror. The asset sync tool and CI parity check include this third pair. Tajweed lesson content has its own schema and exact Quran-reference test.
