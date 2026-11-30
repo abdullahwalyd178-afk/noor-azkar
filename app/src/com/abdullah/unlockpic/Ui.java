@@ -8,6 +8,8 @@ import android.widget.*;
 public class Ui {
   static TextView tv(Context c, String s, int sp, int color, boolean bold) {
     TextView t = new TextView(c); t.setText(s); t.setTextSize(sp >= 40 ? sp : sp * Store.fs(c));
+    t.setIncludeFontPadding(false);
+    t.setFontFeatureSettings("kern");
     if (Store.dark(c) && (color == Color.DKGRAY || color == 0xFF222222 || color == 0xFF2B2B2B)) color = Store.tx(c);
     if (Store.dark(c) && color == Color.GRAY) color = Store.tx2(c);
     t.setTextColor(color);
@@ -16,7 +18,9 @@ public class Ui {
   }
   static Button btn(Context c, String s, int bg, int fg) {
     Button x = new Button(c); x.setText(s); x.setTextColor(fg); x.setAllCaps(false);
-    x.setBackground(Store.box(bg, 14, c, 0, 0));
+    x.setBackground(Store.box(bg, 14, c, Store.dark(c) ? 0xFF4A5364 : 0x00FFFFFF, Store.dark(c) ? 1 : 0));
+    x.setMinHeight(Store.dp(c, 46));
+    x.setPadding(Store.dp(c, 14), 0, Store.dp(c, 14), 0);
     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Store.dp(c, 48));
     lp.topMargin = Store.dp(c, 8); x.setLayoutParams(lp);
     return x;
@@ -24,7 +28,8 @@ public class Ui {
   static LinearLayout card(Context c, LinearLayout parent, String title) {
     LinearLayout l = new LinearLayout(c);
     l.setOrientation(LinearLayout.VERTICAL);
-    l.setBackground(Store.box(Store.cardBg(c), 20, c, Store.dark(c) ? 0xFF343B4D : 0xFFE3D9B8, 1));
+    l.setBackground(Store.box(Store.cardBg(c), 18, c, Store.dark(c) ? 0xFF394354 : 0xFFE9E2D4, 1));
+    l.setElevation(Store.dp(c, 1));
     int p = Store.dp(c, 16);
     l.setPadding(p, p - 2, p, p);
     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
@@ -55,16 +60,32 @@ public class Ui {
     all.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
     if (tab >= 0) {
       LinearLayout bar = new LinearLayout(a);
-      bar.setBackgroundColor(T[0]);
-      String[] ic = {"⌂", "📿", "🕌", "☆", "⚙"};
+      bar.setGravity(Gravity.CENTER);
+      bar.setPadding(Store.dp(a, 7), Store.dp(a, 6), Store.dp(a, 7), Store.dp(a, 6));
+      bar.setBackgroundColor(Store.cardBg(a));
+      String[] ic = {"⌂", "◉", "☾", "☆", "•••"};
       String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"};
       for (int i = 0; i < ic.length; i++) {
         final int k = i;
-        TextView t = tv(a, ic[i] + "\n" + nm[i], 12, i == tab ? T[2] : 0xFFB8C7E6, i == tab);
-        t.setGravity(Gravity.CENTER); t.setPadding(0, Store.dp(a, 8), 0, Store.dp(a, 8));
-        t.setOnClickListener(v -> { if (k != tab) go(a, k); });
-        bar.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
+        LinearLayout item = new LinearLayout(a);
+        item.setOrientation(LinearLayout.VERTICAL);
+        item.setGravity(Gravity.CENTER);
+        if (i == tab) item.setBackground(box(Store.dark(a) ? 0xFF34483F : 0xFFEAF0E8, 15, a, 0, 0));
+        TextView symbol = tv(a, ic[i], 19, i == tab ? (Store.dark(a) ? 0xFFE5D49C : T[0]) : Store.tx2(a), true);
+        symbol.setGravity(Gravity.CENTER);
+        TextView label = tv(a, nm[i], 10, i == tab ? (Store.dark(a) ? 0xFFE5D49C : T[0]) : Store.tx2(a), i == tab);
+        label.setGravity(Gravity.CENTER);
+        item.addView(symbol);
+        LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(-1, -2);
+        labelLp.topMargin = Store.dp(a, 2);
+        item.addView(label, labelLp);
+        item.setPadding(Store.dp(a, 2), Store.dp(a, 5), Store.dp(a, 2), Store.dp(a, 5));
+        item.setOnClickListener(v -> { if (k != tab) go(a, k); });
+        bar.addView(item, new LinearLayout.LayoutParams(0, -2, 1f));
       }
+      View divider = new View(a);
+      divider.setBackgroundColor(Store.dark(a) ? 0xFF343B4D : 0xFFE9E2D4);
+      all.addView(divider, new LinearLayout.LayoutParams(-1, Store.dp(a, 1)));
       all.addView(bar);
     }
     a.setContentView(all);
@@ -91,15 +112,21 @@ public class Ui {
   static void open(Activity a, Class<?> k, int extra) {
     Intent i = new Intent(a, k); i.putExtra("m", extra); a.startActivity(i);
   }
-  /** colorful tile used on the home screen */
+  /** Neutral feature tile shared by category and shortcut screens. */
   static LinearLayout tile(Context c, String icon, String label, int c1, int c2, int textColor) {
     LinearLayout t = new LinearLayout(c);
-    t.setOrientation(LinearLayout.VERTICAL); t.setGravity(Gravity.CENTER);
-    t.setBackground(Store.grad(c1, c2, 20, c, 0x55FFFFFF, 1));
-    t.setPadding(Store.dp(c, 8), Store.dp(c, 18), Store.dp(c, 8), Store.dp(c, 18));
-    t.addView(tv(c, icon, 34, textColor, false));
-    TextView l = tv(c, label, 17, textColor, true); l.setGravity(Gravity.CENTER);
-    t.addView(l);
+    t.setOrientation(LinearLayout.VERTICAL);
+    t.setGravity(Gravity.CENTER);
+    t.setBackground(box(Store.cardBg(c), 18, c, Store.dark(c) ? 0xFF394354 : 0xFFE9E2D4, 1));
+    t.setPadding(Store.dp(c, 10), Store.dp(c, 16), Store.dp(c, 10), Store.dp(c, 16));
+    TextView glyph = tv(c, icon, 30, Store.theme(c)[1], true);
+    glyph.setGravity(Gravity.CENTER);
+    t.addView(glyph);
+    TextView l = tv(c, label, 15, Store.tx(c), true);
+    l.setGravity(Gravity.CENTER);
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+    lp.topMargin = Store.dp(c, 7);
+    t.addView(l, lp);
     return t;
   }
   static void openCat(Activity a, String cat, boolean ev) {
