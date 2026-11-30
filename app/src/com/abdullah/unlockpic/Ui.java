@@ -199,6 +199,7 @@ public class Ui {
     try {
       int W = 1080, pad = 70;
       int[] T = Store.theme(a);
+      int readable = ColorContrast.readableForeground(T[0], T[1]);
       android.text.TextPaint tp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); tp.setColor(readable); tp.setTextSize(46);
       String t = text.length() > 900 ? text.substring(0, 900) + " ..." : text;
       android.text.StaticLayout sl = android.text.StaticLayout.Builder.obtain(t, 0, t.length(), tp, W - 2 * pad)
@@ -206,7 +207,6 @@ public class Ui {
       int H = sl.getHeight() + 2 * pad + 190;
       Bitmap bm = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888); Canvas cv = new Canvas(bm);
       Paint bg = new Paint(); bg.setShader(new LinearGradient(0, 0, W, H, T[0], T[1], Shader.TileMode.CLAMP)); cv.drawRect(0, 0, W, H, bg);
-      int readable = ColorContrast.readableForeground(T[0], T[1]);
       Paint st = new Paint(Paint.ANTI_ALIAS_FLAG); st.setStyle(Paint.Style.STROKE); st.setStrokeWidth(6); st.setColor(T[2]); cv.drawRect(24, 24, W - 24, H - 24, st);
       android.text.TextPaint hp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); hp.setColor(readable); hp.setTextSize(38); hp.setTextAlign(Paint.Align.CENTER); hp.setFakeBoldText(true);
       cv.drawText("نور الأذكار", W / 2f, 90, hp);
