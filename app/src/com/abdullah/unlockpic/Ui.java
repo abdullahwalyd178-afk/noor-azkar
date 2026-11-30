@@ -7,28 +7,43 @@ import android.view.*;
 import android.widget.*;
 public class Ui {
   static TextView tv(Context c, String s, int sp, int color, boolean bold) {
-    TextView t = new TextView(c); t.setText(s); t.setTextSize(sp >= 40 ? sp : sp * Store.fs(c));
+    TextView t = new TextView(c);
+    t.setText(s);
+    t.setTextSize(sp >= 40 ? sp : sp * Store.fs(c));
+    t.setIncludeFontPadding(true);
+    t.setLineSpacing(Store.dp(c, 2), 1.08f);
     if (Store.dark(c) && (color == Color.DKGRAY || color == 0xFF222222 || color == 0xFF2B2B2B)) color = Store.tx(c);
     if (Store.dark(c) && color == Color.GRAY) color = Store.tx2(c);
     t.setTextColor(color);
-    if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+    t.setTypeface(Typeface.create(bold ? "sans-serif-medium" : "sans-serif", bold ? Typeface.BOLD : Typeface.NORMAL));
     return t;
   }
   static Button btn(Context c, String s, int bg, int fg) {
-    Button x = new Button(c); x.setText(s); x.setTextColor(fg); x.setAllCaps(false);
-    x.setBackground(Store.box(bg, 14, c, 0, 0));
-    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Store.dp(c, 48));
+    Button x = new Button(c);
+    x.setText(s); x.setTextColor(fg); x.setAllCaps(false);
+    x.setTextSize(15); x.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+    x.setMinHeight(Store.dp(c, 48)); x.setPadding(Store.dp(c, 16), 0, Store.dp(c, 16), 0);
+    x.setBackground(Store.box(bg, 16, c, 0, 0));
+    if (android.os.Build.VERSION.SDK_INT >= 21) {
+      x.setElevation(Store.dp(c, 1));
+      x.setStateListAnimator(null);
+    }
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Store.dp(c, 50));
     lp.topMargin = Store.dp(c, 8); x.setLayoutParams(lp);
     return x;
   }
   static LinearLayout card(Context c, LinearLayout parent, String title) {
     LinearLayout l = new LinearLayout(c);
     l.setOrientation(LinearLayout.VERTICAL);
-    l.setBackground(Store.box(Store.cardBg(c), 20, c, Store.dark(c) ? 0xFF343B4D : 0xFFE3D9B8, 1));
-    int p = Store.dp(c, 16);
-    l.setPadding(p, p - 2, p, p);
+    l.setBackground(Store.box(Store.cardBg(c), 22, c, Store.dark(c) ? 0xFF343D4A : 0xFFE8E2D5, 1));
+    int p = Store.dp(c, 18);
+    l.setPadding(p, p, p, p);
+    if (android.os.Build.VERSION.SDK_INT >= 21) {
+      l.setElevation(Store.dp(c, 2));
+      l.setClipToOutline(true);
+    }
     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-    lp.setMargins(Store.dp(c, 14), Store.dp(c, 12), Store.dp(c, 14), 0);
+    lp.setMargins(Store.dp(c, 16), Store.dp(c, 9), Store.dp(c, 16), 0);
     l.setLayoutParams(lp);
     if (title != null) l.addView(tv(c, title, 18, Store.dark(c) ? Store.theme(c)[2] : Store.theme(c)[0], true));
     parent.addView(l);
@@ -42,28 +57,50 @@ public class Ui {
     all.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
     all.setBackgroundColor(Store.bg(a));
     if (title != null) {
-      TextView h = tv(a, title, 24, T[2], true);
-      h.setBackground(Store.grad(T[0], T[1], 0, a, 0, 0));
-      h.setPadding(Store.dp(a, 20), Store.dp(a, 26), Store.dp(a, 20), Store.dp(a, 18));
-      all.addView(h);
+      LinearLayout header = new LinearLayout(a);
+      header.setOrientation(LinearLayout.VERTICAL);
+      header.setBackground(Store.grad(T[0], T[1], 0, a, 0, 0));
+      header.setPadding(Store.dp(a, 20), Store.dp(a, 22), Store.dp(a, 20), Store.dp(a, 20));
+      TextView eyebrow = tv(a, "NOOR  •  نور الأذكار", 11, 0xFFD9E7DD, true);
+      eyebrow.setLetterSpacing(0.08f);
+      header.addView(eyebrow);
+      TextView h = tv(a, title, 23, Color.WHITE, true);
+      h.setPadding(0, Store.dp(a, 7), 0, 0);
+      header.addView(h);
+      all.addView(header);
     }
     final int keepY = savedScroll(a);
     final ScrollView sv = new ScrollView(a);
+    sv.setFillViewport(true);
+    sv.setClipToPadding(false);
     LinearLayout content = new LinearLayout(a);
     content.setOrientation(LinearLayout.VERTICAL);
+    content.setPadding(0, 0, 0, Store.dp(a, 14));
     sv.addView(content);
     all.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
     if (tab >= 0) {
       LinearLayout bar = new LinearLayout(a);
-      bar.setBackgroundColor(T[0]);
-      String[] ic = {"⌂", "📿", "🕌", "☆", "⚙"};
+      bar.setGravity(Gravity.CENTER);
+      bar.setPadding(Store.dp(a, 5), Store.dp(a, 7), Store.dp(a, 5), Store.dp(a, 7));
+      bar.setBackgroundColor(Store.dark(a) ? 0xFF1B222C : 0xFFFFFEFA);
+      if (android.os.Build.VERSION.SDK_INT >= 21) bar.setElevation(Store.dp(a, 10));
+      String[] ic = {"⌂", "◉", "☾", "☆", "•••"};
       String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"};
       for (int i = 0; i < ic.length; i++) {
         final int k = i;
-        TextView t = tv(a, ic[i] + "\n" + nm[i], 12, i == tab ? T[2] : 0xFFB8C7E6, i == tab);
-        t.setGravity(Gravity.CENTER); t.setPadding(0, Store.dp(a, 8), 0, Store.dp(a, 8));
-        t.setOnClickListener(v -> { if (k != tab) go(a, k); });
-        bar.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
+        LinearLayout item = new LinearLayout(a);
+        item.setOrientation(LinearLayout.VERTICAL);
+        item.setGravity(Gravity.CENTER);
+        int activeBg = Store.dark(a) ? 0xFF2A3B35 : 0xFFE8F0E9;
+        if (i == tab) item.setBackground(Store.box(activeBg, 16, a, 0, 0));
+        TextView glyph = tv(a, ic[i], 19, i == tab ? T[1] : Store.tx2(a), true);
+        glyph.setGravity(Gravity.CENTER);
+        TextView label = tv(a, nm[i], 10, i == tab ? (Store.dark(a) ? 0xFFE7D9A7 : T[0]) : Store.tx2(a), i == tab);
+        label.setGravity(Gravity.CENTER);
+        item.addView(glyph); item.addView(label);
+        item.setPadding(Store.dp(a, 3), Store.dp(a, 4), Store.dp(a, 3), Store.dp(a, 4));
+        item.setOnClickListener(v -> { if (k != tab) go(a, k); });
+        bar.addView(item, new LinearLayout.LayoutParams(0, -2, 1f));
       }
       all.addView(bar);
     }
@@ -95,7 +132,8 @@ public class Ui {
   static LinearLayout tile(Context c, String icon, String label, int c1, int c2, int textColor) {
     LinearLayout t = new LinearLayout(c);
     t.setOrientation(LinearLayout.VERTICAL); t.setGravity(Gravity.CENTER);
-    t.setBackground(Store.grad(c1, c2, 20, c, 0x55FFFFFF, 1));
+    t.setBackground(Store.box(Store.cardBg(c), 20, c, Store.dark(c) ? 0xFF39443F : 0xFFE2E9E1, 1));
+    if (android.os.Build.VERSION.SDK_INT >= 21) t.setElevation(Store.dp(c, 2));
     t.setPadding(Store.dp(c, 8), Store.dp(c, 18), Store.dp(c, 8), Store.dp(c, 18));
     t.addView(tv(c, icon, 34, textColor, false));
     TextView l = tv(c, label, 17, textColor, true); l.setGravity(Gravity.CENTER);
