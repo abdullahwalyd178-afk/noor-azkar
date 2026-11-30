@@ -12,7 +12,7 @@ public class AzkarActivity extends Activity {
   protected void onResume() { super.onResume(); build(); }
   private void build() {
     final int[] T = Store.theme(this);
-    root = Ui.page(this, "📿 الأذكار والأدعية", 1);
+    root = Ui.page(this, "الأذكار والأدعية", 1);
     a = Store.azkar(this);
     LinearLayout top = new LinearLayout(this);
     LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(-1, -2);
@@ -24,20 +24,37 @@ public class AzkarActivity extends Activity {
     LinearLayout.LayoutParams l1 = new LinearLayout.LayoutParams(0, -2, 1f); l1.setMargins(4, 4, 4, 4);
     top.addView(m, l1); top.addView(e, l1);
     root.addView(top, tl);
-    LinearLayout cats = Ui.card(this, root, "أقسام الأذكار");
+    LinearLayout cats = Ui.card(this, root, "تصفّح حسب القسم");
+    cats.addView(Ui.tv(this, "اختر الذكر المناسب للموقف أو الوقت.", 13, Store.tx2(this), false));
     try {
       JSONObject cn = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONObject("cats");
       java.util.Iterator<String> it = cn.keys();
+      LinearLayout categoryRow = null;
+      int column = 0;
       while (it.hasNext()) {
         final String k = it.next();
         if (k.equals("me")) continue;
-        Button cb = Ui.btn(this, cn.getString(k), Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
-        cb.setOnClickListener(v -> Ui.openCat(this, k, false));
-        cats.addView(cb);
+        if (column == 0) {
+          categoryRow = new LinearLayout(this);
+          categoryRow.setOrientation(LinearLayout.HORIZONTAL);
+          LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(-1, -2);
+          rowLp.topMargin = Store.dp(this, 8);
+          cats.addView(categoryRow, rowLp);
+        }
+        LinearLayout tile = Ui.tile(this, "۞", cn.getString(k), T[0], T[1], Color.WHITE);
+        tile.setOnClickListener(v -> Ui.openCat(this, k, false));
+        LinearLayout.LayoutParams tileLp = new LinearLayout.LayoutParams(0, -2, 1f);
+        tileLp.setMargins(Store.dp(this, 4), Store.dp(this, 3), Store.dp(this, 4), Store.dp(this, 3));
+        categoryRow.addView(tile, tileLp);
+        column = (column + 1) % 2;
+      }
+      if (column == 1 && categoryRow != null) {
+        View spacer = new View(this);
+        categoryRow.addView(spacer, new LinearLayout.LayoutParams(0, Store.dp(this, 1), 1f));
       }
     } catch (Exception ex) {}
-    LinearLayout add = Ui.card(this, root, "أذكار وأدعية النوافذ الصغيرة");
-    add.addView(Ui.tv(this, "الرقم = عدد مرات ظهور الذكر في كل دورة. المفتاح للتفعيل/الإيقاف. تقدر تضيف ذكرك أو دعاءك.", 13, Color.DKGRAY, false));
+    LinearLayout add = Ui.card(this, root, "أذكار النوافذ الصغيرة");
+    add.addView(Ui.tv(this, "أدر الأذكار التي تظهر في النافذة المنبثقة، أو أضف ذكرًا من اختيارك. يمكنك ضبط عدد مرات التكرار لكل ذكر.", 13, Store.tx2(this), false));
     final EditText et = new EditText(this); et.setHint("اكتب ذكر أو دعاء جديد");
     add.addView(et);
     Button ab = Ui.btn(this, "إضافة", T[2], T[0]); add.addView(ab);
@@ -60,12 +77,16 @@ public class AzkarActivity extends Activity {
       if (o == null) continue;
       LinearLayout row = new LinearLayout(this);
       row.setOrientation(LinearLayout.VERTICAL);
-      row.setBackground(Store.box(Store.cardBg(this), 16, this, 0xFFE3D9B8, 1));
-      int pd = Store.dp(this, 12);
+      row.setBackground(Store.box(Store.cardBg(this), 18, this,
+          Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
+      row.setElevation(Store.dp(this, 1));
+      int pd = Store.dp(this, 15);
       row.setPadding(pd, pd, pd, pd);
       LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
       lp.setMargins(Store.dp(this, 14), Store.dp(this, 8), Store.dp(this, 14), 0);
-      row.addView(Ui.tv(this, o.optString("t"), 17, Store.dark(this) ? 0xFFEDEDF2 : T[0], false));
+      TextView zekrText = Ui.tv(this, o.optString("t"), 17, Store.tx(this), false);
+      zekrText.setLineSpacing(0, 1.3f);
+      row.addView(zekrText);
       LinearLayout ctl = new LinearLayout(this); ctl.setGravity(Gravity.CENTER_VERTICAL);
       Switch sw = new Switch(this); sw.setChecked(o.optBoolean("on", true));
       sw.setOnCheckedChangeListener((v, c) -> { try { o.put("on", c); } catch (Exception ex) {} Store.saveAzkar(this, a); ZekrWidget.refresh(this); });

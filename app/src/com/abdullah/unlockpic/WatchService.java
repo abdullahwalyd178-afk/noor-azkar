@@ -19,7 +19,7 @@ public class WatchService extends Service {
   private final BroadcastReceiver r = new BroadcastReceiver() {
     public void onReceive(Context c, Intent i) {
       String act = i.getAction();
-      if (Intent.ACTION_USER_PRESENT.equals(act)) { if (Store.p(c).getBoolean("unlock_on", true)) showUnlock(); }
+      if (Intent.ACTION_USER_PRESENT.equals(act)) { if (Store.p(c).getBoolean("unlock_on", true) && !Alarms.quiet(c)) showUnlock(); }
       else if (Store.p(c).getBoolean("unlock_on", true)) { if (Intent.ACTION_SCREEN_OFF.equals(act)) preView = null; prebuild(); }
     }
   };
@@ -57,6 +57,7 @@ public class WatchService extends Service {
   }
   private void onTick() {
     if (destroyed || !Store.p(this).getBoolean("popup_on", true)) return;
+    if (Alarms.quiet(this)) { hidePopup(); h.postDelayed(tick, 60000L); return; }
     if (!Settings.canDrawOverlays(this)) { hidePopup(); hideUnlock(); preView = null; h.postDelayed(tick, 60000L); return; }
     PowerManager pm = getSystemService(PowerManager.class);
     KeyguardManager km = getSystemService(KeyguardManager.class);
@@ -160,28 +161,40 @@ public class WatchService extends Service {
   }
   private void showPopup(String z) {
     if (destroyed || popupView != null || unlockView != null || !Settings.canDrawOverlays(this)) return;
-    DisplayMetrics dm = getResources().getDisplayMetrics();
+    SharedPreferences sp = Store.p(this);
+    DisplayMetrics dm = new DisplayMetrics();
+    getSystemService(WindowManager.class).getDefaultDisplay().getRealMetrics(dm);
+    int wPct = Math.max(30, Math.min(100, sp.getInt("popup_w", 94)));
+    int hPct = Math.max(10, Math.min(70, sp.getInt("popup_h", 25)));
+    int tsz = Math.max(12, Math.min(48, sp.getInt("popup_ts", 21)));
+    int op = Math.max(30, Math.min(100, sp.getInt("popup_op", 100)));
+    int secs = Math.max(3, Math.min(120, sp.getInt("popup_secs", 25)));
+    int yPct = sp.contains("popup_y") ? Math.max(0, Math.min(100, sp.getInt("popup_y", 5)))
+        : ("bottom".equals(sp.getString("popup_pos", "top")) ? 92 : 4);
+    int xPct = Math.max(-50, Math.min(50, sp.getInt("popup_x", 0)));
+    int pw = dm.widthPixels * wPct / 100, ph = dm.heightPixels * hPct / 100;
     FrameLayout f = new FrameLayout(this);
     f.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
     f.setBackground(Store.grad(Store.theme(this)[0], Store.theme(this)[1], 22, this, Store.theme(this)[2], 2));
+    f.setAlpha(op / 100f);
     TextView t = new TextView(this);
-    t.setText(z); t.setTextColor(Color.WHITE); t.setTextSize(21); t.setGravity(Gravity.CENTER);
+    t.setText(z); t.setTextColor(Color.WHITE); t.setTextSize(tsz); t.setGravity(Gravity.CENTER);
     t.setLineSpacing(0, 1.25f); t.setTypeface(Typeface.DEFAULT_BOLD);
     int pd = Store.dp(this, 16);
     t.setPadding(pd, pd, pd, pd);
     f.addView(t, new FrameLayout.LayoutParams(-1, -1));
     f.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { hidePopup(); } });
-    WindowManager.LayoutParams p = new WindowManager.LayoutParams(dm.widthPixels - Store.dp(this, 24), dm.heightPixels / 4,
+    WindowManager.LayoutParams p = new WindowManager.LayoutParams(pw, ph,
         WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
         WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
         PixelFormat.TRANSLUCENT);
-    boolean bottom = "bottom".equals(Store.p(this).getString("popup_pos", "top"));
-    p.gravity = (bottom ? Gravity.BOTTOM : Gravity.TOP) | Gravity.CENTER_HORIZONTAL;
-    p.y = Store.dp(this, bottom ? 48 : 40);
+    p.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+    p.y = Math.max(0, (dm.heightPixels - ph) * yPct / 100);
+    p.x = (dm.widthPixels - pw) * xPct / 100;
     try { getSystemService(WindowManager.class).addView(f, p); popupView = f; }
     catch (Throwable ex) { popupView = null; return; }
     h.removeCallbacks(autoHide);
-    h.postDelayed(autoHide, 25000L);
+    h.postDelayed(autoHide, secs * 1000L);
   }
   private void hideUnlock() {
     if (unlockView != null) { try { getSystemService(WindowManager.class).removeView(unlockView); } catch (Exception e) {} unlockView = null; }

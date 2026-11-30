@@ -12,9 +12,12 @@ public class SearchActivity extends Activity {
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     favOnly = getIntent().getBooleanExtra("fav", false);
-    LinearLayout root = Ui.page(this, favOnly ? "☆ المحفوظات" : "🔎 بحث في الأحاديث والأذكار", 3);
+    LinearLayout root = Ui.page(this, favOnly ? "المحفوظات" : "البحث في الأذكار والأحاديث", 3);
     try { H = new JSONArray(Store.asset(this, "hadith_v2.json")); Z = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONArray("items"); } catch (Exception e) { H = new JSONArray(); Z = new JSONArray(); }
-    final EditText s = new EditText(this); s.setHint("اكتب كلمة (بدون تشكيل)"); s.setSingleLine(true);
+    final EditText s = new EditText(this); s.setHint("ابحث بكلمة أو عبارة"); s.setSingleLine(true);
+    s.setTextSize(15 * Store.fs(this));
+    s.setPadding(Store.dp(this, 15), Store.dp(this, 12), Store.dp(this, 15), Store.dp(this, 12));
+    s.setBackground(Store.box(Store.cardBg(this), 15, this, Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
     LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-1, -2); sl.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
     root.addView(s, sl);
     Button switchView = Ui.btn(this, favOnly ? "البحث في كل الأذكار والأحاديث" : "عرض المحفوظات ☆", Store.theme(this)[1], Color.WHITE);
@@ -64,9 +67,10 @@ public class SearchActivity extends Activity {
   private String catName(String cat) { try { if (cats == null) cats = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONObject("cats"); return cats.optString(cat, cat); } catch (Exception e) { return cat; } }
   private void add(String head, String text, View.OnClickListener l) {
     LinearLayout c = new LinearLayout(this); c.setOrientation(LinearLayout.VERTICAL);
-    c.setBackground(Store.box(Store.cardBg(this), 16, this, Store.dark(this) ? 0xFF343B4D : 0xFFE3D9B8, 1));
-    int p = Store.dp(this, 12); c.setPadding(p, p, p, p);
-    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.setMargins(Store.dp(this, 14), Store.dp(this, 8), Store.dp(this, 14), 0);
+    c.setBackground(Store.box(Store.cardBg(this), 20, this, Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
+    c.setElevation(Store.dp(this, 1));
+    int p = Store.dp(this, 16); c.setPadding(p, p, p, p);
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.setMargins(Store.dp(this, 16), Store.dp(this, 8), Store.dp(this, 16), 0);
     c.addView(Ui.tv(this, head, 14, Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1], true));
     TextView t = Ui.tv(this, text, 16, Store.tx(this), false); t.setMaxLines(3); t.setEllipsize(TextUtils.TruncateAt.END); t.setLineSpacing(0, 1.3f);
     c.addView(t); c.setOnClickListener(l); t.setOnClickListener(l);

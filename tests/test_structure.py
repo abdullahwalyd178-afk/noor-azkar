@@ -40,9 +40,10 @@ class Manifest(unittest.TestCase):
             if re.search(r"class %s extends Activity\b" % c, read(os.path.join(SRC, c + ".java"))):
                 self.assertIn(c, declared, c + " is an Activity but not in the Manifest")
 
-    def test_no_internet_permission(self):
+    def test_network_permission_is_declared_but_not_required_for_core(self):
+        # The owner approved the network for optional features (city name, Quran audio, update check).
         perms = [e.get(ANDROID + "name") for e in self.root.iter("uses-permission")]
-        self.assertNotIn("android.permission.INTERNET", perms)
+        self.assertIn("android.permission.INTERNET", perms)
 
     def test_sdk_levels_unchanged(self):
         sdk = self.root.find("uses-sdk")
@@ -135,9 +136,65 @@ class RepairPass(unittest.TestCase):
             p = os.path.join(ROOT, "docs", d + ".md")
             self.assertTrue(os.path.exists(p), d); self.assertGreater(len(read(p)), 400, d)
 
-    def test_every_java_class_has_a_file_and_no_internet(self):
+    def test_every_java_class_has_a_file(self):
         m = read(os.path.join(ROOT, "app", "AndroidManifest.xml"))
-        self.assertNotIn("android.permission.INTERNET", m)
+        self.assertIn("com.abdullah.unlockpic", m)
+
+
+class OnlineAndAlarms(unittest.TestCase):
+    """The owner approved the network for optional features and asked for real (ringing) alarms."""
+
+    def test_network_permissions_and_components(self):
+        m = read(MANIFEST)
+        for perm in ("android.permission.INTERNET", "android.permission.SCHEDULE_EXACT_ALARM",
+                     "android.permission.USE_FULL_SCREEN_INTENT", "android.permission.ACCESS_FINE_LOCATION"):
+            self.assertIn(perm, m, perm)
+        for comp in (".AlarmActivity", ".KahfActivity", ".RingService", ".WirdReceiver", ".TasbeehWidget"):
+            self.assertIn('android:name="%s"' % comp, m, comp)
+
+    def test_alarm_is_a_real_alarm(self):
+        a = read(os.path.join(SRC, "Alarms.java"))
+        self.assertIn("setAlarmClock", a)
+        self.assertIn("AlarmClockInfo", a)
+        r = read(os.path.join(SRC, "RingService.java"))
+        self.assertIn("AudioManager.STREAM_ALARM", r)      # rings on the alarm stream, not the notification stream
+        self.assertIn("setFullScreenIntent", r)
+        act = read(os.path.join(SRC, "AlarmActivity.java"))
+        self.assertIn("setShowWhenLocked", act)
+        self.assertIn("snooze", act)
+
+    def test_friday_kahf_uses_the_same_asset_and_resumes(self):
+        k = read(os.path.join(SRC, "KahfActivity.java"))
+        self.assertIn("firstOfSurah(SURAH)", k)
+        self.assertIn('"kahf_i"', k)
+        self.assertIn("markKahfDone", k)
+        a = read(os.path.join(SRC, "Alarms.java"))
+        self.assertIn("scheduleKahf", a)
+        self.assertIn("Calendar.FRIDAY", a)
+
+    def test_online_sources_are_named_and_keyless(self):
+        audio = read(os.path.join(SRC, "QuranAudio.java"))
+        self.assertIn("cdn.islamic.network/quran/audio", audio)
+        self.assertIn("MediaPlayer", audio)
+        upd = read(os.path.join(SRC, "Update.java"))
+        self.assertIn("raw.githubusercontent.com/abdullahwalyd178-afk/noor-azkar/main/app/build.gradle", upd)
+        geo = read(os.path.join(SRC, "Geo.java"))
+        self.assertIn("Geocoder", geo)
+        self.assertIn("nearest(", geo)          # offline fallback
+        for f in (audio, upd, geo):
+            self.assertNotRegex(f, r"(?i)api[_-]?key|token\s*=")
+
+    def test_core_still_works_offline(self):
+        # every religious text is bundled; no screen may depend on a request
+        for f in ("azkar_v2.json", "hadith_v2.json", "quran_uthmani.txt"):
+            self.assertTrue(os.path.exists(os.path.join(ROOT, "app", "assets", f)), f)
+
+    def test_night_mode_and_widget(self):
+        st = read(os.path.join(SRC, "Store.java"))
+        self.assertIn("static boolean warm(", st)
+        w = read(os.path.join(SRC, "ZekrWidget.java"))
+        self.assertIn("R.id.wnext", w)
+        self.assertIn("nextPrayer", w)
 
 
 class WidgetAndCiRegression(unittest.TestCase):
@@ -179,7 +236,7 @@ class WidgetAndCiRegression(unittest.TestCase):
 
     def test_five_tab_navigation_routes_to_real_screens(self):
         ui = read(os.path.join(SRC, "Ui.java"))
-        self.assertIn('String[] ic = {"⌂", "📿", "🕌", "☆", "⚙"}', ui)
+        self.assertIn('String[] ic = {"⌂", "◉", "☾", "☆", "•••"}', ui)
         self.assertIn('String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"}', ui)
         self.assertIn("i < ic.length", ui)
         self.assertIn("PrayerActivity.class, SearchActivity.class, SettingsActivity.class", ui)
@@ -216,6 +273,61 @@ class WidgetAndCiRegression(unittest.TestCase):
         self.assertIn(".replace('ٱ', 'ا')", store)
         self.assertIn(".replace('ؤ', 'و').replace('ئ', 'ي')", store)
         self.assertIn("Store.normArabic(q.trim())", search)
+
+class AskIslam(unittest.TestCase):
+    """The in-app question search: offline only, over the bundled text, never an invented answer."""
+
+    def test_ask_activity_is_manifested_and_reachable(self):
+        manifest = read(MANIFEST)
+        main = read(os.path.join(SRC, "MainActivity.java"))
+        self.assertIn('android:name=".AskActivity"', manifest)
+        self.assertIn("AskActivity.class", main)
+        self.assertIn('"اسأل الإسلام"', main)
+
+    def test_ask_search_uses_no_network(self):
+        for name in ("AskActivity.java", "AskSearch.java"):
+            src = read(os.path.join(SRC, name))
+            for banned in ("HttpURLConnection", "java.net", "http://", "https://", "WebView"):
+                self.assertNotIn(banned, src, name + " must stay offline: " + banned)
+
+    def test_ask_search_shares_the_arabic_normalization_rules(self):
+        ask = read(os.path.join(SRC, "AskSearch.java"))
+        store = read(os.path.join(SRC, "Store.java"))
+        for rule in (".replace('ٱ', 'ا')", ".replace('ى', 'ي').replace('ة', 'ه')"):
+            self.assertIn(rule, ask)
+            self.assertIn(rule, store)
+
+    def test_ask_search_searches_only_bundled_text_and_says_so(self):
+        ask = read(os.path.join(SRC, "AskActivity.java"))
+        self.assertIn('Store.asset(this, "azkar_v2.json")', ask)
+        self.assertIn('Store.asset(this, "hadith_v2.json")', ask)
+        self.assertIn("مفيش فتاوى", ask)
+        self.assertIn("مفيش نص جوه التطبيق", ask)
+        self.assertIn("MAX_RESULTS = 25", ask)
+
+    def test_ask_search_is_tested(self):
+        self.assertIn("bash tests/test_ask.sh", read(os.path.join(ROOT, "tests", "run_all.sh")))
+        self.assertIn("tests/AskTest.java", read(os.path.join(ROOT, "tests", "test_ask.sh")))
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "docs", "ASK.md")))
+
+    def test_ask_screen_opens_official_fatwa_search_only(self):
+        ask = read(os.path.join(SRC, "AskActivity.java"))
+        links = read(os.path.join(SRC, "FatwaLinks.java"))
+        self.assertIn("dar-alifta.org", links)
+        self.assertIn("islamweb.net", links)
+        self.assertIn("URLEncoder.encode", links)
+        self.assertIn("Intent.ACTION_VIEW", ask)
+        self.assertIn("FatwaLinks.darAlifta", ask)
+        self.assertIn("FatwaLinks.islamweb", ask)
+        self.assertIn("مابيفتيش", ask)
+        for banned in ("HttpURLConnection", "openConnection", "WebView", "OkHttp"):
+            self.assertNotIn(banned, links)
+            self.assertNotIn(banned, ask)
+
+    def test_fatwa_links_are_tested(self):
+        self.assertIn("bash tests/test_fatwa.sh", read(os.path.join(ROOT, "tests", "run_all.sh")))
+        self.assertIn("tests/FatwaTest.java", read(os.path.join(ROOT, "tests", "test_fatwa.sh")))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

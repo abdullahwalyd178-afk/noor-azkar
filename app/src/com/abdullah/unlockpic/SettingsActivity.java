@@ -15,7 +15,7 @@ public class SettingsActivity extends Activity {
   private void build() {
     final SharedPreferences sp = Store.p(this);
     final int[] T = Store.theme(this);
-    root = Ui.page(this, "⚙ المزيد والإعدادات", 4);
+    root = Ui.page(this, "المزيد والإعدادات", 4);
     LinearLayout pw = Ui.card(this, root, "التشغيل");
     final boolean on = sp.getBoolean("on", false);
     pw.addView(Ui.tv(this, (on ? "شغّال ✓" : "متوقف") + "  |  الإذن: " + (Settings.canDrawOverlays(this) ? "تمام" : "ناقص"), 15, Color.DKGRAY, false));
@@ -30,6 +30,30 @@ public class SettingsActivity extends Activity {
     Switch dk = new Switch(this); dk.setText("الوضع الليلي"); dk.setChecked(Store.dark(this));
     dk.setTextColor(Store.tx(this)); ds.addView(dk);
     dk.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("dark", c).apply(); build(); });
+    Switch warm = new Switch(this);
+    warm.setText("وضع ليلي مريح (ألوان دافئة أقل إزعاجًا)");
+    warm.setTextColor(Store.tx(this));
+    warm.setChecked(Store.warm(this));
+    warm.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("warm", c).putBoolean("dark", c || Store.dark(this)).apply(); build(); });
+    ds.addView(warm);
+    LinearLayout up = Ui.card(this, root, "التحديث");
+    final TextView upT = Ui.tv(this, "التطبيق بيقارن إصداره بآخر إصدار في المستودع.", 13, Store.tx2(this), false);
+    up.addView(upT);
+    Button chk = Ui.btn(this, "تحقق من وجود تحديث", T[1], Color.WHITE);
+    chk.setOnClickListener(v -> {
+      upT.setText("بتحقق...");
+      Update.check(this, (newer, remote, err) -> {
+        if (err != null) { upT.setText(err); return; }
+        upT.setText(newer ? "في نسخة أحدث في المستودع (إصدار " + remote + "). التحديث بيتنزّل من صفحة المستودع." : "إنت على آخر إصدار (" + Update.localVersionCode(this) + ").");
+      });
+    });
+    up.addView(chk);
+    Button repo = Ui.btn(this, "افتح صفحة المستودع", 0xFFE6DCC3, T[0]);
+    repo.setOnClickListener(v -> {
+      try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Update.REPO))); }
+      catch (Exception e) { Toast.makeText(this, "تعذّر فتح المتصفح", Toast.LENGTH_SHORT).show(); }
+    });
+    up.addView(repo);
     ds.addView(Ui.tv(this, "حجم الخط", 15, Color.DKGRAY, true));
     RadioGroup fg = new RadioGroup(this); fg.setOrientation(RadioGroup.HORIZONTAL);
     String[] fn = {"صغير", "عادي", "كبير", "كبير جدًا"};
@@ -88,18 +112,29 @@ public class SettingsActivity extends Activity {
     sv.setOnClickListener(v -> { int m = 45; try { m = Integer.parseInt(iv.getText().toString().trim()); } catch (Exception e) {}
       m = Math.max(1, Math.min(1440, m)); sp.edit().putInt("interval", m).apply(); iv.setText(String.valueOf(m)); reload();
       Toast.makeText(this, "تم: كل " + m + " دقيقة", Toast.LENGTH_SHORT).show(); });
-    p.addView(Ui.tv(this, "مكان النافذة الصغيرة على الشاشة", 15, Color.DKGRAY, true));
-    RadioGroup pg = new RadioGroup(this); pg.setOrientation(RadioGroup.HORIZONTAL);
-    RadioButton r1 = new RadioButton(this); r1.setText("أعلى الشاشة"); r1.setTextColor(Store.tx(this)); r1.setId(View.generateViewId());
-    RadioButton r2 = new RadioButton(this); r2.setText("أسفل الشاشة"); r2.setTextColor(Store.tx(this)); r2.setId(View.generateViewId());
-    pg.addView(r1); pg.addView(r2);
-    pg.check("bottom".equals(sp.getString("popup_pos", "top")) ? r2.getId() : r1.getId());
-    pg.setOnCheckedChangeListener((g2, id) -> sp.edit().putString("popup_pos", id == r2.getId() ? "bottom" : "top").apply());
-    p.addView(pg);
+    LinearLayout pc = Ui.card(this, root, "شكل وحجم ومكان النافذة الصغيرة");
+    pc.addView(Ui.tv(this, "كل تعديل يتحفظ فورًا ويظهر في النافذة الجاية. اضغط جرّب الآن لتشوفه.", 13, Store.tx2(this), false));
+    Ui.seek(this, pc, "العرض", "%", "popup_w", 30, 100, 94);
+    Ui.seek(this, pc, "الارتفاع", "%", "popup_h", 10, 70, 25);
+    Ui.seek(this, pc, "المكان رأسيًا (0 = أعلى، 100 = أسفل)", "", "popup_y", 0, 100, "bottom".equals(sp.getString("popup_pos", "top")) ? 92 : 4);
+    Ui.seek(this, pc, "المكان أفقيًا (سالب = يمين، موجب = يسار)", "", "popup_x", -50, 50, 0);
+    Ui.seek(this, pc, "حجم الخط", "", "popup_ts", 12, 48, 21);
+    Ui.seek(this, pc, "الشفافية (100 = معتم)", "%", "popup_op", 30, 100, 100);
+    Ui.seek(this, pc, "مدة الظهور", " ثانية", "popup_secs", 3, 120, 25);
+    Button rs = Ui.btn(this, "رجوع للإعدادات الافتراضية", 0xFFE6DCC3, T[0]); pc.addView(rs);
+    rs.setOnClickListener(v -> { sp.edit().remove("popup_w").remove("popup_h").remove("popup_y").remove("popup_x").remove("popup_ts").remove("popup_op").remove("popup_secs").remove("popup_pos").apply(); build(); });
+    Button tp2 = Ui.btn(this, "جرّب الآن", T[1], Color.WHITE); pc.addView(tp2);
+    tp2.setOnClickListener(v -> test("TEST_POPUP"));
+    LinearLayout kc = Ui.card(this, root, "إيه اللي يظهر في النافذة الصغيرة؟");
+    kc.addView(Ui.tv(this, "قفل أي نوع عشان ما يظهرش. التصنيف للعرض فقط ولا يغير نص أي ذكر. لو قفلت الكل مش هتظهر نوافذ.", 13, Store.tx2(this), false));
+    String[][] kinds = {{"pc_dhikr", "الأذكار (تسبيح وتهليل وتحميد واستغفار وغيرها)"}, {"pc_dua", "الأدعية (اللهم... ربنا... رب...)"}, {"pc_custom", "الأذكار والأدعية اللي أضفتها أنا"}};
+    for (final String[] k : kinds) {
+      Switch ksw = new Switch(this); ksw.setText(k[1]); ksw.setTextColor(Store.tx(this)); ksw.setChecked(sp.getBoolean(k[0], true));
+      ksw.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean(k[0], c).apply(); ZekrWidget.refresh(this); });
+      kc.addView(ksw);
+    }
     Button az = Ui.btn(this, "إدارة الأذكار والأدعية", T[1], Color.WHITE); p.addView(az);
     az.setOnClickListener(v -> Ui.go(this, 1));
-    Button tp = Ui.btn(this, "جرّب الآن", T[1], Color.WHITE); p.addView(tp);
-    tp.setOnClickListener(v -> test("TEST_POPUP"));
     // permissions
     LinearLayout g = Ui.card(this, root, "الصلاحيات (مهم)");
     g.addView(Ui.tv(this, "1) اسمح بالظهور فوق التطبيقات.\n2) إعدادات التطبيق > استخدام البطارية > اسمح بالنشاط في الخلفية.\n3) فعّل التشغيل التلقائي (Auto-launch).\n4) في الريسنت اضغط على القفل 🔒 فوق التطبيق.", 14, Color.DKGRAY, false));
