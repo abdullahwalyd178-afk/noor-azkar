@@ -17,8 +17,8 @@ class UiFeatures(unittest.TestCase):
     def test_qibla_registered_and_linked(self):
         self.assertIn('.QiblaActivity', S('app/AndroidManifest.xml'))
         self.assertIn('QiblaActivity.class', S(SRC + 'MainActivity.java'))
-    def test_no_internet_permission(self):
-        self.assertNotIn('android.permission.INTERNET', S('app/AndroidManifest.xml'))
+    def test_internet_permission_declared_for_optional_features(self):
+        self.assertIn('android.permission.INTERNET', S('app/AndroidManifest.xml'))
     def test_home_countdown_stops_on_pause(self):
         m = S(SRC + 'MainActivity.java')
         self.assertIn('onPause', m); self.assertIn('removeCallbacks(cdTick)', m)

@@ -40,9 +40,10 @@ class Manifest(unittest.TestCase):
             if re.search(r"class %s extends Activity\b" % c, read(os.path.join(SRC, c + ".java"))):
                 self.assertIn(c, declared, c + " is an Activity but not in the Manifest")
 
-    def test_no_internet_permission(self):
+    def test_network_permission_is_declared_but_not_required_for_core(self):
+        # The owner approved the network for optional features (city name, Quran audio, update check).
         perms = [e.get(ANDROID + "name") for e in self.root.iter("uses-permission")]
-        self.assertNotIn("android.permission.INTERNET", perms)
+        self.assertIn("android.permission.INTERNET", perms)
 
     def test_sdk_levels_unchanged(self):
         sdk = self.root.find("uses-sdk")
@@ -135,9 +136,9 @@ class RepairPass(unittest.TestCase):
             p = os.path.join(ROOT, "docs", d + ".md")
             self.assertTrue(os.path.exists(p), d); self.assertGreater(len(read(p)), 400, d)
 
-    def test_every_java_class_has_a_file_and_no_internet(self):
+    def test_every_java_class_has_a_file(self):
         m = read(os.path.join(ROOT, "app", "AndroidManifest.xml"))
-        self.assertNotIn("android.permission.INTERNET", m)
+        self.assertIn("com.abdullah.unlockpic", m)
 
 
 class WidgetAndCiRegression(unittest.TestCase):

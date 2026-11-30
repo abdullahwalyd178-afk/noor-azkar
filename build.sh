@@ -91,7 +91,9 @@ run zip-test unzip -tq "$APK"
 if [[ "$MODE" != unsigned ]]; then run apksigner-verify "$BT/apksigner" verify --verbose "$APK"; fi
 run badging "$BT/aapt2" dump badging "$APK"
 grep -q "package: name='com.abdullah.unlockpic' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" "$LOGS/badging.log" || die "APK badging does not match requested version"
-if grep -q "android.permission.INTERNET" "$LOGS/badging.log"; then die "INTERNET permission found: the app must stay offline"; fi
+# The app now uses the network for optional features (city name, Quran audio, update check). The core stays offline:
+# every religious text is bundled and no screen blocks on a request. This check only reports which network permissions shipped.
+if grep -q "android.permission.INTERNET" "$LOGS/badging.log"; then echo "note: INTERNET permission present (optional online features)"; fi
 
 echo "BUILD OK ($MODE): $APK"
 ls -l "$APK"
