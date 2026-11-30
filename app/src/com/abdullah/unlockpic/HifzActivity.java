@@ -41,9 +41,10 @@ public class HifzActivity extends Activity {
       Ui.tint(failed, this);
       return;
     }
-    surah = Store.p(this).getInt("hifz_surah", 1);
-    fromAyah = Store.p(this).getInt("hifz_from", 1);
-    toAyah = Store.p(this).getInt("hifz_to", Math.min(7, countAyat(surah)));
+    surah = Math.max(1, Math.min(QuranIndex.SURAHS, Store.p(this).getInt("hifz_surah", 1)));
+    int verseCount = countAyat(surah);
+    fromAyah = Math.max(1, Math.min(Math.max(1, verseCount), Store.p(this).getInt("hifz_from", 1)));
+    toAyah = Math.max(fromAyah, Math.min(Math.max(fromAyah, verseCount), Store.p(this).getInt("hifz_to", Math.min(7, verseCount))));
     build();
   }
 
@@ -158,13 +159,16 @@ public class HifzActivity extends Activity {
       card.addView(text);
       LinearLayout actions = new LinearLayout(this);
       Button play = Ui.btn(this, "▶ استمع", 0xFF3E8E5A, Color.WHITE);
+      Button learning = Ui.btn(this, "قيد الحفظ", 0xFFE0A500, 0xFF3A2A00);
       Button done = Ui.btn(this, "✓ حفظتها", Store.theme(this)[1], Color.WHITE);
       Button review = Ui.btn(this, "مراجعة", 0xFFE6DCC3, Store.theme(this)[0]);
       actions.addView(play, new LinearLayout.LayoutParams(0, Store.dp(this, 44), 1f));
+      actions.addView(learning, new LinearLayout.LayoutParams(0, Store.dp(this, 44), 1f));
       actions.addView(done, new LinearLayout.LayoutParams(0, Store.dp(this, 44), 1f));
       actions.addView(review, new LinearLayout.LayoutParams(0, Store.dp(this, 44), 1f));
       card.addView(actions);
       play.setOnClickListener(v -> QuranAudio.play(this, idx, null));
+      learning.setOnClickListener(v -> setStatus(ayah, 1));
       done.setOnClickListener(v -> setStatus(ayah, 2));
       review.setOnClickListener(v -> setStatus(ayah, 3));
     }
