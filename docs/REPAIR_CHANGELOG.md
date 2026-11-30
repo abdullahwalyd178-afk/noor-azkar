@@ -9,6 +9,7 @@ Base: `main` at be1c3eb (which contains the Salawat counter and the latency comm
 - Earlier in this branch lineage: build.sh rewrite, WatchService, Settings image copy, Ui (tint, scroll, share), Deeds, Reminders/Boot receiver, Gradle project, CI.
 - Home-screen widget now selects from the user's enabled/custom adhkar (`Store.expanded`) rather than the built-in-only `Store.DEF`; custom-list edits, enable toggles, count edits on focus loss, and theme changes refresh it. Empty lists show an explicit prompt.
 - CI now uses an explicit Bash strict-mode SDK setup; it captures both pipeline statuses, tolerates only `yes` SIGPIPE (141), and fails on sdkmanager or unexpected pipeline errors. javac uses `pipefail`.
+- Five known `ResourceType` lint errors from magic-number view IDs were addressed: dynamic radio controls use `View.generateViewId()`, and HadithActivity retains its search EditText reference rather than looking it up by a literal ID. A fresh lint run is still pending.
 - Gradle lint now has `abortOnError true`; CI is intended to fail on Android lint errors rather than silently pass them.
 - Prayer core now rejects impossible Gregorian dates (e.g. 30 February) and unknown/empty IANA timezone IDs rather than silently falling back to GMT. Regression cases were added.
 - Custom azkar expansion was extracted to pure Java `AzkarExpansion`, used by `Store.expanded`, and covered by executable tests for null/empty lists, disabled entries, null/blank text, order, repeat counts and count bounds. CI runs `tests/test_azkar_expansion.sh`.
