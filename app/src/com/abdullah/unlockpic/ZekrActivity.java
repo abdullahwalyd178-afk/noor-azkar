@@ -112,10 +112,12 @@ public class ZekrActivity extends Activity {
       auditBadge.setPadding(0, Store.dp(this, 6), 0, 0);
       c.addView(auditBadge);
       String eveningPolicy = o.optString("evening_policy");
-      if (ev && cat.equals("me") && "pending".equals(eveningPolicy)) {
-        c.addView(Ui.tv(this, "تنبيه: صلاحية عرض نفس صيغة الصباح مساءً لم تُحسم بعد؛ النص معروض مؤقتًا للمراجعة.", 11, 0xFFB26A00, true));
-      } else if (ev && cat.equals("me") && "variant_review".equals(eveningPolicy)) {
-        c.addView(Ui.tv(this, "تنبيه: صيغة المساء مسجلة لكنها تحتاج مراجعة خاصة للمصدر واللفظ.", 11, 0xFFB26A00, true));
+      if (ev && cat.equals("me") && AzkarDisplayPolicy.needsEveningCaution(eveningPolicy)) {
+        if ("pending".equals(eveningPolicy)) {
+          c.addView(Ui.tv(this, "تنبيه: صلاحية عرض نفس صيغة الصباح مساءً لم تُحسم بعد؛ النص معروض مؤقتًا للمراجعة.", 11, 0xFFB26A00, true));
+        } else {
+          c.addView(Ui.tv(this, "تنبيه: صيغة المساء مسجلة لكنها تحتاج مراجعة خاصة للمصدر واللفظ.", 11, 0xFFB26A00, true));
+        }
       } else if ("daily_general".equals(eveningPolicy)) {
         c.addView(Ui.tv(this, "ذكر عام خلال اليوم، وليس مخصوصًا بوقت الصباح أو المساء.", 11, Color.GRAY, false));
       } else if ("morning_only".equals(eveningPolicy)) {
