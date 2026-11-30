@@ -81,7 +81,7 @@ public class Tajweed extends Activity {
 
   private void buildTabs() {
     tabsRow.removeAllViews();
-    String[][] defs = {{"mem", "الحفظ"}, {"course", "المقاطع الصوتية"}};
+    String[][] defs = {{"lessons", "الدروس"}, {"mem", "الحفظ"}, {"course", "المقاطع"}};
     for (final String[] d : defs) {
       final boolean on = d[0].equals(tab);
       Button b = flat(d[1], on ? 0xFFFFFFFF : Ui0.TX);
@@ -101,7 +101,60 @@ public class Tajweed extends Activity {
   private void render() {
     body.removeAllViews();
     if ("course".equals(tab)) renderCourse();
+    else if ("lessons".equals(tab)) renderLessons();
     else renderMem();
+  }
+
+
+  private void renderLessons() {
+    TextView note = Ui0.tv(this, "أسماء الدروس زي ما هي في التطبيق الأصلي. الدروس اللي ليها سورة بتفتح نصّها في تاب الحفظ.", 12, Ui0.TX2, false);
+    note.setPadding(0, 0, 0, Ui0.dp(this, 8));
+    body.addView(note);
+    String[] heads = {"الحروف والحركات", "أحكام المد", "أحكام النون والميم", "السور"};
+    int[] headAt = {0, 12, 23, 33};
+    for (int i = 0; i < Lessons.LESSONS.length; i++) {
+      for (int h = 0; h < headAt.length; h++) {
+        if (headAt[h] == i) {
+          TextView sec = Ui0.tv(this, heads[h], 14, Ui0.ACC, true);
+          sec.setPadding(0, Ui0.dp(this, 10), 0, Ui0.dp(this, 4));
+          body.addView(sec);
+        }
+      }
+      final String title = Lessons.LESSONS[i][0];
+      final int surah = Integer.parseInt(Lessons.LESSONS[i][1]);
+      final int part = Integer.parseInt(Lessons.LESSONS[i][2]);
+      LinearLayout card = Ui0.card(this);
+      card.addView(Ui0.tv(this, title, 16, Ui0.TX, false));
+      if (surah > 0) {
+        TextView sub = Ui0.tv(this, part > 0 ? "سورة " + surah + " · الجزء " + part : "سورة " + surah, 12, Ui0.TX2, false);
+        sub.setPadding(0, Ui0.dp(this, 3), 0, 0);
+        card.addView(sub);
+      }
+      card.setOnClickListener(v -> {
+        String f = findMemo(surah, part);
+        if (f != null) openMemo(f, surahName(surah), part > 0 ? "الجزء " + part : "");
+        else toast("الدرس ده ملوش نص حفظ في البيانات المحلية");
+      });
+      body.addView(card);
+    }
+  }
+
+  private String findMemo(int surah, int part) {
+    if (surah <= 0) return null;
+    for (String f : names(MEM, ".txt")) {
+      if (leadingNumber(f) != surah) continue;
+      int fp = 0;
+      String base = f.substring(0, f.length() - 4);
+      int i = base.lastIndexOf('_');
+      if (i >= 0) {
+        try {
+          fp = Integer.parseInt(base.substring(i + 1));
+        } catch (Exception ignored) {
+        }
+      }
+      if (part == 0 || fp == part) return f;
+    }
+    return null;
   }
 
   private void renderMem() {
