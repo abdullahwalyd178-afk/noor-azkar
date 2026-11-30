@@ -80,7 +80,7 @@ public class Ui {
       bar.setGravity(Gravity.CENTER);
       bar.setPadding(Store.dp(a, 8), Store.dp(a, 7), Store.dp(a, 8), Store.dp(a, 7));
       bar.setBackgroundColor(Store.cardBg(a));
-      String[] ic = {"⌂", "◉", "☾", "☆", "•••"};
+      String[] ic = design(a) != 0 ? new String[]{"⌂", "📿", "🕌", "☆", "⚙"} : new String[]{"⌂", "◉", "☾", "☆", "•••"};
       String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"};
       for (int i = 0; i < ic.length; i++) {
         final int k = i;

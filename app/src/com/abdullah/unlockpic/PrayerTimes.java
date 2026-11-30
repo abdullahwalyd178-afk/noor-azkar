@@ -26,9 +26,19 @@ public class PrayerTimes {
     return LL[cityIndex(c)];
   }
   static int cityIndex(android.content.Context c) { return Math.max(0, Math.min(CITY.length - 1, Store.p(c).getInt("city", 0))); }
-  /** Zone for the selected place. Manual coordinates have no known zone, so the phone's zone is used and the UI says so. */
+  /**
+   * Zone for the selected place. A city picked from the Salatuk database stores its IANA zone id in
+   * "pzone" (an unknown id falls back to the phone zone instead of crashing). Manual coordinates have
+   * no known zone, so the phone's zone is used and the UI says so.
+   */
   static String zone(android.content.Context c) {
-    if (Store.p(c).getBoolean("pcustom", false)) return java.util.TimeZone.getDefault().getID();
+    if (Store.p(c).getBoolean("pcustom", false)) {
+      String z = Store.p(c).getString("pzone", "");
+      if (z != null && z.length() > 0) {
+        for (String id : java.util.TimeZone.getAvailableIDs()) if (id.equals(z)) return z;
+      }
+      return java.util.TimeZone.getDefault().getID();
+    }
     return ZONE[cityIndex(c)];
   }
   /**
