@@ -19,7 +19,10 @@ jobs:
       - name: Install SDK packages (runner image ships an Android SDK)
         run: |
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          # Capture sdkmanager status; yes may exit with SIGPIPE after acceptance.
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          sdkmanager_status=${PIPESTATUS[1]}
+          if [ "$sdkmanager_status" -ne 0 ]; then exit "$sdkmanager_status"; fi
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Data tests (hadith, azkar, loaders)
@@ -37,10 +40,15 @@ jobs:
       - name: Prayer-time tests (real PrayerCalc.java)
         run: bash tests/test_prayer.sh
 
-      - name: Static analysis (javac -Xlint:all, warnings only)
+      - name: Static analysis (javac -Xlint:all)
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p build/lint
-          javac -encoding UTF-8 -source 8 -target 8 -Xlint:all -Xlint:-options -cp "$ANDROID_HOME/platforms/android-34/android.jar" -d build/lint $(find app/src -name '*.java') 2>&1 | tee build/lint/javac-lint.txt | tail -50 || true
+          mapfile -t sources < <(find app/src -name '*.java' -print | sort)
+          javac -encoding UTF-8 -source 8 -target 8 -Xlint:all -Xlint:-options \
+            -cp "$ANDROID_HOME/platforms/android-34/android.jar" \
+            -d build/lint "${sources[@]}" 2>&1 | tee build/lint/javac-lint.txt | tail -50
 
       - name: Build debug APK (build.sh, plain SDK tools)
         env:
