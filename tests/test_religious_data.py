@@ -401,4 +401,60 @@ class Cache(unittest.TestCase):
     def test_reports_exist_and_summary(self):
         r = J('data', 'reports', 'audit.json'); self.assertEqual(sum(r['summary']['hadith'].values()), 82); self.assertEqual(sum(r['summary']['azkar'].values()), 77)
 
+
+    def test_azkar_quran_excerpts_match_bundled_uthmani_text(self):
+        import unicodedata
+        quran_path = os.path.join(ROOT, "app", "assets", "quran_uthmani.txt")
+        verses = {}
+        basmalas = {}
+        with open(quran_path, encoding="utf-8") as stream:
+            for line in stream:
+                line = line.rstrip("\\n")
+                if line.startswith("#b|"):
+                    parts = line.split("|", 2)
+                    basmalas[int(parts[1])] = parts[2]
+                elif line and not line.startswith("#"):
+                    parts = line.split("|", 4)
+                    if len(parts) == 5:
+                        verses[(int(parts[0]), int(parts[1]))] = parts[4]
+
+        def normalize_arabic(value):
+            value = unicodedata.normalize("NFD", value)
+            value = value.replace("ٰ", "ا").replace("ۥ", "و").replace("ۦ", "ي")
+            value = "".join(ch for ch in value if not unicodedata.category(ch).startswith("M"))
+            value = value.translate(str.maketrans({"ٱ": "ا", "أ": "ا", "إ": "ا", "آ": "ا", "ء": "", "ى": "ي"}))
+            return re.sub(r"\\s+", "", value.replace("﴿", "").replace("﴾", ""))
+
+        full_specs = {
+            "q100": (1, 1, 7, False),
+            "q101": (2, 255, 255, False),
+            "q102": (2, 285, 286, False),
+            "q103": (112, 1, 4, True),
+            "q104": (113, 1, 5, True),
+            "q105": (114, 1, 6, True),
+        }
+        by_id = {item["id"]: item for item in A["items"]}
+        for item_id, (surah, first, last, include_basmala) in full_specs.items():
+            expected = (basmalas.get(surah, "") if include_basmala else "")
+            expected += "".join(verses[(surah, ayah)] for ayah in range(first, last + 1))
+            actual = re.sub(r"^[^:]+:\\s*", "", by_id[item_id]["text"], count=1)
+            self.assertEqual(normalize_arabic(actual), normalize_arabic(expected), item_id)
+
+        excerpt_specs = {
+            "z62": (2, [201]),
+            "z63": (20, [25, 26]),
+            "z64": (20, [114]),
+            "z65": (2, [286]),
+            "z66": (17, [24]),
+            "z67": (25, [74]),
+            "z68": (3, [8]),
+            "z69": (7, [23]),
+            "z70": (2, [127]),
+        }
+        for item_id, (surah, ayahs) in excerpt_specs.items():
+            source = "".join(verses[(surah, ayah)] for ayah in ayahs)
+            actual = re.sub(r"\\s*\\[[^\\]]+\\]\\s*$", "", by_id[item_id]["text"])
+            self.assertIn(normalize_arabic(actual), normalize_arabic(source), item_id)
+
+
 if __name__ == '__main__': unittest.main(verbosity=1)
