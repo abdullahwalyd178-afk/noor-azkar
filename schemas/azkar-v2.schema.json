@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/noor-azkar/azkar-v2.schema.json",
+  "$id": "urn:noor-azkar:schema:azkar-v2.schema.json",
   "title": "Noor Alazkar Azkar v2 data",
   "description": "Structural contract only. This schema does not authenticate wording, attribution, or repetition counts.",
   "type": "object",
