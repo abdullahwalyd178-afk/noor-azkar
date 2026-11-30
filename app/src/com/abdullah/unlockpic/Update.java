@@ -63,6 +63,37 @@ public final class Update {
     return c;
   }
 
+  /** Follow only bounded HTTPS redirects to GitHub's own release CDN hosts. */
+  private static HttpURLConnection openReleaseAsset(String value) throws Exception {
+    URL current = new URL(value);
+    for (int hop = 0; hop < 6; hop++) {
+      HttpURLConnection connection = (HttpURLConnection) current.openConnection();
+      connection.setConnectTimeout(10000);
+      connection.setReadTimeout(30000);
+      connection.setInstanceFollowRedirects(false);
+      connection.setRequestProperty("User-Agent", UA);
+      connection.setRequestProperty("Accept", "application/octet-stream");
+      int code;
+      try {
+        code = connection.getResponseCode();
+      } catch (Exception error) {
+        connection.disconnect();
+        throw error;
+      }
+      if (code >= 300 && code < 400) {
+        String location = connection.getHeaderField("Location");
+        connection.disconnect();
+        if (location == null || location.trim().isEmpty()) throw new Exception("missing redirect location");
+        URL next = new URL(current, location);
+        if (!ReleaseInfo.isAllowedRedirectUrl(next.toString())) throw new SecurityException("untrusted redirect");
+        current = next;
+        continue;
+      }
+      return connection;
+    }
+    throw new Exception("too many redirects");
+  }
+
   /** Reads the newest release and compares it with the installed build. Never downloads here. */
   public static void check(final Activity a, final Callback cb) {
     final Handler h = new Handler(Looper.getMainLooper());
@@ -165,10 +196,7 @@ public final class Update {
           connection.setRequestProperty("Accept", "application/octet-stream");
           int code = connection.getResponseCode();
           if (code != 200) throw new Exception("http " + code);
-          String finalHost = connection.getURL().getHost();
-          if (!"https".equalsIgnoreCase(connection.getURL().getProtocol())
-              || !("github.com".equalsIgnoreCase(finalHost)
-                  || (finalHost != null && finalHost.toLowerCase(java.util.Locale.ROOT).endsWith(".githubusercontent.com")))) {
+          if (!ReleaseInfo.isAllowedRedirectUrl(connection.getURL().toString())) {
             throw new SecurityException("unexpected download redirect");
           }
           long total = connection.getContentLengthLong();
