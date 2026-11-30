@@ -1,0 +1,70 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install SDK packages (runner image ships an Android SDK)
+        run: |
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Data tests (hadith, azkar, loaders)
+        run: python3 tests/test_data.py
+
+      - name: Religious data tests (structure, consistency, Quran)
+        run: python3 tests/test_religious_data.py
+
+      - name: Quran verification report
+        run: python3 data/verify_quran.py
+
+      - name: Structure tests
+        run: python3 tests/test_structure.py
+
+      - name: Prayer-time tests (real PrayerCalc.java)
+        run: bash tests/test_prayer.sh
+
+      - name: Static analysis (javac -Xlint:all, warnings only)
+        run: |
+          mkdir -p build/lint
+          javac -encoding UTF-8 -source 8 -target 8 -Xlint:all -Xlint:-options -cp "$ANDROID_HOME/platforms/android-34/android.jar" -d build/lint $(find app/src -name '*.java') 2>&1 | tee build/lint/javac-lint.txt | tail -50 || true
+
+      - name: Build debug APK (build.sh, plain SDK tools)
+        env:
+          BUILD_MODE: debug
+          BUILD_TOOLS_VERSION: 34.0.0
+        run: bash build.sh 13 13.0
+
+      - name: Build debug APK and run Android lint (Gradle wrapper)
+        run: bash gradlew --no-daemon :app:assembleDebug :app:lintDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoorAzkar-debug-apk
+          path: build/NoorAzkar-debug-*.apk
+          if-no-files-found: error
+
+      - name: Upload logs and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build/logs/
+            build/lint/
+            app/build/reports/
+          if-no-files-found: ignore
