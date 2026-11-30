@@ -21,9 +21,11 @@ class QuranReaderIntegrationTests(unittest.TestCase):
         activities = {node.get(ANDROID + "name") for node in manifest.iter("activity")}
         self.assertIn(".QuranReaderActivity", activities)
         self.assertIn(".TajweedActivity", activities)
+        self.assertIn(".HifzActivity", activities)
         home = read(os.path.join(SRC, "MainActivity.java"))
         self.assertIn("المصحف", home)
         self.assertIn("تعلم التجويد", home)
+        self.assertIn("الحفظ والمراجعة", home)
 
     def test_reader_uses_canonical_quran_index_and_audio(self):
         reader = read(os.path.join(SRC, "QuranReaderActivity.java"))
@@ -40,6 +42,15 @@ class QuranReaderIntegrationTests(unittest.TestCase):
         self.assertIn('.putExtra("surah", surah).putExtra("ayah", ayah)', activity)
         self.assertIn("tajweed_done_", activity)
         self.assertIn("لا يقيّم", activity)
+
+    def test_hifz_tracker_uses_local_self_reported_progress(self):
+        hifz = read(os.path.join(SRC, "HifzActivity.java"))
+        self.assertIn('Wird.q(this)', hifz)
+        self.assertIn('"hifz|" + surah + "|" + ayah', hifz)
+        self.assertIn('QuranAudio.play(this, idx, null)', hifz)
+        self.assertIn("لا يختبر الحفظ", hifz)
+        backup = read(os.path.join(SRC, "BackupRestoreActivity.java"))
+        self.assertIn("Store.p(this).getAll()", backup)
 
     def test_no_proprietary_tajweed_model_or_audio_was_added(self):
         self.assertFalse(os.path.exists(os.path.join(ROOT, "app", "assets", "tajweedmate.tflite")))
