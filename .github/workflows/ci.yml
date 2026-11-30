@@ -51,6 +51,9 @@ jobs:
       - name: Canonical content schema tests (Hadith and Azkar)
         run: python3 tests/test_content_schema.py
 
+      - name: Lossless canonical migration preview tests
+        run: python3 tests/test_canonical_preview.py
+
       - name: Quran verification report
         run: python3 data/verify_quran.py
 
