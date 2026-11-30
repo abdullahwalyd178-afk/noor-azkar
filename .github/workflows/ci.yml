@@ -17,13 +17,29 @@ jobs:
           java-version: '17'
 
       - name: Install SDK packages (runner image ships an Android SDK)
+        shell: bash
         run: |
+          set -euo pipefail
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
-          # Capture sdkmanager status; yes may exit with SIGPIPE after acceptance.
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
-          sdkmanager_status=${PIPESTATUS[1]}
-          if [ "$sdkmanager_status" -ne 0 ]; then exit "$sdkmanager_status"; fi
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          # sdkmanager may close stdin before yes exits; tolerate only yes's SIGPIPE,
+          # while preserving and checking sdkmanager's actual exit status.
+          set +e
+          yes | "$SDKMANAGER" --licenses > /dev/null
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          yes_status="${statuses[0]}"
+          sdkmanager_status="${statuses[1]}"
+          if [ "$sdkmanager_status" -ne 0 ]; then
+            echo "sdkmanager --licenses failed with status $sdkmanager_status" >&2
+            exit "$sdkmanager_status"
+          fi
+          if [ "$yes_status" -ne 0 ] && [ "$yes_status" -ne 141 ]; then
+            echo "yes pipeline failed unexpectedly with status $yes_status" >&2
+            exit "$yes_status"
+          fi
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Data tests (hadith, azkar, loaders)
         run: python3 tests/test_data.py
