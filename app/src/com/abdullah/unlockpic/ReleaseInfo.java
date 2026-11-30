@@ -73,6 +73,25 @@ public final class ReleaseInfo {
     return m.find() ? m.group(1) : "";
   }
 
+
+  /** HTTPS hosts permitted only after GitHub redirects a release asset to its CDN. */
+  public static boolean isAllowedRedirectUrl(String value) {
+    if (value == null || value.trim().isEmpty()) return false;
+    try {
+      URI uri = new URI(value);
+      String host = uri.getHost();
+      return "https".equalsIgnoreCase(uri.getScheme())
+          && host != null
+          && ("github.com".equalsIgnoreCase(host)
+              || host.toLowerCase(java.util.Locale.ROOT).endsWith(".githubusercontent.com"))
+          && (uri.getPort() == -1 || uri.getPort() == 443)
+          && uri.getUserInfo() == null
+          && uri.getFragment() == null;
+    } catch (Exception e) {
+      return false;
+    }
+  }
+
   /** A release only counts as an update when it is strictly newer than what is installed. */
   public static boolean isNewer(int remote, int local) {
     return remote > 0 && remote > local;
