@@ -135,7 +135,7 @@ public class HadithActivity extends Activity {
       int p = Store.dp(this, 16); c.setPadding(p, p, p, p);
       LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
       lp.setMargins(Store.dp(this, 16), Store.dp(this, 9), Store.dp(this, 16), 0);
-      String head = "الحديث " + o.optInt("num") + (kind.equals("nabawi") ? "  (نبوي)" : "") + (Store.isFav(this, o.optString("id")) ? "  ★" : "");
+      String head = "الحديث " + o.optInt("num") + (kind.equals("nabawi") ? "  (نبوي ملحق بالمجموعة، وليس قدسيًا)" : "") + (Store.isFav(this, o.optString("id")) ? "  ★" : "");
       c.addView(Ui.tv(this, head, 15, Store.dark(this) ? T[2] : T[1], true));
       TextView nr = Ui.tv(this, o.optString("narrator").length() > 0 ? "الراوي: " + o.optString("narrator") : "", 12, Color.GRAY, false);
       if (o.optString("narrator").length() > 0) c.addView(nr);
