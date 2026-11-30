@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "batch": "azkar-source-cross-check-02",
+  "scope": [
+    "z16",
+    "z17",
+    "z18",
+    "z19",
+    "z20",
+    "z21",
+    "z22",
+    "z23",
+    "z24",
+    "z25",
+    "z26",
+    "z27",
+    "z28",
+    "z29",
+    "z30"
+  ],
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "z16",
+      "references": [
+        {
+          "url": "https://sunnah.com/ibnmajah/34/44",
+          "supports": [
+            "Ibn Majah 3870; Abu Salam; morning/evening formula; three repetitions"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/urn/8450625",
+          "supports": [
+            "Nasa'i al-Kubra 10125; Abu Salam report with three morning/evening repetitions"
+          ]
+        }
+      ],
+      "finding": "The three-times morning/evening count is supported by the Abu Salam report in Ibn Majah 3870 and Nasa'i al-Kubra 10125. The app's grade candidates include conflicting assessments and route-specific sources (including Tirmidhi 3389); they should not be merged as if all grades concern the same chain.",
+      "safe_action": "Keep the count 3 but map each source and grading to its exact narrator/route; retain the morning/evening applicability.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z17",
+      "references": [
+        {
+          "url": "https://sunnah.com/muslim/48/106",
+          "supports": [
+            "Muslim 2726a; Juwayriyah; exact wording repeated three times in a morning context"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/urn/2118620",
+          "supports": [
+            "Bulugh al-Maram's reference to Muslim 2726 and the morning context"
+          ]
+        }
+      ],
+      "finding": "The wording and three repetitions match Muslim 2726a from Juwayriyah, in a report explicitly situated after the Fajr prayer. This is a morning-context report; the source does not explicitly establish a separate evening repetition. The stored record has no evening variant, which is appropriate unless another exact route is documented.",
+      "safe_action": "Keep it as a morning remembrance tied to the Fajr-context narration; do not imply an evening Sunnah based only on the source currently cited.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z18",
+      "references": [
+        {
+          "url": "https://sunnah.com/muslim:2692",
+          "supports": [
+            "Muslim 2692; Abu Hurayrah; one hundred repetitions morning and evening"
+          ]
+        }
+      ],
+      "finding": "The text, count 100, and morning/evening timing match Sahih Muslim 2692 from Abu Hurayrah. The grade candidates include both weak and sound assessments because they refer to multiple source routes/wordings; preserve exact source-level grading rather than treating all candidates as one route.",
+      "safe_action": "Retain count 100 and both time windows; map the Muslim 2692 route separately from other variants.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z19",
+      "references": [
+        {
+          "url": "https://sunnah.com/bukhari/80",
+          "supports": [
+            "Bukhari 6307; Abu Hurayrah; more than seventy times per day"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/ibnmajah/33",
+          "supports": [
+            "Ibn Majah 3815; Abu Hurayrah; one hundred times per day"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/hisn/97",
+          "supports": [
+            "Hisn al-Muslim 96; one hundred times during the day"
+          ]
+        }
+      ],
+      "finding": "The app count of 100 is supported by Ibn Majah 3815 and Hisn al-Muslim 96, but Bukhari 6307 is a distinct report with «more than seventy» times per day, not the exact count 100. The source wording says «during the day», not specifically a morning/evening formula.",
+      "safe_action": "Separate the 70-plus Bukhari route from the 100-times route; classify the latter as a daily remembrance unless a distinct morning/evening source is attached.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z20",
+      "references": [
+        {
+          "url": "https://sunnah.com/search?q=%D9%85%D9%86%20%D9%82%D8%A7%D9%84%20%D8%A5%D8%B0%D8%A7%20%D8%A3%D8%B5%D8%A8%D8%AD%20%D9%84%D8%A7%20%D8%A5%D9%84%D9%87%20%D8%A5%D9%84%D8%A7%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D8%AD%D8%AF%D9%87",
+          "supports": [
+            "Search index locates the Abu Ayyash morning/evening report and variant wordings"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/hisn/93",
+          "supports": [
+            "Hisn al-Muslim 92; ten repetitions or one when lazy; reference list includes Abu Dawud and other sources"
+          ]
+        }
+      ],
+      "finding": "A ten-times morning/evening report exists for this formula, but the indexed wording/route includes variants (some include «يحيي ويميت») and the app's stored grade candidates also include materially different routes and disputed reports. The current concise wording should be mapped to its exact route before assigning all candidate grades to it.",
+      "safe_action": "Keep the count 10 only with a source variant that explicitly supports it; preserve route-specific additions and do not import grades from unrelated versions.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z21",
+      "references": [
+        {
+          "url": "https://sunnah.com/search?q=%D9%85%D9%86%20%D8%B5%D9%84%D9%89%20%D8%B9%D9%84%D9%8A%20%D8%AD%D9%8A%D9%86%20%D9%8A%D8%B5%D8%A8%D8%AD%20%D8%B9%D8%B4%D8%B1%D8%A7",
+          "supports": [
+            "Search index for the alleged ten-times morning/evening salawat report; exact primary route remains unresolved"
+          ]
+        }
+      ],
+      "finding": "The stored grading candidates explicitly conflict: Al-Albani's grading in al-Silsilah al-Da'ifah 5788 is weak and he later withdrew the earlier hasan grading shown in Sahih al-Jami'. Ibn Uthaymin's stored comment also does not confirm its authenticity. This batch did not identify a sufficiently clear primary-source route to validate the exact ten-times morning/evening formula.",
+      "safe_action": "Keep the record disputed and pending; do not show the promised virtue or ten-times schedule as an authenticated Prophetic prescription until the exact primary route and grading history are reviewed.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z22",
+      "references": [
+        {
+          "url": "https://sunnah.com/muslim/48/72",
+          "supports": [
+            "Muslim 2708a; Khawlah bint Hakim; saying it when alighting at a place"
+          ]
+        }
+      ],
+      "finding": "Muslim 2708a supports saying this when staying/alighting at a place, not a fixed three-times morning/evening routine. A related Muslim report mentions saying it in the evening after a scorpion sting, but neither establishes the app's count of three for a daily morning/evening schedule.",
+      "safe_action": "Separate the travel/stopping-place use case from the morning/evening collection; do not retain count 3 without a distinct exact source.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z23",
+      "references": [
+        {
+          "url": "https://sunnah.com/bukhari:6325",
+          "supports": [
+            "Bukhari 6325; Abu Dharr; bedtime and waking supplications in one report"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/bukhari:6312",
+          "supports": [
+            "Bukhari 6312; Hudhayfah; parallel bedtime wording"
+          ]
+        }
+      ],
+      "finding": "The bedtime formula is supported in Bukhari 6325 from Abu Dharr and Bukhari 6312 from Hudhayfah. The Arabic ordering differs: Abu Dharr's route says «اللهم باسمك أموت وأحيا», while Hudhayfah's route has «باسمك أموت وأحيا». The current text matches a recognized variant, but source and narrator should be explicit.",
+      "safe_action": "Preserve the source-specific wording as variants and link the bedtime and waking records (z23/z29) to the combined reports without merging their narrators.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z24",
+      "references": [
+        {
+          "url": "https://sunnah.com/bukhari/59/84",
+          "supports": [
+            "Bukhari 3275; Abu Hurayrah's report about the night visitor and reciting Ayat al-Kursi before sleep"
+          ]
+        }
+      ],
+      "finding": "Bukhari 3275 is the correct indexed reference for the report about reciting Ayat al-Kursi before sleep and protection until morning. The source is embedded in Abu Hurayrah's narration about the person who came to take food from the Ramadan charity; it is not a standalone hadith text attributed directly to the Prophet without that context.",
+      "safe_action": "Retain Bukhari 3275 and preserve the attribution/context boundary in the explanatory source display; keep the Quranic verse text independently checked against Quran 2:255.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z25",
+      "references": [
+        {
+          "url": "https://sunnah.com/bukhari:5017",
+          "supports": [
+            "Bukhari 5017; Aisha; three Quls, blowing into cupped hands and wiping the body three times"
+          ]
+        }
+      ],
+      "finding": "The text and three repetitions match Bukhari 5017 from Aisha. The action sequence is part of the narration and should remain intact; do not reduce this item to only the three surah texts if the app intends to preserve the Sunnah's described practice.",
+      "safe_action": "Retain the three-surah sequence, blowing, wiping, and three cycles as one procedural remembrance.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z26",
+      "references": [
+        {
+          "url": "https://sunnah.com/bukhari:6313",
+          "supports": [
+            "Bukhari 6313; al-Bara ibn Azib; exact bedtime supplication including «وبنبيك الذي أرسلت»"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/riyadussalihin:80",
+          "supports": [
+            "Riyad as-Salihin 80; parallel wording and bedtime context"
+          ]
+        }
+      ],
+      "finding": "The stored text matches the Bukhari 6313 wording from al-Bara ibn Azib, including the precise ending «وبنبيك الذي أرسلت». The app's source-grade list contains assessments for other routes and versions; Bukhari 6313 should be the primary anchor for this exact wording.",
+      "safe_action": "Keep the exact Bukhari wording and narrator; separate alternate chains/grades rather than letting them override the canonical wording.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z27",
+      "references": [
+        {
+          "url": "https://sunnah.com/urn/8450625",
+          "supports": [
+            "Nasa'i al-Kubra 10125; Hafsah bint Umar; this wording repeated three times at bedtime"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/ibnhibban/46",
+          "supports": [
+            "Ibn Hibban route from al-Bara; same supplication without a three-times instruction in that route"
+          ]
+        }
+      ],
+      "finding": "The phrase is supported in bedtime reports, but its narrator and repetition count vary by route. Nasa'i al-Kubra 10125 reports Hafsah's route and explicitly says three times; other indexed routes from al-Bara/Hudhayfah contain the phrase without that three-times wording. One stored grading note specifically questions the three-times addition.",
+      "safe_action": "Store the three-times count only on the Hafsah/Nasa'i route; preserve other routes without importing that count.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z28",
+      "references": [
+        {
+          "url": "https://sunnah.com/bukhari/80",
+          "supports": [
+            "Bukhari 6318; Ali; bedtime tasbih with a different order and variant counts"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/muslim/48",
+          "supports": [
+            "Muslim 2728a/b; 33 tasbih, 33 tahmid, 34 takbir before sleep"
+          ]
+        }
+      ],
+      "finding": "The app's order and 33/33/34 counts match the Muslim 2728a variant. Bukhari 6318 presents a different order and a variant note from Ibn Sirin (33/33/33 with tasbih counted as 34 in another transmission). These are source variants, not a single text to normalize.",
+      "safe_action": "Keep the app's sequence attached to Muslim 2728a and display Bukhari's alternative sequence separately if included.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z29",
+      "references": [
+        {
+          "url": "https://sunnah.com/bukhari:6312",
+          "supports": [
+            "Bukhari 6312; Hudhayfah; exact waking formula and companion bedtime formula"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/bukhari:6325",
+          "supports": [
+            "Bukhari 6325; Abu Dharr; same combined sleep/waking report with wording variant"
+          ]
+        }
+      ],
+      "finding": "The waking formula matches Bukhari 6312 from Hudhayfah, and also appears paired with the bedtime formula in Bukhari 6325 from Abu Dharr. The z29 record is therefore paired with z23 in the same source reports. The app's source list should not imply that all parallel references are the same narrator/route.",
+      "safe_action": "Keep a canonical paired bedtime/waking source event with separate route-specific narrator and wording variants; preserve the current waking text.",
+      "record_status": "pending"
+    },
+    {
+      "id": "z30",
+      "references": [
+        {
+          "url": "https://sunnah.com/bukhari:142",
+          "supports": [
+            "Bukhari 142; Anas; wording «اللهم إني أعوذ بك من الخبث والخبائث»"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/ibnmajah:298",
+          "supports": [
+            "Ibn Majah 298; Anas; variant wording «أعوذ بالله من الخبث والخبائث»"
+          ]
+        }
+      ],
+      "finding": "The current text matches the Bukhari wording except that the record's opening phrase and source-specific form need exact comparison: Bukhari 142 has «اللهم إني أعوذ بك...», while Ibn Majah 298 has «أعوذ بالله...». The two wordings should be stored as separate source variants. The app's extra parenthetical «عند دخول الخلاء» is contextual metadata, not part of the narrated matn.",
+      "safe_action": "Separate the Bukhari and Ibn Majah wording variants, keep the context label outside the Arabic quotation, and preserve Anas as narrator.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index and primary-text comparison only; not scholarly authentication or human approval. All records remain pending. No Azkar wording, narrator, grade, repetition count, or status was changed."
+}
