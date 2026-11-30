@@ -11,14 +11,18 @@ import org.json.*;
 public class HadithActivity extends Activity {
   private LinearLayout list;
   private JSONArray a;
+  private EditText searchInput;
   private boolean q; private String topic = "";
-  protected void onResume() { super.onResume(); render(((EditText) findViewById(77)).getText().toString()); }
+  protected void onResume() {
+    super.onResume();
+    if (searchInput != null) render(searchInput.getText().toString());
+  }
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     q = getIntent().getIntExtra("m", 0) == 1;
     LinearLayout root = Ui.page(this, q ? "📖 الأربعون القدسية" : "📖 الأربعون النووية", -1);
     try { a = new JSONArray(Store.asset(this, "hadith_v2.json")); } catch (Exception e) { a = new JSONArray(); }
-    final EditText s = new EditText(this); s.setId(77); s.setHint("ابحث بالنص أو الراوي أو المصدر");
+    final EditText s = new EditText(this); searchInput = s; s.setHint("ابحث بالنص أو الراوي أو المصدر");
     s.setSingleLine(true);
     LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-1, -2); sl.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
     root.addView(s, sl);
@@ -39,7 +43,7 @@ public class HadithActivity extends Activity {
         ch.setBackground(Store.box(Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, 16, this, 0, 0));
         ch.setPadding(Store.dp(this, 12), Store.dp(this, 6), Store.dp(this, 12), Store.dp(this, 6));
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2); cp.setMargins(Store.dp(this, 4), Store.dp(this, 8), Store.dp(this, 4), 0);
-        ch.setOnClickListener(v -> { topic = tn.equals("الكل") ? "" : tn; render(((EditText) findViewById(77)).getText().toString()); });
+        ch.setOnClickListener(v -> { topic = tn.equals("الكل") ? "" : tn; render(searchInput.getText().toString()); });
         row.addView(ch, cp);
       }
       hs.addView(row); root.addView(hs);
