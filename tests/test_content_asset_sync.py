@@ -15,6 +15,8 @@ class ContentAssetSyncTests(unittest.TestCase):
         for source, target in (
             ("data/hadith_v2.json", "app/assets/hadith_v2.json"),
             ("data/azkar_v2.json", "app/assets/azkar_v2.json"),
+                ("data/tajweed_lessons_v1.json", "app/assets/tajweed_lessons_v1.json"),
+            ("data/tajweed_lessons_v1.json", "app/assets/tajweed_lessons_v1.json"),
         ):
             source_path = os.path.join(root, source)
             target_path = os.path.join(root, target)
