@@ -1,21 +1,44 @@
 package com.abdullah.unlockpic;
+
 import android.app.PendingIntent;
-import android.appwidget.*;
-import android.content.*;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
 import android.widget.RemoteViews;
+import java.util.Calendar;
+import java.util.List;
+
 public class ZekrWidget extends AppWidgetProvider {
-  static void refresh(Context c) {
-    try { AppWidgetManager m = AppWidgetManager.getInstance(c); int[] ids = m.getAppWidgetIds(new ComponentName(c, ZekrWidget.class)); if (ids != null && ids.length > 0) new ZekrWidget().onUpdate(c, m, ids); } catch (Throwable e) {}
+  static void refresh(Context context) {
+    try {
+      AppWidgetManager manager = AppWidgetManager.getInstance(context);
+      int[] ids = manager.getAppWidgetIds(new ComponentName(context, ZekrWidget.class));
+      if (ids != null && ids.length > 0) new ZekrWidget().onUpdate(context, manager, ids);
+    } catch (RuntimeException ignored) {
+      // Widget refresh failures must not crash the host application.
+    }
   }
-  public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
-    java.util.Calendar cal = java.util.Calendar.getInstance();
-    int k = (cal.get(java.util.Calendar.DAY_OF_YEAR) * 24 + cal.get(java.util.Calendar.HOUR_OF_DAY)) % Store.DEF.length;
+
+  @Override
+  public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
+    List<String> azkar = Store.expanded(context);
+    Calendar now = Calendar.getInstance();
+    int slot = now.get(Calendar.DAY_OF_YEAR) * 24 + now.get(Calendar.HOUR_OF_DAY);
+    String text = azkar.isEmpty()
+        ? "لا توجد أذكار مفعّلة. أضف أذكارك من التطبيق."
+        : azkar.get(Math.floorMod(slot, azkar.size()));
+
     for (int id : ids) {
-      RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget);
-      rv.setTextViewText(R.id.wtext, Store.DEF[k]);
-      rv.setInt(R.id.wroot, "setBackgroundColor", Store.theme(c)[0]);
-      rv.setOnClickPendingIntent(R.id.wroot, PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
-      m.updateAppWidget(id, rv);
+      RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget);
+      views.setTextViewText(R.id.wtext, text);
+      views.setInt(R.id.wroot, "setBackgroundColor", Store.theme(context)[0]);
+      Intent launch = new Intent(context, MainActivity.class);
+      PendingIntent pending = PendingIntent.getActivity(context, 0, launch,
+          PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+      views.setOnClickPendingIntent(R.id.wroot, pending);
+      manager.updateAppWidget(id, views);
     }
   }
 }
