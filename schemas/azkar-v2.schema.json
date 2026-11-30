@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/noor-azkar/azkar-v2.schema.json",
+  "title": "Noor Alazkar Azkar v2 data",
+  "description": "Structural contract only. This schema does not authenticate wording, attribution, or repetition counts.",
+  "type": "object",
+  "required": [
+    "cats",
+    "items"
+  ],
+  "properties": {
+    "cats": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "cat",
+          "text",
+          "ev",
+          "count",
+          "quran",
+          "grades",
+          "verified",
+          "weak",
+          "status",
+          "audit",
+          "disputed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cat": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ev": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quran": {
+            "type": "boolean"
+          },
+          "grades": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/grade"
+            }
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "weak": {
+            "type": "boolean"
+          },
+          "quran_ref": {
+            "type": "string"
+          },
+          "quran_check": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "disputed",
+              "needs_review",
+              "unverified",
+              "verified"
+            ]
+          },
+          "audit": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "disputed": {
+            "type": "boolean"
+          },
+          "evening_policy": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "same",
+              "variant",
+              "variant_review",
+              "morning_only",
+              "daily_general",
+              "duplicate"
+            ]
+          },
+          "duplicate_of": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "grade": {
+      "type": "object",
+      "required": [
+        "who",
+        "src",
+        "page",
+        "grade"
+      ],
+      "properties": {
+        "who": {
+          "type": "string"
+        },
+        "src": {
+          "type": "string"
+        },
+        "page": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "rawi": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
