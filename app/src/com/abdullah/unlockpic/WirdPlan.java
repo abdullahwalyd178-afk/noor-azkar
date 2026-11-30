@@ -1,0 +1,94 @@
+package com.abdullah.unlockpic;
+
+/**
+ * Pure-Java planning for the daily wird: which pages a day covers, and how that range is split into parts of
+ * near-equal length (contiguous ayat, so a part is always a readable run of the mushaf). No Android classes.
+ */
+public final class WirdPlan {
+  public static final int MAX_PARTS = 8;
+
+  public static final class Day {
+    public final int startPage, endPage; // inclusive, 1..604
+    public final int from, to;           // ayah indices, inclusive
+    public final int[][] parts;          // [part][0]=from index, [part][1]=to index (inclusive)
+
+    Day(int sp, int ep, int from, int to, int[][] parts) {
+      this.startPage = sp; this.endPage = ep; this.from = from; this.to = to; this.parts = parts;
+    }
+
+    public int partCount() { return parts.length; }
+
+    public int[] part(int i) { return parts[Math.max(0, Math.min(parts.length - 1, i))]; }
+
+    /** Index of the part that contains ayah index i (0 when out of range). */
+    public int partOf(int i) {
+      for (int p = 0; p < parts.length; p++) if (i >= parts[p][0] && i <= parts[p][1]) return p;
+      return 0;
+    }
+  }
+
+  private WirdPlan() {}
+
+  /** Pages needed per day to finish the mushaf in `days` days (at least 1, never more than the mushaf). */
+  public static int pagesPerDay(int days, int totalPages) {
+    int d = Math.max(1, days);
+    int p = (int) Math.ceil(totalPages / (double) d);
+    return Math.max(1, Math.min(totalPages, p));
+  }
+
+  /** The page the next day starts on, wrapping to page 1 after the last page (a new khatma). */
+  public static int nextStartPage(int endPage, int totalPages) {
+    if (endPage >= totalPages) return 1;
+    return Math.max(1, endPage + 1);
+  }
+
+  public static boolean wraps(int endPage, int totalPages) { return endPage >= totalPages; }
+
+  /** The day's plan: pages [startPage, startPage+pagesPerDay-1] capped at the last page, split into `parts`. */
+  public static Day day(QuranIndex q, int startPage, int pagesPerDay, int parts) {
+    int total = QuranIndex.PAGES;
+    int sp = Math.max(1, Math.min(total, startPage));
+    int ep = Math.max(sp, Math.min(total, sp + Math.max(1, pagesPerDay) - 1));
+    int from = q.firstOnPage(sp), to = q.lastOnPage(ep);
+    if (to < from) to = from;
+    return new Day(sp, ep, from, to, split(q.weight, from, to, Math.max(1, Math.min(MAX_PARTS, parts))));
+  }
+
+  /** Splits [from,to] into k contiguous runs of near-equal character length; every run is non-empty. */
+  static int[][] split(int[] weight, int from, int to, int k) {
+    int n = to - from + 1;
+    if (n <= 0) return new int[][]{{from, from}};
+    k = Math.max(1, Math.min(k, n));
+    long total = 0;
+    for (int i = from; i <= to; i++) total += Math.max(1, weight[i]);
+    int[][] out = new int[k][2];
+    int start = from;
+    long acc = 0, target = total;
+    for (int p = 0; p < k; p++) {
+      long remainTarget = target / (k - p); // weight this part should carry
+      long want = remainTarget;
+      int end = start;
+      long partAcc = 0;
+      int left = to - start + 1, partsLeft = k - p;
+      while (end < to && (partAcc < want || left > partsLeft)) {
+        long w = Math.max(1, weight[end]);
+        // stop before adding this ayah when the part is already close enough and enough ayat remain for the rest
+        if (partAcc > 0 && partAcc + w / 2 > want && (to - end + 1) >= partsLeft) break;
+        partAcc += w;
+        end++;
+        left = to - end + 1;
+      }
+      out[p][0] = start;
+      out[p][1] = end;
+      acc += partAcc;
+      start = end + 1;
+      target -= partAcc;
+      if (start > to) { // ran out of ayat: give the remaining parts the last ayah so every part exists
+        for (int r = p + 1; r < k; r++) { out[r][0] = to; out[r][1] = to; }
+        return out;
+      }
+    }
+    out[k - 1][1] = to;
+    return out;
+  }
+}

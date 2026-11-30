@@ -31,11 +31,40 @@ public class PrayerTimes {
     if (Store.p(c).getBoolean("pcustom", false)) return java.util.TimeZone.getDefault().getID();
     return ZONE[cityIndex(c)];
   }
-  /** Method from setting "pmethod": -1/absent = automatic (by city; Egyptian for manual coordinates). */
+  /**
+   * Method from setting "pmethod": -1/absent = automatic. Automatic uses the city's method, or for coordinates
+   * (manual or from the phone's location) the method of the country the coordinates fall in, MWL elsewhere.
+   */
   static int method(android.content.Context c) {
     int m = Store.p(c).getInt("pmethod", -1);
     if (m >= 0 && m < PrayerCalc.METHOD_NAMES.length) return m;
-    return Store.p(c).getBoolean("pcustom", false) ? PrayerCalc.M_EGYPT : CITY_METHOD[cityIndex(c)];
+    if (Store.p(c).getBoolean("pcustom", false)) { double[] ll = latlng(c); return autoMethod(ll[0], ll[1]); }
+    return CITY_METHOD[cityIndex(c)];
+  }
+
+  /**
+   * Automatic calculation method for a coordinate. Bounding boxes only, so it is a heuristic and the user can always
+   * pick a method by hand: Egypt -> Egyptian General Authority of Survey, Saudi Arabia -> Umm al-Qura, elsewhere MWL.
+   */
+  static int autoMethod(double lat, double lng) {
+    if (lat >= 22.0 && lat <= 31.7 && lng >= 24.7 && lng <= 34.95) return PrayerCalc.M_EGYPT;
+    if (lat >= 16.0 && lat <= 32.2 && lng >= 34.5 && lng <= 55.7) return PrayerCalc.M_UMM_AL_QURA;
+    return PrayerCalc.M_MWL;
+  }
+
+  /** Absolute time of prayer `idx` on the day `dayOffset` days from today, in the place's own zone (-1 when undefined). */
+  static long millisFor(android.content.Context c, int dayOffset, int idx) {
+    double[] ll = latlng(c);
+    String z = zone(c);
+    java.util.Calendar k = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone(z));
+    k.add(java.util.Calendar.DAY_OF_MONTH, dayOffset);
+    int y = k.get(java.util.Calendar.YEAR), m = k.get(java.util.Calendar.MONTH) + 1, d = k.get(java.util.Calendar.DAY_OF_MONTH);
+    PrayerCalc.Result r = PrayerCalc.computeIn(z, y, m, d, ll[0], ll[1], method(c), PrayerCalc.HL_ANGLE_BASED);
+    if (Double.isNaN(r.t[idx])) return -1;
+    double off = PrayerCalc.offsetHours(z, y, m, d);
+    java.util.Calendar u = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"));
+    u.clear(); u.set(y, m - 1, d, 0, 0, 0);
+    return u.getTimeInMillis() + Math.round((r.t[idx] - off) * 3600000.0);
   }
   static PrayerCalc.Result today(android.content.Context c) {
     double[] ll = latlng(c); String z = zone(c);

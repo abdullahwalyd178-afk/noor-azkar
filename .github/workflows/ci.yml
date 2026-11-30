@@ -51,6 +51,12 @@ jobs:
       - name: Quran verification report
         run: python3 data/verify_quran.py
 
+      - name: Quran wird tests (text, plan, hijri, quiet hours, fasting)
+        run: python3 tests/test_quran_wird.py
+
+      - name: Wird unit tests (real Java classes)
+        run: bash tests/test_wird.sh
+
       - name: Structure tests
         run: python3 tests/test_structure.py
 
@@ -78,7 +84,7 @@ jobs:
         env:
           BUILD_MODE: debug
           BUILD_TOOLS_VERSION: 34.0.0
-        run: bash build.sh 14 14.0
+        run: bash build.sh 15 15.0
 
       - name: Build debug APK and run Android lint (Gradle wrapper)
         run: bash gradlew --no-daemon :app:assembleDebug :app:lintDebug --stacktrace
