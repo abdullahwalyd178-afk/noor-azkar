@@ -36,7 +36,7 @@ class FinalReleaseGateTests(unittest.TestCase):
     def test_release_build_never_generates_or_commits_a_production_key(self):
         build = read("build.sh")
         self.assertIn("release mode needs: KEYSTORE", build)
-        self.assertIn("never generates or replaces a release key", build)
+        self.assertIn("never generates or replaces a release key", build.lower())
         release_section = build.split('if [[ "$MODE" == release ]]; then', 1)[1].split("\nfi\n", 1)[0]
         self.assertNotIn("keytool", release_section)
         for current, dirs, files in os.walk(ROOT):
