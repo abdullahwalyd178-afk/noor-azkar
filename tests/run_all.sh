@@ -9,6 +9,7 @@ python3 data/verify_quran.py
 python3 tests/test_quran_wird.py
 bash tests/test_wird.sh
 bash tests/test_ask.sh
+bash tests/test_fatwa.sh
 python3 tests/test_structure.py
 python3 tests/test_ui_features.py
 bash tests/test_prayer.sh
