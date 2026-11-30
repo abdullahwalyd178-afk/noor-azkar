@@ -7,6 +7,8 @@ python3 tests/test_data.py
 python3 tests/test_religious_data.py
 python3 data/verify_quran.py
 python3 tests/test_structure.py
+python3 tests/test_ui_features.py
 bash tests/test_prayer.sh
 bash tests/test_azkar_expansion.sh
+bash tests/test_qibla.sh
 echo ALL TESTS OK
