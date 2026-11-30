@@ -2864,7 +2864,7 @@
    "weak": false,
    "quran_ref": "2:201",
    "quran_check": "مطابق للمصحف (alquran.cloud)",
-   "status": "verified",
+   "status": "needs_review",
    "audit": [
     "quran_text_matches_mushaf:partial"
    ],
@@ -2882,7 +2882,7 @@
    "weak": false,
    "quran_ref": "20:25-26",
    "quran_check": "مطابق للمصحف (alquran.cloud)",
-   "status": "verified",
+   "status": "needs_review",
    "audit": [
     "quran_text_matches_mushaf:partial"
    ],
@@ -2900,7 +2900,7 @@
    "weak": false,
    "quran_ref": "20:114",
    "quran_check": "مطابق للمصحف (alquran.cloud)",
-   "status": "verified",
+   "status": "needs_review",
    "audit": [
     "quran_text_matches_mushaf:partial"
    ],
@@ -2918,7 +2918,7 @@
    "weak": false,
    "quran_ref": "2:286",
    "quran_check": "مطابق للمصحف (alquran.cloud)",
-   "status": "verified",
+   "status": "needs_review",
    "audit": [
     "quran_text_matches_mushaf:partial"
    ],
@@ -2936,7 +2936,7 @@
    "weak": false,
    "quran_ref": "17:24",
    "quran_check": "مطابق للمصحف (alquran.cloud)",
-   "status": "verified",
+   "status": "needs_review",
    "audit": [
     "quran_text_matches_mushaf:partial"
    ],
@@ -2954,7 +2954,7 @@
    "weak": false,
    "quran_ref": "25:74",
    "quran_check": "مطابق للمصحف (alquran.cloud)",
-   "status": "verified",
+   "status": "needs_review",
    "audit": [
     "quran_text_matches_mushaf:partial"
    ],
@@ -2990,7 +2990,7 @@
    "weak": false,
    "quran_ref": "7:23",
    "quran_check": "مطابق للمصحف (alquran.cloud)",
-   "status": "verified",
+   "status": "needs_review",
    "audit": [
     "quran_text_matches_mushaf:partial"
    ],
@@ -3008,7 +3008,7 @@
    "weak": false,
    "quran_ref": "2:127",
    "quran_check": "مطابق للمصحف (alquran.cloud)",
-   "status": "verified",
+   "status": "needs_review",
    "audit": [
     "quran_text_matches_mushaf:partial"
    ],
