@@ -35,9 +35,10 @@ jobs:
             echo "sdkmanager --licenses failed with status $sdkmanager_status" >&2
             exit "$sdkmanager_status"
           fi
-          if [ "$yes_status" -ne 0 ] && [ "$yes_status" -ne 141 ]; then
-            echo "yes pipeline failed unexpectedly with status $yes_status" >&2
-            exit "$yes_status"
+          # GNU yes may exit 1 (or 141) when sdkmanager closes the pipe after
+          # accepting all licenses. That is not a failure if sdkmanager succeeded.
+          if [ "$yes_status" -ne 0 ]; then
+            echo "yes exited with status $yes_status after sdkmanager closed its input; checking sdkmanager status only."
           fi
           "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
 
