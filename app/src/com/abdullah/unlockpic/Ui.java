@@ -13,13 +13,13 @@ public class Ui {
     t.setLetterSpacing(0f);
     t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
     if (Store.dark(c) && (color == Color.DKGRAY || color == 0xFF222222 || color == 0xFF2B2B2B)) color = Store.tx(c);
-    if (Store.dark(c) && color == Color.GRAY) color = Store.tx2(c);
+    if (color == Color.GRAY) color = Store.tx2(c);
     t.setTextColor(color);
     if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
     return t;
   }
   static Button btn(Context c, String s, int bg, int fg) {
-    Button x = new Button(c); x.setText(s); x.setTextColor(fg); x.setAllCaps(false);
+    Button x = new Button(c); x.setText(s); x.setTextColor(ColorContrast.ensureContrast(fg, bg, bg)); x.setAllCaps(false);
     x.setTextSize(14 * Store.fs(c));
     x.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     x.setBackground(Store.box(bg, 15, c, Store.dark(c) ? 0xFF4A5364 : 0xFFE4E8DF, 1));
@@ -58,7 +58,7 @@ public class Ui {
     all.setBackgroundColor(Store.bg(a));
     if (title != null) {
       TextView h = tv(a, title, 24, T[2], true);
-      h.setBackground(Store.grad(T[0], T[1], 0, a, 0, 0));
+      h.setBackgroundColor(T[0]);
       h.setPadding(Store.dp(a, 20), Store.dp(a, 24), Store.dp(a, 20), Store.dp(a, 20));
       h.setMinHeight(Store.dp(a, 76));
       h.setGravity(Gravity.CENTER_VERTICAL);
@@ -199,15 +199,16 @@ public class Ui {
     try {
       int W = 1080, pad = 70;
       int[] T = Store.theme(a);
-      android.text.TextPaint tp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); tp.setColor(Color.WHITE); tp.setTextSize(46);
+      android.text.TextPaint tp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); tp.setColor(readable); tp.setTextSize(46);
       String t = text.length() > 900 ? text.substring(0, 900) + " ..." : text;
       android.text.StaticLayout sl = android.text.StaticLayout.Builder.obtain(t, 0, t.length(), tp, W - 2 * pad)
           .setAlignment(android.text.Layout.Alignment.ALIGN_CENTER).setLineSpacing(0, 1.4f).build();
       int H = sl.getHeight() + 2 * pad + 190;
       Bitmap bm = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888); Canvas cv = new Canvas(bm);
       Paint bg = new Paint(); bg.setShader(new LinearGradient(0, 0, W, H, T[0], T[1], Shader.TileMode.CLAMP)); cv.drawRect(0, 0, W, H, bg);
+      int readable = ColorContrast.readableForeground(T[0], T[1]);
       Paint st = new Paint(Paint.ANTI_ALIAS_FLAG); st.setStyle(Paint.Style.STROKE); st.setStrokeWidth(6); st.setColor(T[2]); cv.drawRect(24, 24, W - 24, H - 24, st);
-      android.text.TextPaint hp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); hp.setColor(T[2]); hp.setTextSize(38); hp.setTextAlign(Paint.Align.CENTER); hp.setFakeBoldText(true);
+      android.text.TextPaint hp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); hp.setColor(readable); hp.setTextSize(38); hp.setTextAlign(Paint.Align.CENTER); hp.setFakeBoldText(true);
       cv.drawText("نور الأذكار", W / 2f, 90, hp);
       cv.save(); cv.translate(pad, 140); sl.draw(cv); cv.restore();
       hp.setTextSize(32); hp.setFakeBoldText(false); cv.drawText(foot, W / 2f, H - 60, hp);
