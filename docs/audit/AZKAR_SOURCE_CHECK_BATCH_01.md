@@ -28,18 +28,18 @@
 - **z1:** https://sunnah.com/abudawud/43/310 ; https://sunnah.com/riyadussalihin/15
 - **z2:** https://sunnah.com/abudawud/43/310 ; https://sunnah.com/riyadussalihin/15
 - **z3:** https://sunnah.com/abudawud/43/310 ; https://sunnah.com/riyadussalihin/15
-- **z4:** https://sunnah.com/muslim/48/101 ; https://sunnah.com/muslim/48/101
+- **z4:** https://sunnah.com/muslim/48/101
 - **z5:** https://sunnah.com/mishkat:2389
 - **z6:** https://sunnah.com/bukhari:6306
-- **z7:** https://sunnah.com/abudawud:5069 ; https://sunnah.com/search?q=%D8%A7%D9%84%D9%84%D9%87%D9%85+%D8%A5%D9%86%D9%8A+أصبحت+أشهدك
+- **z7:** https://sunnah.com/abudawud:5069
 - **z8:** https://sunnah.com/abudawud/43/301
 - **z9:** https://sunnah.com/abudawud:5090
 - **z10:** https://sunnah.com/abudawud:5090
-- **z11:** https://sunnah.com/abudawud:5081https://sunnah.com/abudawud:5081
+- **z11:** https://sunnah.com/abudawud:5081
 - **z12:** https://sunnah.com/abudawud:5074
 - **z13:** https://sunnah.com/urn/8449775
 - **z14:** https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?MainID=165881 ; https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?MainID=165884 ; https://dorar.net/h/UmfBtY3p/osoul
-- **z15:** https://sunnah.com/abudawud/43/316 ; https://sunnah.com/riyadussalihin/15/50https://sunnah.com/abudawud/43/316
+- **z15:** https://sunnah.com/abudawud/43/316 ; https://sunnah.com/riyadussalihin/15/50
 
 ## Priority issues
 
