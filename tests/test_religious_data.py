@@ -135,6 +135,14 @@ class Quran(unittest.TestCase):
         Q = json.load(open(vq.CACHE, encoding='utf-8')); it = dict(next(z for z in Z if z['id'] == 'z64')); it['text'] = it['text'].replace('زِدْنِي', 'أَعْطِنِي')
         self.assertEqual(vq.check(it, Q)['status'], 'mismatch')
 
+
+    def test_partial_quran_quotes_are_not_fully_verified(self):
+        findings, _ = audit.build()
+        partial_ids = {r['id'] for r in vq.run() if r['status'] == 'partial'}
+        self.assertEqual(partial_ids, {'z62', 'z63', 'z64', 'z65', 'z66', 'z67', 'z69', 'z70'})
+        for rid in partial_ids:
+            self.assertEqual(findings['azkar'][rid]['status'], 'needs_review', rid)
+
 class Cache(unittest.TestCase):
     def test_reports_exist_and_summary(self):
         r = J('data', 'reports', 'audit.json'); self.assertEqual(sum(r['summary']['hadith'].values()), 82); self.assertEqual(sum(r['summary']['azkar'].values()), 77)
