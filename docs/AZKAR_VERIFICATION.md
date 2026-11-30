@@ -116,3 +116,7 @@ Summary: {"disputed": 24, "needs_review": 45, "unverified": 1, "verified": 7}
 | q103 | quran | 1 | verified | False | quran_text_matches_mushaf:exact |
 | q104 | quran | 1 | verified | False | quran_text_matches_mushaf:exact |
 | q105 | quran | 1 | verified | False | quran_text_matches_mushaf:exact |
+
+
+## Morning/evening display safety metadata
+The reader now uses an explicit `evening_policy` field for all 23 records previously grouped as morning/evening. Same-wording items are shown in both periods only where the indexed source review supports that mapping; separate variants use the stored evening text. The reader excludes the Fajr-context-only z17 from evening, labels z19 as a general daily dhikr rather than a time-specific evening item, and hides z22 as a duplicate of travel item z46. z0 remains visible with an unresolved-applicability warning; z5 and z14 retain their separate evening text with route/wording review warnings. This is display metadata only: no Arabic wording, grading, count, or verification status changed. See `docs/audit/MORNING_EVENING_DISPLAY_POLICY.md`.
