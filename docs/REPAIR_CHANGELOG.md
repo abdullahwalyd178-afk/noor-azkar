@@ -8,7 +8,10 @@ Base: `main` at be1c3eb (which contains the Salawat counter and the latency comm
 - Hadith/azkar screens: show status, route notes (q30), grade scope, and "count not verified".
 - Earlier in this branch lineage: build.sh rewrite, WatchService, Settings image copy, Ui (tint, scroll, share), Deeds, Reminders/Boot receiver, Gradle project, CI.
 - Home-screen widget now selects from the user's enabled/custom adhkar (`Store.expanded`) rather than the built-in-only `Store.DEF`; custom-list edits, enable toggles, count edits on focus loss, and theme changes refresh it. Empty lists show an explicit prompt.
-- CI now fails on javac errors and SDK license-install errors; javac uses `pipefail`, and the SDK step checks sdkmanager's own exit status.
+- CI now uses an explicit Bash strict-mode SDK setup; it captures both pipeline statuses, tolerates only `yes` SIGPIPE (141), and fails on sdkmanager or unexpected pipeline errors. javac uses `pipefail`.
+- Gradle lint now has `abortOnError true`; CI is intended to fail on Android lint errors rather than silently pass them.
+- Prayer core now rejects impossible Gregorian dates (e.g. 30 February) and unknown/empty IANA timezone IDs rather than silently falling back to GMT. Regression cases were added.
+- Custom azkar expansion was extracted to pure Java `AzkarExpansion`, used by `Store.expanded`, and covered by executable tests for null/empty lists, disabled entries, null/blank text, order, repeat counts and count bounds. CI runs `tests/test_azkar_expansion.sh`.
 - Gradle wrapper 8.4 added; CI runs all tests, lint, build.sh and Gradle.
 
 ## Data (no wording, grade or classification changed)
@@ -19,3 +22,21 @@ See RELIGIOUS_DATA_AUDIT.md. New files: `data/audit.py`, `data/verify_quran.py`,
 
 ## Unresolved
 See RELIGIOUS_DATA_AUDIT.md ("Not done") and BUILD_AND_TESTING.md ("Not tested"). ReaderActivity and Adhkar.java are unused but kept. targetSdk stays 33 (raising it needs approval and device testing).
+
+
+## Latest repair pass (30 Nov 2026)
+Commits on this branch after the previous reported state:
+- `2a67e671d1eae4bc8d953f44f1131e65d07e9c4b` — harden Android SDK license setup in CI.
+- `e3777193f1a45c87572fc4d92241a3c852fb997c` — make Android lint errors fail the build.
+- `d80777364a1e72fcf707ad05dd631038ae8b3150` — reject invalid prayer dates and timezone IDs.
+- `90080a176dddc84e2c5663bb55b4b1861115d1ba` — add prayer date/timezone regression cases.
+- `2b0538c25f341a7c02b8610bcf5aedf34cc9214b` — document strict prayer validation.
+- `875b6b05ee3a771475890a2fc32da9e365c364d9` — skip empty custom azkar text.
+- `ad4b71bdb61bb1ebd2e75e28632117fef9d64c3c` — extract pure-Java azkar expansion.
+- `45a4ac0214dd4428670ddca87c75758985739bc7` — integrate tested expansion helper into Store.
+- `6f2f6529227bcee931d5e1ceb20df334c318bbc6` — add runtime tests for azkar expansion.
+- `a710855f968a87e86ffc1453b62e07ef8b5d0c20` — add standalone azkar expansion test runner.
+- `e64cda9cb13061dbb234ea8b2a7985daf2338e8a` — run azkar expansion tests in CI.
+- `e79c78cb494ac913b9c6af87ed8931ba410ecbcf` — guard the test integration in structure tests.
+
+These changes have been pushed only to `repair/comprehensive-quality-pass`. CI/build/test results for the new HEAD must be read from a completed GitHub Actions run; no success is claimed here.
