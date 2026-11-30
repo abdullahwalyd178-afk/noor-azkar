@@ -10,6 +10,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-java@v4
         with:
@@ -84,6 +86,12 @@ jobs:
 
       - name: Updater transport security contract tests
         run: python3 tests/test_update_security.py
+
+      - name: Final repository and release safety gate
+        run: python3 tests/test_final_release_gate.py
+
+      - name: One-command complete host regression suite
+        run: bash tests/run_all.sh
 
       - name: Quran wird tests (text, plan, hijri, quiet hours, fasting)
         run: python3 tests/test_quran_wird.py
