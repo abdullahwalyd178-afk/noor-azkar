@@ -71,6 +71,9 @@ jobs:
       - name: Wird unit tests (real Java classes)
         run: bash tests/test_wird.sh
 
+      - name: Arabic search normalization tests (real Java class)
+        run: bash tests/test_arabic_search.sh
+
       - name: Update / release unit tests (real ReleaseInfo.java)
         run: bash tests/test_release.sh
 
@@ -105,6 +108,7 @@ jobs:
             -d build/lint \
             app/src/com/abdullah/unlockpic/PrayerCalc.java \
             app/src/com/abdullah/unlockpic/AzkarExpansion.java \
+            app/src/com/abdullah/unlockpic/ArabicSearch.java \
             2>&1 | tee build/lint/javac-lint.txt | tail -50
 
       - name: Build debug APK (build.sh, plain SDK tools)
