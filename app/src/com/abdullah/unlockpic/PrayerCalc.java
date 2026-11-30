@@ -82,7 +82,7 @@ public final class PrayerCalc {
   /** Compute with an explicit UTC offset in hours (already including DST for that date). */
   public static Result compute(int y, int m, int d, double lat, double lng, double tz, int method, int highLat) {
     validate(lat, lng, tz, method, highLat);
-    if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1900 || y > 2200) throw new IllegalArgumentException("invalid date");
+    validateDate(y, m, d);
     double j = jd(y, m, d) - lng / (15 * 24);
     double[] t = {5, 6, 12, 13, 18, 18};
     double fa = FAJR_ANGLE[method], ia = ISHA_ANGLE[method], im = ISHA_MINUTES[method];
@@ -119,9 +119,31 @@ public final class PrayerCalc {
 
   private static double nz(double v) { return Double.isNaN(v) ? 12 : v; }
 
+  private static TimeZone checkedZone(String zoneId) {
+    if (zoneId == null || zoneId.trim().isEmpty()) throw new IllegalArgumentException("timezone ID is required");
+    for (String id : TimeZone.getAvailableIDs()) {
+      if (id.equals(zoneId)) return TimeZone.getTimeZone(id);
+    }
+    throw new IllegalArgumentException("unknown timezone ID: " + zoneId);
+  }
+
+  private static void validateDate(int y, int m, int d) {
+    if (y < 1900 || y > 2200) throw new IllegalArgumentException("invalid year: " + y);
+    GregorianCalendar date = new GregorianCalendar(TimeZone.getTimeZone("UTC"));
+    date.setLenient(false);
+    date.clear();
+    date.set(y, m - 1, d, 12, 0, 0);
+    try {
+      date.getTimeInMillis();
+    } catch (IllegalArgumentException ex) {
+      throw new IllegalArgumentException("invalid date: " + y + "-" + m + "-" + d, ex);
+    }
+  }
+
   /** UTC offset (hours) of the zone at local noon of the given date; DST aware. */
   public static double offsetHours(String zoneId, int y, int m, int d) {
-    TimeZone z = TimeZone.getTimeZone(zoneId);
+    TimeZone z = checkedZone(zoneId);
+    validateDate(y, m, d);
     GregorianCalendar c = new GregorianCalendar(z);
     c.clear(); c.set(y, m - 1, d, 12, 0, 0);
     return z.getOffset(c.getTimeInMillis()) / 3600000.0;
@@ -129,6 +151,7 @@ public final class PrayerCalc {
 
   /** Compute for the city's own zone and local date. */
   public static Result computeIn(String zoneId, int y, int m, int d, double lat, double lng, int method, int highLat) {
+    checkedZone(zoneId);
     return compute(y, m, d, lat, lng, offsetHours(zoneId, y, m, d), method, highLat);
   }
 
