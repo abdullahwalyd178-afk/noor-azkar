@@ -16,7 +16,7 @@ public class HadithDetailActivity extends Activity {
     boolean dk = Store.dark(this);
     if (o == null) { Ui.page(this, "حديث", -1).addView(Ui.tv(this, "تعذر التحميل", 16, Color.RED, false)); return; }
     final String kind = o.optString("kind");
-    final String srcName = kind.equals("nawawi") ? "الأربعون النووية" : (kind.equals("qudsi") ? "الأحاديث القدسية" : "الأحاديث القدسية (مدرج، نبوي)");
+    final String srcName = HadithCollectionPresentation.detailSourceName(kind);
     final String hid = o.optString("id");
     LinearLayout root = Ui.page(this, "الحديث " + o.optInt("num") + " - " + srcName, -1);
     LinearLayout c = Ui.card(this, root, null);
@@ -79,3 +79,4 @@ public class HadithDetailActivity extends Activity {
     root.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 24)));
   }
 }
+

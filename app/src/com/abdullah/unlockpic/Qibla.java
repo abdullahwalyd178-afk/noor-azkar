@@ -23,3 +23,4 @@ final class Qibla {
     return 6371.0 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 }
+

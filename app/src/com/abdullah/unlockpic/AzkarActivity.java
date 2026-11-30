@@ -117,3 +117,4 @@ public class AzkarActivity extends Activity {
     list.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 16)));
   }
 }
+

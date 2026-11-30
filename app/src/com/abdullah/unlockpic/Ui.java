@@ -6,23 +6,25 @@ import android.graphics.drawable.GradientDrawable;
 import android.view.*;
 import android.widget.*;
 public class Ui {
+  /** Selectable interface designs: 0 = الحالي, 1 = design v1, 2 = design v2. */
+  static int design(Context c) { return Store.p(c).getInt("design", 0); }
+  static boolean calm(Context c) { return design(c) == 1; }
   static TextView tv(Context c, String s, int sp, int color, boolean bold) {
     TextView t = new TextView(c); t.setText(s); t.setTextSize(sp >= 40 ? sp : sp * Store.fs(c));
-    t.setIncludeFontPadding(false);
-    t.setFontFeatureSettings("kern");
-    t.setLetterSpacing(0f);
+    if (calm(c)) { t.setIncludeFontPadding(true); t.setLineSpacing(Store.dp(c, 2), 1.08f); }
+    else { t.setIncludeFontPadding(false); t.setFontFeatureSettings("kern"); t.setLetterSpacing(0f); }
     t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
     if (Store.dark(c) && (color == Color.DKGRAY || color == 0xFF222222 || color == 0xFF2B2B2B)) color = Store.tx(c);
-    if (Store.dark(c) && color == Color.GRAY) color = Store.tx2(c);
+    if (color == Color.GRAY) color = Store.tx2(c);
     t.setTextColor(color);
-    if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+    if (bold) t.setTypeface(calm(c) ? Typeface.create("sans-serif-medium", Typeface.BOLD) : Typeface.DEFAULT_BOLD);
     return t;
   }
   static Button btn(Context c, String s, int bg, int fg) {
-    Button x = new Button(c); x.setText(s); x.setTextColor(fg); x.setAllCaps(false);
-    x.setTextSize(14 * Store.fs(c));
-    x.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-    x.setBackground(Store.box(bg, 15, c, Store.dark(c) ? 0xFF4A5364 : 0xFFE4E8DF, 1));
+    Button x = new Button(c); x.setText(s); x.setTextColor(ColorContrast.ensureContrast(fg, bg, bg)); x.setAllCaps(false);
+    x.setTextSize((calm(c) ? 15 : 14) * Store.fs(c));
+    x.setTypeface(Typeface.create("sans-serif-medium", calm(c) ? Typeface.BOLD : Typeface.NORMAL));
+    x.setBackground(calm(c) ? Store.box(bg, 16, c, 0, 0) : Store.box(bg, 15, c, Store.dark(c) ? 0xFF4A5364 : 0xFFE4E8DF, 1));
     x.setMinHeight(Store.dp(c, 48));
     x.setPadding(Store.dp(c, 16), Store.dp(c, 4), Store.dp(c, 16), Store.dp(c, 4));
     x.setElevation(Store.dp(c, 1));
@@ -33,9 +35,9 @@ public class Ui {
   static LinearLayout card(Context c, LinearLayout parent, String title) {
     LinearLayout l = new LinearLayout(c);
     l.setOrientation(LinearLayout.VERTICAL);
-    l.setBackground(Store.box(Store.cardBg(c), 20, c,
-        Store.dark(c) ? 0xFF394354 : 0xFFE8E5DC, 1));
-    l.setElevation(Store.dp(c, 2));
+    l.setBackground(Store.box(Store.cardBg(c), calm(c) ? 22 : 20, c,
+        Store.dark(c) ? (calm(c) ? 0xFF343D4A : 0xFF394354) : (calm(c) ? 0xFFE8E2D5 : 0xFFE8E5DC), 1));
+    l.setElevation(Store.dp(c, calm(c) ? 0 : 2));
     int p = Store.dp(c, 18);
     l.setPadding(p, p, p, p);
     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
@@ -58,7 +60,7 @@ public class Ui {
     all.setBackgroundColor(Store.bg(a));
     if (title != null) {
       TextView h = tv(a, title, 24, T[2], true);
-      h.setBackground(Store.grad(T[0], T[1], 0, a, 0, 0));
+      if (design(a) != 0) h.setBackground(Store.grad(T[0], T[1], 0, a, 0, 0)); else h.setBackgroundColor(T[0]);
       h.setPadding(Store.dp(a, 20), Store.dp(a, 24), Store.dp(a, 20), Store.dp(a, 20));
       h.setMinHeight(Store.dp(a, 76));
       h.setGravity(Gravity.CENTER_VERTICAL);
@@ -199,7 +201,8 @@ public class Ui {
     try {
       int W = 1080, pad = 70;
       int[] T = Store.theme(a);
-      android.text.TextPaint tp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); tp.setColor(Color.WHITE); tp.setTextSize(46);
+      int readable = ColorContrast.readableForeground(T[0], T[1]);
+      android.text.TextPaint tp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); tp.setColor(readable); tp.setTextSize(46);
       String t = text.length() > 900 ? text.substring(0, 900) + " ..." : text;
       android.text.StaticLayout sl = android.text.StaticLayout.Builder.obtain(t, 0, t.length(), tp, W - 2 * pad)
           .setAlignment(android.text.Layout.Alignment.ALIGN_CENTER).setLineSpacing(0, 1.4f).build();
@@ -207,7 +210,7 @@ public class Ui {
       Bitmap bm = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888); Canvas cv = new Canvas(bm);
       Paint bg = new Paint(); bg.setShader(new LinearGradient(0, 0, W, H, T[0], T[1], Shader.TileMode.CLAMP)); cv.drawRect(0, 0, W, H, bg);
       Paint st = new Paint(Paint.ANTI_ALIAS_FLAG); st.setStyle(Paint.Style.STROKE); st.setStrokeWidth(6); st.setColor(T[2]); cv.drawRect(24, 24, W - 24, H - 24, st);
-      android.text.TextPaint hp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); hp.setColor(T[2]); hp.setTextSize(38); hp.setTextAlign(Paint.Align.CENTER); hp.setFakeBoldText(true);
+      android.text.TextPaint hp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); hp.setColor(readable); hp.setTextSize(38); hp.setTextAlign(Paint.Align.CENTER); hp.setFakeBoldText(true);
       cv.drawText("نور الأذكار", W / 2f, 90, hp);
       cv.save(); cv.translate(pad, 140); sl.draw(cv); cv.restore();
       hp.setTextSize(32); hp.setFakeBoldText(false); cv.drawText(foot, W / 2f, H - 60, hp);
@@ -235,3 +238,4 @@ public class Ui {
     } catch (Exception e) { Toast.makeText(a, "تعذر إنشاء الصورة: " + e, Toast.LENGTH_LONG).show(); }
   }
 }
+

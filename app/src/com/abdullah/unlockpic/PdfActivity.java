@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
+import java.io.File;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -55,6 +56,11 @@ public class PdfActivity extends Activity {
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     buildUi();
+    String bundled = getIntent() == null ? null : getIntent().getStringExtra("asset");
+    if (bundled != null && bundled.length() > 0) {
+      openBundled(bundled);
+      return;
+    }
     String saved = Store.p(this).getString(P_URI, "");
     if (saved.length() > 0) openPdf(Uri.parse(saved), false);
     else showEmpty("مفيش ملف مختار. اضغط \"اختار ملف PDF\" واختار الملف من تليفونك. الملف بيفضل مكانه، والتطبيق مش بينسخه ولا بيرفعه.");
@@ -173,6 +179,39 @@ public class PdfActivity extends Activity {
     } catch (Exception e) {
       closePdf();
       showEmpty("مش قادر أفتح الملف ده. لو محمي بكلمة سر أو مش PDF صالح، اختار ملف تاني.");
+    }
+  }
+
+  /** Opens a PDF that ships inside the app (a file under assets/) without any picker. */
+  private void openBundled(String name) {
+    closePdf();
+    try {
+      File out = new File(getCacheDir(), "bundled_" + name.replace('/', '_'));
+      java.io.InputStream in = getAssets().open(name);
+      java.io.FileOutputStream os = new java.io.FileOutputStream(out);
+      byte[] buf = new byte[65536];
+      int n;
+      while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
+      os.close();
+      in.close();
+      ParcelFileDescriptor p = ParcelFileDescriptor.open(out, ParcelFileDescriptor.MODE_READ_ONLY);
+      PdfRenderer r = new PdfRenderer(p);
+      if (r.getPageCount() <= 0) {
+        r.close();
+        p.close();
+        throw new java.io.IOException("no pages");
+      }
+      uri = Uri.parse("asset://" + name);
+      fd = p;
+      renderer = r;
+      pageCount = r.getPageCount();
+      page = PdfPaging.clampPage(Store.p(this).getInt(P_PAGE + uri.toString(), 0), pageCount);
+      nameView.setText("المصحف الملوّن · " + pageCount + " صفحة · جوّه التطبيق، مفيش إنترنت.");
+      showReader();
+      stage.post(() -> render());
+    } catch (Exception e) {
+      closePdf();
+      showEmpty("مش قادر أفتح المصحف المرفق. جرّب تفتحه تاني من شاشة التجويد.");
     }
   }
 
@@ -432,3 +471,4 @@ public class PdfActivity extends Activity {
     }
   }
 }
+

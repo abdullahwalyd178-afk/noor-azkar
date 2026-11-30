@@ -3,7 +3,6 @@ package com.abdullah.unlockpic;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
-import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -23,14 +22,7 @@ public final class AskSearch {
   };
 
   /** Diacritics, tatweel and bidi marks out; hamza, ya and ta-marbuta folded. Same rules as Store.normArabic. */
-  static String norm(String value) {
-    if (value == null) return "";
-    return value.toLowerCase(Locale.ROOT)
-        .replaceAll("[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640\\u200B-\\u200F\\uFEFF]", "")
-        .replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ٱ', 'ا')
-        .replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
-        .replaceAll("\\s+", " ").trim();
-  }
+  static String norm(String value) { return ArabicSearch.normalize(value); }
 
   /** The words of the question that carry the topic: 3+ letters, stopwords dropped, no repeats, at most 8. */
   static String[] tokens(String question) {
@@ -90,3 +82,4 @@ public final class AskSearch {
     return Arrays.copyOf(idx, m);
   }
 }
+

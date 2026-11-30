@@ -147,7 +147,7 @@ public class MainActivity extends Activity {
       int doneG = 0;
       for (String[] g0 : grp) {
         int tot = 0, dn = 0;
-        for (int i = 0; i < ZI.length(); i++) { JSONObject zo = ZI.getJSONObject(i); if (!g0[0].equals(zo.optString("cat"))) continue; tot++; if (Store.zget(this, zo.optString("id") + g0[1]) == 0) dn++; }
+        for (int i = 0; i < ZI.length(); i++) { JSONObject zo = ZI.getJSONObject(i); if (!g0[0].equals(zo.optString("cat"))) continue; if (zo.optString("duplicate_of").length() > 0) continue; String ep = zo.optString("evening_policy"); if (g0[0].equals("me") && g0[1].equals("e") && ("morning_only".equals(ep) || "daily_general".equals(ep))) continue; tot++; if (Store.zget(this, zo.optString("id") + g0[1]) == 0) dn++; }
         if (tot > 0 && dn == tot) doneG++;
       }
       LinearLayout wg = Ui.card(this, root, "وردك اليوم");
@@ -256,7 +256,11 @@ public class MainActivity extends Activity {
     addTile(r6, "🧩", "ودجت: اضغط مطولًا على الشاشة الرئيسية", 0xFFCFCFCF, 0xFF8E8E8E, 0xFF222222, () -> Toast.makeText(this, "من الشاشة الرئيسية: اضغط مطولًا > الودجات > نور الأذكار", Toast.LENGTH_LONG).show());
     LinearLayout r8 = new LinearLayout(this); root.addView(r8, rl);
     addTile(r8, "\uD83D\uDCC4", "قارئ PDF", 0xFFF3C98B, 0xFFD89A3F, 0xFF3A2506, () -> startActivity(new Intent(this, PdfActivity.class)));
-    addTile(r8, "\uD83D\uDCD7", "رياض الصالحين", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, RiyadActivity.class)));
+    addTile(r8, "\uD83D\uDCD7", "رياض الصالحين", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, RiyadBooks.class)));
+    addTile(r8, "\uD83D\uDCD6", "المصحف", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, QuranReaderActivity.class)));
+    LinearLayout r9 = new LinearLayout(this); root.addView(r9, rl);
+    addTile(r9, "\uD83C\uDF93", "التجويد", 0xFFE8D9A8, 0xFFB08A3E, 0xFF2B2410, () -> startActivity(new Intent(this, TajweedHome.class)));
+    addTile(r9, "\uD83D\uDCDD", "الحفظ والمراجعة", 0xFFFFD35C, 0xFFE0A500, 0xFF3A2A00, () -> startActivity(new Intent(this, HifzActivity.class)));
     LinearLayout r7 = new LinearLayout(this); root.addView(r7, rl);
     addTile(r7, "📖", "ورد القرآن", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, WirdActivity.class)));
     addTile(r7, "🕋", "سورة الكهف", 0xFFA9B8FF, 0xFF5C6FD6, Color.WHITE, () -> startActivity(new Intent(this, KahfActivity.class)));
@@ -280,14 +284,19 @@ public class MainActivity extends Activity {
     t.setOrientation(LinearLayout.VERTICAL);
     t.setGravity(Gravity.CENTER);
     int stroke = Store.dark(this) ? 0xFF343B4D : 0xFFE3D9B8;
-    t.setBackground(Store.box(Store.cardBg(this), 18, this, stroke, 1));
+    boolean colorful = c1 != 0 && c2 != 0;
+    t.setBackground(colorful ? Store.grad(c1, c2, 18, this, stroke, 1)
+        : Store.box(Store.cardBg(this), 18, this, stroke, 1));
     int pad = Store.dp(this, 12);
     t.setPadding(pad, pad, pad, pad);
-    TextView icon = Ui.tv(this, ic, 30, Store.theme(this)[1], false);
+    int foreground = colorful ? ColorContrast.ensureContrast(tc, c1, c2) : Store.tx(this);
+    TextView icon = Ui.tv(this, ic, 30, foreground, false);
     icon.setGravity(Gravity.CENTER);
+    icon.setBackgroundColor(Color.TRANSPARENT);
     t.addView(icon);
-    TextView label = Ui.tv(this, lb, 14, Store.tx(this), true);
+    TextView label = Ui.tv(this, lb, 14, foreground, true);
     label.setGravity(Gravity.CENTER);
+    label.setBackgroundColor(Color.TRANSPARENT);
     label.setMaxLines(2);
     t.addView(label);
     t.setContentDescription(lb);
@@ -312,3 +321,4 @@ public class MainActivity extends Activity {
     if (Store.p(this).getBoolean("on", false)) startForegroundService(new Intent(this, WatchService.class));
   }
 }
+

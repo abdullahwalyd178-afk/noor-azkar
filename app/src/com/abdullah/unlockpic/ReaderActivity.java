@@ -46,3 +46,4 @@ public class ReaderActivity extends Activity {
   }
   private void upd() { prog.setText("تم " + (total - left) + " من " + total + (left == 0 ? "  🎉 تقبل الله" : "")); }
 }
+

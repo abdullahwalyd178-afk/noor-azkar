@@ -91,3 +91,4 @@ public class PdfPaging {
     return (clampPage(page, count) + 1) + " / " + count;
   }
 }
+

@@ -27,3 +27,4 @@ public class GlossaryActivity extends Activity {
     for (String[] g : G) { LinearLayout c = Ui.card(this, root, g[0]); c.addView(Ui.tv(this, g[1], 16, Store.tx(this), false)); }
   }
 }
+

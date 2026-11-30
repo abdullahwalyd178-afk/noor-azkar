@@ -422,3 +422,4 @@ public class RiyadReadActivity extends Activity {
     android.widget.Toast.makeText(this, m, android.widget.Toast.LENGTH_SHORT).show();
   }
 }
+

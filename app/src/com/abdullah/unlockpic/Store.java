@@ -55,14 +55,7 @@ public class Store {
     "اللَّهُمَّ أَحْسِنْ عَاقِبَتَنَا فِي الْأُمُورِ كُلِّهَا، وَأَجِرْنَا مِنْ خِزْيِ الدُّنْيَا وَعَذَابِ الْآخِرَةِ",
     "اللَّهُمَّ ثَبِّتْنِي بِالْقَوْلِ الثَّابِتِ فِي الْحَيَاةِ الدُّنْيَا وَفِي الْآخِرَةِ"
   };
-  static String normArabic(String value) {
-    if (value == null) return "";
-    return value.toLowerCase(Locale.ROOT)
-        .replaceAll("[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640\\u200B-\\u200F\\uFEFF]", "")
-        .replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ٱ', 'ا')
-        .replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
-        .replaceAll("\\s+", " ").trim();
-  }
+  static String normArabic(String value) { return ArabicSearch.normalize(value); }
   static boolean dark(Context c) { return p(c).getBoolean("dark", false); }
   /** Comfortable night mode: the dark theme with a warm, low-blue palette. */
   static boolean warm(Context c) { return p(c).getBoolean("warm", false); }
@@ -172,3 +165,4 @@ public class Store {
   }
   static void saveDeeds(Context c, org.json.JSONArray a) { p(c).edit().putString("deeds", a.toString()).apply(); }
 }
+

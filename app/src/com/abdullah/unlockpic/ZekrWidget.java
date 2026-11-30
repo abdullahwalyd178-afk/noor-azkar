@@ -64,3 +64,4 @@ public class ZekrWidget extends AppWidgetProvider {
     }
   }
 }
+

@@ -1,6 +1,7 @@
 package com.abdullah.unlockpic;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.TimePickerDialog;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -78,6 +79,27 @@ public class WirdActivity extends Activity {
         + " (فاضل " + left + " صفحة)", 14, T[0], true));
     pc.addView(Ui.tv(this, "الخطة بالصفحات زي المصحف، والجزء اللي مش بتقرأه مش بيضيع: بيفضل مكانه لحد ما تقرأه.",
         12, Color.GRAY, false));
+    // ---- the khatma itself: where it started, when it ends, and one button to start a new one ----
+    LinearLayout kc = Ui.card(this, root, "الختمة");
+    kc.addView(Ui.tv(this, "ختمات مكتملة: " + sp.getInt(Wird.K_KHATMA, 0), 15, Store.tx(this), true));
+    kc.addView(Ui.tv(this, "بدأت من صفحة " + sp.getInt(Wird.K_START, 1) + " • " + ppd
+        + " صفحة في اليوم • هتختم يوم "
+        + new java.text.SimpleDateFormat("d MMMM yyyy", new java.util.Locale("ar", "EG")).format(fin.getTime()),
+        14, Store.tx2(this), false));
+    kc.addView(Ui.tv(this, "مفيش زرار تشغيل: الختمة شغالة من أول ما تحدد الأيام وتبدأ تقرأ، وكل جزء بتدوس عليه «قرأته» بيوصل الورد لآخره.",
+        12, Color.GRAY, false));
+    Button newK = Ui.btn(this, "ابدأ ختمة جديدة من صفحة 1", T[1], Color.WHITE);
+    newK.setOnClickListener(v -> new AlertDialog.Builder(this)
+        .setTitle("ختمة جديدة")
+        .setMessage("الختمة هتبدأ من صفحة 1، وخطة النهارده هتتحسب من جديد. عدد الختمات المكتملة مش هيتغير.")
+        .setPositiveButton("ابدأ", (dg, w) -> {
+          sp.edit().putInt(Wird.K_START, 1).apply();
+          Wird.replan(this);
+          build();
+          Toast.makeText(this, "الختمة الجديدة بتبدأ من صفحة 1", Toast.LENGTH_SHORT).show();
+        })
+        .setNegativeButton("إلغاء", null).show());
+    kc.addView(newK);
 
     // ---- bookmark preview ----
     String mark = sp.getString("wmark", "");
@@ -365,3 +387,4 @@ public class WirdActivity extends Activity {
     }
   }
 }
+

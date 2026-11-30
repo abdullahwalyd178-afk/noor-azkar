@@ -20,7 +20,7 @@ public class HadithActivity extends Activity {
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     q = getIntent().getIntExtra("m", 0) == 1;
-    LinearLayout root = Ui.page(this, q ? "الأربعون القدسية" : "الأربعون النووية", -1);
+    LinearLayout root = Ui.page(this, HadithCollectionPresentation.collectionTitle(q), -1);
     try { a = new JSONArray(Store.asset(this, "hadith_v2.json")); } catch (Exception e) { a = new JSONArray(); }
     final EditText s = new EditText(this); searchInput = s; s.setHint("ابحث بالنص أو الراوي أو المصدر");
     s.setSingleLine(true);
@@ -52,7 +52,8 @@ public class HadithActivity extends Activity {
       hs.addView(row); root.addView(hs);
       root.addView(Ui.tv(this, "التصنيف حسب الموضوع آلي تقريبي بالكلمات المفتاحية وليس من عالم، وقد يخطئ.", 11, Color.GRAY, false));
     } catch (Exception e) {}
-    TextView hint = Ui.tv(this, "النصوص من hadith-api المفتوحة، والأحكام من الدرر السنية بالمطابقة الآلية (راجع التفاصيل). اضغط الحديث لعرض التخريج والأحكام.", 12, Color.GRAY, false);
+    String collectionNote = q ? qudsiCollectionNote() : "مجموعة الأربعين النووية؛ قد تحتوي النسخة على أكثر من أربعين سجلًا بحسب ترقيم المصدر.";
+    TextView hint = Ui.tv(this, collectionNote + " النصوص من المصدر المفتوح، والأحكام المعروضة مرشحات آلية وليست اعتمادًا علميًا. اضغط الحديث لعرض التخريج والأحكام ونطاق كل حكم.", 12, Color.GRAY, false);
     hint.setPadding(Store.dp(this, 18), Store.dp(this, 10), Store.dp(this, 18), 0);
     root.addView(hint);
     list = new LinearLayout(this); list.setOrientation(LinearLayout.VERTICAL);
@@ -65,8 +66,47 @@ public class HadithActivity extends Activity {
     Ui.tint(root, this);
     render("");
   }
-  static String norm(String s) {
-    return s.replaceAll("[\\u064B-\\u065F\\u0670\\u0640]", "").replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه');
+  static String norm(String s) { return Store.normArabic(s); }
+  private String qudsiCollectionNote() {
+    int qudsi = 0, nabawi = 0;
+    for (int i = 0; i < a.length(); i++) {
+      JSONObject item = a.optJSONObject(i);
+      if (item == null || item.optString("kind").equals("nawawi")) continue;
+      if (item.optString("kind").equals("qudsi")) qudsi++;
+      else if (item.optString("kind").equals("nabawi")) nabawi++;
+    }
+    return HadithCollectionPresentation.collectionNote(qudsi, nabawi);
+  }
+  private String gradeSearchText(JSONObject item) {
+    StringBuilder out = new StringBuilder();
+    JSONArray grades = item.optJSONArray("grades");
+    if (grades == null) return "";
+    for (int i = 0; i < grades.length(); i++) {
+      JSONObject grade = grades.optJSONObject(i);
+      if (grade == null) continue;
+      out.append(' ').append(grade.optString("who")).append(' ').append(grade.optString("src"))
+          .append(' ').append(grade.optString("page")).append(' ').append(grade.optString("grade"))
+          .append(' ').append(grade.optString("rawi"));
+    }
+    return out.toString();
+  }
+  private String arrayText(JSONArray values) {
+    if (values == null) return "";
+    StringBuilder out = new StringBuilder();
+    for (int i = 0; i < values.length(); i++) out.append(' ').append(values.optString(i));
+    return out.toString();
+  }
+  private String partsSearchText(JSONObject item) {
+    JSONArray parts = item.optJSONArray("parts");
+    if (parts == null) return "";
+    StringBuilder out = new StringBuilder();
+    for (int i = 0; i < parts.length(); i++) {
+      JSONObject part = parts.optJSONObject(i);
+      if (part == null) continue;
+      out.append(' ').append(part.optString("label")).append(' ').append(part.optString("narrator"))
+          .append(' ').append(part.optString("source_as_recorded")).append(' ').append(part.optString("kind"));
+    }
+    return out.toString();
   }
   private void render(String qs) {
     list.removeAllViews();
@@ -80,10 +120,11 @@ public class HadithActivity extends Activity {
       if (q ? kind.equals("nawawi") : !kind.equals("nawawi")) continue;
       if (topic.length() > 0) { JSONArray tps = o.optJSONArray("topics"); boolean ok = false; if (tps != null) for (int k = 0; k < tps.length(); k++) if (topic.equals(tps.optString(k))) ok = true; if (!ok) continue; }
       if (key.length() > 0) {
-        StringBuilder sb = new StringBuilder(o.optString("text")).append(' ').append(o.optString("takhrij")).append(' ').append(o.optString("narrator"));
-        JSONArray g = o.optJSONArray("grades");
-        if (g != null) for (int k = 0; k < g.length(); k++) sb.append(' ').append(g.optJSONObject(k).optString("src")).append(' ').append(g.optJSONObject(k).optString("who"));
-        if (!norm(sb.toString()).contains(key)) continue;
+        String searchable = o.optString("text") + " " + o.optString("takhrij") + " " + o.optString("narrator")
+            + " " + o.optString("note") + " " + arrayText(o.optJSONArray("topics"))
+            + " " + gradeSearchText(o) + " " + partsSearchText(o)
+            + " " + arrayText(o.optJSONArray("grade_scope"));
+        if (!norm(searchable).contains(key)) continue;
       }
       shown++;
       LinearLayout c = new LinearLayout(this);
@@ -93,7 +134,7 @@ public class HadithActivity extends Activity {
       int p = Store.dp(this, 16); c.setPadding(p, p, p, p);
       LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
       lp.setMargins(Store.dp(this, 16), Store.dp(this, 9), Store.dp(this, 16), 0);
-      String head = "الحديث " + o.optInt("num") + (kind.equals("nabawi") ? "  (نبوي)" : "") + (Store.isFav(this, o.optString("id")) ? "  ★" : "");
+      String head = "الحديث " + o.optInt("num") + "  (" + HadithCollectionPresentation.recordLabel(kind) + ")" + (Store.isFav(this, o.optString("id")) ? "  ★" : "");
       c.addView(Ui.tv(this, head, 15, Store.dark(this) ? T[2] : T[1], true));
       TextView nr = Ui.tv(this, o.optString("narrator").length() > 0 ? "الراوي: " + o.optString("narrator") : "", 12, Color.GRAY, false);
       if (o.optString("narrator").length() > 0) c.addView(nr);
@@ -109,3 +150,4 @@ public class HadithActivity extends Activity {
     list.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 24)));
   }
 }
+

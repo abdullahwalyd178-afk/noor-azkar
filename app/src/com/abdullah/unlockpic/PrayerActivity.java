@@ -113,3 +113,4 @@ public class PrayerActivity extends Activity {
     if (req == LocFix.REQ) Toast.makeText(this, LocFix.granted(this) ? "تم السماح بالموقع، اضغط زر الموقع." : "لم يُسمح بالموقع، تقدر تحدد المدينة يدويًا.", Toast.LENGTH_LONG).show();
   }
 }
+

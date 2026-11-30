@@ -15,3 +15,4 @@ public class BootReceiver extends BroadcastReceiver {
     } catch (Throwable e) { /* background-start restrictions: the user can start it again from Settings */ }
   }
 }
+

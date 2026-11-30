@@ -76,3 +76,4 @@ public class PrayerTimes {
     return PrayerCalc.next(zone(c), System.currentTimeMillis(), ll[0], ll[1], method(c), PrayerCalc.HL_ANGLE_BASED);
   }
 }
+

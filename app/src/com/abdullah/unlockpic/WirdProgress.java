@@ -39,3 +39,4 @@ public final class WirdProgress {
     return c;
   }
 }
+

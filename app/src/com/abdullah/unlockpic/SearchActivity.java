@@ -42,17 +42,18 @@ public class SearchActivity extends Activity {
     for (int i = 0; i < H.length() && shown < 60; i++) {
       final JSONObject o = H.optJSONObject(i);
       String id = o.optString("id");
-      String searchable = o.optString("text") + " " + o.optString("narrator") + " " + o.optString("takhrij");
+      String searchable = o.optString("text") + " " + o.optString("narrator") + " " + o.optString("takhrij") + " " + o.optString("note") + " " + arrayText(o.optJSONArray("topics")) + " " + gradeSearchText(o) + " " + partsSearchText(o) + " " + arrayText(o.optJSONArray("grade_scope"));
       boolean textMatch = key.length() == 0 || Store.normArabic(searchable).contains(key);
       boolean hit = favOnly ? Store.isFav(this, id) && textMatch : key.length() >= 2 && textMatch;
       if (!hit) continue; shown++;
       String k = o.optString("kind");
-      add((k.equals("nawawi") ? "نووية " : (k.equals("qudsi") ? "قدسية " : "نبوي (خارج الأربعين) ")) + o.optInt("num"), o.optString("text"), v -> { Intent it = new Intent(this, HadithDetailActivity.class); it.putExtra("id", id); startActivity(it); });
+      add(HadithCollectionPresentation.recordLabel(k) + " " + o.optInt("num"), o.optString("text"), v -> { Intent it = new Intent(this, HadithDetailActivity.class); it.putExtra("id", id); startActivity(it); });
     }
     for (int i = 0; i < Z.length() && shown < 60; i++) {
       final JSONObject o = Z.optJSONObject(i);
       final String cat = o.optString("cat"); final String zid = o.optString("id");
-      String zekrText = o.optString("text") + " " + o.optString("ev");
+      if (!favOnly && o.optString("duplicate_of").length() > 0) continue;
+      String zekrText = o.optString("text") + " " + o.optString("ev") + " " + catName(cat) + " " + o.optString("quran_ref") + " " + o.optString("quran_check") + " " + gradeSearchText(o);
       boolean textMatch = key.length() == 0 || Store.normArabic(zekrText).contains(key);
       boolean hit = favOnly ? Store.isFav(this, "zekr:" + zid) && textMatch : textMatch;
       if (!hit) continue; shown++;
@@ -62,6 +63,41 @@ public class SearchActivity extends Activity {
       add("ذكر (" + catName(cat) + (evOpen ? " - المساء" : "") + ")", evOpen ? o.optString("ev") : o.optString("text"), v -> { Intent it = new Intent(this, ZekrActivity.class); it.putExtra("cat", cat); it.putExtra("ev", evOpen); it.putExtra("zid", zid); startActivity(it); });
     }
     if (shown == 0) list.addView(Ui.tv(this, favOnly ? "لا توجد عناصر محفوظة بعد. افتح ذكرًا أو حديثًا واضغط ☆" : "لا نتائج مطابقة", 14, Color.GRAY, false));
+  }
+  private String gradeSearchText(JSONObject item) {
+    StringBuilder out = new StringBuilder();
+    JSONArray grades = item.optJSONArray("grades");
+    if (grades == null) return "";
+    for (int i = 0; i < grades.length(); i++) {
+      JSONObject grade = grades.optJSONObject(i);
+      if (grade == null) continue;
+      out.append(' ').append(grade.optString("who"))
+          .append(' ').append(grade.optString("src"))
+          .append(' ').append(grade.optString("page"))
+          .append(' ').append(grade.optString("grade"))
+          .append(' ').append(grade.optString("rawi"));
+    }
+    return out.toString();
+  }
+  private String arrayText(JSONArray values) {
+    if (values == null) return "";
+    StringBuilder out = new StringBuilder();
+    for (int i = 0; i < values.length(); i++) out.append(' ').append(values.optString(i));
+    return out.toString();
+  }
+  private String partsSearchText(JSONObject item) {
+    JSONArray parts = item.optJSONArray("parts");
+    if (parts == null) return "";
+    StringBuilder out = new StringBuilder();
+    for (int i = 0; i < parts.length(); i++) {
+      JSONObject part = parts.optJSONObject(i);
+      if (part == null) continue;
+      out.append(' ').append(part.optString("label"))
+          .append(' ').append(part.optString("narrator"))
+          .append(' ').append(part.optString("source_as_recorded"))
+          .append(' ').append(part.optString("kind"));
+    }
+    return out.toString();
   }
   private JSONObject cats;
   private String catName(String cat) { try { if (cats == null) cats = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONObject("cats"); return cats.optString(cat, cat); } catch (Exception e) { return cat; } }
@@ -77,3 +113,4 @@ public class SearchActivity extends Activity {
     list.addView(c, lp);
   }
 }
+

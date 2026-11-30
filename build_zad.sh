@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Riyad as-Salihin (private edition) build script - same plain SDK tools, no Gradle.
+#
+# Usage:   ANDROID_SDK_ROOT=/path/to/sdk ./build.sh <versionCode> <versionName>
+# Env:     ANDROID_SDK_ROOT (or ANDROID_HOME)  required
+#          JAVA_HOME                           optional (JDK 17 recommended; otherwise javac from PATH)
+#          BUILD_TOOLS_VERSION                 optional (default: newest installed)
+#          ANDROID_PLATFORM                    optional (default: android-34)
+#          OUT_DIR                             optional (default: ./build)
+#          BUILD_MODE                          debug (default) | unsigned | release
+#          release mode needs: KEYSTORE (path to YOUR keystore), KS_PASS, KEY_ALIAS; optional KEY_PASS
+# The script NEVER generates or replaces a release key. Debug mode uses a throw-away debug key in $OUT_DIR.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+die() { echo "BUILD FAILED: $*" >&2; exit 1; }
+
+VERSION_CODE="${1:-}"; VERSION_NAME="${2:-}"
+[[ "$VERSION_CODE" =~ ^[0-9]+$ ]] || die "usage: build.sh <versionCode:int> <versionName>"
+[[ "$VERSION_NAME" =~ ^[0-9A-Za-z._-]+$ ]] || die "invalid versionName '$VERSION_NAME'"
+
+SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+[[ -n "$SDK" && -d "$SDK" ]] || die "set ANDROID_SDK_ROOT to an Android SDK directory"
+BT_VER="${BUILD_TOOLS_VERSION:-$(ls "$SDK/build-tools" 2>/dev/null | sort -V | tail -1)}"
+BT="$SDK/build-tools/$BT_VER"
+[[ -x "$BT/aapt2" && -x "$BT/d8" && -x "$BT/apksigner" && -x "$BT/zipalign" ]] || die "build-tools '$BT_VER' incomplete under $SDK/build-tools"
+PLATFORM="${ANDROID_PLATFORM:-android-34}"
+AJ="$SDK/platforms/$PLATFORM/android.jar"
+[[ -f "$AJ" ]] || die "missing $AJ (install platforms;$PLATFORM)"
+
+if [[ -n "${JAVA_HOME:-}" ]]; then JAVAC="$JAVA_HOME/bin/javac"; KEYTOOL="$JAVA_HOME/bin/keytool"; else JAVAC="$(command -v javac || echo "")"; KEYTOOL="$(command -v keytool || echo "")"; fi
+[[ -x "$JAVAC" ]] || die "javac not found (set JAVA_HOME to a JDK 17)"
+command -v zip >/dev/null || die "zip not found"
+command -v unzip >/dev/null || die "unzip not found"
+
+MODE="${BUILD_MODE:-debug}"
+OUT="${OUT_DIR:-$ROOT/build}"
+case "$MODE" in debug|unsigned|release) ;; *) die "BUILD_MODE must be debug, unsigned or release";; esac
+if [[ "$MODE" == release ]]; then
+  [[ -n "${KEYSTORE:-}" && -f "${KEYSTORE:-}" ]] || die "release mode needs KEYSTORE=<existing keystore file>; this script never creates a release key"
+  [[ -n "${KS_PASS:-}" && -n "${KEY_ALIAS:-}" ]] || die "release mode needs KS_PASS and KEY_ALIAS"
+fi
+
+LOGS="$OUT/logs"; WORK="$OUT/work"
+rm -rf "$WORK"; mkdir -p "$LOGS" "$WORK/cls" "$WORK/gen" "$WORK/dex"
+run() { local name="$1"; shift; echo "== $name"; if ! "$@" >"$LOGS/$name.log" 2>&1; then echo "---- $name failed, log:" >&2; cat "$LOGS/$name.log" >&2; die "$name failed (see $LOGS/$name.log)"; fi; }
+
+SRC="$ROOT/zadapp/src"
+mapfile -t JAVA_FILES < <(find "$SRC" -name '*.java' | sort)
+[[ ${#JAVA_FILES[@]} -gt 0 ]] || die "no Java sources under $SRC"
+
+run aapt2-compile "$BT/aapt2" compile --dir "$ROOT/zadapp/res" -o "$WORK/res.zip"
+run aapt2-link "$BT/aapt2" link -o "$WORK/base.apk" -I "$AJ" -A "$ROOT/zadapp/assets" --manifest "$ROOT/zadapp/AndroidManifest.xml" \
+  --min-sdk-version 26 --target-sdk-version 33 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" --java "$WORK/gen" "$WORK/res.zip"
+RJAVA="$(find "$WORK/gen" -name R.java)"; [[ -n "$RJAVA" ]] || die "aapt2 did not generate R.java"
+run javac "$JAVAC" -encoding UTF-8 -source 8 -target 8 -Xlint:-options -cp "$AJ" -d "$WORK/cls" "${JAVA_FILES[@]}" "$RJAVA"
+
+# every source file must have produced its class (a single class existing proves nothing)
+MISSING=0
+for f in "${JAVA_FILES[@]}"; do
+  rel="${f#$SRC/}"; c="$WORK/cls/${rel%.java}.class"
+  [[ -f "$c" ]] || { echo "missing class for $rel" >&2; MISSING=1; }
+done
+[[ $MISSING -eq 0 ]] || die "some classes were not produced"
+mapfile -t CLASSES < <(find "$WORK/cls" -name '*.class' | sort)
+run d8 "$BT/d8" --lib "$AJ" --min-api 26 --output "$WORK/dex" "${CLASSES[@]}"
+[[ -f "$WORK/dex/classes.dex" ]] || die "d8 produced no classes.dex"
+
+cp "$WORK/base.apk" "$WORK/unsigned.apk"
+( cd "$WORK/dex" && zip -q "$WORK/unsigned.apk" classes.dex )
+run zipalign "$BT/zipalign" -f 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
+
+APK="$OUT/ZadRiyad-$MODE-v$VERSION_CODE.apk"
+case "$MODE" in
+  unsigned) cp "$WORK/aligned.apk" "$APK" ;;
+  debug)
+    DK="$OUT/debug.keystore"
+    if [[ ! -f "$DK" ]]; then
+      [[ -x "$KEYTOOL" ]] || die "keytool not found"
+      run keytool "$KEYTOOL" -genkeypair -keystore "$DK" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+    fi
+    run apksigner-sign "$BT/apksigner" sign --ks "$DK" --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out "$APK" "$WORK/aligned.apk" ;;
+  release)
+    KP=(); [[ -n "${KEY_PASS:-}" ]] && KP=(--key-pass env:KEY_PASS)
+    export KS_PASS
+    run apksigner-sign "$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" ${KP[@]+"${KP[@]}"} --out "$APK" "$WORK/aligned.apk" ;;
+esac
+
+# verify the result
+run zip-test unzip -tq "$APK"
+if [[ "$MODE" != unsigned ]]; then run apksigner-verify "$BT/apksigner" verify --verbose "$APK"; fi
+run badging "$BT/aapt2" dump badging "$APK"
+grep -q "package: name='com.abdullah.zadriad' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" "$LOGS/badging.log" || die "APK badging does not match requested version"
+# This build is fully offline: all texts come from the bundled SQLite asset, no network permission at all.
+if grep -q "android.permission.INTERNET" "$LOGS/badging.log"; then echo "WARNING: unexpected INTERNET permission" >&2; fi
+
+echo "BUILD OK ($MODE): $APK"
+ls -l "$APK"

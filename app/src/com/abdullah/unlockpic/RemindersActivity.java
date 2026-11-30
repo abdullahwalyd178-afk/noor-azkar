@@ -234,3 +234,4 @@ public class RemindersActivity extends Activity {
     return b.toString();
   }
 }
+

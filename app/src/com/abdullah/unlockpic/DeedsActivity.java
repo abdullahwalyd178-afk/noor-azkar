@@ -48,3 +48,4 @@ public class DeedsActivity extends Activity {
     root.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 16)));
   }
 }
+

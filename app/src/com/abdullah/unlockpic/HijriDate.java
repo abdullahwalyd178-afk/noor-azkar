@@ -52,3 +52,4 @@ public final class HijriDate {
     return h[2] + " " + MONTHS[i] + " " + h[0] + "هـ";
   }
 }
+

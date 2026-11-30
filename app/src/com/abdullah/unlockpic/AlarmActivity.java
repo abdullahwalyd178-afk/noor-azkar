@@ -56,3 +56,4 @@ public class AlarmActivity extends Activity {
     RingService.start(this);
   }
 }
+
