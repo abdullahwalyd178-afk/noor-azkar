@@ -285,13 +285,16 @@ public class MainActivity extends Activity {
     t.setOrientation(LinearLayout.VERTICAL);
     t.setGravity(Gravity.CENTER);
     int stroke = Store.dark(this) ? 0xFF343B4D : 0xFFE3D9B8;
-    t.setBackground(Store.box(Store.cardBg(this), 18, this, stroke, 1));
+    boolean colorful = c1 != 0 && c2 != 0;
+    t.setBackground(colorful ? Store.grad(c1, c2, 18, this, stroke, 1)
+        : Store.box(Store.cardBg(this), 18, this, stroke, 1));
     int pad = Store.dp(this, 12);
     t.setPadding(pad, pad, pad, pad);
-    TextView icon = Ui.tv(this, ic, 30, Store.theme(this)[1], false);
+    int foreground = colorful ? ColorContrast.ensureContrast(tc, c1, c2) : Store.tx(this);
+    TextView icon = Ui.tv(this, ic, 30, foreground, false);
     icon.setGravity(Gravity.CENTER);
     t.addView(icon);
-    TextView label = Ui.tv(this, lb, 14, Store.tx(this), true);
+    TextView label = Ui.tv(this, lb, 14, foreground, true);
     label.setGravity(Gravity.CENTER);
     label.setMaxLines(2);
     t.addView(label);
