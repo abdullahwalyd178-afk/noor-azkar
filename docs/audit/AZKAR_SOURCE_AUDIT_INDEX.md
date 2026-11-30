@@ -40,6 +40,10 @@
 
 The full selections q100–q105 match the bundled Uthmani asset at normalized lexical level. The cited excerpts z62–z70 also match their corresponding verse text at normalized lexical level. This does not claim byte-for-byte identity of every Unicode combining mark or stop sign. z61 is treated separately as a constructed dua.
 
+## Morning/evening display policy
+
+The reader now consumes explicit source-aware display metadata for all 23 records formerly in the morning/evening group. See [MORNING_EVENING_DISPLAY_POLICY.md](MORNING_EVENING_DISPLAY_POLICY.md) for the exact behavior and safety boundaries.
+
 ## Review gate
 
 - All 77 records are pending.
