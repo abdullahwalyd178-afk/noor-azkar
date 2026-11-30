@@ -77,6 +77,9 @@ jobs:
       - name: Azkar morning/evening display policy tests (real Java class)
         run: bash tests/test_azkar_display_policy.sh
 
+      - name: Hadith collection classification tests (real Java class)
+        run: bash tests/test_hadith_classification.sh
+
       - name: Update / release unit tests (real ReleaseInfo.java)
         run: bash tests/test_release.sh
 
@@ -113,6 +116,7 @@ jobs:
             app/src/com/abdullah/unlockpic/AzkarExpansion.java \
             app/src/com/abdullah/unlockpic/ArabicSearch.java \
             app/src/com/abdullah/unlockpic/AzkarDisplayPolicy.java \
+            app/src/com/abdullah/unlockpic/HadithCollectionPresentation.java \
             2>&1 | tee build/lint/javac-lint.txt | tail -50
 
       - name: Build debug APK (build.sh, plain SDK tools)
