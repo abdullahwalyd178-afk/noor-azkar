@@ -13,7 +13,7 @@ public class LogActivity extends Activity {
     int azkar = 0, tasbeeh = 0, readParts = 0, readAyat = 0;
     Set<Integer> readPages = new HashSet<Integer>();
     QuranIndex q = null;
-    try { q = Wird.q(this); } catch (Exception ignored) { }
+    try { q = Wird.q(this); if (q.count != QuranIndex.AYAHS) q = null; } catch (Exception ignored) { }
     for (int i = 0; i < 7; i++) {
       String date = new java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US).format(cal.getTime());
       int z = Store.p(this).getInt("zd|" + date, 0);
@@ -22,16 +22,21 @@ public class LogActivity extends Activity {
       tasbeeh += t;
       int dayAyat = 0, dayParts = 0;
       if (q != null) {
-        WirdPlan.Day day = Wird.dayFor(this, date);
-        if (day != null) {
-          int[] states = Wird.statuses(this, date, day.partCount());
-          for (int part = 0; part < day.partCount(); part++) {
-            if (states[part] != WirdProgress.READ) continue;
-            dayParts++;
-            int[] range = day.part(part);
-            dayAyat += range[1] - range[0] + 1;
-            for (int index = range[0]; index <= range[1]; index++) readPages.add(q.page[index]);
+        try {
+          WirdPlan.Day day = Wird.dayFor(this, date);
+          if (day != null) {
+            int[] states = Wird.statuses(this, date, day.partCount());
+            for (int part = 0; part < day.partCount(); part++) {
+              if (states[part] != WirdProgress.READ) continue;
+              int[] range = day.part(part);
+              if (range[0] < 0 || range[1] >= q.count || range[1] < range[0]) continue;
+              dayParts++;
+              dayAyat += range[1] - range[0] + 1;
+              for (int index = range[0]; index <= range[1]; index++) readPages.add(q.page[index]);
+            }
           }
+        } catch (Exception ignored) {
+          // A corrupt historical day must not crash the progress screen.
         }
       }
       readParts += dayParts;
