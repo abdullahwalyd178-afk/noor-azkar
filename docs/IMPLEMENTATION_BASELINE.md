@@ -185,3 +185,12 @@ The current `zadapp/README.md` states the content/audio assets are not committed
 - [x] No changes to main/release and no merges performed.
 
 Phase 0 establishes a trustworthy starting point. Phase 1 must now perform record-level and file-level content auditing; it must not silently treat this baseline inventory as a substitute for that detailed audit.
+
+
+## Phase 1 cross-branch discovery (2026-11-30)
+
+A wider branch sweep found two unmerged data-import branches not present in the main tree:
+- `data/tajweedmate-import`: 19 commits ahead / 3 behind main; contains 612 audio clips (53,008,470 bytes), a 612-row inventory and lesson map, course text/answers/explanations, translations, images, a PDF and a 15.2 MB TFLite model. All 612 rows were compared with main's ClipMap and matched in filename, lesson, text and confidence flag. 399 are marked certain and 213 inferred; 146 remain LessonXXX. The branch documentation says the original app is commercial/closed-source and the Dart evaluation code is a clean-room recreation not yet tested; model preprocessing and label map require calibration. Redistribution rights are not established.
+- `data/salatuk-import`: 13 commits ahead / 0 behind main; contains data extracted from a third-party commercial prayer app, including a compressed SQLite database, 42 adhan/reminder audio files, fonts and staged images. Its README expressly flags the third-party ownership and says publishing the data is the owner's decision. Static prayer-time rows are historical (2014–2019). No assets from this branch were copied into main.
+
+These are candidate data sources for later review, not approved integrations. Neither branch was merged or modified during Phase 1.
