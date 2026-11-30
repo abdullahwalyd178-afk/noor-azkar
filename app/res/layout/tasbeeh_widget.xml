@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/tw_root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:padding="10dp" android:gravity="center" android:layoutDirection="rtl">
+  <TextView android:id="@+id/tw_tap" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:textColor="#F0C43C" android:textSize="12sp" android:text="اضغط للتسبيح"/>
+  <TextView android:id="@+id/tw_count" android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:textColor="#FFFFFF" android:textSize="34sp" android:textStyle="bold" android:gravity="center" android:text="0"/>
+  <TextView android:id="@+id/tw_goal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:textColor="#DDDDDD" android:textSize="11sp" android:text="الهدف 33"/>
+</LinearLayout>
