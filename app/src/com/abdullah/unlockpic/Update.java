@@ -77,7 +77,7 @@ public final class Update {
           c = open(API_LATEST);
           int code = c.getResponseCode();
           if (code == 404) {
-            err = "مفيش إصدار منشور على GitHub لسه.";
+            err = "التحديثات مش متاحة دلوقتي. لو الريبو بقى خاص، التطبيق مش بيعرف يشوف الإصدارات، ونزّل النسخة الجديدة من اللينك اللي بيوصلك.";
           } else if (code == 403) {
             err = "GitHub رافض الطلب دلوقتي (حد الطلبات). جرّب بعد شوية.";
           } else if (code != 200) {

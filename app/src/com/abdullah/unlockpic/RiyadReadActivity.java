@@ -41,7 +41,11 @@ public class RiyadReadActivity extends Activity {
   private ScrollView scroll;
   private TextView body;
   private TextView head;
+  private TextView chapter;
+  private TextView grade;
   private TextView star;
+  private EditText query;
+  private LinearLayout results;
   private GestureDetector swipe;
 
   @Override
@@ -96,48 +100,87 @@ public class RiyadReadActivity extends Activity {
     all.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
     all.setBackgroundColor(Store.bg(this));
 
-    LinearLayout bar = new LinearLayout(this);
-    bar.setGravity(Gravity.CENTER_VERTICAL);
-    bar.setBackground(Store.grad(T[0], T[1], 0, this, 0, 0));
-    bar.setPadding(Store.dp(this, 8), Store.dp(this, 8), Store.dp(this, 8), Store.dp(this, 8));
+    LinearLayout band = new LinearLayout(this);
+    band.setOrientation(LinearLayout.VERTICAL);
+    band.setBackground(Store.grad(T[0], T[1], 0, this, 0, 0));
+    band.setPadding(Store.dp(this, 10), Store.dp(this, 10), Store.dp(this, 10), Store.dp(this, 10));
 
-    Button back = flatBtn("رجوع", T[2]);
-    back.setOnClickListener(v -> finish());
-    bar.addView(back);
-
-    head = Ui.tv(this, "", 13, T[2], true);
-    head.setPadding(Store.dp(this, 8), 0, Store.dp(this, 8), 0);
-    bar.addView(head, new LinearLayout.LayoutParams(0, -2, 1f));
-
-    star = Ui.tv(this, "☆", 24, T[2], false);
+    LinearLayout top = new LinearLayout(this);
+    top.setGravity(Gravity.CENTER_VERTICAL);
+    top.addView(iconBtn("\u2139", T[2], () -> showInfo()));
+    top.addView(iconBtn("\u2315", T[2], () -> {
+      if (query != null) query.requestFocus();
+    }));
+    head = Ui.tv(this, "رياض الصالحين", 18, T[2], true);
+    head.setGravity(Gravity.CENTER);
+    top.addView(head, new LinearLayout.LayoutParams(0, -2, 1f));
+    star = Ui.tv(this, "\u2606", 24, T[2], false);
     star.setPadding(Store.dp(this, 10), 0, Store.dp(this, 10), 0);
     star.setContentDescription("حفظ الحديث");
     star.setOnClickListener(v -> toggleFav());
-    bar.addView(star);
-    all.addView(bar);
+    top.addView(star);
+    band.addView(top);
+    all.addView(band);
+
+    query = new EditText(this);
+    query.setHint("ادخل كلمة للبحث");
+    query.setSingleLine(true);
+    query.setTextSize(15 * Store.fs(this));
+    query.setTextColor(Store.tx(this));
+    query.setHintTextColor(Store.tx2(this));
+    query.setBackground(Store.box(Store.cardBg(this), 16, this, Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
+    LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(-1, -2);
+    ql.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
+    all.addView(query, ql);
 
     scroll = new ScrollView(this);
     scroll.setFillViewport(true);
-    LinearLayout col = new LinearLayout(this);
+    final LinearLayout col = new LinearLayout(this);
     col.setOrientation(LinearLayout.VERTICAL);
-    col.setPadding(Store.dp(this, 18), Store.dp(this, 14), Store.dp(this, 18), Store.dp(this, 24));
-    body = Ui.tv(this, "", fs, Store.tx(this), false);
-    body.setLineSpacing(0, 1.7f);
+    col.setPadding(Store.dp(this, 18), Store.dp(this, 12), Store.dp(this, 18), Store.dp(this, 24));
+
+    results = new LinearLayout(this);
+    results.setOrientation(LinearLayout.VERTICAL);
+    results.setVisibility(View.GONE);
+    col.addView(results);
+
+    chapter = Ui.tv(this, "", 17, Store.tx(this), true);
+    chapter.setGravity(Gravity.CENTER);
+    chapter.setPadding(0, 0, 0, Store.dp(this, 12));
+    col.addView(chapter);
+
+    body = Ui.tv(this, "", fs, hadithColor(), false);
+    body.setLineSpacing(0, 1.8f);
     body.setTextIsSelectable(true);
     col.addView(body);
+
+    grade = Ui.tv(this, "", 11, Store.tx2(this), false);
+    grade.setPadding(0, Store.dp(this, 14), 0, 0);
+    col.addView(grade);
+
     scroll.addView(col);
     all.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
 
     LinearLayout nav = new LinearLayout(this);
     nav.setGravity(Gravity.CENTER);
     nav.setBackgroundColor(Store.cardBg(this));
-    nav.setPadding(Store.dp(this, 4), Store.dp(this, 6), Store.dp(this, 4), Store.dp(this, 6));
+    nav.setPadding(Store.dp(this, 4), Store.dp(this, 6), Store.dp(this, 4), Store.dp(this, 2));
     nav.addView(navBtn("السابق", () -> step(-1)));
     nav.addView(navBtn("التالي", () -> step(1)));
-    nav.addView(navBtn("أ−", () -> setFs(fs - 2)));
+    nav.addView(navBtn("أ\u2212", () -> setFs(fs - 2)));
     nav.addView(navBtn("أ+", () -> setFs(fs + 2)));
     nav.addView(navBtn("رقم", () -> askNumber()));
     all.addView(nav);
+
+    LinearLayout tabs = new LinearLayout(this);
+    tabs.setGravity(Gravity.CENTER);
+    tabs.setBackgroundColor(Store.cardBg(this));
+    tabs.setPadding(Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 8));
+    tabs.addView(tabBtn("\uD83D\uDCD6", "الشرح", () -> say("النسخة المفتوحة اللي عندنا فيها متن الحديث بس، مفيش شرح. عشان نضيف شرح لازم مصدر مفتوح الترخيص، وده لسه تحت البحث.")));
+    tabs.addView(tabBtn("\uD83D\uDD24", "المفردات", () -> say("مفيش قائمة مفردات أو غريب حديث في المصدر المفتوح اللي عندنا.")));
+    tabs.addView(tabBtn("\uD83D\uDCA1", "الفوائد", () -> say("مفيش فوائد مستخرجة في المصدر المفتوح. اضغط النجمة فوق لو عايز تحفظ الحديث في المحفوظات.")));
+    tabs.addView(tabBtn("\u2702", "نص", () -> copyText()));
+    all.addView(tabs);
 
     swipe = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
       @Override
@@ -155,7 +198,123 @@ public class RiyadReadActivity extends Activity {
       return false;
     });
 
+    query.addTextChangedListener(new android.text.TextWatcher() {
+      public void beforeTextChanged(CharSequence c, int a, int b, int d) {}
+      public void onTextChanged(CharSequence c, int a, int b, int d) {}
+      public void afterTextChanged(android.text.Editable e) {
+        search(e.toString());
+      }
+    });
+
     setContentView(all);
+  }
+
+  /** Our own warm palette for the hadith text (not the other app's colours). */
+  private int hadithColor() {
+    return Store.dark(this) ? 0xFFE6C68F : 0xFF7A4A16;
+  }
+
+  private Button iconBtn(String glyph, int fg, Runnable run) {
+    Button b = flatBtn(glyph, fg);
+    b.setTextSize(17 * Store.fs(this));
+    b.setMinWidth(Store.dp(this, 40));
+    b.setOnClickListener(v -> run.run());
+    return b;
+  }
+
+  private LinearLayout tabBtn(String glyph, String label, Runnable run) {
+    LinearLayout t = new LinearLayout(this);
+    t.setOrientation(LinearLayout.VERTICAL);
+    t.setGravity(Gravity.CENTER);
+    TextView g = Ui.tv(this, glyph, 17, Store.theme(this)[1], false);
+    g.setGravity(Gravity.CENTER);
+    TextView l = Ui.tv(this, label, 10, Store.tx2(this), false);
+    l.setGravity(Gravity.CENTER);
+    t.addView(g);
+    t.addView(l);
+    t.setPadding(0, Store.dp(this, 6), 0, Store.dp(this, 4));
+    t.setOnClickListener(v -> run.run());
+    t.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
+    return t;
+  }
+
+  private void say(String message) {
+    new AlertDialog.Builder(this).setMessage(message).setPositiveButton("تمام", null).show();
+  }
+
+  private void showInfo() {
+    String src = "";
+    try {
+      JSONObject meta = new JSONObject(Store.asset(this, "riyad_v1.json")).optJSONObject("meta");
+      if (meta != null) src = meta.optString("source_repo") + " · ترخيص " + meta.optString("license");
+    } catch (Exception ignored) {
+      src = "";
+    }
+    say("النص من مصدر مفتوح: " + src + "\n\nالنص زي ما هو من غير أي تعديل، ومفيش درجات صحة ولا مراجعة شرعية مننا.");
+  }
+
+  private void copyText() {
+    if (nums.length == 0) return;
+    android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+    if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("حديث", texts[idx]));
+    toast("اتنسخ النص");
+  }
+
+  /** Searches the hadiths of this book; the stored text itself is never changed. */
+  private void search(String q) {
+    if (results == null) return;
+    results.removeAllViews();
+    if (RiyadSearch.words(q).isEmpty()) {
+      results.setVisibility(View.GONE);
+      chapter.setVisibility(View.VISIBLE);
+      body.setVisibility(View.VISIBLE);
+      grade.setVisibility(View.VISIBLE);
+      return;
+    }
+    final java.util.List<Integer> hits = new java.util.ArrayList<Integer>();
+    final java.util.List<Integer> scores = new java.util.ArrayList<Integer>();
+    for (int k = 0; k < texts.length; k++) {
+      int sc = RiyadSearch.score(texts[k], q);
+      if (sc > 0) {
+        hits.add(k);
+        scores.add(sc);
+      }
+    }
+    for (int i = 0; i < hits.size(); i++) {
+      for (int j = i + 1; j < hits.size(); j++) {
+        if (scores.get(j) > scores.get(i)) {
+          int a = hits.get(i);
+          hits.set(i, hits.get(j));
+          hits.set(j, a);
+          int s2 = scores.get(i);
+          scores.set(i, scores.get(j));
+          scores.set(j, s2);
+        }
+      }
+    }
+    results.setVisibility(View.VISIBLE);
+    chapter.setVisibility(View.GONE);
+    body.setVisibility(View.GONE);
+    grade.setVisibility(View.GONE);
+    results.addView(Ui.tv(this, hits.isEmpty() ? "مفيش نتيجة في الكتاب ده." : "النتايج: " + hits.size(), 12, Store.tx2(this), false));
+    int shown = 0;
+    for (final Integer k : hits) {
+      if (shown++ == 40) {
+        results.addView(Ui.tv(this, "فيه نتايج أكتر. ضيّق البحث.", 11, Store.tx2(this), false));
+        break;
+      }
+      LinearLayout card = Ui.card(this, results, null);
+      card.addView(Ui.tv(this, "حديث " + nums[k], 12, Store.tx2(this), true));
+      TextView t = Ui.tv(this, texts[k], 14, Store.tx(this), false);
+      t.setMaxLines(3);
+      t.setLineSpacing(0, 1.4f);
+      card.addView(t);
+      card.setOnClickListener(v -> {
+        idx = k;
+        query.setText("");
+        show();
+      });
+    }
   }
 
   private Button flatBtn(String label, int fg) {
@@ -191,8 +350,9 @@ public class RiyadReadActivity extends Activity {
       return;
     }
     idx = Math.max(0, Math.min(nums.length - 1, idx));
-    head.setText(book == null ? "رياض الصالحين" : book.optString("title"));
-    body.setText("حديث " + nums[idx] + "\n\n" + texts[idx]);
+    chapter.setText((book == null ? "رياض الصالحين" : book.optString("title")) + " · حديث " + nums[idx]);
+    body.setText(texts[idx]);
+    grade.setText("\uD83C\uDFF7 المصدر المفتوح مش بيوفّر درجة صحة لهذا الحديث، ومفيش مراجعة شرعية مننا.");
     star.setText(favs().contains(bookNo + ":" + nums[idx]) ? "★" : "☆");
     scroll.scrollTo(0, 0);
     Store.p(this).edit().putString(P_LAST, bookNo + ":" + nums[idx]).apply();
