@@ -21,7 +21,7 @@ JDK 17, Android SDK (platform 34, build-tools 34.0.0), `zip`/`unzip`, Python 3.
 Counts are from the last local run (see REPAIR_CHANGELOG.md for the dated result and CI link). Nothing is skipped; anything not run is listed below.
 
 ## Static analysis
-`javac -Xlint:all` and Android lint (`:app:lintDebug`) run in CI; reports are uploaded as artifacts. Gradle now sets `lint.abortOnError true`, so the previously reported five `ResourceType` findings must be resolved or explicitly justified through a narrow lint baseline/configuration before CI can be considered green. The earlier description of those findings as false positives was not backed by a dedicated suppression rationale and is not treated as a pass.
+`javac -Xlint:all` and Android lint (`:app:lintDebug`) run in CI; reports are uploaded as artifacts. Gradle now sets `lint.abortOnError true`. The five previously reported `ResourceType` findings were traced to hardcoded IDs passed to `View.setId` in HadithActivity and SettingsActivity; those IDs now use `View.generateViewId()`, and the search EditText is held by a field instead of looked up by a magic number. A fresh lint run is still required to confirm the findings are gone and reveal any additional issues.
 
 ## Not tested
 UI, services, notifications, widget and share on a real device or emulator; Android 8/9 share fallback; the boot receiver; overlay permission paths. No instrumentation tests exist.
