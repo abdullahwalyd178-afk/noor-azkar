@@ -121,10 +121,11 @@ public class QuranReaderActivity extends Activity {
 
     bookmark.setOnClickListener(v -> {
       int from = index.firstOnPage(page);
-      String ref = index.surah[from] + ":" + index.ayah[from];
+      int selected = targetIndex >= from && targetIndex <= index.lastOnPage(page) ? targetIndex : from;
+      String ref = index.surah[selected] + ":" + index.ayah[selected];
       Store.p(this).edit().putString("quran_reader_bookmark", ref)
           .putInt("quran_reader_page", page).apply();
-      Toast.makeText(this, "اتحفظ موضع القراءة: " + index.ref(from), Toast.LENGTH_SHORT).show();
+      Toast.makeText(this, "اتحفظ موضع القراءة: " + index.ref(selected), Toast.LENGTH_SHORT).show();
     });
     play.setOnClickListener(v -> {
       int from = index.firstOnPage(page);
