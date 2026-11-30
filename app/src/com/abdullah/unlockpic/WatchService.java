@@ -19,7 +19,7 @@ public class WatchService extends Service {
   private final BroadcastReceiver r = new BroadcastReceiver() {
     public void onReceive(Context c, Intent i) {
       String act = i.getAction();
-      if (Intent.ACTION_USER_PRESENT.equals(act)) { if (Store.p(c).getBoolean("unlock_on", true)) showUnlock(); }
+      if (Intent.ACTION_USER_PRESENT.equals(act)) { if (Store.p(c).getBoolean("unlock_on", true) && !Alarms.quiet(c)) showUnlock(); }
       else if (Store.p(c).getBoolean("unlock_on", true)) { if (Intent.ACTION_SCREEN_OFF.equals(act)) preView = null; prebuild(); }
     }
   };
@@ -57,6 +57,7 @@ public class WatchService extends Service {
   }
   private void onTick() {
     if (destroyed || !Store.p(this).getBoolean("popup_on", true)) return;
+    if (Alarms.quiet(this)) { hidePopup(); h.postDelayed(tick, 60000L); return; }
     if (!Settings.canDrawOverlays(this)) { hidePopup(); hideUnlock(); preView = null; h.postDelayed(tick, 60000L); return; }
     PowerManager pm = getSystemService(PowerManager.class);
     KeyguardManager km = getSystemService(KeyguardManager.class);
