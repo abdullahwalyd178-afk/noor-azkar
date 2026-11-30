@@ -171,6 +171,25 @@ class ContentReviewQueue(unittest.TestCase):
         import build_review_queue
         self.assertEqual(build_review_queue.build(), J("data", "reports", "content_review_queue.json"))
 
+
+class HadithSourceAuditReports(unittest.TestCase):
+    def test_source_audit_batches_are_evidence_only_and_pending(self):
+        for path, expected in (
+            ("hadith_source_audit_batch_01.json", {"n1", "n2", "n3", "n4"}),
+            ("hadith_source_audit_batch_02.json", {"n5", "n6", "n7", "n8"}),
+        ):
+            report = J("data", "reports", path)
+            self.assertFalse(report["scholarly_authentication"])
+            self.assertFalse(report["human_approval"])
+            self.assertEqual({x["id"] for x in report["records"]}, expected)
+            for item in report["records"]:
+                self.assertEqual(item["record_status"], "pending")
+                self.assertTrue(item["references"])
+                for ref in item["references"]:
+                    self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
+
 class Cache(unittest.TestCase):
     def test_reports_exist_and_summary(self):
         r = J('data', 'reports', 'audit.json'); self.assertEqual(sum(r['summary']['hadith'].values()), 82); self.assertEqual(sum(r['summary']['azkar'].values()), 77)
