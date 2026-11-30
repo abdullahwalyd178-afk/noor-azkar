@@ -19,6 +19,7 @@
     <activity android:name=".SettingsActivity" android:exported="false"/>
     <activity android:name=".ReaderActivity" android:exported="false"/>
     <activity android:name=".TasbeehActivity" android:exported="false"/>
+    <activity android:name=".SalawatActivity" android:exported="false"/>
     <activity android:name=".ThemeActivity" android:exported="false"/>
     <activity android:name=".HadithActivity" android:exported="false"/>
     <activity android:name=".HadithDetailActivity" android:exported="false"/>
