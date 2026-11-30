@@ -15,7 +15,7 @@ public class SettingsActivity extends Activity {
   private void build() {
     final SharedPreferences sp = Store.p(this);
     final int[] T = Store.theme(this);
-    root = Ui.page(this, "⚙ المزيد والإعدادات", 4);
+    root = Ui.page(this, "المزيد والإعدادات", 4);
     LinearLayout pw = Ui.card(this, root, "التشغيل");
     final boolean on = sp.getBoolean("on", false);
     pw.addView(Ui.tv(this, (on ? "شغّال ✓" : "متوقف") + "  |  الإذن: " + (Settings.canDrawOverlays(this) ? "تمام" : "ناقص"), 15, Color.DKGRAY, false));
