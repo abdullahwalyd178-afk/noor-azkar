@@ -12,6 +12,8 @@ bash tests/test_ask.sh
 bash tests/test_fatwa.sh
 bash tests/test_release.sh
 python3 tests/test_structure.py
+python3 tests/test_riyad.py
+bash tests/test_riyad_search.sh
 python3 tests/test_ui_features.py
 bash tests/test_prayer.sh
 bash tests/test_azkar_expansion.sh
