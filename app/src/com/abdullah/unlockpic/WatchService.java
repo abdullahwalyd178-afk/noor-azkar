@@ -15,13 +15,18 @@ public class WatchService extends Service {
   private final Runnable autoHide = new Runnable() { public void run() { hidePopup(); } };
   private final BroadcastReceiver r = new BroadcastReceiver() {
     public void onReceive(Context c, Intent i) {
-      if (Store.p(c).getBoolean("unlock_on", true)) showUnlock();
+      String act = i.getAction();
+      if (Intent.ACTION_USER_PRESENT.equals(act)) { if (Store.p(c).getBoolean("unlock_on", true)) showUnlock(); }
+      else if (Store.p(c).getBoolean("unlock_on", true)) { if (Intent.ACTION_SCREEN_OFF.equals(act)) preView = null; prebuild(); }
     }
   };
   public void onCreate() {
     super.onCreate();
     fg();
-    registerReceiver(r, new IntentFilter(Intent.ACTION_USER_PRESENT));
+    IntentFilter fl = new IntentFilter(Intent.ACTION_USER_PRESENT);
+    fl.addAction(Intent.ACTION_SCREEN_OFF); fl.addAction(Intent.ACTION_SCREEN_ON);
+    registerReceiver(r, fl);
+    h.post(new Runnable() { public void run() { if (Store.p(WatchService.this).getBoolean("unlock_on", true)) prebuild(); } });
   }
   private void fg() {
     NotificationChannel ch = new NotificationChannel("w", "نور الأذكار", NotificationManager.IMPORTANCE_MIN);
@@ -59,33 +64,45 @@ public class WatchService extends Service {
       h.postDelayed(tick, 60000L);
     }
   }
+  private View preView; private WindowManager.LayoutParams preP;
+  private void prebuild() {
+    if (preView != null || unlockView != null || !Settings.canDrawOverlays(this)) return;
+    try {
+      int mode = Store.p(this).getInt("mode", 0);
+      View v = null;
+      if (mode == 1) v = imageView(BitmapFactory.decodeResource(getResources(), R.drawable.img_beige));
+      else if (mode == 2) v = imageView(BitmapFactory.decodeResource(getResources(), R.drawable.img_black));
+      else if (mode == 3) {
+        File f = new File(getFilesDir(), "pic");
+        Bitmap b = f.exists() ? BitmapFactory.decodeFile(f.getPath()) : null;
+        if (b != null) v = imageView(b);
+      }
+      if (v == null) v = cardView();
+      v.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { hideUnlock(); } });
+      DisplayMetrics rm = new DisplayMetrics();
+      getSystemService(WindowManager.class).getDefaultDisplay().getRealMetrics(rm);
+      WindowManager.LayoutParams p = new WindowManager.LayoutParams(rm.widthPixels, rm.heightPixels,
+          WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+          WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+          | WindowManager.LayoutParams.FLAG_FULLSCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR,
+          PixelFormat.OPAQUE);
+      p.gravity = Gravity.TOP | Gravity.LEFT;
+      p.x = 0; p.y = 0;
+      p.windowAnimations = 0;
+      p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+      try { p.setFitInsetsTypes(0); } catch (Throwable t) {}
+      v.setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
+          | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+          | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+      preView = v; preP = p;
+    } catch (Throwable t) { preView = null; }
+  }
   private void showUnlock() {
     if (unlockView != null || !Settings.canDrawOverlays(this)) return;
-    int mode = Store.p(this).getInt("mode", 0);
-    View v = null;
-    if (mode == 1) v = imageView(BitmapFactory.decodeResource(getResources(), R.drawable.img_beige));
-    else if (mode == 2) v = imageView(BitmapFactory.decodeResource(getResources(), R.drawable.img_black));
-    else if (mode == 3) {
-      File f = new File(getFilesDir(), "pic");
-      Bitmap b = f.exists() ? BitmapFactory.decodeFile(f.getPath()) : null;
-      if (b != null) v = imageView(b);
-    }
-    if (v == null) v = cardView();
-    v.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { hideUnlock(); } });
-    DisplayMetrics rm = new DisplayMetrics();
-    getSystemService(WindowManager.class).getDefaultDisplay().getRealMetrics(rm);
-    WindowManager.LayoutParams p = new WindowManager.LayoutParams(rm.widthPixels, rm.heightPixels,
-        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-        WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
-        | WindowManager.LayoutParams.FLAG_FULLSCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR,
-        PixelFormat.OPAQUE);
-    p.gravity = Gravity.TOP | Gravity.LEFT;
-    p.x = 0; p.y = 0;
-    p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
-    try { p.setFitInsetsTypes(0); } catch (Throwable t) {}
-    v.setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
-        | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+    if (preView == null) prebuild();
+    if (preView == null) return;
+    View v = preView; WindowManager.LayoutParams p = preP;
+    preView = null; preP = null;
     unlockView = v;
     getSystemService(WindowManager.class).addView(v, p);
   }
@@ -151,6 +168,7 @@ public class WatchService extends Service {
   }
   private void hideUnlock() {
     if (unlockView != null) { try { getSystemService(WindowManager.class).removeView(unlockView); } catch (Exception e) {} unlockView = null; }
+    h.postDelayed(new Runnable() { public void run() { if (Store.p(WatchService.this).getBoolean("unlock_on", true)) prebuild(); } }, 1500);
   }
   private void hidePopup() {
     if (popupView != null) { try { getSystemService(WindowManager.class).removeView(popupView); } catch (Exception e) {} popupView = null; }
