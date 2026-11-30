@@ -2,10 +2,10 @@
 
 Generated from `app/assets/azkar_v2.json` and `data/reports/audit.json`. Text, evening variants, counts and grades are unchanged from the backup.
 
-Summary: {"disputed": 24, "needs_review": 37, "unverified": 1, "verified": 15}
+Summary: {"disputed": 24, "needs_review": 45, "unverified": 1, "verified": 7}
 
 ## What is and is not verified
-- Quran records: the Arabic wording is compared to the Quran text (see QURAN_VERIFICATION.md). Only these are `verified`.
+- Quran records: only full exact or orthographic-only matches are `verified`. Records matched only as a partial excerpt remain `needs_review`; a partial match does not prove the entire stored text is an exact Quran quotation.
 - Repetition counts: **no count is source-verified** (18 records have a count above 1; each carries `count_not_source_verified:N`, and the app says so).
 - Morning/evening: only 5 of 23 morning/evening records carry a separate evening wording (`ev`); the others are listed as `no_separate_evening_wording` (valid only if the same wording is used morning and evening: needs a scholar to confirm).
 - z61 has no grade and is not a Quran verse: `unverified` with `no_grades_no_source`.
@@ -101,15 +101,15 @@ Summary: {"disputed": 24, "needs_review": 37, "unverified": 1, "verified": 15}
 | z59 | dua | 1 | needs_review | False | - |
 | z60 | dua | 1 | needs_review | False | - |
 | z61 | dua | 1 | unverified | False | no_grades_no_source |
-| z62 | dua | 1 | verified | False | quran_text_matches_mushaf:partial |
-| z63 | dua | 1 | verified | False | quran_text_matches_mushaf:partial |
-| z64 | dua | 1 | verified | False | quran_text_matches_mushaf:partial |
-| z65 | dua | 1 | verified | False | quran_text_matches_mushaf:partial |
-| z66 | dua | 1 | verified | False | quran_text_matches_mushaf:partial |
-| z67 | dua | 1 | verified | False | quran_text_matches_mushaf:partial |
+| z62 | dua | 1 | needs_review | False | quran_text_matches_mushaf:partial |
+| z63 | dua | 1 | needs_review | False | quran_text_matches_mushaf:partial |
+| z64 | dua | 1 | needs_review | False | quran_text_matches_mushaf:partial |
+| z65 | dua | 1 | needs_review | False | quran_text_matches_mushaf:partial |
+| z66 | dua | 1 | needs_review | False | quran_text_matches_mushaf:partial |
+| z67 | dua | 1 | needs_review | False | quran_text_matches_mushaf:partial |
 | z68 | dua | 1 | verified | False | quran_text_matches_mushaf:exact |
-| z69 | dua | 1 | verified | False | quran_text_matches_mushaf:partial |
-| z70 | dua | 1 | verified | False | quran_text_matches_mushaf:partial |
+| z69 | dua | 1 | needs_review | False | quran_text_matches_mushaf:partial |
+| z70 | dua | 1 | needs_review | False | quran_text_matches_mushaf:partial |
 | q100 | quran | 1 | verified | False | quran_text_matches_mushaf:exact |
 | q101 | quran | 1 | verified | False | quran_text_matches_mushaf:exact_alif_orthography |
 | q102 | quran | 1 | verified | False | quran_text_matches_mushaf:exact |
