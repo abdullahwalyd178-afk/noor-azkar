@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "batch": "hadith-source-cross-check-01",
+  "scope": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+  ],
+  "review_level": "source_index_cross_check_only",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "n1",
+      "references": [
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/JMSYH0HB/osoul",
+          "supports": [
+            "al-Bukhari 1",
+            "Abu Dawud 2201",
+            "Muslim 1907"
+          ]
+        },
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/hadith/sharh/127811",
+          "supports": [
+            "Ibn Hajar, al-Talkhis al-Habir 1/81: لا يصح لها إسناد، وهو وهم"
+          ]
+        }
+      ],
+      "finding": "Dorar associates the negative assessment with this report; its precise route/scope requires inspection of the printed source.",
+      "safe_action": "Preserve disputed status; do not erase or resolve the disagreement.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n2",
+      "references": [
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/YOHYvbWc?alts=1",
+          "supports": [
+            "Sahih Muslim 8",
+            "Umar report"
+          ]
+        },
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/N13BHAjR/osoul",
+          "supports": [
+            "Muslim chain through Yahya ibn Ya'mar and Ibn Umar from Umar"
+          ]
+        }
+      ],
+      "finding": "Companion narrator Umar; Muslim's chain includes Ibn Umar as transmitter. Keep narrator and chain-transmitter concepts distinct.",
+      "safe_action": "Keep reference; no blanket grade inferred from parallel routes.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n3",
+      "references": [
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/JDqeTpYd",
+          "supports": [
+            "al-Bukhari 8",
+            "Muslim 16",
+            "Abdullah ibn Umar"
+          ]
+        },
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/uBuD1V1P?osoul=1",
+          "supports": [
+            "Muslim 16"
+          ]
+        }
+      ],
+      "finding": "Candidates naming Ibn Abbas and Jarir are different narrator routes from the displayed Ibn Umar report.",
+      "safe_action": "Keep route-specific candidate records separate.",
+      "record_status": "pending"
+    },
+    {
+      "id": "n4",
+      "references": [
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/dgTSNGBS?osoul=1",
+          "supports": [
+            "al-Bukhari 3208",
+            "Muslim 2643",
+            "Abdullah ibn Mas'ud"
+          ]
+        },
+        {
+          "source": "Dorar",
+          "url": "https://dorar.net/h/PlSKZAGo?osoul=1",
+          "supports": [
+            "Muslim 2643"
+          ]
+        }
+      ],
+      "finding": "Canonical sources have small wording/extent differences; Daraqutni and Abu Nu'aym entries are route observations, not automatic conflicting grades for the Bukhari route.",
+      "safe_action": "Preserve source-specific matn variants.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "This machine-readable report records source-index evidence only. It is not a human review or hadith authentication."
+}
