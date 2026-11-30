@@ -47,7 +47,7 @@
           ]
         }
       ],
-      "finding": "The displayed supplication is an exact contiguous excerpt from 2:201, but it is not the complete verse: the verse begins «ومنهم من يقول». This is a partial-verse excerpt, not a text error.",
+      "finding": "The displayed supplication is an exact contiguous excerpt from 2:201, but it is not the complete verse: the verse begins «ومنهم من يقول». This is a partial-verse excerpt, not a text error. The displayed phrase was also checked as a normalized lexical excerpt against the corresponding bundled Uthmani verse text.",
       "safe_action": "Keep the Quran reference and mark the item as an excerpt from 2:201; do not label the excerpt as the full verse.",
       "record_status": "pending"
     },
@@ -61,8 +61,8 @@
           ]
         }
       ],
-      "finding": "The displayed text exactly covers verses 25 and 26 of Surah Taha («رب اشرح لي صدري ويسر لي أمري»). It is a complete two-verse excerpt, though not the full surrounding passage (verses 27–28 continue the supplication).",
-      "safe_action": "Keep the range 20:25–26 explicit; optionally add the continuation only as a separate source-verified variant, not by silently expanding this record.",
+      "finding": "The displayed text is an exact contiguous excerpt from the supplication spanning Taha 20:25–26, but it omits the opening «قال» from verse 25. It is therefore not the complete two-verse passage, although the prayer wording itself matches the Quranic text. The displayed phrase was also checked as a normalized lexical excerpt against the corresponding bundled Uthmani verse text.",
+      "safe_action": "Keep the reference 20:25–26 but label the item as the supplication excerpt, not as the complete two-verse passage.",
       "record_status": "pending"
     },
     {
@@ -75,7 +75,7 @@
           ]
         }
       ],
-      "finding": "The text «رب زدني علما» is an exact phrase from 20:114 but the full verse also contains the preceding statement «فتعالى الله الملك الحق ولا تعجل بالقرآن من قبل أن يقضى إليك وحيه وقل». This record is a partial-verse excerpt.",
+      "finding": "The text «رب زدني علما» is an exact phrase from 20:114 but the full verse also contains the preceding statement «فتعالى الله الملك الحق ولا تعجل بالقرآن من قبل أن يقضى إليك وحيه وقل». This record is a partial-verse excerpt. The displayed phrase was also checked as a normalized lexical excerpt against the corresponding bundled Uthmani verse text.",
       "safe_action": "Keep it marked as an excerpt from 20:114, not as the full ayah; retain the Quran citation.",
       "record_status": "pending"
     },
@@ -89,7 +89,7 @@
           ]
         }
       ],
-      "finding": "The phrase is an exact excerpt from 2:286, but the full verse continues with several further supplications. This is a partial-verse excerpt, not a complete ayah.",
+      "finding": "The phrase is an exact excerpt from 2:286, but the full verse continues with several further supplications. This is a partial-verse excerpt, not a complete ayah. The displayed phrase was also checked as a normalized lexical excerpt against the corresponding bundled Uthmani verse text.",
       "safe_action": "Label it as an excerpt from 2:286; avoid any UI label implying the whole verse is displayed.",
       "record_status": "pending"
     },
@@ -103,7 +103,7 @@
           ]
         }
       ],
-      "finding": "The phrase matches the concluding supplication in 17:24, but the verse begins with the instruction «واخفض لهما جناح الذل من الرحمة وقل». The app displays the supplication clause only.",
+      "finding": "The phrase matches the concluding supplication in 17:24, but the verse begins with the instruction «واخفض لهما جناح الذل من الرحمة وقل». The app displays the supplication clause only. The displayed phrase was also checked as a normalized lexical excerpt against the corresponding bundled Uthmani verse text.",
       "safe_action": "Keep as a partial-verse excerpt and make the verse range/reference clear.",
       "record_status": "pending"
     },
@@ -117,7 +117,7 @@
           ]
         }
       ],
-      "finding": "The supplication wording is an exact contiguous excerpt from 25:74, but the full verse begins «والذين يقولون». The current text is not the complete ayah.",
+      "finding": "The supplication wording is an exact contiguous excerpt from 25:74, but the full verse begins «والذين يقولون». The current text is not the complete ayah. The displayed phrase was also checked as a normalized lexical excerpt against the corresponding bundled Uthmani verse text.",
       "safe_action": "Mark as an excerpt from 25:74 and do not label it as the complete verse.",
       "record_status": "pending"
     },
@@ -131,7 +131,7 @@
           ]
         }
       ],
-      "finding": "The text matches the complete Arabic wording of 3:8 («ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة إنك أنت الوهاب»).",
+      "finding": "The text matches the complete Arabic wording of 3:8 («ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة إنك أنت الوهاب»). The displayed phrase was also checked as a normalized lexical excerpt against the corresponding bundled Uthmani verse text.",
       "safe_action": "Keep the full-verse designation and exact reference 3:8.",
       "record_status": "pending"
     },
@@ -145,7 +145,7 @@
           ]
         }
       ],
-      "finding": "The supplication is an exact excerpt from 7:23, but the complete verse begins «قالا ربنا ظلمنا أنفسنا». The app intentionally displays the dua portion only.",
+      "finding": "The supplication is an exact excerpt from 7:23, but the complete verse begins «قالا ربنا ظلمنا أنفسنا». The app intentionally displays the dua portion only. The displayed phrase was also checked as a normalized lexical excerpt against the corresponding bundled Uthmani verse text.",
       "safe_action": "Keep as a partial-verse excerpt; do not imply the complete ayah is displayed.",
       "record_status": "pending"
     },
@@ -159,7 +159,7 @@
           ]
         }
       ],
-      "finding": "The supplication is an exact contiguous excerpt from 2:127, but the full verse begins «وإذ يرفع إبراهيم القواعد من البيت وإسماعيل». The app displays only the prayer portion.",
+      "finding": "The supplication is an exact contiguous excerpt from 2:127, but the full verse begins «وإذ يرفع إبراهيم القواعد من البيت وإسماعيل». The app displays only the prayer portion. The displayed phrase was also checked as a normalized lexical excerpt against the corresponding bundled Uthmani verse text.",
       "safe_action": "Keep as a partial-verse excerpt and preserve its exact reference.",
       "record_status": "pending"
     },
@@ -173,7 +173,7 @@
           ]
         }
       ],
-      "finding": "The stored Arabic covers the complete Al-Fatihah text (1:1–7), including the basmala as the first verse in this surah.",
+      "finding": "The stored Arabic covers the complete Al-Fatihah text (1:1–7), including the basmala as the first verse in this surah. A normalized lexical comparison against the app's bundled `quran_uthmani.txt` matches the selected verses exactly; raw Unicode/diacritic byte-for-byte parity is not claimed.",
       "safe_action": "Retain as a complete surah; ensure the Uthmani asset and display text use the same canonical orthography.",
       "record_status": "pending"
     },
@@ -187,7 +187,7 @@
           ]
         }
       ],
-      "finding": "The stored text covers the complete Ayat al-Kursi (2:255), from «الله لا إله إلا هو الحي القيوم» through «وهو العلي العظيم».",
+      "finding": "The stored text covers the complete Ayat al-Kursi (2:255), from «الله لا إله إلا هو الحي القيوم» through «وهو العلي العظيم». A normalized lexical comparison against the app's bundled `quran_uthmani.txt` matches the selected verses exactly; raw Unicode/diacritic byte-for-byte parity is not claimed.",
       "safe_action": "Retain as a complete ayah and verify diacritics/orthography against the bundled Uthmani Quran asset.",
       "record_status": "pending"
     },
@@ -201,7 +201,7 @@
           ]
         }
       ],
-      "finding": "The stored text contains both complete closing verses 2:285 and 2:286, including the final supplication «فانصرنا على القوم الكافرين».",
+      "finding": "The stored text contains both complete closing verses 2:285 and 2:286, including the final supplication «فانصرنا على القوم الكافرين». A normalized lexical comparison against the app's bundled `quran_uthmani.txt` matches the selected verses exactly; raw Unicode/diacritic byte-for-byte parity is not claimed.",
       "safe_action": "Retain as the complete two-verse passage; keep the verse range 2:285–286 explicit.",
       "record_status": "pending"
     },
@@ -215,7 +215,7 @@
           ]
         }
       ],
-      "finding": "The stored text contains all four verses of Surah Al-Ikhlas. The basmala is displayed before the surah text as in the Mushaf presentation; preserve the established verse numbering convention.",
+      "finding": "The stored text contains all four verses of Surah Al-Ikhlas. The basmala is displayed before the surah text as in the Mushaf presentation; preserve the established verse numbering convention. A normalized lexical comparison against the app's bundled `quran_uthmani.txt` matches the selected verses exactly; raw Unicode/diacritic byte-for-byte parity is not claimed.",
       "safe_action": "Retain as a complete surah and verify Uthmani orthography against the bundled Quran asset.",
       "record_status": "pending"
     },
@@ -229,7 +229,7 @@
           ]
         }
       ],
-      "finding": "The stored text contains all five verses of Surah Al-Falaq, preceded by the basmala.",
+      "finding": "The stored text contains all five verses of Surah Al-Falaq, preceded by the basmala. A normalized lexical comparison against the app's bundled `quran_uthmani.txt` matches the selected verses exactly; raw Unicode/diacritic byte-for-byte parity is not claimed.",
       "safe_action": "Retain as a complete surah and verify Uthmani orthography against the bundled Quran asset.",
       "record_status": "pending"
     },
@@ -243,10 +243,10 @@
           ]
         }
       ],
-      "finding": "The stored text contains all six verses of Surah An-Nas, preceded by the basmala.",
+      "finding": "The stored text contains all six verses of Surah An-Nas, preceded by the basmala. A normalized lexical comparison against the app's bundled `quran_uthmani.txt` matches the selected verses exactly; raw Unicode/diacritic byte-for-byte parity is not claimed.",
       "safe_action": "Retain as a complete surah and verify Uthmani orthography against the bundled Quran asset.",
       "record_status": "pending"
     }
   ],
-  "note": "Quran reference and excerpt-boundary comparison only. This report does not authenticate hadith attribution or replace a character-by-character comparison with the app's bundled Uthmani Quran asset. All records remain pending. No Quran text, wording, or status was changed."
+  "note": "Quran reference, excerpt-boundary, and normalized lexical comparison against the bundled Uthmani asset. Raw Unicode/diacritic byte-for-byte parity is not claimed. All records remain pending. No Quran text, wording, or status was changed."
 }
