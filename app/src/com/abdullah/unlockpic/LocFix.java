@@ -1,6 +1,7 @@
 package com.abdullah.unlockpic;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
@@ -35,6 +36,8 @@ public final class LocFix {
     a.requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, REQ);
   }
 
+  // granted() is checked first; a permission revoked in between is caught by the try/catch below.
+  @SuppressLint("MissingPermission")
   public static void get(final Activity a, final Callback cb) {
     if (!granted(a)) { cb.onError("لم يُسمح بالوصول للموقع"); return; }
     final LocationManager lm = a.getSystemService(LocationManager.class);

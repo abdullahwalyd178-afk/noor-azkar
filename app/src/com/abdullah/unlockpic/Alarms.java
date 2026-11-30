@@ -53,6 +53,10 @@ public final class Alarms {
     open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     PendingIntent show = PendingIntent.getActivity(c, rc, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     try {
+      if (android.os.Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) {
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi); // exact alarms withheld: inexact is better than nothing
+        return;
+      }
       am.setAlarmClock(new AlarmManager.AlarmClockInfo(at, show), pi);
     } catch (Throwable e) {
       try { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi); } catch (Throwable ignored) { }
