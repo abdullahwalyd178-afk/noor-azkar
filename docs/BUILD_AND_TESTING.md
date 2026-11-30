@@ -14,7 +14,7 @@ JDK 17, Android SDK (platform 34, build-tools 34.0.0), `zip`/`unzip`, Python 3.
 | `tests/test_data.py` (16) | data files load, structure, counts, assets in sync, loader behaviour on missing/corrupt files |
 | `tests/test_religious_data.py` (26) | 82 hadith, 77 azkar, Quran records, flags vs grades, statuses, counts, evening variants, wording unchanged vs backup, corrupted-text detection |
 | `python3 data/verify_quran.py` | 20 Quran records vs cached mushaf text |
-| `tests/test_structure.py` (18) | Manifest/classes, SDK levels, no INTERNET, build script, Gradle/CI/wrapper, docs, prayer core |
+| `tests/test_structure.py` | Manifest/classes, SDK levels, no INTERNET, build script, Gradle/CI/wrapper, docs, prayer core, widget/CI regression, azkar expansion integration, dynamic view IDs |
 | `tests/test_prayer.sh` (previously reported 303 assertions; rerun required) | compiles the real `PrayerCalc.java`: reference comparisons, DST, polar, invalid coordinate/date/timezone validation, next-prayer logic |
 | `tests/test_azkar_expansion.sh` | compiles and runs the same pure-Java expansion helper used by `Store.expanded`; covers null/empty, disabled, malformed/blank text, order and repetition bounds |
 
