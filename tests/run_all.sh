@@ -18,6 +18,7 @@ python3 tests/test_pdf.py
 bash tests/test_pdf.sh
 python3 tests/test_ui_features.py
 bash tests/test_prayer.sh
+bash tests/test_adhan_feature.sh
 bash tests/test_azkar_expansion.sh
 bash tests/test_qibla.sh
 echo ALL TESTS OK

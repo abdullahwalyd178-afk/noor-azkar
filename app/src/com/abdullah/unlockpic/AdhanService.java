@@ -1,0 +1,154 @@
+package com.abdullah.unlockpic;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.AssetFileDescriptor;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
+import android.os.IBinder;
+import android.os.PowerManager;
+
+/**
+ * Plays the adhan at prayer time as a real alarm, not a notification.
+ *
+ * How it beats silent mode: the audio is played with USAGE_ALARM, i.e. on the ALARM stream
+ * (AudioManager.STREAM_ALARM). The ringer mode (silent/vibrate) does not silence the alarm
+ * stream — the same stream the clock app uses. See docs/PRAYER_ADHAN_COUNTDOWN.md for the honest
+ * limits: Do Not Disturb CAN silence the alarm stream unless the app is allowed as a DND
+ * exception, and some phones' battery optimization can delay the exact alarm that starts this.
+ *
+ * The clips come from the Salatuk adhan set bundled under assets/adhans/ (see AdhanPlan for the
+ * layout). When a clip is missing, this falls back to RingService's beep so the prayer is never
+ * silently missed. Stops after the last clip, after MAX_MS, or when the user presses stop/snooze
+ * in AlarmActivity.
+ */
+public class AdhanService extends Service {
+  static final String ACTION_START = "adhan_start", ACTION_STOP = "adhan_stop";
+  static final long MAX_MS = 5 * 60 * 1000L;
+  static final int NOTIF_ID = 78;
+
+  private MediaPlayer player;
+  private String[] playlist = new String[0];
+  private int track = 0;
+  private String what = "حان وقت الصلاة";
+  private final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+  private final Runnable timeout = new Runnable() { public void run() { finish(); } };
+
+  /** Start the adhan for a prayer (index from PrayerCalc). No-op when adhan is disabled. */
+  static void start(Context c, int prayerIndex) {
+    try {
+      if (!Store.p(c).getBoolean("adhan_on", true)) return;
+      c.startForegroundService(new Intent(c, AdhanService.class).setAction(ACTION_START)
+          .putExtra("i", prayerIndex));
+    } catch (Throwable ignored) { }
+  }
+
+  static void stop(Context c) {
+    try { c.startService(new Intent(c, AdhanService.class).setAction(ACTION_STOP)); } catch (Throwable ignored) { }
+  }
+
+  public int onStartCommand(Intent in, int flags, int startId) {
+    String a = in == null ? ACTION_START : String.valueOf(in.getAction());
+    if (ACTION_STOP.equals(a)) { finish(); return START_NOT_STICKY; }
+    int idx = in == null ? PrayerCalc.FAJR : in.getIntExtra("i", PrayerCalc.FAJR);
+    if (idx < 0 || idx >= PrayerTimes.NAMES.length || idx == PrayerCalc.SUNRISE) idx = PrayerCalc.FAJR;
+    what = "حان وقت " + PrayerTimes.NAMES[idx];
+    String style = Store.p(this).getString("adhan_style", AdhanPlan.STYLES[0]);
+    int voice = Store.p(this).getInt("adhan_voice", 1);
+    playlist = AdhanPlan.playlistFor(idx, style, voice);
+    track = 0;
+    foreground();
+    h.removeCallbacks(timeout);
+    h.postDelayed(timeout, MAX_MS);
+    playNext();
+    return START_STICKY;
+  }
+
+  private void foreground() {
+    NotificationManager nm = getSystemService(NotificationManager.class);
+    if (nm == null) return;
+    try {
+      nm.createNotificationChannel(new NotificationChannel("adhan", "الأذان", NotificationManager.IMPORTANCE_HIGH));
+      Intent open = new Intent(this, AlarmActivity.class);
+      open.putExtra("what", what).putExtra("detail", "اضغط لإيقاف الأذان");
+      open.putExtra("adhan", true).putExtra("i", idx);
+      open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+      PendingIntent full = PendingIntent.getActivity(this, NOTIF_ID, open,
+          PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+      Intent stopIn = new Intent(this, AdhanService.class).setAction(ACTION_STOP);
+      PendingIntent stopPi = PendingIntent.getService(this, NOTIF_ID + 1, stopIn,
+          PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+      Notification n = new Notification.Builder(this, "adhan")
+          .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+          .setContentTitle(what).setContentText("الأذان يُسمَع الآن — اضغط لإيقافه")
+          .setFullScreenIntent(full, true)
+          .setContentIntent(full)
+          .addAction(new Notification.Action.Builder(null, "إيقاف", stopPi).build())
+          .setOngoing(true)
+          .build();
+      startForeground(NOTIF_ID, n);
+    } catch (Throwable ignored) { }
+  }
+
+  private void playNext() {
+    releasePlayer();
+    if (track >= playlist.length) { finish(); return; }
+    try {
+      AssetFileDescriptor fd = getAssets().openFd(playlist[track]);
+      MediaPlayer mp = new MediaPlayer();
+      mp.setAudioAttributes(new AudioAttributes.Builder()
+          .setUsage(AudioAttributes.USAGE_ALARM)
+          .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+          .build());
+      mp.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
+      mp.setDataSource(fd.getFileDescriptor(), fd.getStartOffset(), fd.getLength());
+      fd.close();
+      mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+        public void onCompletion(MediaPlayer m) { track++; playNext(); }
+      });
+      mp.setOnErrorListener(new MediaPlayer.OnErrorListener() {
+        public boolean onError(MediaPlayer m, int whatCode, int extra) { fallbackBeep(); return true; }
+      });
+      mp.prepare();
+      player = mp;
+      mp.start();
+    } catch (Throwable e) {
+      fallbackBeep();
+    }
+  }
+
+  /** A clip is missing or unplayable: ring the built-in beep instead of staying silent. */
+  private void fallbackBeep() {
+    releasePlayer();
+    try { RingService.start(this, what, "تعذّر تشغيل ملف الأذان — التنبيه البديل"); } catch (Throwable ignored) { }
+    finish();
+  }
+
+  private void releasePlayer() {
+    if (player != null) {
+      try { player.stop(); } catch (Throwable ignored) { }
+      try { player.release(); } catch (Throwable ignored) { }
+      player = null;
+    }
+  }
+
+  private void finish() {
+    h.removeCallbacksAndMessages(null);
+    releasePlayer();
+    try { stopForeground(true); } catch (Throwable ignored) { }
+    stopSelf();
+  }
+
+  public void onDestroy() {
+    h.removeCallbacksAndMessages(null);
+    releasePlayer();
+    super.onDestroy();
+  }
+
+  public IBinder onBind(Intent i) { return null; }
+}

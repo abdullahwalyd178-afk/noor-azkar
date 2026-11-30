@@ -13,7 +13,12 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Full-screen alarm screen: dismiss stops the ring, snooze rings again after the snooze time. */
+/**
+ * Full-screen alarm screen: dismiss stops the ring, snooze rings again after the snooze time.
+ * When opened for the adhan (extra "adhan" == true) it does NOT start the beeper — the adhan is
+ * already playing through AdhanService — and both buttons stop the adhan (snooze replays the
+ * adhan after 10 minutes instead of the beep).
+ */
 public class AlarmActivity extends Activity {
   protected void onCreate(Bundle b) {
     super.onCreate(b);
@@ -25,6 +30,8 @@ public class AlarmActivity extends Activity {
     }
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
         | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON | WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD);
+    final boolean adhan = getIntent() != null && getIntent().getBooleanExtra("adhan", false);
+    final int adhanIdx = getIntent() == null ? 0 : getIntent().getIntExtra("i", 0);
     String what = getIntent() == null ? "تنبيه" : getIntent().getStringExtra("what");
     String detail = getIntent() == null ? "" : getIntent().getStringExtra("detail");
     final int[] T = Store.theme(this);
@@ -43,16 +50,19 @@ public class AlarmActivity extends Activity {
       root.addView(d);
     }
     Button stop = Ui.btn(this, "إيقاف", 0xFF2E9E5B, Color.WHITE);
-    stop.setOnClickListener(v -> { RingService.stop(this); finish(); });
+    stop.setOnClickListener(v -> { RingService.stop(this); AdhanService.stop(this); finish(); });
     root.addView(stop);
     Button snooze = Ui.btn(this, "تأجيل 10 دقائق", 0xFFE0A500, 0xFF3A2A00);
     snooze.setOnClickListener(v -> {
-      Alarms.snooze(this, 10, what, detail);
+      if (adhan) Alarms.snoozeAdhan(this, 10, adhanIdx);
+      else Alarms.snooze(this, 10, what, detail);
       RingService.stop(this);
+      AdhanService.stop(this);
       finish();
     });
     root.addView(snooze);
     setContentView(root);
-    RingService.start(this);
+    // The beeper starts only for a normal ring: for the adhan, AdhanService is already playing.
+    if (!adhan) RingService.start(this);
   }
 }

@@ -22,6 +22,7 @@ public class WirdReceiver extends BroadcastReceiver {
       if (!Alarms.kahfDone(c)) RingService.start(c);
       return;
     }
+    if (Alarms.A_ADHAN.equals(action)) { AdhanService.start(c, i); return; } // a real alarm: not silenced by quiet mode
     if (Alarms.quiet(c)) return; // quiet mode: no notification, the schedule is already refreshed
     if (Alarms.A_MORNING.equals(action)) { azkar(c, false); return; }
     if (Alarms.A_EVENING.equals(action)) { azkar(c, true); return; }

@@ -12,13 +12,14 @@ import java.util.List;
 
 /**
  * Every reminder this app schedules: the daily wird times, the prayer notifications with the after-prayer azkar,
- * and the fasting reminder. Alarms use setAndAllowWhileIdle (no exact-alarm permission is requested), so a reminder
- * can arrive a few minutes late. Nothing here needs a network.
+ * and the fasting reminder. Plain reminders use setAndAllowWhileIdle (no exact-alarm permission is requested), so
+ * a reminder can arrive a few minutes late. Real alarms — the ring, the adhan and Al-Kahf — use setAlarmClock,
+ * which is exact, shows the alarm icon, and rings on the alarm stream. Nothing here needs a network.
  */
 public final class Alarms {
   public static final String A_WIRD = "wird", A_PRAYER = "prayer", A_AFTER = "after", A_FAST = "fast", A_BUSY = "busy",
-      A_RING = "ring", A_KAHF = "kahf", A_MORNING = "morning", A_EVENING = "evening";
-  static final int RC_WIRD = 1000, RC_PRAYER = 1100, RC_AFTER = 1200, RC_FAST = 1300, RC_BUSY = 1400, RC_RING = 1500, RC_KAHF = 1600, RC_MORNING = 1700, RC_EVENING = 1800;
+      A_RING = "ring", A_KAHF = "kahf", A_MORNING = "morning", A_EVENING = "evening", A_ADHAN = "adhan";
+  static final int RC_WIRD = 1000, RC_PRAYER = 1100, RC_AFTER = 1200, RC_FAST = 1300, RC_BUSY = 1400, RC_RING = 1500, RC_KAHF = 1600, RC_MORNING = 1700, RC_EVENING = 1800, RC_ADHAN = 1900;
   static final String[] PRAYER_KEYS = {"fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"};
   static final String DEFAULT_TIMES = "06:30,15:00,21:30";
 
@@ -39,6 +40,9 @@ public final class Alarms {
     try { schedulePrayers(c); } catch (Throwable e) { }
     try { scheduleFasting(c); } catch (Throwable e) { }
     try { scheduleKahf(c); } catch (Throwable e) { }
+    // The persistent countdown notification belongs to a foreground service: keep it running
+    // (it restarts itself on boot via BootReceiver -> scheduleAll).
+    try { PrayerCountdownService.ensureRunning(c); } catch (Throwable e) { }
   }
 
   // ---- real alarms (setAlarmClock: exact, shows the alarm icon, rings on the alarm stream) ----
@@ -50,6 +54,9 @@ public final class Alarms {
     Intent open = new Intent(c, AlarmActivity.class);
     open.putExtra("what", in.getStringExtra("what"));
     open.putExtra("detail", in.getStringExtra("detail"));
+    // Carry the adhan marker through, so opening the screen from the alarm icon behaves like the adhan screen.
+    open.putExtra("adhan", in.getBooleanExtra("adhan", false));
+    open.putExtra("i", in.getIntExtra("i", 0));
     open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     PendingIntent show = PendingIntent.getActivity(c, rc, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     try {
@@ -69,6 +76,17 @@ public final class Alarms {
     in.putExtra("what", what == null ? "تنبيه" : what);
     in.putExtra("detail", detail == null ? "" : detail);
     setExactAlarm(c, RC_RING, System.currentTimeMillis() + Math.max(1, minutes) * 60000L, in);
+  }
+
+  /** Snooze the adhan: it plays again after `minutes` (the beep snooze in snooze() is separate). */
+  public static void snoozeAdhan(Context c, int minutes, int prayerIndex) {
+    int idx = Math.max(0, Math.min(PrayerTimes.NAMES.length - 1, prayerIndex));
+    if (idx == PrayerCalc.SUNRISE) idx = PrayerCalc.FAJR;
+    Intent in = intent(c, A_ADHAN, idx);
+    in.putExtra("adhan", true);
+    in.putExtra("what", "حان وقت " + PrayerTimes.NAMES[idx]);
+    in.putExtra("detail", "الأذان يُسمَع الآن — اضغط لإيقافه");
+    setExactAlarm(c, RC_ADHAN + idx, System.currentTimeMillis() + Math.max(1, minutes) * 60000L, in);
   }
 
   // ---- Friday Surat al-Kahf ----
@@ -163,6 +181,16 @@ public final class Alarms {
       else cancel(c, RC_PRAYER + i, intent(c, A_PRAYER, i));
       if (p.getBoolean("pa_" + PRAYER_KEYS[i], false) && ms > 0) setAlarm(c, RC_AFTER + i, ms + delay * 60000L, intent(c, A_AFTER, i));
       else cancel(c, RC_AFTER + i, intent(c, A_AFTER, i));
+      // Adhan at the exact prayer time: the same per-prayer toggle as the reminder, plus the
+      // global "adhan_on" switch. An exact clock alarm, so it fires on time even in Doze; the
+      // receiver starts AdhanService on the alarm stream (sounds even when the phone is silent).
+      if (p.getBoolean("adhan_on", true) && p.getBoolean("pn_" + PRAYER_KEYS[i], true) && ms > 0) {
+        Intent ad = intent(c, A_ADHAN, i);
+        ad.putExtra("adhan", true);
+        ad.putExtra("what", "حان وقت " + PrayerTimes.NAMES[i]);
+        ad.putExtra("detail", "الأذان يُسمَع الآن — اضغط لإيقافه");
+        setExactAlarm(c, RC_ADHAN + i, ms, ad);
+      } else cancel(c, RC_ADHAN + i, intent(c, A_ADHAN, i));
     }
     // morning azkar after Fajr, evening azkar after Asr
     int ad = Math.max(0, Math.min(120, p.getInt("az_delay", 20)));
