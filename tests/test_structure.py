@@ -274,5 +274,42 @@ class WidgetAndCiRegression(unittest.TestCase):
         self.assertIn(".replace('ؤ', 'و').replace('ئ', 'ي')", store)
         self.assertIn("Store.normArabic(q.trim())", search)
 
+class AskIslam(unittest.TestCase):
+    """The in-app question search: offline only, over the bundled text, never an invented answer."""
+
+    def test_ask_activity_is_manifested_and_reachable(self):
+        manifest = read(MANIFEST)
+        main = read(os.path.join(SRC, "MainActivity.java"))
+        self.assertIn('android:name=".AskActivity"', manifest)
+        self.assertIn("AskActivity.class", main)
+        self.assertIn('"اسأل الإسلام"', main)
+
+    def test_ask_search_uses_no_network(self):
+        for name in ("AskActivity.java", "AskSearch.java"):
+            src = read(os.path.join(SRC, name))
+            for banned in ("HttpURLConnection", "java.net", "http://", "https://", "WebView"):
+                self.assertNotIn(banned, src, name + " must stay offline: " + banned)
+
+    def test_ask_search_shares_the_arabic_normalization_rules(self):
+        ask = read(os.path.join(SRC, "AskSearch.java"))
+        store = read(os.path.join(SRC, "Store.java"))
+        for rule in (".replace('ٱ', 'ا')", ".replace('ى', 'ي').replace('ة', 'ه')"):
+            self.assertIn(rule, ask)
+            self.assertIn(rule, store)
+
+    def test_ask_search_searches_only_bundled_text_and_says_so(self):
+        ask = read(os.path.join(SRC, "AskActivity.java"))
+        self.assertIn('Store.asset(this, "azkar_v2.json")', ask)
+        self.assertIn('Store.asset(this, "hadith_v2.json")', ask)
+        self.assertIn("مفيش فتاوى", ask)
+        self.assertIn("مفيش نص جوه التطبيق", ask)
+        self.assertIn("MAX_RESULTS = 25", ask)
+
+    def test_ask_search_is_tested(self):
+        self.assertIn("bash tests/test_ask.sh", read(os.path.join(ROOT, "tests", "run_all.sh")))
+        self.assertIn("tests/AskTest.java", read(os.path.join(ROOT, "tests", "test_ask.sh")))
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "docs", "ASK.md")))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

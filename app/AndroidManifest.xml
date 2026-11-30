@@ -40,6 +40,7 @@
     <activity android:name=".WirdActivity" android:exported="false"/>
     <activity android:name=".AlarmActivity" android:exported="false" android:showOnLockScreen="true" android:turnScreenOn="true"/>
     <activity android:name=".KahfActivity" android:exported="false"/>
+    <activity android:name=".AskActivity" android:exported="false"/>
     <receiver android:name=".ReminderReceiver" android:exported="false"/>
     <receiver android:name=".WirdReceiver" android:exported="false"/>
     <receiver android:name=".TasbeehWidget" android:exported="false">
