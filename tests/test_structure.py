@@ -140,5 +140,23 @@ class RepairPass(unittest.TestCase):
         self.assertNotIn("android.permission.INTERNET", m)
 
 
+class WidgetAndCiRegression(unittest.TestCase):
+    def test_widget_uses_enabled_user_azkar_not_builtin_array(self):
+        widget = read(os.path.join(SRC, "ZekrWidget.java"))
+        self.assertIn("Store.expanded(context)", widget)
+        self.assertNotIn("Store.DEF", widget)
+        self.assertIn("azkar.isEmpty()", widget)
+
+    def test_custom_azkar_edits_refresh_widget(self):
+        activity = read(os.path.join(SRC, "AzkarActivity.java"))
+        self.assertGreaterEqual(activity.count("ZekrWidget.refresh(this)"), 4)
+
+    def test_ci_does_not_suppress_compiler_or_sdk_failures(self):
+        workflow = read(os.path.join(ROOT, ".github", "workflows", "ci.yml"))
+        self.assertNotIn("|| true", workflow)
+        self.assertIn("set -euo pipefail", workflow)
+        self.assertIn("PIPESTATUS[1]", workflow)
+        self.assertIn("javac -encoding UTF-8", workflow)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
