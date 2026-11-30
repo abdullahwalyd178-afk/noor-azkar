@@ -76,3 +76,22 @@ For Azkar, preserve the separate dimensions of wording, occasion, morning/evenin
 ## Exit criteria for Phase 3
 
 Phase 3 is complete only when the canonical schema is documented and machine-validated, the consumer inventory is complete, conversion is deterministic and lossless against the baseline, all readers have compatibility coverage, and CI passes on the final branch head. A successful JSON parse alone is not sufficient.
+
+## Implemented Phase 3 migration-preview slice
+
+The branch now includes:
+
+- `schemas/hadith-v2.schema.json` and `schemas/azkar-v2.schema.json`: explicit structural contracts for the current records.
+- `schemas/canonical-content-preview-v1.schema.json`: contract for a lossless envelope around each current record.
+- `data/canonical_content_preview.py`: deterministic, read-only converter that wraps all 82 Hadith and 77 Azkar records with source path, source index, collection membership, text hash, payload hash, and the complete original payload.
+- `tests/test_content_schema.py`: dependency-free validation of source data, packaged mirror parity, collection counts, and invalid-schema cases.
+- `tests/test_canonical_preview.py`: checks all 159 records are preserved, stable identity/hash generation, multi-part Hadith and route-scoped grading preservation, and Azkar duplicate/evening-policy preservation.
+- CI executes both new test files.
+
+Generate a local preview (the output is intentionally not committed and is not consumed by the app):
+
+```bash
+python3 data/canonical_content_preview.py --output build/canonical-content-preview-v1.json
+```
+
+This is deliberately a lossless compatibility envelope, not the final normalized authoring database. It makes source provenance and identity explicit without guessing that two similar texts are the same narration or that a stored grade belongs to a different route. It must pass CI before any consumer is migrated.
