@@ -85,6 +85,9 @@ jobs:
       - name: Updater transport security contract tests
         run: python3 tests/test_update_security.py
 
+      - name: Final repository and release safety gate
+        run: python3 tests/test_final_release_gate.py
+
       - name: Quran wird tests (text, plan, hijri, quiet hours, fasting)
         run: python3 tests/test_quran_wird.py
 
