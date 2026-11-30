@@ -4,15 +4,15 @@ This checklist is the final gate after all stacked implementation PRs. Passing C
 
 ## Automated CI gates
 
-- [ ] All Python data, schema, source, Quran-reference, structure, and regression tests pass.
-- [ ] All pure-Java policy, normalization, classification, prayer, release-security, and contrast tests pass.
-- [ ] Canonical authoring assets and packaged Android mirrors pass byte-for-byte parity.
-- [ ] Quran text integrity and every Tajweed example reference pass against the bundled Tanzil asset.
-- [ ] Full plain-SDK debug APK build succeeds.
-- [ ] Gradle `:app:assembleDebug` succeeds.
-- [ ] Android Lint `:app:lintDebug` succeeds.
-- [ ] APK badging matches package `com.abdullah.unlockpic` and the expected version.
-- [ ] Debug APK signature verifies; no release signing key is generated or committed.
+- [x] All Python data, schema, source, Quran-reference, structure, and regression tests pass.
+- [x] All pure-Java policy, normalization, classification, prayer, release-security, and contrast tests pass.
+- [x] Canonical authoring assets and packaged Android mirrors pass byte-for-byte parity.
+- [x] Quran text integrity and every Tajweed example reference pass against the bundled Tanzil asset.
+- [x] Full plain-SDK debug APK build succeeds.
+- [x] Gradle `:app:assembleDebug` succeeds.
+- [x] Android Lint `:app:lintDebug` succeeds.
+- [x] APK badging matches package `com.abdullah.unlockpic` and the expected version.
+- [x] Debug APK signature verifies; no release signing key is generated or committed.
 
 ## Manual Android device tests
 
@@ -49,4 +49,4 @@ This checklist is the final gate after all stacked implementation PRs. Passing C
 
 ## Current status
 
-The automated implementation work is progressing through stacked review branches. Human religious review and real-device testing are not claimed complete by CI or by this checklist.
+CI run #628 passed the complete host regression suite, plain-SDK debug APK build, Gradle assembleDebug, Android Lint, and artifact upload. Human religious review and real-device testing are still open and are not claimed complete by CI.
