@@ -65,10 +65,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/lint
-          mapfile -t sources < <(find app/src -name '*.java' -print | sort)
+          # Compile the platform-independent logic in isolation. Android app sources
+          # reference the generated R class and must be compiled by the Android Gradle
+          # plugin below, which also runs Android Lint.
           javac -encoding UTF-8 -source 8 -target 8 -Xlint:all -Xlint:-options \
-            -cp "$ANDROID_HOME/platforms/android-34/android.jar" \
-            -d build/lint "${sources[@]}" 2>&1 | tee build/lint/javac-lint.txt | tail -50
+            -d build/lint \
+            app/src/com/abdullah/unlockpic/PrayerCalc.java \
+            app/src/com/abdullah/unlockpic/AzkarExpansion.java \
+            2>&1 | tee build/lint/javac-lint.txt | tail -50
 
       - name: Build debug APK (build.sh, plain SDK tools)
         env:
