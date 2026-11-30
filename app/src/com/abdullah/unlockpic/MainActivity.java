@@ -293,9 +293,11 @@ public class MainActivity extends Activity {
     int foreground = colorful ? ColorContrast.ensureContrast(tc, c1, c2) : Store.tx(this);
     TextView icon = Ui.tv(this, ic, 30, foreground, false);
     icon.setGravity(Gravity.CENTER);
+    icon.setBackgroundColor(Color.TRANSPARENT);
     t.addView(icon);
     TextView label = Ui.tv(this, lb, 14, foreground, true);
     label.setGravity(Gravity.CENTER);
+    label.setBackgroundColor(Color.TRANSPARENT);
     label.setMaxLines(2);
     t.addView(label);
     t.setContentDescription(lb);
