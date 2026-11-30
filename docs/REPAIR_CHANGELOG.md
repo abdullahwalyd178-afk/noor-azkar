@@ -18,4 +18,4 @@ See RELIGIOUS_DATA_AUDIT.md. New files: `data/audit.py`, `data/verify_quran.py`,
 `tests/PrayerTimes_core.java` (a stale copy of the prayer code; the real class is now tested directly).
 
 ## Unresolved
-See RELIGIOUS_DATA_AUDIT.md ("Not done"), BUILD_AND_TESTING.md ("Not tested"), and: widget shows the built-in list (`Store.DEF`, protected content) with the selected theme; the app has no custom-adhkar feature for it to reflect. ReaderActivity and Adhkar.java are unused but kept. targetSdk stays 33 (raising it needs approval and device testing).
+See RELIGIOUS_DATA_AUDIT.md ("Not done"), BUILD_AND_TESTING.md ("Not tested"), and: ReaderActivity and Adhkar.java are unused but kept. targetSdk stays 33 (raising it needs approval and device testing).
