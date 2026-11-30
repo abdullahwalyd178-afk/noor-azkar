@@ -83,7 +83,7 @@ public class ZekrActivity extends Activity {
       TextView auditBadge = Ui.tv(this, "حالة المراجعة: " + auditLabel, 12, auditColor, true);
       auditBadge.setPadding(0, Store.dp(this, 6), 0, 0);
       c.addView(auditBadge);
-      if (cnt > 1) { TextView cn = Ui.tv(this, "العدد (" + cnt + ") لم يُتحقق منه من مصدر بعد؛ راجع الحديث.", 11, Color.GRAY, false); c.addView(cn); }
+      TextView cn = Ui.tv(this, "عدد التكرار المعروض غير معتمد آليًا من المصدر في هذه النسخة.", 11, Color.GRAY, false); c.addView(cn);
       if (o.optString("status").equals("unverified") && !o.optBoolean("quran") && o.optString("quran_ref").length() == 0) c.addView(Ui.tv(this, "حالة التوثيق: غير موثّق", 11, 0xFFC0392B, true));
       if (o.optBoolean("weak")) {
         TextView w = Ui.tv(this, "⚠ بعض المحدثين ضعّفوا هذا الذكر أو بعض ألفاظه/طرقه (راجع الأحكام أدناه) - ذُكر هنا للتوثيق ولا نجزم بثبوته بهذا اللفظ.", 12, 0xFFC0392B, true);
