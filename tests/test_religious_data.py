@@ -332,6 +332,18 @@ class HadithSourceAuditReports(unittest.TestCase):
                 self.assertTrue(ref["url"].startswith("https://"), item["id"])
 
 
+    def test_azkar_source_audit_batch_01_is_complete_and_pending(self):
+        report = J("data", "reports", "azkar_source_audit_batch_01.json")
+        self.assertFalse(report["scholarly_authentication"])
+        self.assertFalse(report["human_approval"])
+        self.assertEqual({x["id"] for x in report["records"]}, {f"z{i}" for i in range(16)})
+        for item in report["records"]:
+            self.assertEqual(item["record_status"], "pending", item["id"])
+            self.assertTrue(item["references"], item["id"])
+            for ref in item["references"]:
+                self.assertTrue(ref["url"].startswith("https://"), item["id"])
+
+
 class Cache(unittest.TestCase):
     def test_reports_exist_and_summary(self):
         r = J('data', 'reports', 'audit.json'); self.assertEqual(sum(r['summary']['hadith'].values()), 82); self.assertEqual(sum(r['summary']['azkar'].values()), 77)
