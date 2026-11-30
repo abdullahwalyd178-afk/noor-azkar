@@ -63,6 +63,37 @@ public final class Update {
     return c;
   }
 
+  /** Follow only bounded HTTPS redirects to GitHub's own release CDN hosts. */
+  private static HttpURLConnection openReleaseAsset(String value) throws Exception {
+    URL current = new URL(value);
+    for (int hop = 0; hop < 6; hop++) {
+      HttpURLConnection connection = (HttpURLConnection) current.openConnection();
+      connection.setConnectTimeout(10000);
+      connection.setReadTimeout(30000);
+      connection.setInstanceFollowRedirects(false);
+      connection.setRequestProperty("User-Agent", UA);
+      connection.setRequestProperty("Accept", "application/octet-stream");
+      int code;
+      try {
+        code = connection.getResponseCode();
+      } catch (Exception error) {
+        connection.disconnect();
+        throw error;
+      }
+      if (code >= 300 && code < 400) {
+        String location = connection.getHeaderField("Location");
+        connection.disconnect();
+        if (location == null || location.trim().isEmpty()) throw new Exception("missing redirect location");
+        URL next = new URL(current, location);
+        if (!ReleaseInfo.isAllowedRedirectUrl(next.toString())) throw new SecurityException("untrusted redirect");
+        current = next;
+        continue;
+      }
+      return connection;
+    }
+    throw new Exception("too many redirects");
+  }
+
   /** Reads the newest release and compares it with the installed build. Never downloads here. */
   public static void check(final Activity a, final Callback cb) {
     final Handler h = new Handler(Looper.getMainLooper());
@@ -93,6 +124,7 @@ public final class Update {
             apk = ReleaseInfo.apkUrl(json);
             if (remote <= 0) err = "آخر إصدار مالوش رقم واضح.";
             else if (apk.length() == 0) err = "آخر إصدار مالوش ملف APK مرفق.";
+            else if (!ReleaseInfo.isAllowedApkUrl(apk)) err = "رابط ملف التحديث غير موثوق؛ لن يتم تنزيله.";
           }
         } catch (Throwable e) {
           err = "تعذّر الاتصال بـ GitHub. اتأكد من الإنترنت.";
@@ -140,7 +172,7 @@ public final class Update {
     }
   }
 
-  /** Downloads the release APK into the app's own folder, then calls back on the main thread. */
+  /** Downloads only an HTTPS GitHub release APK into the app's own folder. */
   public static void download(final Activity a, final String apkUrl, final int version,
                               final Progress cb) {
     final Handler h = new Handler(Looper.getMainLooper());
@@ -148,62 +180,72 @@ public final class Update {
     new Thread(new Runnable() {
       public void run() {
         File out = null;
-        String err = null;
         File part = null;
+        String err = null;
+        HttpURLConnection connection = null;
         try {
+          if (version <= 0 || !ReleaseInfo.isAllowedApkUrl(apkUrl)) throw new SecurityException("invalid release URL or version");
           if (!dir.isDirectory() && !dir.mkdirs()) throw new Exception("no dir");
           File[] old = dir.listFiles();
-          if (old != null) for (File f : old) if (f.getName().endsWith(".apk") || f.getName().endsWith(".part")) f.delete();
+          if (old != null) for (File file : old) {
+            if (file.getName().endsWith(".apk") || file.getName().endsWith(".part")) file.delete();
+          }
           out = new File(dir, ReleaseInfo.downloadName(version));
           part = new File(dir, ReleaseInfo.downloadName(version) + ".part");
-          HttpURLConnection c = open(apkUrl);
-          c.setRequestProperty("Accept", "application/octet-stream");
-          int code = c.getResponseCode();
+          connection = openReleaseAsset(apkUrl);
+          int code = connection.getResponseCode();
           if (code != 200) throw new Exception("http " + code);
-          long total = c.getContentLengthLong();
-          InputStream in = c.getInputStream();
-          OutputStream os = new FileOutputStream(part);
-          byte[] buf = new byte[16384];
-          long done = 0;
-          int n;
-          int lastShown = -1;
-          while ((n = in.read(buf)) > 0) {
-            os.write(buf, 0, n);
-            done += n;
-            if (total > 0) {
-              int pct = (int) (done * 100 / total);
-              if (pct != lastShown) {
-                lastShown = pct;
-                final int p = pct;
-                final long d = done;
-                h.post(new Runnable() { public void run() { cb.onProgress(p, d); } });
-              }
-            } else {
-              final long d = done;
-              h.post(new Runnable() { public void run() { cb.onProgress(-1, d); } });
-            }
+          if (!ReleaseInfo.isAllowedRedirectUrl(connection.getURL().toString())) {
+            throw new SecurityException("unexpected download redirect");
           }
-          os.flush();
-          os.close();
-          in.close();
-          c.disconnect();
+          long total = connection.getContentLengthLong();
+          if (total > ReleaseInfo.MAX_APK_BYTES) throw new Exception("apk too large");
+
+          try (InputStream in = connection.getInputStream();
+               OutputStream os = new FileOutputStream(part)) {
+            byte[] buffer = new byte[16384];
+            long done = 0;
+            int count;
+            int lastShown = -1;
+            while ((count = in.read(buffer)) > 0) {
+              done += count;
+              if (done > ReleaseInfo.MAX_APK_BYTES) throw new Exception("apk too large");
+              os.write(buffer, 0, count);
+              if (total > 0) {
+                int percent = (int) Math.min(100L, done * 100L / total);
+                if (percent != lastShown) {
+                  lastShown = percent;
+                  final int progress = percent;
+                  final long downloaded = done;
+                  h.post(new Runnable() { public void run() { cb.onProgress(progress, downloaded); } });
+                }
+              } else {
+                final long downloaded = done;
+                h.post(new Runnable() { public void run() { cb.onProgress(-1, downloaded); } });
+              }
+            }
+            os.flush();
+          }
+
           if (total > 0 && part.length() != total) throw new Exception("size");
-          byte[] head = new byte[4];
-          FileInputStream fs = new FileInputStream(part);
-          int got = fs.read(head);
-          fs.close();
-          if (!ReleaseInfo.looksLikeApk(head, got)) throw new Exception("not apk");
+          byte[] header = new byte[4];
+          try (FileInputStream input = new FileInputStream(part)) {
+            int got = input.read(header);
+            if (!ReleaseInfo.looksLikeApk(header, got)) throw new Exception("not apk");
+          }
           if (!part.renameTo(out)) throw new Exception("rename");
           part = null;
         } catch (Throwable e) {
           err = "التنزيل مكملش. جرّب تاني، أو نزّل الـAPK من صفحة الإصدارات.";
           if (part != null) part.delete();
           out = null;
+        } finally {
+          if (connection != null) connection.disconnect();
         }
-        final File ok = out;
-        final String ee = err;
+        final File completed = out;
+        final String error = err;
         h.post(new Runnable() {
-          public void run() { cb.onDone(ok, ee); }
+          public void run() { cb.onDone(completed, error); }
         });
       }
     }).start();

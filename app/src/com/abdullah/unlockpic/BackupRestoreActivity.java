@@ -154,7 +154,16 @@ public class BackupRestoreActivity extends Activity {
       if (!editor.commit()) throw new IllegalStateException("تعذر حفظ البيانات المستعادة");
       ZekrWidget.refresh(this);
       Remind.schedule(this);
-      Toast.makeText(this, "تمت الاستعادة. أعد فتح التطبيق لمراجعة الإعدادات.", Toast.LENGTH_LONG).show();
+      Alarms.scheduleAll(this);
+      boolean enabled = Store.p(this).getBoolean("on", false);
+      if (enabled && android.provider.Settings.canDrawOverlays(this)) {
+        startForegroundService(new Intent(this, WatchService.class));
+      } else {
+        stopService(new Intent(this, WatchService.class));
+        if (enabled) Store.p(this).edit().putBoolean("on", false).apply();
+      }
+      WatchService.refresh();
+      Toast.makeText(this, "تمت الاستعادة وإعادة جدولة التذكيرات. أعد فتح التطبيق لمراجعة الإعدادات.", Toast.LENGTH_LONG).show();
     } catch (Exception e) {
       Toast.makeText(this, "لم تتم الاستعادة: " + safeMessage(e), Toast.LENGTH_LONG).show();
     }
