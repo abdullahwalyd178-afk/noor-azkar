@@ -108,4 +108,3 @@ public final class ReleaseInfo {
     return head[0] == 'P' && head[1] == 'K' && head[2] == 3 && head[3] == 4;
   }
 }
-

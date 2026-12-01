@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:noor-azkar:canonical-content-preview:v1",
+  "title": "Noor Alazkar lossless canonical-content migration preview",
+  "description": "A reversible envelope around current source records. This is not the final normalized authoring model.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source_snapshot",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source_snapshot": {
+      "type": "object",
+      "required": [
+        "hadith_records",
+        "azkar_records",
+        "record_count"
+      ],
+      "properties": {
+        "hadith_records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "azkar_records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "record_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "canonical_record_id",
+          "record_type",
+          "source_record_id",
+          "source_asset",
+          "source_index",
+          "collections",
+          "text_sha256",
+          "payload_sha256",
+          "payload"
+        ],
+        "properties": {
+          "canonical_record_id": {
+            "type": "string",
+            "pattern": "^(hadith|azkar):.+"
+          },
+          "record_type": {
+            "enum": [
+              "hadith",
+              "azkar"
+            ]
+          },
+          "source_record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_asset": {
+            "enum": [
+              "data/hadith_v2.json",
+              "data/azkar_v2.json"
+            ]
+          },
+          "source_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "collections": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "text_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "payload_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "payload": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

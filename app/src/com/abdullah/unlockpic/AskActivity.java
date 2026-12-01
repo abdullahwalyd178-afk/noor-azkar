@@ -200,4 +200,3 @@ public class AskActivity extends Activity {
     for (int i = 0; i < size; i++) kind[i] = kd.get(i).intValue();
   }
 }
-

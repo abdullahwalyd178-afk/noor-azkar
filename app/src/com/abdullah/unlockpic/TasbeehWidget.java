@@ -59,4 +59,3 @@ public class TasbeehWidget extends AppWidgetProvider {
     }
   }
 }
-

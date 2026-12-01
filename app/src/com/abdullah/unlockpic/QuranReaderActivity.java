@@ -185,4 +185,3 @@ public class QuranReaderActivity extends Activity {
     super.onPause();
   }
 }
-

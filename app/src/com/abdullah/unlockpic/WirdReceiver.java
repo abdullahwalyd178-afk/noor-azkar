@@ -99,4 +99,3 @@ public class WirdReceiver extends BroadcastReceiver {
     } catch (Throwable e) { /* notifications disabled or restricted */ }
   }
 }
-

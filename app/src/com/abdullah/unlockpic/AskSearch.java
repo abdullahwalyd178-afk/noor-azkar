@@ -82,4 +82,3 @@ public final class AskSearch {
     return Arrays.copyOf(idx, m);
   }
 }
-

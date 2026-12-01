@@ -108,4 +108,3 @@ public class RingService extends Service {
 
   public IBinder onBind(Intent i) { return null; }
 }
-

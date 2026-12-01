@@ -98,4 +98,3 @@ public class KahfActivity extends Activity {
     Ui.tint(root, this);
   }
 }
-

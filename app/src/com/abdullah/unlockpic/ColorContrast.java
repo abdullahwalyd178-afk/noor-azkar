@@ -39,4 +39,3 @@ final class ColorContrast {
         ? preferred : readableForeground(backgroundA, backgroundB);
   }
 }
-

@@ -179,4 +179,3 @@ public class HifzActivity extends Activity {
     super.onPause();
   }
 }
-

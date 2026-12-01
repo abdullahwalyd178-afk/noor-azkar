@@ -102,4 +102,3 @@ public final class Wird {
     return WirdPlan.nextStartPage(d.endPage, QuranIndex.PAGES);
   }
 }
-

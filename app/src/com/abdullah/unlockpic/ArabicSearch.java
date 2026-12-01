@@ -20,4 +20,3 @@ final class ArabicSearch {
     return normalizedQuery.isEmpty() || normalize(content).contains(normalizedQuery);
   }
 }
-

@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "batch": "qudsi-source-cross-check-01",
+  "scope": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7",
+    "q8"
+  ],
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "records": [
+    {
+      "id": "q1",
+      "references": [
+        {
+          "url": "https://dorar.net/h/LIFmoYhe/osoul",
+          "supports": [
+            "Abu Hurayrah",
+            "Bukhari 7404",
+            "Muslim 2751",
+            "multiple Muslim routes/wordings"
+          ]
+        },
+        {
+          "url": "https://sunnah.com/muslim/50",
+          "supports": [
+            "Muslim 2751a/b/c wording variants"
+          ]
+        }
+      ],
+      "finding": "Root narrator empty; text matches one variant while Bukhari/Muslim routes vary.",
+      "safe_action": "Add narrator after review; preserve variants.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q2",
+      "references": [
+        {
+          "url": "https://dorar.net/h/pTa6Bc0U/osoul",
+          "supports": [
+            "Abu Hurayrah route",
+            "Bukhari 4974"
+          ]
+        },
+        {
+          "url": "https://diwanalsunnah.com/ar/hadith/bukhari/4122",
+          "supports": [
+            "Bukhari 4482 Ibn Abbas route and distinct wording; nearby Abu Hurayrah variants"
+          ]
+        }
+      ],
+      "finding": "Bukhari 4482 candidate is Ibn Abbas route, not displayed Abu Hurayrah route; app text closer to Bukhari 4974.",
+      "safe_action": "Separate routes and source wordings.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q3",
+      "references": [
+        {
+          "url": "https://dorar.net/h/lLZxeSVF",
+          "supports": [
+            "Muslim 71",
+            "Zayd ibn Khalid"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/zOZLRC01?osoul=1",
+          "supports": [
+            "Bukhari 846",
+            "Muslim 71"
+          ]
+        }
+      ],
+      "finding": "Core source and narrator match; source wording variants exist.",
+      "safe_action": "Preserve exact variants.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q4",
+      "references": [
+        {
+          "url": "https://dorar.net/h/EXEawjP8/osoul",
+          "supports": [
+            "Bukhari 6181",
+            "Muslim 2246",
+            "Abu Hurayrah"
+          ]
+        }
+      ],
+      "finding": "Source/narrator match; avoid literal misinterpretation of phrase أنا الدهر.",
+      "safe_action": "Keep matn separate from explanatory commentary.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q5",
+      "references": [
+        {
+          "url": "https://dorar.net/h/dLPSHdZN?osoul=1",
+          "supports": [
+            "Muslim 2985",
+            "Abu Hurayrah",
+            "exact matn"
+          ]
+        }
+      ],
+      "finding": "Core source/narrator match.",
+      "safe_action": "Retain Muslim wording and label parallel variants.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q6",
+      "references": [
+        {
+          "url": "https://dorar.net/h/G2S9ZvrT/osoul",
+          "supports": [
+            "Muslim 1905",
+            "Abu Hurayrah",
+            "three people judged on Day of Resurrection"
+          ]
+        }
+      ],
+      "finding": "Prophetic report, not Qudsi; no quoted divine speech in matn.",
+      "safe_action": "Propose reclassification to Nabawi after human approval.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q7",
+      "references": [
+        {
+          "url": "https://dorar.net/h/H9LoX0xK/osoul",
+          "supports": [
+            "Nasa'i 666",
+            "Abu Dawud 1203",
+            "Uqbah ibn Amir"
+          ]
+        },
+        {
+          "url": "https://dorar.net/h/BxcmjIlZ/osoul",
+          "supports": [
+            "report and grading"
+          ]
+        }
+      ],
+      "finding": "Nasa'i reference correct but incomplete; Abu Dawud 1203 also primary.",
+      "safe_action": "Add source references after review; retain Qudsi taxonomy only per explicit policy.",
+      "record_status": "pending"
+    },
+    {
+      "id": "q8",
+      "references": [
+        {
+          "url": "https://dorar.net/h/X4jAG4O3/osoul",
+          "supports": [
+            "Muslim 395",
+            "Abu Hurayrah",
+            "Prophetic intro and divine dialogue"
+          ]
+        }
+      ],
+      "finding": "Record includes Prophetic introduction plus quoted divine dialogue; candidate route from Aisha is separate.",
+      "safe_action": "Segment the two speech layers and isolate parallel route.",
+      "record_status": "pending"
+    }
+  ],
+  "note": "Source-index and primary-text comparison only; not scholarly authentication or human approval."
+}

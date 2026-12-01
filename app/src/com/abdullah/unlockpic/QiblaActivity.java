@@ -60,4 +60,3 @@ public class QiblaActivity extends Activity implements SensorEventListener {
     }
   }
 }
-

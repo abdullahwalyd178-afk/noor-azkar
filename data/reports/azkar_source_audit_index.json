@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "scope": {
+    "azkar_records": 71,
+    "quran_records": 6,
+    "total": 77,
+    "azkar_ids": [
+      "z0-z70"
+    ],
+    "quran_ids": [
+      "q100-q105"
+    ]
+  },
+  "review_level": "source_index_and_primary_text_comparison",
+  "scholarly_authentication": false,
+  "human_approval": false,
+  "batches": [
+    {
+      "file": "data/reports/azkar_source_audit_batch_01.json",
+      "doc": "docs/audit/AZKAR_SOURCE_CHECK_BATCH_01.md",
+      "ids": "z0-z15",
+      "count": 16
+    },
+    {
+      "file": "data/reports/azkar_source_audit_batch_02.json",
+      "doc": "docs/audit/AZKAR_SOURCE_CHECK_BATCH_02.md",
+      "ids": "z16-z30",
+      "count": 15
+    },
+    {
+      "file": "data/reports/azkar_source_audit_batch_03.json",
+      "doc": "docs/audit/AZKAR_SOURCE_CHECK_BATCH_03.md",
+      "ids": "z31-z45",
+      "count": 15
+    },
+    {
+      "file": "data/reports/azkar_source_audit_batch_04.json",
+      "doc": "docs/audit/AZKAR_SOURCE_CHECK_BATCH_04.md",
+      "ids": "z46-z60",
+      "count": 15
+    },
+    {
+      "file": "data/reports/azkar_quran_text_audit_batch_05.json",
+      "doc": "docs/audit/AZKAR_QURAN_TEXT_CHECK_BATCH_05.md",
+      "ids": "z61-z70 and q100-q105",
+      "count": 16
+    }
+  ],
+  "canonical_source_groups": [
+    {
+      "ids": [
+        "z1",
+        "z2",
+        "z3"
+      ],
+      "source": "Abu Dawud 5082 / Riyad as-Salihin 1456",
+      "note": "Three displayed surahs from one combined Abdullah ibn Khubayb report."
+    },
+    {
+      "ids": [
+        "z9",
+        "z10",
+        "z60"
+      ],
+      "source": "Abu Dawud 5090",
+      "note": "Three phrases from one composite Abu Bakrah report; morning/evening count applies to z9 and z10; z60 is the distress supplication."
+    },
+    {
+      "ids": [
+        "z22",
+        "z46"
+      ],
+      "source": "Muslim 2708a",
+      "note": "Same wording appears in two records; source context is alighting at a place, not a fixed three-times morning/evening schedule."
+    },
+    {
+      "ids": [
+        "z23",
+        "z29"
+      ],
+      "source": "Bukhari 6312 and 6325",
+      "note": "Bedtime and waking phrases occur together in paired routes with distinct narrators/wording."
+    },
+    {
+      "ids": [
+        "z35",
+        "z36"
+      ],
+      "source": "Muslim 713a",
+      "note": "One mosque-entry/exit report with narrator uncertainty between Abu Humaid and Abu Usaid."
+    },
+    {
+      "ids": [
+        "z38",
+        "z39"
+      ],
+      "source": "Muslim 591",
+      "note": "One Thawban report; three istighfar precede the dua Allahumma anta as-salam."
+    }
+  ],
+  "priority_findings": [
+    {
+      "id": "z5",
+      "priority": "critical",
+      "finding": "Morning/evening ending likely inverted relative to Mishkat 2389: app morning ends al-nushur and evening ends al-masir; source has the opposite."
+    },
+    {
+      "id": "z6",
+      "priority": "high",
+      "finding": "Bukhari reference should be checked: Sayyid al-Istighfar is indexed as Bukhari 6306, while stored candidate uses 6323."
+    },
+    {
+      "id": "z11",
+      "priority": "critical",
+      "finding": "Abu Dawud 5081 is mawquf on Abu al-Darda; Al-Albani grades it fabricated."
+    },
+    {
+      "id": "z14",
+      "priority": "high",
+      "finding": "Morning-only and morning/evening routes both exist; Al-Albani's criticism is route-specific, so preserve the route boundary."
+    },
+    {
+      "id": "z19",
+      "priority": "high",
+      "finding": "Bukhari 6307 says more than seventy per day; the 100-times route is separate (Ibn Majah 3815)."
+    },
+    {
+      "id": "z22",
+      "priority": "high",
+      "finding": "Duplicate of z46's Muslim 2708 wording; cited route does not support fixed morning/evening count 3."
+    },
+    {
+      "id": "z27",
+      "priority": "high",
+      "finding": "Three-times bedtime count belongs to a specific Hafsah/Nasa'i route, not all parallel routes."
+    },
+    {
+      "id": "z28",
+      "priority": "medium",
+      "finding": "33/33/34 sequence matches Muslim 2728a; Bukhari preserves a different ordering/variant."
+    },
+    {
+      "id": "z32",
+      "priority": "medium",
+      "finding": "Muslim 234 has no three-times count; Ibn Majah 469's separate route adds it and is graded weak on the indexed page."
+    },
+    {
+      "id": "z34",
+      "priority": "high",
+      "finding": "Abu Dawud 5096 is weak; stored notes indicate an earlier positive Al-Albani grade was retracted due to chain disconnection."
+    },
+    {
+      "id": "z41",
+      "priority": "medium",
+      "finding": "The Quranic verse is certain, but the post-prayer virtue report has scholarly grading disagreement."
+    },
+    {
+      "id": "z50",
+      "priority": "medium",
+      "finding": "Specific Laylat al-Qadr supplication, not an untimed daily formula."
+    },
+    {
+      "id": "z54",
+      "priority": "medium",
+      "finding": "Muslim 483 context is prostration in prayer."
+    },
+    {
+      "id": "z55",
+      "priority": "medium",
+      "finding": "Ibn Majah 925 places it after Fajr prayer."
+    },
+    {
+      "id": "z56",
+      "priority": "medium",
+      "finding": "Abu Dawud 1522 places it after every prayer."
+    },
+    {
+      "id": "z57",
+      "priority": "medium",
+      "finding": "Abu Dawud 792 places it inside prayer after tashahhud; Nasa'i's three-times report is separate."
+    },
+    {
+      "id": "z58",
+      "priority": "high",
+      "finding": "Weak/disputed chain and narrator-level concerns; keep pending."
+    },
+    {
+      "id": "z61",
+      "priority": "high",
+      "finding": "Constructed dua inspired by Ibrahim 14:27, not the verse verbatim; no hadith source recorded."
+    },
+    {
+      "id": "z63",
+      "priority": "medium",
+      "finding": "Prayer excerpt from Taha 20:25–26 omits the opening «قال»; not the complete two-verse passage."
+    }
+  ],
+  "quran_asset_comparison": {
+    "asset": "app/assets/quran_uthmani.txt",
+    "result": "Normalized lexical comparison passed for q100-q105 full selections and z62-z70 cited excerpts.",
+    "limitations": "No byte-for-byte Unicode/diacritic identity is claimed; z61 is a constructed dua rather than a Quran quotation."
+  },
+  "record_state": "pending",
+  "reviewed_records": 0,
+  "content_changes": 0,
+  "note": "These reports are source-index and text comparisons, not scholarly authentication or human approval. No religious text, narrator, grade, count, attribution, or status was changed."
+}

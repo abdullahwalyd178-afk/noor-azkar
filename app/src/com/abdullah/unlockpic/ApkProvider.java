@@ -81,4 +81,3 @@ public class ApkProvider extends ContentProvider {
     throw new UnsupportedOperationException("read only");
   }
 }
-

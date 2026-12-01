@@ -111,4 +111,3 @@ public final class QuranIndex {
     return l;
   }
 }
-

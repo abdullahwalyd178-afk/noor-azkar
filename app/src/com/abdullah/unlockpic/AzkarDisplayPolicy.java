@@ -18,4 +18,3 @@ final class AzkarDisplayPolicy {
     return "pending".equals(policy) || "variant_review".equals(policy);
   }
 }
-

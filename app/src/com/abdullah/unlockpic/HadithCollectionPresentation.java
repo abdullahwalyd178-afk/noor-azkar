@@ -27,4 +27,3 @@ final class HadithCollectionPresentation {
     return "مجموعة غير محددة";
   }
 }
-

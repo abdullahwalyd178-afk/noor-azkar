@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:noor-azkar:schema:hadith-v2.schema.json",
+  "title": "Noor Alazkar Hadith v2 data",
+  "description": "Structural contract only. This schema does not authenticate narrations or grades.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "kind",
+      "num",
+      "text",
+      "takhrij",
+      "narrator",
+      "grades",
+      "matched",
+      "disputed",
+      "note",
+      "weak",
+      "topics",
+      "status",
+      "audit"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "nawawi",
+          "qudsi",
+          "nabawi"
+        ]
+      },
+      "num": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1
+      },
+      "takhrij": {
+        "type": "string"
+      },
+      "narrator": {
+        "type": "string"
+      },
+      "grades": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/grade"
+        }
+      },
+      "matched": {
+        "type": "boolean"
+      },
+      "disputed": {
+        "type": "boolean"
+      },
+      "note": {
+        "type": "string"
+      },
+      "weak": {
+        "type": "boolean"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "disputed",
+          "needs_review",
+          "unverified"
+        ]
+      },
+      "audit": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "parts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "label",
+            "narrator",
+            "source_as_recorded",
+            "kind"
+          ],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "narrator": {
+              "type": "string"
+            },
+            "source_as_recorded": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "grade_scope": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "$defs": {
+    "grade": {
+      "type": "object",
+      "required": [
+        "who",
+        "src",
+        "page",
+        "grade"
+      ],
+      "properties": {
+        "who": {
+          "type": "string"
+        },
+        "src": {
+          "type": "string"
+        },
+        "page": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "rawi": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
