@@ -242,7 +242,9 @@ class WidgetAndCiRegression(unittest.TestCase):
 
     def test_five_tab_navigation_routes_to_real_screens(self):
         ui = read(os.path.join(SRC, "Ui.java"))
-        self.assertIn('String[] ic = {"⌂", "◉", "☾", "☆", "•••"}', ui)
+        # two icon sets: the current design and the calm designs (design switch)
+        self.assertIn('"⌂", "◉", "☾", "☆", "•••"', ui)
+        self.assertIn('"⌂", "📿", "🕌", "☆", "⚙"', ui)
         self.assertIn('String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"}', ui)
         self.assertIn("i < ic.length", ui)
         self.assertIn("PrayerActivity.class, SearchActivity.class, SettingsActivity.class", ui)

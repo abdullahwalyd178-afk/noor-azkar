@@ -1,12 +1,14 @@
 """Static checks for the private PDF reader (no device needed).
 
-The reader must stay private: the PDF is picked with the system file picker, kept as a content URI
-with a persisted read grant, drawn with the platform PdfRenderer, and never copied, bundled or sent
-anywhere.
+The reader must stay private: a PDF the owner picks is kept as a content URI with a persisted read
+grant and drawn with the platform PdfRenderer, never sent anywhere. A PDF that ships inside the
+private build (the bundled mushaf) is read straight from assets and copied only into the app's own
+cache directory; it is never committed to the repository.
 """
 import glob
 import os
 import re
+import subprocess
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -36,11 +38,18 @@ class PdfReader(unittest.TestCase):
         self.assertIn("takePersistableUriPermission", self.pdf)
         self.assertIn('openFileDescriptor', self.pdf)
 
-    def test_nothing_is_copied_or_sent(self):
-        for bad in ("FileOutputStream", "http://", "https://", "URLConnection", "HttpClient", "getExternalFilesDir"):
-            self.assertNotIn(bad, self.pdf, "the PDF reader must not copy or send the file: " + bad)
-        pdfs = glob.glob(os.path.join(ASSETS, "**", "*.pdf"), recursive=True)
-        self.assertEqual(pdfs, [], "no PDF may be bundled with the app")
+    def test_nothing_is_sent(self):
+        for bad in ("http://", "https://", "URLConnection", "HttpClient", "getExternalFilesDir", "getExternalCacheDir"):
+            self.assertNotIn(bad, self.pdf, "the PDF reader must not send or publish the file: " + bad)
+
+    def test_bundled_pdf_is_read_from_assets_into_private_cache(self):
+        # The only copy the reader may make is the bundled mushaf: assets -> the app's own cache.
+        if "FileOutputStream" in self.pdf:
+            self.assertIn("new File(getCacheDir(),", self.pdf)
+            self.assertIn("getAssets().open(", self.pdf)
+        self.assertEqual(subprocess.run(["git", "ls-files", "*.pdf"], cwd=ROOT,
+                                        capture_output=True, text=True).stdout.strip(), "",
+                         "no PDF may be committed to the repository")
 
     def test_page_memory_and_controls(self):
         for part in ("pdf_page|", "انتقل لصفحة", "تكبير", "تصغير", "PdfPaging.progressLabel"):
