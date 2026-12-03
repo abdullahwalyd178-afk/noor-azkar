@@ -124,6 +124,15 @@ public class MainActivity extends Activity {
       hero.setOnClickListener(v -> startActivity(new Intent(this, PrayerActivity.class)));
       root.addView(hero, hl);
     } catch (Exception e) {}
+    // main destinations first: riyad, the mushaf, tajweed and hifz are one tap from the top
+    LinearLayout top = new LinearLayout(this);
+    LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(-1, -2);
+    tl.setMargins(Store.dp(this, 10), Store.dp(this, 6), Store.dp(this, 10), 0);
+    root.addView(top, tl);
+    addTile(top, "\uD83D\uDCD7", "رياض الصالحين", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, RiyadBooks.class)));
+    addTile(top, "\uD83D\uDCD6", "المصحف", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, QuranReaderActivity.class)));
+    addTile(top, "\uD83C\uDF93", "تعلم التجويد", 0xFFE8D9A8, 0xFFB08A3E, 0xFF2B2410, () -> startActivity(new Intent(this, TajweedHome.class)));
+    addTile(top, "\uD83D\uDCDD", "الحفظ والمراجعة", 0xFFFFD35C, 0xFFE0A500, 0xFF3A2A00, () -> startActivity(new Intent(this, HifzActivity.class)));
     // Quran wird card (reads only the stored plan: the text itself is loaded in the wird screen)
     try {
       int[] wp = Wird.planPages(this);
@@ -157,18 +166,18 @@ public class MainActivity extends Activity {
       wgb.getProgressDrawable().setColorFilter(T[2], PorterDuff.Mode.SRC_IN);
       wg.addView(wgb);
     } catch (Exception e) {}
-    LinearLayout q1 = new LinearLayout(this), q2 = new LinearLayout(this);
+    LinearLayout q1 = new LinearLayout(this), q2 = new LinearLayout(this), q3 = new LinearLayout(this);
     LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(-1, -2);
     ql.setMargins(Store.dp(this, 10), Store.dp(this, 8), Store.dp(this, 10), 0);
-    root.addView(q1, ql); root.addView(q2, ql);
+    root.addView(q1, ql); root.addView(q2, ql); root.addView(q3, ql);
     addTile(q1, "☀", "أذكار الصباح", 0, 0, 0, () -> Ui.openCat(this, "me", false));
     addTile(q1, "🌙", "أذكار المساء", 0, 0, 0, () -> Ui.openCat(this, "me", true));
-    addTile(q2, "📖", "الأحاديث", 0, 0, 0, () -> Ui.open(this, HadithActivity.class, 0));
     addTile(q2, "🔎", "البحث", 0, 0, 0, () -> startActivity(new Intent(this, SearchActivity.class)));
-    LinearLayout q3 = new LinearLayout(this);
-    root.addView(q3, ql);
+    addTile(q2, "★", "المفضلة", 0, 0, 0, () -> startActivity(new Intent(this, SearchActivity.class).putExtra("fav", true)));
+    addTile(q2, "🤲", "اسأل الإسلام", 0, 0, 0, () -> startActivity(new Intent(this, AskActivity.class)));
     addTile(q3, "🧭", "القبلة", 0, 0, 0, () -> startActivity(new Intent(this, QiblaActivity.class)));
     addTile(q3, "📿", "تسبيح", 0, 0, 0, () -> startActivity(new Intent(this, TasbeehActivity.class)));
+    addTile(q3, "🎨", "تغيير الشكل", 0, 0, 0, () -> startActivity(new Intent(this, ThemeActivity.class)));
     // control card: on/off and frequency of the small popups
     LinearLayout cc0 = Ui.card(this, root, "الأذكار الصغيرة");
     int cur = sp.getInt("interval", 45);
@@ -231,40 +240,21 @@ public class MainActivity extends Activity {
     dc.addView(pb);
     dc.setOnClickListener(v -> startActivity(new Intent(this, DeedsActivity.class)));
     // tiles grid
-    LinearLayout r1 = new LinearLayout(this), r2 = new LinearLayout(this);
     LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
     rl.setMargins(Store.dp(this, 10), Store.dp(this, 4), Store.dp(this, 10), 0);
-    root.addView(r1, rl); root.addView(r2, rl);
-    addTile(r1, "☀", "ورد الصباح", 0xFFFFD35C, 0xFFFF9F43, 0xFF4A2A00, () -> Ui.openCat(this, "me", false));
-    addTile(r1, "🌙", "ورد المساء", 0xFF7C6CF0, 0xFF3B3A9E, Color.WHITE, () -> Ui.openCat(this, "me", true));
-    addTile(r2, "📿", "تسبيح", 0xFF56D39B, 0xFF1F9E73, 0xFF05321F, () -> startActivity(new Intent(this, TasbeehActivity.class)));
-    addTile(r2, "🎨", "تغيير الشكل", 0xFFFF8FB1, 0xFFE0568A, Color.WHITE, () -> startActivity(new Intent(this, ThemeActivity.class)));
     LinearLayout r3 = new LinearLayout(this);
     root.addView(r3, rl);
     addTile(r3, "📖", "الأربعون النووية", 0xFF5CC8E8, 0xFF2A8FBF, 0xFF06293A, () -> Ui.open(this, HadithActivity.class, 0));
     addTile(r3, "✨", "الأربعون القدسية", 0xFFB6E36B, 0xFF6BB82F, 0xFF1D3A05, () -> Ui.open(this, HadithActivity.class, 1));
-    LinearLayout r4 = new LinearLayout(this);
-    root.addView(r4, rl);
-    addTile(r4, "🔎", "بحث", 0xFFFFB76B, 0xFFE07B1F, 0xFF3A1D00, () -> startActivity(new Intent(this, SearchActivity.class)));
-    addTile(r4, "★", "المفضلة", 0xFFD9A7FF, 0xFF9B59D0, Color.WHITE, () -> startActivity(new Intent(this, SearchActivity.class).putExtra("fav", true)));
-    addTile(r4, "🤲", "اسأل الإسلام", 0xFFFFE08A, 0xFFD9A21B, 0xFF3A2A00, () -> startActivity(new Intent(this, AskActivity.class)));
     LinearLayout r5 = new LinearLayout(this), r6 = new LinearLayout(this);
     root.addView(r5, rl); root.addView(r6, rl);
     addTile(r5, "⏰", "التذكيرات", 0xFF7FD8D8, 0xFF2AA3A3, 0xFF063333, () -> startActivity(new Intent(this, RemindersActivity.class)));
     addTile(r5, "🏆", "سجل الإنجاز", 0xFFFFD35C, 0xFFE0A500, 0xFF3A2A00, () -> startActivity(new Intent(this, LogActivity.class)));
     addTile(r6, "📚", "مصطلحات الحديث", 0xFFA9B8FF, 0xFF5C6FD6, Color.WHITE, () -> startActivity(new Intent(this, GlossaryActivity.class)));
     addTile(r6, "🧩", "ودجت: اضغط مطولًا على الشاشة الرئيسية", 0xFFCFCFCF, 0xFF8E8E8E, 0xFF222222, () -> Toast.makeText(this, "من الشاشة الرئيسية: اضغط مطولًا > الودجات > نور الأذكار", Toast.LENGTH_LONG).show());
-    LinearLayout r8 = new LinearLayout(this); root.addView(r8, rl);
-    addTile(r8, "\uD83D\uDCC4", "قارئ PDF", 0xFFF3C98B, 0xFFD89A3F, 0xFF3A2506, () -> startActivity(new Intent(this, PdfActivity.class)));
-    addTile(r8, "\uD83D\uDCD7", "رياض الصالحين", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, RiyadBooks.class)));
-    addTile(r8, "\uD83D\uDCD6", "المصحف", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, QuranReaderActivity.class)));
-    LinearLayout r9 = new LinearLayout(this); root.addView(r9, rl);
-    addTile(r9, "\uD83C\uDF93", "تعلم التجويد", 0xFFE8D9A8, 0xFFB08A3E, 0xFF2B2410, () -> startActivity(new Intent(this, TajweedHome.class)));
-    addTile(r9, "\uD83D\uDCDD", "الحفظ والمراجعة", 0xFFFFD35C, 0xFFE0A500, 0xFF3A2A00, () -> startActivity(new Intent(this, HifzActivity.class)));
+    addTile(r6, "\uD83D\uDCC4", "قارئ PDF", 0xFFF3C98B, 0xFFD89A3F, 0xFF3A2506, () -> startActivity(new Intent(this, PdfActivity.class)));
     LinearLayout r7 = new LinearLayout(this); root.addView(r7, rl);
-    addTile(r7, "📖", "ورد القرآن", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, WirdActivity.class)));
     addTile(r7, "🕋", "سورة الكهف", 0xFFA9B8FF, 0xFF5C6FD6, Color.WHITE, () -> startActivity(new Intent(this, KahfActivity.class)));
-    addTile(r7, "⏰", "التنبيهات", 0xFF7FD8D8, 0xFF2AA3A3, 0xFF063333, () -> startActivity(new Intent(this, RemindersActivity.class)));
     addTile(r7, "🌙", "الصلاة على النبي ﷺ", 0xFF8EC5FF, 0xFF3F7FD8, Color.WHITE, () -> startActivity(new Intent(this, SalawatActivity.class)));
     addTile(r7, "🔋", "إعدادات البطارية", 0xFFE8E0C8, 0xFFB5A77A, 0xFF2B2410, () -> { try { startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Exception e) {} });
     try {
