@@ -51,7 +51,10 @@ public final class HadithSharahTest {
     check("".equals(HadithSharah.collectionForKind(null)), "null kind has no sharh collection");
 
     // missing notes name the classical source that would cover the collection
-    check(HadithSharah.missingNote("nawawi").contains("ابن دقيق العيد"), "nawawi missing note names the sharh");
+    // Either classical sharh of the Forty is acceptable: the note must name one of them, not invent a grade.
+    String nawawiNote = HadithSharah.missingNote("nawawi");
+    check(nawawiNote.contains("ابن دقيق العيد") || nawawiNote.contains("ابن عثيمين"),
+        "nawawi missing note names a sharh (Ibn Daqiq al-Eid or Ibn Uthaymeen)");
     check(HadithSharah.missingNote("riyad").contains("دليل الفالحين"), "riyad missing note names the sharh");
     check(HadithSharah.missingNote("qudsi").length() > 0, "qudsi missing note exists");
     check(HadithSharah.missingNote("unknown").length() > 0, "unknown missing note exists");

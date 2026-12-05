@@ -16,3 +16,6 @@ app/assets/tj/
 build-nz/
 build-zad/
 zadapp.bak.v5/
+
+# Third-party PDF and course material stay out of the repository (bundled privately at build time).
+data/tajweed/kk.pdf
