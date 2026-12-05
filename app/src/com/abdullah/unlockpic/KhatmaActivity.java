@@ -223,38 +223,11 @@ public class KhatmaActivity extends Activity {
     startActivity(it);
   }
 
-  /** Create or edit one plan. */
-  private void edit(final Khatma existing) {
-    final Khatma k = existing == null ? new Khatma() : existing;
-    LinearLayout col = new LinearLayout(this);
-    col.setOrientation(LinearLayout.VERTICAL);
-    col.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-    col.setPadding(Store.dp(this, 16), Store.dp(this, 8), Store.dp(this, 16), Store.dp(this, 8));
-
-    final EditText name = field(col, "اسم الختمة", k.name);
-    final EditText sSura = field(col, "سورة البداية (رقم)", String.valueOf(k.startSura));
-    final EditText sAyah = field(col, "آية البداية", String.valueOf(k.startAyah));
-    final EditText eSura = field(col, "سورة النهاية (رقم)", String.valueOf(k.endSura));
-    final EditText eAyah = field(col, "آية النهاية", String.valueOf(k.endAyah));
-    final EditText days = field(col, "عدد الأيام", String.valueOf(k.days));
-
-    new AlertDialog.Builder(this)
-        .setTitle(existing == null ? "ختمة جديدة" : "تعديل الختمة")
-        .setView(col)
-        .setPositiveButton("حفظ", (d, w) -> {
-          k.name = name.getText().toString().trim();
-          if (k.name.length() == 0) k.name = "ختمتي";
-          k.startSura = clamp(sSura, 1, 114, 1);
-          k.startAyah = Math.max(1, clamp(sAyah, 1, 300, 1));
-          k.endSura = clamp(eSura, 1, 114, 114);
-          k.endAyah = Math.max(1, clamp(eAyah, 1, 300, 6));
-          k.days = Math.max(1, clamp(days, 1, 3650, 30));
-          if (existing == null) k.startDate = Khatma.today();
-          k.save(this);
-          build();
-        })
-        .setNegativeButton("إلغاء", null)
-        .show();
+  /** Create or edit one plan on its own screen. */
+  private void edit(Khatma existing) {
+    Intent it = new Intent(this, KhatmaEditActivity.class);
+    if (existing != null) it.putExtra("khatma", existing.id);
+    startActivity(it);
   }
 
   private int clamp(EditText e, int lo, int hi, int fallback) {

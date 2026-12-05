@@ -26,6 +26,15 @@ final class Khatma {
   int days = 30;
   String startDate = today();
   boolean active = true;
+  /** Bookmark colour of this plan, as ARGB. */
+  int markColor = 0xFF146356;
+  /** Reminder time as minutes from midnight, and the weekdays it may fire on ("0,1,2..." Sunday = 0). */
+  int remindMin = 60;
+  String remindDays = "0,1,2,3,4,5,6";
+  boolean loud = true, flipStop = true;
+  int postponeMin = 30, repeats = 2;
+  /** "verses" for the nine verses of merit, "portion" for today's own ayah. */
+  String content = "verses";
 
   static String today() {
     return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
@@ -40,7 +49,7 @@ final class Khatma {
   // ---- storage ----
 
   static final class Db extends SQLiteOpenHelper {
-    Db(Context c) { super(c, "khatma.db", null, 1); }
+    Db(Context c) { super(c, "khatma.db", null, 2); }
 
     public void onCreate(SQLiteDatabase db) {
       db.execSQL("CREATE TABLE khatma(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT,"
@@ -50,7 +59,18 @@ final class Khatma {
           + " PRIMARY KEY(khatma_id, day))");
     }
 
-    public void onUpgrade(SQLiteDatabase db, int from, int to) { }
+    public void onUpgrade(SQLiteDatabase db, int from, int to) {
+      if (from < 2) {
+        db.execSQL("ALTER TABLE khatma ADD COLUMN mark_color INTEGER DEFAULT " + 0xFF146356);
+        db.execSQL("ALTER TABLE khatma ADD COLUMN remind_min INTEGER DEFAULT 60");
+        db.execSQL("ALTER TABLE khatma ADD COLUMN remind_days TEXT DEFAULT '0,1,2,3,4,5,6'");
+        db.execSQL("ALTER TABLE khatma ADD COLUMN loud INTEGER DEFAULT 1");
+        db.execSQL("ALTER TABLE khatma ADD COLUMN flip_stop INTEGER DEFAULT 1");
+        db.execSQL("ALTER TABLE khatma ADD COLUMN postpone_min INTEGER DEFAULT 30");
+        db.execSQL("ALTER TABLE khatma ADD COLUMN repeats INTEGER DEFAULT 2");
+        db.execSQL("ALTER TABLE khatma ADD COLUMN content TEXT DEFAULT 'verses'");
+      }
+    }
   }
 
   static List<Khatma> all(Context c) {
@@ -92,6 +112,16 @@ final class Khatma {
     k.days = cur.getInt(cur.getColumnIndexOrThrow("days"));
     k.startDate = cur.getString(cur.getColumnIndexOrThrow("start_date"));
     k.active = cur.getInt(cur.getColumnIndexOrThrow("active")) != 0;
+    k.markColor = cur.getInt(cur.getColumnIndexOrThrow("mark_color"));
+    k.remindMin = cur.getInt(cur.getColumnIndexOrThrow("remind_min"));
+    String rd = cur.getString(cur.getColumnIndexOrThrow("remind_days"));
+    k.remindDays = rd == null || rd.length() == 0 ? "0,1,2,3,4,5,6" : rd;
+    k.loud = cur.getInt(cur.getColumnIndexOrThrow("loud")) != 0;
+    k.flipStop = cur.getInt(cur.getColumnIndexOrThrow("flip_stop")) != 0;
+    k.postponeMin = cur.getInt(cur.getColumnIndexOrThrow("postpone_min"));
+    k.repeats = cur.getInt(cur.getColumnIndexOrThrow("repeats"));
+    String ct = cur.getString(cur.getColumnIndexOrThrow("content"));
+    k.content = ct == null || ct.length() == 0 ? "verses" : ct;
     return k;
   }
 
@@ -105,6 +135,14 @@ final class Khatma {
     v.put("days", days);
     v.put("start_date", startDate);
     v.put("active", active ? 1 : 0);
+    v.put("mark_color", markColor);
+    v.put("remind_min", remindMin);
+    v.put("remind_days", remindDays);
+    v.put("loud", loud ? 1 : 0);
+    v.put("flip_stop", flipStop ? 1 : 0);
+    v.put("postpone_min", postponeMin);
+    v.put("repeats", repeats);
+    v.put("content", content);
     SQLiteDatabase db = new Db(c).getWritableDatabase();
     if (id > 0) {
       db.update("khatma", v, "id=?", new String[]{String.valueOf(id)});
@@ -112,6 +150,23 @@ final class Khatma {
       id = db.insert("khatma", null, v);
     }
     return id;
+  }
+
+  /** Make this plan the active one; the others stay saved but stop driving the card and reminder. */
+  static void makeActive(Context c, long id) {
+    SQLiteDatabase db = new Db(c).getWritableDatabase();
+    ContentValues off = new ContentValues();
+    off.put("active", 0);
+    db.update("khatma", off, null, null);
+    ContentValues on = new ContentValues();
+    on.put("active", 1);
+    db.update("khatma", on, "id=?", new String[]{String.valueOf(id)});
+  }
+
+  /** Forget every day marked done for this plan. */
+  static void resetProgress(Context c, long id) {
+    new Db(c).getWritableDatabase().delete("progress", "khatma_id=?",
+        new String[]{String.valueOf(id)});
   }
 
   static void delete(Context c, long id) {
