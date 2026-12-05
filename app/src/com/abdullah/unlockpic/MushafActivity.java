@@ -100,9 +100,14 @@ public class MushafActivity extends Activity {
     marks.setOnClickListener(v -> showSaved());
     pageNo = Ui.tv(this, "", 13, 0xFFFFFFFF, false);
     pageNo.setGravity(android.view.Gravity.CENTER);
+    // The khatma mark sits in the middle of the bar and lifts the plan sheet over the page.
+    View khatma = Icons.star(this, "", gold, barBg);
+    khatma.setOnClickListener(v -> startActivity(new Intent(this, KhatmaActivity.class)));
+    khatma.setContentDescription("الختمة");
     nav.addView(prev, wlp(-2, -2, 0f));
     nav.addView(marks, wlp(0, -2, 1f));
     nav.addView(playBtn, wlp(0, -2, 1f));
+    nav.addView(khatma, wlp(Store.dp(this, 30), Store.dp(this, 30), 1f));
     nav.addView(pageNo, wlp(0, -2, 1.3f));
     nav.addView(search, wlp(0, -2, 1f));
     nav.addView(next, wlp(-2, -2, 0f));

@@ -34,10 +34,23 @@ public class KhatmaActivity extends Activity {
     MushafSkin.apply(this);
     try { qi = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt")); } catch (Exception e) { qi = null; }
 
+    // A sheet over the mushaf page, not a separate full screen.
+    android.view.Window win = getWindow();
+    if (win != null) {
+      win.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+      win.setGravity(Gravity.BOTTOM);
+      win.addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+      android.view.WindowManager.LayoutParams wl = win.getAttributes();
+      wl.dimAmount = 0.45f;
+      win.setAttributes(wl);
+      win.setLayout(-1, (int) (getResources().getDisplayMetrics().heightPixels * 0.9f));
+    }
+
     LinearLayout root = new LinearLayout(this);
     root.setOrientation(LinearLayout.VERTICAL);
     root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-    root.setBackgroundColor(MushafSkin.PAPER);
+    root.setBackground(Store.box(MushafSkin.PAPER, 26, this, 0, 0));
+    root.setPadding(0, Store.dp(this, 8), 0, 0);
 
     LinearLayout bar = new LinearLayout(this);
     bar.setGravity(Gravity.CENTER_VERTICAL);

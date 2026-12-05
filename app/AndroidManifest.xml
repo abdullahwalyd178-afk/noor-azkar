@@ -50,7 +50,7 @@
     <activity android:name=".BackupRestoreActivity" android:exported="false"/>
     <activity android:name=".WirdActivity" android:exported="false"/>
     <activity android:name=".QuranReaderActivity" android:exported="false"/>
-    <activity android:name=".KhatmaActivity" android:exported="false"/>
+    <activity android:name=".KhatmaActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
     <activity android:name=".KhatmaEditActivity" android:exported="false"/>
     <receiver android:name=".WirdReminder$Receiver" android:exported="false"/>
     <activity android:name=".WirdAlarmActivity" android:exported="false" android:showWhenLocked="true" android:turnScreenOn="true" android:excludeFromRecents="true"/>

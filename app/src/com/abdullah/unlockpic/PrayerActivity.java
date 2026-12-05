@@ -12,7 +12,7 @@ public class PrayerActivity extends Activity {
   private final Handler countdownHandler = new Handler(Looper.getMainLooper());
   private TextView countdownView;
   private TextView nextNameView;
-  private RingView nextProgress;
+  private ArcView nextProgress;
   private final Runnable countdownTick = new Runnable() {
     public void run() { updateCountdown(); countdownHandler.postDelayed(this, 1000L); }
   };
@@ -68,7 +68,7 @@ public class PrayerActivity extends Activity {
     nextNameView = Ui.tv(this, "—", 26, ringCol, true);
     nextNameView.setGravity(Gravity.CENTER);
     nextCard.addView(nextNameView);
-    nextProgress = new RingView(this, Store.dark(this) ? 0x33FFFFFF : 0x22000000, ringCol);
+    nextProgress = new ArcView(this, Store.dark(this) ? 0x33FFFFFF : 0x22000000, ringCol);
     FrameLayout ringBox = new FrameLayout(this);
     ringBox.addView(nextProgress, new FrameLayout.LayoutParams(-1, -1));
     LinearLayout inner = new LinearLayout(this);
@@ -259,5 +259,54 @@ public class PrayerActivity extends Activity {
   public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
     super.onRequestPermissionsResult(req, perms, res);
     if (req == LocFix.REQ) Toast.makeText(this, LocFix.granted(this) ? "تم السماح بالموقع، اضغط زر الموقع." : "لم يُسمح بالموقع، تقدر تحدد المدينة يدويًا.", Toast.LENGTH_LONG).show();
+  }
+
+  /** The time arc: a half circle with tick marks, the passed part in green and a knob on the next prayer. */
+  private static final class ArcView extends android.view.View {
+    private final Paint track = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint tick = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private int progress = 0;
+
+    ArcView(android.content.Context c, int trackColor, int fillColor) {
+      super(c);
+      track.setStyle(Paint.Style.STROKE);
+      track.setStrokeWidth(Store.dp(c, 8));
+      track.setColor(trackColor);
+      fill.setStyle(Paint.Style.STROKE);
+      fill.setStrokeWidth(Store.dp(c, 8));
+      fill.setColor(fillColor);
+      tick.setStrokeWidth(Store.dp(c, 1));
+      tick.setColor(trackColor);
+    }
+
+    void setProgress(int pct) {
+      progress = Math.max(0, Math.min(100, pct));
+      invalidate();
+    }
+
+    @Override protected void onDraw(Canvas cv) {
+      float pad = Store.dp(getContext(), 12);
+      float r = Math.min(getWidth() / 2f, getHeight()) - pad;
+      float cx = getWidth() / 2f, cy = getHeight() - pad;
+      RectF box = new RectF(cx - r, cy - r, cx + r, cy + r);
+      cv.drawArc(box, 180, 180, false, track);
+      cv.drawArc(box, 180, 180f * progress / 100f, false, fill);
+      for (int i = 0; i <= 10; i++) {
+        double a = Math.toRadians(180 + i * 18);
+        float x0 = cx + (r - Store.dp(getContext(), 14)) * (float) Math.cos(a);
+        float y0 = cy + (r - Store.dp(getContext(), 14)) * (float) Math.sin(a);
+        float x1 = cx + (r + Store.dp(getContext(), 2)) * (float) Math.cos(a);
+        float y1 = cy + (r + Store.dp(getContext(), 2)) * (float) Math.sin(a);
+        cv.drawLine(x0, y0, x1, y1, tick);
+      }
+      double pa = Math.toRadians(180 + 1.8 * progress);
+      float px = cx + r * (float) Math.cos(pa), py = cy + r * (float) Math.sin(pa);
+      Paint knob = new Paint(Paint.ANTI_ALIAS_FLAG);
+      knob.setColor(fill.getColor());
+      cv.drawCircle(px, py, Store.dp(getContext(), 8), knob);
+      knob.setColor(0xFFFFFFFF);
+      cv.drawCircle(px, py, Store.dp(getContext(), 3), knob);
+    }
   }
 }
