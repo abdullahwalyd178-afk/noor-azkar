@@ -1,0 +1,132 @@
+package com.abdullah.unlockpic;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.view.View;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Draws one mushaf page the way the page font lays it out.
+ *
+ * Every row of the glyph database is one drawn item on a line, in reading order:
+ * type 1 = a word glyph, drawn with that page's QCF4 face; type 6 = a surah name banner, drawn with
+ * the BSML face; type 2 = an ayah marker, drawn as the ayah number in Arabic-Indic digits because
+ * the marker code points (F102..F8D3) have no glyph in any face shipped with the app.
+ *
+ * Lines are laid out top to bottom, each centred, and the type size is the largest that keeps the
+ * widest line inside the view. No bidi reordering is applied: the database already stores glyphs in
+ * mushaf order.
+ */
+public class MushafView extends View {
+  private final Paint wordPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+  private final Paint bannerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+  private final Paint numberPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+  private final Paint circlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+  private List<WahyGlyphs.Line> lines = new ArrayList<WahyGlyphs.Line>();
+  private int page = 1;
+
+  private static final char[] AR_DIGITS = {'٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'};
+
+  public MushafView(Context c) {
+    super(c);
+    int ink = Store.dark(c) ? 0xFFEDE7DA : 0xFF1B1B1B;
+    int mark = Store.dark(c) ? 0xFFD9C79A : 0xFF8A5B2A;
+    wordPaint.setColor(ink);
+    bannerPaint.setColor(ink);
+    numberPaint.setColor(mark);
+    numberPaint.setTextAlign(Paint.Align.CENTER);
+    circlePaint.setStyle(Paint.Style.STROKE);
+    circlePaint.setColor(mark);
+    circlePaint.setStrokeWidth(Math.max(1f, Store.dp(c, 1)));
+    setBackgroundColor(Store.dark(c) ? 0xFF14171C : 0xFFFFFCF4);
+  }
+
+  public void setPage(int page, List<WahyGlyphs.Line> lines, Typeface pageFace, Typeface bannerFace) {
+    this.page = page;
+    this.lines = lines == null ? new ArrayList<WahyGlyphs.Line>() : lines;
+    wordPaint.setTypeface(pageFace == null ? Typeface.SERIF : pageFace);
+    bannerPaint.setTypeface(bannerFace == null ? Typeface.SERIF : bannerFace);
+    numberPaint.setTypeface(Typeface.DEFAULT);
+    invalidate();
+  }
+
+  public int getPage() { return page; }
+
+  protected void onDraw(Canvas canvas) {
+    super.onDraw(canvas);
+    if (lines.isEmpty()) return;
+    int w = getWidth(), h = getHeight();
+    if (w <= 0 || h <= 0) return;
+
+    int pad = Math.max(8, w / 26);
+    float availW = w - pad * 2f;
+    int rows = lines.size();
+    float rowH = (h - pad * 2f) / rows;
+
+    // Measure every line at a reference size, then pick the largest size that fits the widest line
+    // and the tallest row.
+    final float ref = 100f;
+    wordPaint.setTextSize(ref);
+    bannerPaint.setTextSize(ref);
+    numberPaint.setTextSize(ref * 0.62f);
+    float widest = 0f;
+    for (WahyGlyphs.Line line : lines) {
+      float total = 0f;
+      for (WahyGlyphs.Glyph g : line.glyphs) total += advance(g);
+      if (total > widest) widest = total;
+    }
+    if (widest <= 0f) return;
+    float size = Math.min(ref * (availW / widest), rowH * 0.68f);
+    if (size < 4f) size = 4f;
+    float k = size / ref;
+    wordPaint.setTextSize(size);
+    bannerPaint.setTextSize(size);
+    numberPaint.setTextSize(size * 0.62f);
+
+    float baseline = pad + rowH * 0.72f;
+    for (WahyGlyphs.Line line : lines) {
+      float total = 0f;
+      for (WahyGlyphs.Glyph g : line.glyphs) total += advance(g) * k;
+      float x = pad + Math.max(0f, (availW - total) / 2f);
+      for (WahyGlyphs.Glyph g : line.glyphs) {
+        float adv = advance(g) * k;
+        if (g.isWord()) {
+          if (g.code != null && g.code.length() > 0) canvas.drawText(g.code, x, baseline, wordPaint);
+        } else if (g.isBanner()) {
+          if (g.code != null && g.code.length() > 0) canvas.drawText(g.code, x, baseline, bannerPaint);
+        } else if (g.isMarker()) {
+          String num = ayahNumber(g.ayah);
+          if (num.length() > 0) {
+            float cx = x + adv / 2f;
+            float cy = baseline - size * 0.30f;
+            canvas.drawCircle(cx, cy, size * 0.42f, circlePaint);
+            canvas.drawText(num, cx, cy + size * 0.17f, numberPaint);
+          }
+        }
+        x += adv;
+      }
+      baseline += rowH;
+    }
+  }
+
+  private float advance(WahyGlyphs.Glyph g) {
+    if (g.isMarker()) return numberPaint.measureText(ayahNumber(g.ayah)) + numberPaint.getTextSize() * 0.9f;
+    if (g.code == null || g.code.length() == 0) return 0f;
+    return (g.isWord() ? wordPaint : bannerPaint).measureText(g.code);
+  }
+
+  private static String ayahNumber(int n) {
+    if (n <= 0) return "";
+    String digits = String.valueOf(n);
+    StringBuilder sb = new StringBuilder(digits.length());
+    for (int i = 0; i < digits.length(); i++) {
+      char c = digits.charAt(i);
+      sb.append(c >= '0' && c <= '9' ? AR_DIGITS[c - '0'] : c);
+    }
+    return sb.toString();
+  }
+}

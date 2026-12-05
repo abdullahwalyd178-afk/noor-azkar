@@ -95,6 +95,20 @@ public class RemindersActivity extends Activity {
     ad.setChecked(sp.getBoolean("adhan_on", true));
     ad.setOnCheckedChangeListener((v, on) -> { sp.edit().putBoolean("adhan_on", on).apply(); Alarms.scheduleAll(this); });
     ac.addView(ad);
+    Switch fsc = new Switch(this);
+    fsc.setText("شاشة الأذان بكامل الشاشة");
+    fsc.setTextColor(Store.tx(this));
+    fsc.setChecked(sp.getBoolean("adhan_fullscreen", true));
+    fsc.setOnCheckedChangeListener((v, on) -> sp.edit().putBoolean("adhan_fullscreen", on).apply());
+    ac.addView(fsc);
+    ac.addView(Ui.tv(this, "لما الأذان يبدأ، الصفحة دي تفتح لوحدها فوق قفل الشاشة: اسم الصلاة، وقتها، عدّاد الإقامة، وزرار إيقاف. لو التليفون رفض يفتحها (إعدادات أندرويد بتمنع الشاشات الكاملة لتطبيقات مش المنبّه)، الأذان هيشتغل والإشعار هيفضل موجود وتقدر تفتح منه.", 12, Color.GRAY, false));
+    Switch flip = new Switch(this);
+    flip.setText("إسكات الأذان بقلب الموبايل على وشه");
+    flip.setTextColor(Store.tx(this));
+    flip.setChecked(sp.getBoolean("flip_silence", true));
+    flip.setOnCheckedChangeListener((v, on) -> sp.edit().putBoolean("flip_silence", on).apply());
+    ac.addView(flip);
+    ac.addView(Ui.tv(this, "لو شغّلت الخيار ده، وهو شغّال افتراضيًا: وأنت بتسمع الأذان، اقلب الموبايل على وشه على سطح مستوي فيسكت.", 12, Color.GRAY, false));
     ac.addView(Ui.tv(this, "صوت الأذان:", 13, Store.tx2(this), false));
     for (int si = 0; si < AdhanPlan.STYLES.length; si++) {
       final String st = AdhanPlan.STYLES[si];

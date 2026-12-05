@@ -56,6 +56,14 @@ public class QuranReaderActivity extends Activity {
     }
     page = clampPage(page);
 
+    Button mushaf = Ui.btn(this, "وضع المصحف (604 صفحة)", Store.theme(this)[2], Store.theme(this)[0]);
+    mushaf.setOnClickListener(v -> {
+      android.content.Intent open = new android.content.Intent(this, MushafActivity.class);
+      open.putExtra("page", page);
+      startActivity(open);
+    });
+    root.addView(mushaf);
+
     LinearLayout controls = Ui.card(this, root, "التنقّل في المصحف");
     List<String> surahNames = new ArrayList<String>();
     for (int s = 1; s <= QuranIndex.SURAHS; s++) {

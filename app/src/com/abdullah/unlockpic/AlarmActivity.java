@@ -54,6 +54,24 @@ public class AlarmActivity extends Activity {
       d.setPadding(Store.dp(this, 24), Store.dp(this, 16), Store.dp(this, 24), 0);
       root.addView(d);
     }
+    final TextView iqama = Ui.tv(this, "", 18, Store.tx(this), true);
+    iqama.setGravity(Gravity.CENTER);
+    if (adhan) {
+      iqama.setPadding(0, Store.dp(this, 10), 0, Store.dp(this, 10));
+      root.addView(iqama);
+      final int minutes = Math.max(1, Store.p(this).getInt("iqama_min", 10));
+      final long until = System.currentTimeMillis() + minutes * 60000L;
+      final android.os.Handler hh = new android.os.Handler(android.os.Looper.getMainLooper());
+      hh.post(new Runnable() {
+        public void run() {
+          long left = until - System.currentTimeMillis();
+          if (left <= 0) { iqama.setText("أقيمت الصلاة"); return; }
+          long sec = left / 1000L;
+          iqama.setText("الإقامة بعد " + String.format(java.util.Locale.US, "%02d:%02d", sec / 60L, sec % 60L));
+          hh.postDelayed(this, 1000L);
+        }
+      });
+    }
     Button stop = Ui.btn(this, "إيقاف", 0xFF2E9E5B, Color.WHITE);
     stop.setOnClickListener(v -> { RingService.stop(this); AdhanService.stop(this); finish(); });
     root.addView(stop);

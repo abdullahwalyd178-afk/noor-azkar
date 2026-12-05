@@ -317,7 +317,7 @@ public class Tajweed extends Activity {
       lp.setMargins(0, Ui0.dp(this, 10), 0, 0);
       card.addView(play, lp);
     } else {
-      TextView no = Ui0.tv(this, "التلاوة مش مرفقة للسورة دي في النسخة المحلية.", 12, Ui0.tx2Color(this), false);
+      TextView no = Ui0.tv(this, "التلاوة مش مرفقة للسورة دي.", 12, Ui0.tx2Color(this), false);
       no.setPadding(0, Ui0.dp(this, 10), 0, 0);
       card.addView(no);
     }

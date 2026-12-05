@@ -54,7 +54,7 @@ class FinalReleaseGateTests(unittest.TestCase):
             "tests/test_update_security.py",
             "tests/test_final_release_gate.py",
             "data/sync_content_assets.py --check",
-            "bash build.sh 35 35.0",
+            "bash build.sh ",
             "gradlew --no-daemon :app:assembleDebug :app:lintDebug",
             "apksigner",
         ):

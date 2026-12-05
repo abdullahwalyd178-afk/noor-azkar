@@ -120,15 +120,15 @@ public final class HadithSharah {
    */
   public static String missingNote(String collection) {
     if (COLLECTION_NAWAWI.equals(collection)) {
-      return "لم يُرفق شرح لهذا الحديث بعد. الشرحان المقترحان: «شرح الأربعين النووية» لابن عثيمين (ت 1421هـ) و«شرح الأربعين النووية» المنسوب إلى ابن دقيق العيد (ت 702هـ).";
+      return "الشرح مش متاح للحديث ده. المرجعان اللي بيغطوه: «شرح الأربعين النووية» لابن عثيمين (ت 1421هـ) و«شرح الأربعين النووية» المنسوب إلى ابن دقيق العيد (ت 702هـ).";
     }
     if (COLLECTION_QUDSI.equals(collection)) {
-      return "لم يُرفق شرح لهذا الحديث بعد، ولا يوجد شرح كلاسيكي مرفق للأحاديث القدسية حتى الآن.";
+      return "الشرح مش متاح للحديث ده، ومفيش شرح كلاسيكي مرفق للأحاديث القدسية.";
     }
     if (COLLECTION_RIYAD.equals(collection)) {
-      return "لم يُرفق شرح لهذا الحديث بعد. الشرح المقترح: «دليل الفالحين» لابن علان (ت 1057هـ).";
+      return "الشرح مش متاح للحديث ده. المرجع اللي بيغطيه: «دليل الفالحين» لابن علان (ت 1057هـ).";
     }
-    return "لم يُرفق شرح لهذا الحديث بعد.";
+    return "الشرح مش متاح للحديث ده.";
   }
 
   private static String entryField(String json, String collection, int num, String field) {

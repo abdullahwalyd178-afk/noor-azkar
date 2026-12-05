@@ -49,6 +49,23 @@ SRC="$ROOT/app/src"
 mapfile -t JAVA_FILES < <(find "$SRC" -name '*.java' | sort)
 [[ ${#JAVA_FILES[@]} -gt 0 ]] || die "no Java sources under $SRC"
 
+# Stage the Salatuk city database (218,034 cities) into the packaged assets.
+# The repository keeps the gzipped copy under data/salatuk/database; the app reads it from
+# assets/salatuk/SalatukDB.db.gz and gunzips it into internal storage on first search.
+SAL_DB="$ROOT/data/salatuk/database/SalatukDB.db.gz"
+[[ -f "$SAL_DB" ]] || die "missing $SAL_DB (the city database must be bundled; do not build without it)"
+mkdir -p "$ROOT/app/assets/salatuk"
+cp -f "$SAL_DB" "$ROOT/app/assets/salatuk/SalatukDB.db.gz"
+
+# Stage the mushaf assets: the glyph database, the 604 page fonts (zipped) and the marker face.
+WAHY="$ROOT/data/wahy"
+[[ -f "$WAHY/quran_glyphs.db" ]] || die "missing $WAHY/quran_glyphs.db (the mushaf pages must be bundled)"
+[[ -f "$WAHY/qcf4_fonts.zip" ]] || die "missing $WAHY/qcf4_fonts.zip (the mushaf page fonts must be bundled)"
+mkdir -p "$ROOT/app/assets/wahy"
+cp -f "$WAHY/quran_glyphs.db" "$ROOT/app/assets/wahy/quran_glyphs.db"
+cp -f "$WAHY/qcf4_fonts.zip" "$ROOT/app/assets/wahy/qcf4_fonts.zip"
+cp -f "$WAHY/qcf4_bsml.ttf" "$ROOT/app/assets/wahy/qcf4_bsml.ttf"
+
 run aapt2-compile "$BT/aapt2" compile --dir "$ROOT/app/res" -o "$WORK/res.zip"
 run aapt2-link "$BT/aapt2" link -o "$WORK/base.apk" -I "$AJ" -A "$ROOT/app/assets" --manifest "$ROOT/app/AndroidManifest.xml" \
   --min-sdk-version 26 --target-sdk-version 33 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" --java "$WORK/gen" "$WORK/res.zip"

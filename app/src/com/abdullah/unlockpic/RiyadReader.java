@@ -257,7 +257,7 @@ public class RiyadReader extends Activity {
     } else if ("aya".equals(tab)) body = aya.length > idx ? aya[idx] : "";
     else body = matn.length > idx ? matn[idx] : "";
     if (body == null || body.trim().length() == 0) {
-      body = "المحتوى ده مش موجود في البيانات لهذا الحديث.";
+      body = "المحتوى مش متاح للحديث ده.";
     }
     content.setText(Html.fromHtml(body, Html.FROM_HTML_MODE_LEGACY));
     content.setTextSize("matn".equals(tab) ? fs : Math.max(15, fs - 1));

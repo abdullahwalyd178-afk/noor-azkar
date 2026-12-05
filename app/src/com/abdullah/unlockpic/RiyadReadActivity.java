@@ -288,9 +288,9 @@ public class RiyadReadActivity extends Activity {
 
     tabs.addView(tabBtn("\uD83D\uDCD6", "الشرح", () -> showSharah()));
 
-    tabs.addView(tabBtn("\uD83D\uDD24", "المفردات", () -> say("مفيش قائمة مفردات أو غريب حديث مرفقة بعد. المصدر المقترح: «النهاية في غريب الحديث والأثر» لابن الأثير (ت 606هـ) — لسه تحت البحث، والتفاصيل في docs/SHARH_SOURCES.md.")));
+    tabs.addView(tabBtn("\uD83D\uDD24", "المفردات", () -> say("معاني كلمات الحديث (غريب الحديث) مش مضافة للحديث ده.")));
 
-    tabs.addView(tabBtn("\uD83D\uDCA1", "الفوائد", () -> say("مفيش فوائد مستخرجة في المصدر المفتوح. اضغط النجمة فوق لو عايز تحفظ الحديث في المحفوظات.")));
+    tabs.addView(tabBtn("\uD83D\uDCA1", "الفوائد", () -> say("مفيش فوائد مستقلة للحديث ده.")));
 
     tabs.addView(tabBtn("\u2702", "نص", () -> copyText()));
 
