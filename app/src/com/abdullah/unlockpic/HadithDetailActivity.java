@@ -73,8 +73,7 @@ public class HadithDetailActivity extends Activity {
 
     String stt = o.optString("status");
 
-    String sl = stt.equals("verified") ? "موثّق" : stt.equals("disputed") ? "فيه خلاف أو تضعيف: يحتاج مراجعة" : stt.equals("unverified") ? "غير موثّق: لا تعتمد
- عليه" : "مطابقة آلية للأحكام، لم يراجعه عالم بعد";
+    String sl = stt.equals("verified") ? "موثّق" : stt.equals("disputed") ? "فيه خلاف أو تضعيف: يحتاج مراجعة" : stt.equals("unverified") ? "غير موثّق: لا تعتمد عليه" : "مطابقة آلية للأحكام، لم يراجعه عالم بعد";
 
     c.addView(Ui.tv(this, "حالة التوثيق: " + sl, 12, stt.equals("verified") ? Color.GRAY : 0xFFC0392B, true));
 
@@ -120,8 +119,7 @@ pp.optString("narrator") + " - " + pp.optString("kind") + " - " + pp.optString("
  11, Color.GRAY, false));
     }
 
-    final String share = o.optString("text") + "\n\n" + (o.optString("takhrij").length() > 0 ? o.optString("takhrij") + "\n" : "") + "المصدر: " + srcName + " - 
-الحديث " + o.optInt("num") + "\n" + gs;
+    final String share = o.optString("text") + "\n\n" + (o.optString("takhrij").length() > 0 ? o.optString("takhrij") + "\n" : "") + "المصدر: " + srcName + " - الحديث " + o.optInt("num") + "\n" + gs;
 
     final String imgText = o.optString("text");
 

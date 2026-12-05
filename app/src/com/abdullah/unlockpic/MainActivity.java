@@ -516,8 +516,7 @@ Store.dp(this, 4), 0);
 
     addTile(r6, "📚", "مصطلحات الحديث", 0xFFA9B8FF, 0xFF5C6FD6, Color.WHITE, () -> startActivity(new Intent(this, GlossaryActivity.class)));
 
-    addTile(r6, "🧩", "ودجت: اضغط مطولًا على الشاشة الرئيسية", 0xFFCFCFCF, 0xFF8E8E8E, 0xFF222222, () -> Toast.makeText(this, "من الشاشة الرئيسية: اضغط مطولًا > 
-الودجات > نور الأذكار", Toast.LENGTH_LONG).show());
+    addTile(r6, "🧩", "ودجت: اضغط مطولًا على الشاشة الرئيسية", 0xFFCFCFCF, 0xFF8E8E8E, 0xFF222222, () -> Toast.makeText(this, "من الشاشة الرئيسية: اضغط مطولًا > الودجات > نور الأذكار", Toast.LENGTH_LONG).show());
 
     addTile(r6, "\uD83D\uDCC4", "قارئ PDF", 0xFFF3C98B, 0xFFD89A3F, 0xFF3A2506, () -> startActivity(new Intent(this, PdfActivity.class)));
 

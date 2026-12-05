@@ -97,8 +97,7 @@ public class RiyadActivity extends Activity {
 
     head.addView(Ui.tv(this, meta.optString("author"), 13, Store.tx2(this), false));
 
-    head.addView(Ui.tv(this, meta.optInt("hadiths") + " حديث في " + meta.optInt("books") + " كتاب. النص من مصدر مفتوح (MIT) زي ما هو، من غير أي تعديل، ومفيش
- مراجعة شرعية مننا.", 12, Color.GRAY, false));
+    head.addView(Ui.tv(this, meta.optInt("hadiths") + " حديث في " + meta.optInt("books") + " كتاب. النص من مصدر مفتوح (MIT) زي ما هو، من غير أي تعديل، ومفيش مراجعة شرعية مننا.", 12, Color.GRAY, false));
 
     Button lib = Ui.btn(this, "📖 مكتبة الأحاديث", T[1], Color.WHITE);
     LinearLayout.LayoutParams libLp = (LinearLayout.LayoutParams) lib.getLayoutParams();
