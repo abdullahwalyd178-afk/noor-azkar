@@ -6,7 +6,13 @@ on:
         description: Source patch URL (optional)
         required: false
       apk_url:
-        description: Full signed APK URL
+        description: APK URL, or the first part when the file is split
+        required: true
+      apk_url2:
+        description: Second part (optional)
+        required: false
+      sha256:
+        description: Expected sha256 of the assembled APK
         required: true
       tag:
         description: Release tag
@@ -24,28 +30,42 @@ jobs:
         with:
           ref: integration/all-features
           fetch-depth: 0
-      - name: Download APK
+      - name: Assemble and verify the APK
         run: |
-          mkdir -p releases
-          curl -sSL -o "releases/NoorAzkar-release-${TAG}.apk" "${{ inputs.apk_url }}"
-          ls -l releases
-          sha256sum "releases/NoorAzkar-release-${TAG}.apk"
+          set -euo pipefail
+          curl -sSL -o /tmp/p1 "${{ inputs.apk_url }}"
+          if [ -n "${{ inputs.apk_url2 }}" ]; then
+            curl -sSL -o /tmp/p2 "${{ inputs.apk_url2 }}"
+            cat /tmp/p1 /tmp/p2 > /tmp/apk
+          else
+            cp /tmp/p1 /tmp/apk
+          fi
+          got="$(sha256sum /tmp/apk | cut -d' ' -f1)"
+          echo "sha256: $got"
+          [ "$got" = "${{ inputs.sha256 }}" ] || { echo "sha256 mismatch" >&2; exit 1; }
+          mkdir -p /tmp/assets
+          cp /tmp/apk "/tmp/assets/NoorAzkar-release-${TAG}.apk"
+          ls -l /tmp/assets
       - name: Apply source patch
         if: inputs.patch_url != ''
         run: |
+          set -euo pipefail
           curl -sSL -o /tmp/fix.patch "${{ inputs.patch_url }}"
           git apply /tmp/fix.patch
       - name: Commit and push
         run: |
+          set -euo pipefail
           git config user.name "Instinct Agent"
           git config user.email "agent@instinct.com"
           git add -A
-          git commit -m "${TAG}: full signed build with bundled assets, notes, test fixes"
+          git commit -m "${TAG}: city database bundled, clean user-facing messages, asset-only release"
           git push origin HEAD:integration/all-features
       - name: Publish release
         run: |
+          set -euo pipefail
           if gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release upload "${TAG}" "releases/NoorAzkar-release-${TAG}.apk" --clobber
+            gh release upload "${TAG}" "/tmp/assets/NoorAzkar-release-${TAG}.apk" --clobber
           else
-            gh release create "${TAG}" --title "Noor Azkar ${TAG}" --notes-file "releases/${TAG}-notes.md" "releases/NoorAzkar-release-${TAG}.apk"
+            gh release create "${TAG}" "/tmp/assets/NoorAzkar-release-${TAG}.apk" --title "Noor Azkar ${TAG}" --notes-file "releases/${TAG}-notes.md" --latest
           fi
+          gh release view "${TAG}" --json tagName,url,assets
