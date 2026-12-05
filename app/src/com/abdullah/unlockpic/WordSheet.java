@@ -46,7 +46,9 @@ public final class WordSheet {
 
   public static void show(final Activity a, final WahyGlyphs.Glyph g, final Typeface pageFace, final int page) {
     final String word = WahyGlyphs.wordArabic(a, g.wordId);
+    MushafStore.setLastRead(a, g.sura, g.ayah, page);
     final Dialog dlg = new Dialog(a);
+    dlg.setOnDismissListener(d -> AyahAudio.stop());
     dlg.requestWindowFeature(Window.FEATURE_NO_TITLE);
     LinearLayout root = new LinearLayout(a);
     root.setOrientation(LinearLayout.VERTICAL);
@@ -84,6 +86,35 @@ public final class WordSheet {
     LinearLayout.LayoutParams tl = lp(-1, -2, 0);
     tl.topMargin = Store.dp(a, 10);
     root.addView(tabs, tl);
+
+    LinearLayout acts = new LinearLayout(a);
+    final TextView bPlay = action(a, "▶ استمع");
+    final TextView bMark = action(a, MushafStore.isBookmarked(a, g.sura, g.ayah) ? "🔖 علّمت" : "🔖 علامة");
+    final TextView bNote = action(a, MushafStore.note(a, g.sura, g.ayah).length() > 0 ? "📝 ملاحظتي" : "📝 ملاحظة");
+    acts.addView(bPlay, lp(0, -2, 1)); acts.addView(bMark, lp(0, -2, 1)); acts.addView(bNote, lp(0, -2, 1));
+    LinearLayout.LayoutParams al = lp(-1, -2, 0);
+    al.topMargin = Store.dp(a, 8);
+    root.addView(acts, al);
+    bPlay.setOnClickListener(v -> {
+      if (AyahAudio.isPlaying()) { AyahAudio.stop(); bPlay.setText("▶ استمع"); return; }
+      List<int[]> one = new ArrayList<int[]>();
+      one.add(new int[]{g.sura, g.ayah});
+      AyahAudio.playList(a, one, 0, new AyahAudio.Listener() {
+        public void onAyah(int s, int ay) { a.runOnUiThread(() -> bPlay.setText("■ إيقاف")); }
+        public void onDone() { a.runOnUiThread(() -> bPlay.setText("▶ استمع")); }
+      });
+    });
+    bMark.setOnClickListener(v -> bMark.setText(MushafStore.toggleBookmark(a, g.sura, g.ayah) ? "🔖 علّمت" : "🔖 علامة"));
+    bNote.setOnClickListener(v -> {
+      final android.widget.EditText in = new android.widget.EditText(a);
+      in.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+      in.setText(MushafStore.note(a, g.sura, g.ayah));
+      new android.app.AlertDialog.Builder(a).setTitle("ملاحظتي على الآية " + g.ayah).setView(in)
+          .setPositiveButton("حفظ", (d, w) -> {
+            MushafStore.setNote(a, g.sura, g.ayah, in.getText().toString());
+            bNote.setText(MushafStore.note(a, g.sura, g.ayah).length() > 0 ? "📝 ملاحظتي" : "📝 ملاحظة");
+          }).setNegativeButton("إلغاء", null).show();
+    });
 
     final LinearLayout body = new LinearLayout(a);
     body.setOrientation(LinearLayout.VERTICAL);
@@ -163,6 +194,17 @@ public final class WordSheet {
     l.bottomMargin = Store.dp(a, 6);
     body.addView(t, l);
     if (e[0] != null && e[0].length() > 0) body.addView(txt(a, "— " + e[0], 11, 0xFF8A7A55, false));
+  }
+
+  private static TextView action(Activity a, String s) {
+    TextView t = txt(a, s, 14, GREEN, true);
+    t.setGravity(Gravity.CENTER);
+    t.setBackground(Store.box(SOFT, 14, a, 0, 0));
+    t.setPadding(0, Store.dp(a, 9), 0, Store.dp(a, 9));
+    LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, -2, 1);
+    l.setMargins(Store.dp(a, 3), 0, Store.dp(a, 3), 0);
+    t.setLayoutParams(l);
+    return t;
   }
 
   private static TextView tab(Activity a, String s) {

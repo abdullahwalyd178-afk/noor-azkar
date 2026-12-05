@@ -21,7 +21,8 @@ public class MushafActivity extends Activity {
   private Typeface markFace;
 
   private QuranIndex qi;
-  private TextView titleView, pageNo;
+  private TextView titleView, pageNo, playBtn;
+  private List<WahyGlyphs.Line> curLines = new ArrayList<WahyGlyphs.Line>();
 
   private static LinearLayout.LayoutParams wlp(int w, int h, float wt) { return new LinearLayout.LayoutParams(w, h, wt); }
 
@@ -48,45 +49,61 @@ public class MushafActivity extends Activity {
     root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
     root.setBackgroundColor(pageBg);
 
-    // Compact top bar: surah list, title (tap = jump to page), menu.
+    // Top bar (RTL: first item is on the right): index, bookmarks, title, night, settings.
     LinearLayout top = new LinearLayout(this);
     top.setGravity(android.view.Gravity.CENTER_VERTICAL);
     top.setBackgroundColor(barBg);
     top.setPadding(Store.dp(this, 6), Store.dp(this, 4), Store.dp(this, 6), Store.dp(this, 4));
     TextView list = iconBtn("\u2630", gold);
     list.setOnClickListener(v -> showSurahList());
+    TextView saved = iconBtn("\uD83D\uDD16", gold);
+    saved.setOnClickListener(v -> showSaved());
     titleView = Ui.tv(this, "", 17, gold, true);
     titleView.setGravity(android.view.Gravity.CENTER);
     titleView.setOnClickListener(v -> showPageJump());
-    TextView more = iconBtn("\u22EE", gold);
-    more.setOnClickListener(v -> showMenu());
+    TextView moon = iconBtn("\u263E", gold);
+    moon.setOnClickListener(v -> {
+      boolean n = !Store.p(this).getBoolean("mushaf_night", false);
+      Store.p(this).edit().putBoolean("mushaf_night", n).apply();
+      view.setNight(n);
+    });
+    TextView gear = iconBtn("\u2699", gold);
+    gear.setOnClickListener(v -> showMenu());
     top.addView(list, wlp(-2, -2, 0f));
+    top.addView(saved, wlp(-2, -2, 0f));
     top.addView(titleView, wlp(0, -2, 1f));
-    top.addView(more, wlp(-2, -2, 0f));
+    top.addView(moon, wlp(-2, -2, 0f));
+    top.addView(gear, wlp(-2, -2, 0f));
     root.addView(top, wlp(-1, -2, 0f));
 
     view = new MushafView(this);
+    view.setNight(Store.p(this).getBoolean("mushaf_night", false));
     LinearLayout.LayoutParams lp = wlp(-1, 0, 1f);
     lp.setMargins(Store.dp(this, 4), Store.dp(this, 2), Store.dp(this, 4), 0);
     root.addView(view, lp);
 
-    // Slim bottom bar: next / page number / previous (RTL: next is on the left).
+    // Bottom bar: next, search, play page, bookmarks, previous (RTL order: previous is right).
     LinearLayout nav = new LinearLayout(this);
     nav.setGravity(android.view.Gravity.CENTER_VERTICAL);
     nav.setBackgroundColor(barBg);
     nav.setPadding(Store.dp(this, 8), Store.dp(this, 2), Store.dp(this, 8), Store.dp(this, 2));
     TextView prev = iconBtn("\u203A", gold);
     TextView next = iconBtn("\u2039", gold);
-    TextView ayahs = iconBtn("\u2630 \u0645\u0639\u0627\u0646\u064A \u0627\u0644\u0622\u064A\u0629", 0xFFFFFFFF);
-    ayahs.setTextSize(13);
+    TextView search = iconBtn("\uD83D\uDD0D", 0xFFFFFFFF);
+    playBtn = iconBtn("\u25B6", 0xFFFFFFFF);
+    TextView marks = iconBtn("\u2606", 0xFFFFFFFF);
     prev.setOnClickListener(v -> turn(-1));
     next.setOnClickListener(v -> turn(1));
-    ayahs.setOnClickListener(v -> pickAyah());
-    pageNo = Ui.tv(this, "", 14, 0xFFFFFFFF, false);
+    search.setOnClickListener(v -> showSearch());
+    playBtn.setOnClickListener(v -> togglePagePlay());
+    marks.setOnClickListener(v -> showSaved());
+    pageNo = Ui.tv(this, "", 13, 0xFFFFFFFF, false);
     pageNo.setGravity(android.view.Gravity.CENTER);
     nav.addView(prev, wlp(-2, -2, 0f));
-    nav.addView(ayahs, wlp(0, -2, 1f));
-    nav.addView(pageNo, wlp(0, -2, 1f));
+    nav.addView(marks, wlp(0, -2, 1f));
+    nav.addView(playBtn, wlp(0, -2, 1f));
+    nav.addView(pageNo, wlp(0, -2, 1.3f));
+    nav.addView(search, wlp(0, -2, 1f));
     nav.addView(next, wlp(-2, -2, 0f));
     root.addView(nav, wlp(-1, -2, 0f));
     setContentView(root);
@@ -126,16 +143,105 @@ public class MushafActivity extends Activity {
   }
 
   private void showMenu() {
-    final String[] items = {"\u0627\u0644\u0646\u0635 \u0627\u0644\u0639\u0627\u062F\u064A \u0648\u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639", "\u0645\u0639\u0627\u0646\u064A \u0648\u0645\u062A\u0634\u0627\u0628\u0647\u0627\u062A \u0648\u0641\u0648\u0627\u0626\u062F \u0627\u0644\u0622\u064A\u0629", "\u062E\u0637\u0629 \u0648\u0631\u062F \u0627\u0644\u0642\u0631\u0622\u0646"};
+    final String[] items = {"القارئ: " + MushafStore.RECITER_NAMES[MushafStore.reciter(this)],
+        "النص العادي والاستماع", "معاني ومتشابهات وفوائد الآية", "خطة ورد القرآن"};
     new AlertDialog.Builder(this).setItems(items, (d, w) -> {
-      if (w == 0) {
+      if (w == 0) pickReciter();
+      else if (w == 1) {
         Intent it = new Intent(this, QuranReaderActivity.class);
         it.putExtra("text", true);
         it.putExtra("page", page);
         startActivity(it);
-      } else if (w == 1) pickAyah();
+      } else if (w == 2) pickAyah();
       else startActivity(new Intent(this, WirdActivity.class));
     }).show();
+  }
+
+  private void pickReciter() {
+    new AlertDialog.Builder(this).setTitle("اختار القارئ")
+        .setSingleChoiceItems(MushafStore.RECITER_NAMES, MushafStore.reciter(this), (d, w) -> {
+          MushafStore.setReciter(this, w);
+          AyahAudio.stop();
+          d.dismiss();
+        }).show();
+  }
+
+  /** Play every ayah that starts on this page, one after another. */
+  private void togglePagePlay() {
+    if (AyahAudio.isPlaying()) { AyahAudio.stop(); playBtn.setText("\u25B6"); return; }
+    List<int[]> list = new ArrayList<int[]>();
+    int[] seen = null;
+    for (WahyGlyphs.Line line : curLines) for (WahyGlyphs.Glyph g : line.glyphs) {
+      if (g.sura <= 0 || g.ayah <= 0) continue;
+      if (seen != null && seen[0] == g.sura && seen[1] == g.ayah) continue;
+      seen = new int[]{g.sura, g.ayah};
+      list.add(seen);
+    }
+    if (list.isEmpty()) return;
+    playBtn.setText("\u25A0");
+    AyahAudio.playList(this, list, 0, new AyahAudio.Listener() {
+      public void onAyah(int s, int a) { runOnUiThread(() -> { view.select(s, a, 0); MushafStore.setLastRead(MushafActivity.this, s, a, page); }); }
+      public void onDone() { runOnUiThread(() -> { playBtn.setText("\u25B6"); view.select(0, 0, 0); }); }
+    });
+  }
+
+  /** Last read, bookmarks (with notes marked) in one list. */
+  private void showSaved() {
+    final List<int[]> targets = new ArrayList<int[]>();
+    final List<String> labels = new ArrayList<String>();
+    int[] last = MushafStore.lastRead(this);
+    if (last != null) {
+      targets.add(last);
+      labels.add("آخر قراءة: " + WahyGlyphs.surahName(this, last[0]) + " " + last[1]);
+    }
+    for (String k : MushafStore.bookmarks(this)) {
+      String[] v = k.split(":");
+      int s = Integer.parseInt(v[0]), a = Integer.parseInt(v[1]);
+      targets.add(new int[]{s, a, 0});
+      labels.add("🔖 " + WahyGlyphs.surahName(this, s) + " " + a + (MushafStore.note(this, s, a).length() > 0 ? "  📝" : ""));
+    }
+    if (targets.isEmpty()) {
+      new AlertDialog.Builder(this).setMessage("لسه مفيش علامات. اضغط على كلمة في آية واختار «علامة».").setPositiveButton("تمام", null).show();
+      return;
+    }
+    new AlertDialog.Builder(this).setTitle("المحفوظات")
+        .setItems(labels.toArray(new String[0]), (d, w) -> {
+          int[] t = targets.get(w);
+          int pg = t[2] > 0 ? t[2] : WahyGlyphs.pageOf(this, t[0], t[1]);
+          if (pg > 0) { page = pg; render(); }
+        }).show();
+  }
+
+  /** Text search over the Uthmani text; tap a result to jump to its page. */
+  private void showSearch() {
+    if (qi == null) return;
+    final android.widget.EditText in = new android.widget.EditText(this);
+    in.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    in.setHint("اكتب كلمة أو جزء آية");
+    new AlertDialog.Builder(this).setTitle("بحث في القرآن").setView(in)
+        .setPositiveButton("بحث", (d, w) -> {
+          String q = in.getText().toString().trim();
+          if (q.length() < 2) return;
+          final List<Integer> hits = new ArrayList<Integer>();
+          final List<String> labels = new ArrayList<String>();
+          for (int i = 0; i < qi.count && hits.size() < 60; i++) {
+            if (ArabicSearch.contains(q, qi.text[i])) {
+              hits.add(i);
+              String t = qi.text[i];
+              labels.add(qi.ref(i) + "\n" + (t.length() > 90 ? t.substring(0, 90) + "…" : t));
+            }
+          }
+          if (hits.isEmpty()) {
+            new AlertDialog.Builder(this).setMessage("مفيش نتيجة.").setPositiveButton("تمام", null).show();
+            return;
+          }
+          new AlertDialog.Builder(this).setTitle(hits.size() + (hits.size() >= 60 ? "+ نتيجة" : " نتيجة"))
+              .setItems(labels.toArray(new String[0]), (d2, k) -> {
+                int i = hits.get(k);
+                int pg = WahyGlyphs.pageOf(this, qi.surah[i], qi.ayah[i]);
+                if (pg > 0) { page = pg; pendingSel = new int[]{qi.surah[i], qi.ayah[i]}; render(); }
+              }).show();
+        }).setNegativeButton("إلغاء", null).show();
   }
 
   private void showPageJump() {
@@ -228,6 +334,7 @@ public class MushafActivity extends Activity {
 
   private final java.util.HashMap<Integer, Typeface> faceCache = new java.util.HashMap<Integer, Typeface>();
   private int renderToken = 0;
+  private int[] pendingSel;
 
   private void render() {
     final int want = page;
@@ -236,6 +343,7 @@ public class MushafActivity extends Activity {
     Store.p(this).edit().putInt("mushaf_page", want).apply();
     new Thread(() -> {
       final List<WahyGlyphs.Line> lines = WahyGlyphs.page(this, want);
+      curLines = lines;
       Typeface face;
       synchronized (faceCache) {
         face = faceCache.get(want);
@@ -251,6 +359,7 @@ public class MushafActivity extends Activity {
       runOnUiThread(() -> {
         if (token != renderToken || isFinishing()) return; // a newer page was requested
         view.setPage(want, lines, pf, mk);
+        if (pendingSel != null) { view.select(pendingSel[0], pendingSel[1], 0); pendingSel = null; } else view.select(0, 0, 0);
         String surah = "";
         for (WahyGlyphs.Line line : lines) {
           for (WahyGlyphs.Glyph g : line.glyphs) {

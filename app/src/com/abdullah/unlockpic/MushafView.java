@@ -33,6 +33,7 @@ public class MushafView extends View {
   private final Paint hlWord = new Paint();
   private final Paint hlAyah = new Paint();
   private int selSura, selAyah, selWord;
+  private boolean night;
 
   private static final char[] AR_DIGITS = {'٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'};
 
@@ -62,6 +63,17 @@ public class MushafView extends View {
   }
 
   public int getPage() { return page; }
+
+  /** Night page: dark background, light ink (the tajweed colours stay as the font draws them). */
+  public void setNight(boolean on) {
+    night = on;
+    wordPaint.setColor(on ? 0xFFEDE7DA : 0xFF1B1B1B);
+    bannerPaint.setColor(on ? 0xFFEDE7DA : 0xFF1B1B1B);
+    numberPaint.setColor(on ? 0xFFD9C79A : 0xFF8A5B2A);
+    circlePaint.setColor(on ? 0xFFD9C79A : 0xFF8A5B2A);
+    setBackgroundColor(on ? 0xFF14171C : 0xFFFBF3DC);
+    invalidate();
+  }
 
   /** Mark one word (and softly its whole ayah). Pass sura 0 to clear. */
   public void select(int sura, int ayah, int wordId) {
