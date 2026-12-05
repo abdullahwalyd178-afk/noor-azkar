@@ -91,6 +91,7 @@ public class WatchService extends Service {
       if (mode == 1) bm = decode(null, R.drawable.img_beige);
       else if (mode == 2) bm = decode(null, R.drawable.img_black);
       else if (mode == 3) { File f = new File(getFilesDir(), "pic"); if (f.exists()) bm = decode(f.getPath(), 0); }
+      else if (mode == 4) { File f = Pics.next(this); if (f != null) bm = decode(f.getPath(), 0); }
       if (bm != null) v = imageView(bm);
       if (v == null) v = cardView();
       v.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { hideUnlock(); } });

@@ -90,7 +90,7 @@ public class SettingsActivity extends Activity {
     u.addView(us);
     us.setOnCheckedChangeListener((v, c) -> { sp.edit().putBoolean("unlock_on", c).apply(); WatchService.refresh(); });
     RadioGroup rg = new RadioGroup(this);
-    String[] names = {"بطاقة ذكر (تتغير كل مرة)", "صورة: اللهم صل وسلم على نبينا محمد", "صورة: صل على النبي (سوداء)", "صورتي أنا"};
+    String[] names = {"بطاقة ذكر (تتغير كل مرة)", "صورة: اللهم صل وسلم على نبينا محمد", "صورة: صل على النبي (سوداء)", "صورتي أنا", "صوري (بتتغير كل مرة)"};
     final int[] modeIds = new int[names.length];
     for (int i = 0; i < names.length; i++) {
       RadioButton rb = new RadioButton(this); rb.setText(names[i]);
@@ -107,6 +107,18 @@ public class SettingsActivity extends Activity {
     Button pick = Ui.btn(this, "اختار صورتي من المعرض", 0xFFE6DCC3, T[0]); u.addView(pick);
     pick.setOnClickListener(v -> { Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE);
       i.setType("image/*"); startActivityForResult(i, 7); });
+    final TextView picsCount = Ui.tv(this, "عدد صورك: " + Pics.count(this) + " — بتتعرض واحدة كل مرة عند فتح القفل", 13, Store.tx2(this), false);
+    u.addView(picsCount);
+    Button pickMany = Ui.btn(this, "أضف صور (تقدر تختار أكتر من صورة مرة واحدة)", 0xFFE6DCC3, T[0]); u.addView(pickMany);
+    pickMany.setOnClickListener(v -> { Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE);
+      i.setType("image/*"); i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true); startActivityForResult(i, 8); });
+    Button clearPics = Ui.btn(this, "امسح كل صوري", 0xFFE6DCC3, T[0]); u.addView(clearPics);
+    clearPics.setOnClickListener(v -> {
+      int n = Pics.clear(this);
+      WatchService.refresh();
+      picsCount.setText("عدد صورك: " + Pics.count(this) + " — بتتعرض واحدة كل مرة عند فتح القفل");
+      Toast.makeText(this, "اتمسح " + n + " صورة", Toast.LENGTH_SHORT).show();
+    });
     Button tu = Ui.btn(this, "جرّب الآن", T[1], Color.WHITE); u.addView(tu);
     tu.setOnClickListener(v -> test("TEST_UNLOCK"));
     // popup
@@ -260,6 +272,47 @@ public class SettingsActivity extends Activity {
         Toast.makeText(this, "تم حفظ الصورة", Toast.LENGTH_SHORT).show();
         build();
       }
+    }
+    if (rq == 8 && rs == RESULT_OK && d != null) {
+      java.util.ArrayList<Uri> picked = new java.util.ArrayList<Uri>();
+      if (d.getClipData() != null) {
+        ClipData cd = d.getClipData();
+        for (int i = 0; i < cd.getItemCount(); i++) if (cd.getItemAt(i).getUri() != null) picked.add(cd.getItemAt(i).getUri());
+      } else if (d.getData() != null) picked.add(d.getData());
+      int saved = 0, failed = 0;
+      long stamp = System.currentTimeMillis();
+      for (Uri uri : picked) {
+        File dst = new File(Pics.dir(this), String.format(java.util.Locale.US, "%013d.jpg", stamp++));
+        if (savePic(uri, dst)) saved++; else failed++;
+      }
+      if (saved > 0) Store.p(this).edit().putInt("mode", 4).apply();
+      WatchService.refresh();
+      Toast.makeText(this, "اتحفظت " + saved + " صورة" + (failed > 0 ? " وفشل " + failed : ""), Toast.LENGTH_LONG).show();
+      build();
+    }
+  }
+
+  /** Copies one picked picture into the app's private folder. It is never uploaded anywhere. */
+  private boolean savePic(Uri uri, File dst) {
+    InputStream in = null; OutputStream out = null; File tmp = new File(dst.getPath() + ".tmp");
+    try {
+      in = getContentResolver().openInputStream(uri);
+      if (in == null) return false;
+      out = new FileOutputStream(tmp);
+      byte[] buf = new byte[8192]; int n; long total = 0;
+      while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); total += n; if (total > 40L * 1024 * 1024) throw new IOException("file too large"); }
+      out.flush(); out.close(); out = null;
+      BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true;
+      BitmapFactory.decodeFile(tmp.getPath(), o);
+      if (o.outWidth <= 0 || o.outHeight <= 0) throw new IOException("not a valid image");
+      if (!tmp.renameTo(dst)) throw new IOException("cannot save image");
+      return true;
+    } catch (Exception e) {
+      return false;
+    } finally {
+      try { if (in != null) in.close(); } catch (IOException e) {}
+      try { if (out != null) out.close(); } catch (IOException e) {}
+      if (tmp.exists()) tmp.delete();
     }
   }
 
