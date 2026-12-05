@@ -38,6 +38,7 @@
     <activity android:name=".HadithActivity" android:exported="false"/>
     <activity android:name=".HadithDetailActivity" android:exported="false"/>
     <activity android:name=".HadithLibraryActivity" android:exported="false"/>
+    <activity android:name=".HadithReaderActivity" android:exported="false"/>
     <activity android:name=".HadithHubActivity" android:exported="false"/>
     <activity android:name=".HadithNotesActivity" android:exported="false"/>
     <activity android:name=".ZekrActivity" android:exported="false"/>

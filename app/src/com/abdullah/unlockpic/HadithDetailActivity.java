@@ -28,6 +28,11 @@ public class HadithDetailActivity extends Activity {
     if (o == null) { Ui.page(this, "حديث", -1).addView(Ui.tv(this, "تعذر التحميل", 16, Color.RED, false)); return; }
 
     final String kind = o.optString("kind");
+    if ("nawawi".equals(kind) || "qudsi".equals(kind)) {
+      startActivity(new Intent(this, HadithReaderActivity.class).putExtra("id", o.optString("id")));
+      finish();
+      return;
+    }
 
     final String srcName = HadithCollectionPresentation.detailSourceName(kind);
 
