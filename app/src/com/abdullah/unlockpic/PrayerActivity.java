@@ -60,15 +60,7 @@ public class PrayerActivity extends Activity {
   }
 
   /** Absolute time of the prayer that comes before `next`, or -1 when it cannot be computed. */
-  private long previousMillis(PrayerCalc.Next next) {
-    int day = next.tomorrow ? 1 : 0;
-    for (int i = next.index - 1; i >= 0; i--) {
-      if (i == 1) continue; // sunrise is not one of the five prayers
-      long m = PrayerTimes.millisFor(this, day, i);
-      if (m > 0) return m;
-    }
-    return PrayerTimes.millisFor(this, day - 1, 5); // before Fajr: yesterday's Isha
-  }
+  private long previousMillis(PrayerCalc.Next next) { return PrayerTimes.previousMillis(this, next); }
 
   private void build() {
     MushafSkin.apply(this);

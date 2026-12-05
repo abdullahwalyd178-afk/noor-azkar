@@ -24,6 +24,7 @@ import android.os.IBinder;
  */
 public class PrayerCountdownService extends Service {
   static final String ACTION_REFRESH = "countdown_refresh";
+  static final String ACTION_REFRESH_NOW = "countdown_refresh_now";
   static final long TICK_MS = 60 * 1000L;
   static final int NOTIF_ID = 79;
 
@@ -48,6 +49,9 @@ public class PrayerCountdownService extends Service {
       stopSelf();
       return START_NOT_STICKY;
     }
+    if (in != null && ACTION_REFRESH_NOW.equals(String.valueOf(in.getAction()))) {
+      try { Alarms.scheduleAll(this); } catch (Throwable ignored) { }
+    }
     update();
     h.removeCallbacks(tick);
     h.postDelayed(tick, TICK_MS);
@@ -59,32 +63,61 @@ public class PrayerCountdownService extends Service {
     if (nm == null) return;
     try {
       nm.createNotificationChannel(new NotificationChannel("countdown", "العدّاد للصلاة", NotificationManager.IMPORTANCE_LOW));
+      android.content.SharedPreferences sp = Store.p(this);
+      java.util.Calendar now = java.util.Calendar.getInstance();
+      String hijri = "";
+      try {
+        hijri = HijriDate.label(HijriDate.toHijri(now.get(java.util.Calendar.YEAR),
+            now.get(java.util.Calendar.MONTH) + 1, now.get(java.util.Calendar.DAY_OF_MONTH)));
+      } catch (Throwable ignored) { }
+      int city = Math.max(0, Math.min(PrayerTimes.CITY.length - 1, sp.getInt("city", 0)));
+      String place = sp.getString("pname", "");
+      if (place == null || place.trim().isEmpty()) place = PrayerTimes.CITY[city];
+
       PrayerCalc.Next nx = PrayerTimes.next(this);
-      String title, text;
+      String title = (hijri.isEmpty() ? "" : hijri + "  |  ") + place;
+      String line1, line2;
       if (nx == null) {
-        title = "الصلاة القادمة";
-        text = "تعذّر تحديد وقت الصلاة — افتح التطبيق وحدّد المدينة";
+        line1 = "تعذّر تحديد وقت الصلاة — افتح التطبيق وحدّد المدينة";
+        line2 = "";
       } else {
         java.util.Calendar k = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone(PrayerTimes.zone(this)));
         k.setTimeInMillis(nx.millis);
         String hhmm = String.format(java.util.Locale.US, "%02d:%02d",
             k.get(java.util.Calendar.HOUR_OF_DAY), k.get(java.util.Calendar.MINUTE));
-        title = "الصلاة القادمة: " + PrayerTimes.NAMES[nx.index] + " " + (nx.tomorrow ? "غدًا " : "") + hhmm;
-        text = "متبقي " + AdhanPlan.formatCountdown(nx.millis - System.currentTimeMillis());
+        line1 = "الصلاة القادمة: " + PrayerTimes.NAMES[nx.index] + " " + (nx.tomorrow ? "غدًا " : "") + hhmm;
+        long nowMs = System.currentTimeMillis();
+        int window = Math.max(5, sp.getInt("after_min", 45));
+        long lastAdhan = PrayerTimes.previousMillis(this, nx);
+        if (lastAdhan > 0 && nowMs - lastAdhan <= window * 60000L) {
+          long passed = (nowMs - lastAdhan) / 1000L;
+          line2 = "من الأذان  +" + String.format(java.util.Locale.US, "%02d:%02d", passed / 60L, passed % 60L);
+        } else {
+          line2 = "متبقي  " + AdhanPlan.formatCountdown(nx.millis - nowMs);
+        }
       }
+
       Intent open = new Intent(this, PrayerActivity.class);
       open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
       PendingIntent pi = PendingIntent.getActivity(this, NOTIF_ID, open,
           PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-      Notification n = new Notification.Builder(this, "countdown")
+      Intent again = new Intent(this, PrayerCountdownService.class).setAction(ACTION_REFRESH_NOW);
+      PendingIntent piRefresh = PendingIntent.getService(this, NOTIF_ID + 1, again,
+          PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+
+      Notification.Builder b = new Notification.Builder(this, "countdown")
           .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
           .setContentTitle(title)
-          .setContentText(text)
+          .setContentText(line2.isEmpty() ? line1 : line1 + " · " + line2)
           .setContentIntent(pi)
           .setOngoing(true)
           .setOnlyAlertOnce(true)
-          .build();
-      startForeground(NOTIF_ID, n);
+          .addAction(new Notification.Action.Builder(null, "افتح", pi).build())
+          .addAction(new Notification.Action.Builder(null, "تحديث الموقع", piRefresh).build());
+      if (!line2.isEmpty()) {
+        b.setStyle(new Notification.BigTextStyle().bigText(line1 + "\n" + line2));
+      }
+      startForeground(NOTIF_ID, b.build());
     } catch (Throwable ignored) { }
   }
 

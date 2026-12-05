@@ -85,5 +85,17 @@ public class PrayerTimes {
     double[] ll = latlng(c);
     return PrayerCalc.next(zone(c), System.currentTimeMillis(), ll[0], ll[1], method(c), PrayerCalc.HL_ANGLE_BASED);
   }
+
+  /** The adhan time of the prayer just before `next` (sunrise is skipped), for the post-adhan counter. */
+  public static long previousMillis(android.content.Context c, PrayerCalc.Next next) {
+    if (next == null) return 0;
+    int day = next.tomorrow ? 1 : 0;
+    for (int i = next.index - 1; i >= 0; i--) {
+      if (i == 1) continue; // sunrise is not one of the five prayers
+      long m = millisFor(c, day, i);
+      if (m > 0) return m;
+    }
+    return millisFor(c, day - 1, 5); // before Fajr: yesterday's Isha
+  }
 }
 
