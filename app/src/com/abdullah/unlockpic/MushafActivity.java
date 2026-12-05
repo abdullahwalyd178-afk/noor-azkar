@@ -116,7 +116,13 @@ public class MushafActivity extends Activity {
         view.select(g.sura, g.ayah, g.isWord() ? g.wordId : 0);
         Typeface tf;
         synchronized (faceCache) { tf = faceCache.get(page); }
-        WordSheet.show(MushafActivity.this, g, tf, page);
+        WordSheet.show(MushafActivity.this, g, tf, page, qi, new WordSheet.Nav() {
+          public void open(int surah, int ayah) {
+            int pg = WahyGlyphs.pageOf(MushafActivity.this, surah, ayah);
+            if (pg > 0) { page = pg; pendingSel = new int[]{surah, ayah}; render(); }
+          }
+          public void saved() { showSaved(); }
+        });
         return true;
       }
       public boolean onFling(MotionEvent e1, MotionEvent e2, float vx, float vy) {
@@ -185,31 +191,178 @@ public class MushafActivity extends Activity {
     });
   }
 
-  /** Last read, bookmarks (with notes marked) in one list. */
+  /** Saved panel: last read, notes and bookmarked ayat as cards over the mushaf colours. */
   private void showSaved() {
-    final List<int[]> targets = new ArrayList<int[]>();
-    final List<String> labels = new ArrayList<String>();
-    int[] last = MushafStore.lastRead(this);
-    if (last != null) {
-      targets.add(last);
-      labels.add("آخر قراءة: " + WahyGlyphs.surahName(this, last[0]) + " " + last[1]);
+    final android.app.Dialog dlg = new android.app.Dialog(this);
+    dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+
+    LinearLayout root = new LinearLayout(this);
+    root.setOrientation(LinearLayout.VERTICAL);
+    root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    root.setBackground(Store.box(MushafSkin.PAPER, 22, this, 0, 0));
+    int pd = Store.dp(this, 12);
+    root.setPadding(pd, pd, pd, pd);
+
+    LinearLayout tools = new LinearLayout(this);
+    tools.setGravity(android.view.Gravity.CENTER_VERTICAL);
+    TextView tList = MushafSkin.round(this, "\u2630", MushafSkin.MINT, MushafSkin.GREEN);
+    TextView tNote = MushafSkin.round(this, "\u270E", MushafSkin.MINT, MushafSkin.GREEN);
+    TextView tAdd = MushafSkin.round(this, "\uD83D\uDD16", MushafSkin.MINT, MushafSkin.GREEN);
+    TextView tClose = MushafSkin.round(this, "\u2192", MushafSkin.MINT, MushafSkin.GREEN);
+    tClose.setOnClickListener(v -> dlg.dismiss());
+    tList.setOnClickListener(v -> { dlg.dismiss(); showSurahList(); });
+    tools.addView(tList, MushafSkin.lp(-2, -2, 0f));
+    tools.addView(tNote, MushafSkin.lp(-2, -2, 0f));
+    tools.addView(tAdd, MushafSkin.lp(-2, -2, 0f));
+    tools.addView(new View(this), MushafSkin.lp(0, -2, 1f));
+    tools.addView(tClose, MushafSkin.lp(-2, -2, 0f));
+    root.addView(tools, MushafSkin.lp(-1, -2, 0f));
+
+    final LinearLayout content = new LinearLayout(this);
+    content.setOrientation(LinearLayout.VERTICAL);
+    final android.widget.ScrollView sv = new android.widget.ScrollView(this);
+    sv.addView(content);
+
+    final int[] tab = {0};
+    final String[] names = {"آخر قراءة", "الملاحظات", "آيات علّمت"};
+    LinearLayout tabRow = new LinearLayout(this);
+    tabRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+    final List<TextView> tabViews = new ArrayList<TextView>();
+    for (int i = 0; i < names.length; i++) {
+      TextView t = MushafSkin.tv(this, names[i], 13, MushafSkin.MUTED, true);
+      t.setGravity(android.view.Gravity.CENTER);
+      t.setPadding(0, Store.dp(this, 8), 0, Store.dp(this, 8));
+      tabRow.addView(t, MushafSkin.lp(0, -2, 1f));
+      tabViews.add(t);
     }
-    for (String k : MushafStore.bookmarks(this)) {
-      String[] v = k.split(":");
-      int s = Integer.parseInt(v[0]), a = Integer.parseInt(v[1]);
-      targets.add(new int[]{s, a, 0});
-      labels.add("🔖 " + WahyGlyphs.surahName(this, s) + " " + a + (MushafStore.note(this, s, a).length() > 0 ? "  📝" : ""));
+    LinearLayout.LayoutParams tl = MushafSkin.lp(-1, -2, 0f);
+    tl.topMargin = Store.dp(this, 8);
+    root.addView(tabRow, tl);
+    root.addView(MushafSkin.rule(this), MushafSkin.lp(-1, -2, 0f));
+
+    final LinearLayout toolbar = new LinearLayout(this);
+    toolbar.setGravity(android.view.Gravity.CENTER_VERTICAL);
+    toolbar.setBackground(Store.box(MushafSkin.GREEN, 14, this, 0, 0));
+    toolbar.setPadding(Store.dp(this, 10), Store.dp(this, 8), Store.dp(this, 10), Store.dp(this, 8));
+    toolbar.addView(MushafSkin.tv(this, "السورة", 13, MushafSkin.GOLD2, true), MushafSkin.lp(0, -2, 1f));
+    toolbar.addView(MushafSkin.tv(this, "\u2193\u2191", 15, MushafSkin.GOLD2, false), MushafSkin.lp(-2, -2, 0f));
+    LinearLayout.LayoutParams tbl = MushafSkin.lp(-1, -2, 0f);
+    tbl.topMargin = Store.dp(this, 8);
+    tbl.bottomMargin = Store.dp(this, 8);
+    root.addView(toolbar, tbl);
+
+    root.addView(sv, MushafSkin.lp(-1, 0, 1f));
+
+    final Runnable[] draw = new Runnable[1];
+    draw[0] = () -> {
+      for (int i = 0; i < tabViews.size(); i++) {
+        boolean on = i == tab[0];
+        tabViews.get(i).setTextColor(on ? MushafSkin.GREEN : MushafSkin.MUTED);
+        tabViews.get(i).setBackground(Store.box(0x00000000, 0, this, 0, 0));
+      }
+      content.removeAllViews();
+      List<int[]> cards = new ArrayList<int[]>();
+      int[] last = MushafStore.lastRead(this);
+      List<String> bms = MushafStore.bookmarks(this);
+      if (tab[0] == 0) {
+        if (last != null) cards.add(new int[]{last[0], last[1], last[2]});
+      } else if (tab[0] == 1) {
+        for (String k : bms) {
+          String[] v = k.split(":");
+          int s = Integer.parseInt(v[0]), a = Integer.parseInt(v[1]);
+          if (MushafStore.note(this, s, a).length() > 0) cards.add(new int[]{s, a, WahyGlyphs.pageOf(this, s, a)});
+        }
+      } else {
+        for (String k : bms) {
+          String[] v = k.split(":");
+          int s = Integer.parseInt(v[0]), a = Integer.parseInt(v[1]);
+          cards.add(new int[]{s, a, WahyGlyphs.pageOf(this, s, a)});
+        }
+      }
+      if (cards.isEmpty()) {
+        content.addView(MushafSkin.tv(this, tab[0] == 0
+            ? "لسه مفتحتش صفحة من المصحف."
+            : (tab[0] == 1 ? "مفيش ملاحظات محفوظة." : "لسه مفيش آيات متعلّمة. اضغط على كلمة في آية واختار العلامة."),
+            13, MushafSkin.MUTED, false));
+        return;
+      }
+      for (int[] c : cards) content.addView(savedCard(c[0], c[1], c[2], tab[0] == 0));
+    };
+    for (int i = 0; i < tabViews.size(); i++) {
+      final int k = i;
+      tabViews.get(i).setOnClickListener(v -> { tab[0] = k; draw[0].run(); });
     }
-    if (targets.isEmpty()) {
-      new AlertDialog.Builder(this).setMessage("لسه مفيش علامات. اضغط على كلمة في آية واختار «علامة».").setPositiveButton("تمام", null).show();
-      return;
+    draw[0].run();
+
+    dlg.setContentView(root);
+    android.view.Window w = dlg.getWindow();
+    if (w != null) {
+      w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+      w.setGravity(android.view.Gravity.END);
+      w.setLayout((int) (getResources().getDisplayMetrics().widthPixels * 0.9f),
+          (int) (getResources().getDisplayMetrics().heightPixels * 0.92f));
+      w.setDimAmount(0.3f);
     }
-    new AlertDialog.Builder(this).setTitle("المحفوظات")
-        .setItems(labels.toArray(new String[0]), (d, w) -> {
-          int[] t = targets.get(w);
-          int pg = t[2] > 0 ? t[2] : WahyGlyphs.pageOf(this, t[0], t[1]);
-          if (pg > 0) { page = pg; render(); }
-        }).show();
+    dlg.show();
+  }
+
+  /** One saved ayah: the verse itself, its number badge, and where it lives in the mushaf. */
+  private View savedCard(int surah, int ayah, int pg, boolean isLast) {
+    LinearLayout card = MushafSkin.card(this, 16);
+    card.setPadding(Store.dp(this, 12), Store.dp(this, 10), Store.dp(this, 12), Store.dp(this, 10));
+
+    LinearLayout topRow = new LinearLayout(this);
+    topRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+    LinearLayout names = new LinearLayout(this);
+    names.setOrientation(LinearLayout.VERTICAL);
+    names.addView(MushafSkin.tv(this, "سورة " + WahyGlyphs.surahName(this, surah), 14, MushafSkin.GREEN, true));
+    names.addView(MushafSkin.tv(this, "الآية " + ayah + (isLast ? " • آخر قراءة" : ""), 11, MushafSkin.MUTED, false));
+    topRow.addView(names, MushafSkin.lp(0, -2, 1f));
+    TextView badge = MushafSkin.tv(this, String.valueOf(ayah), 13, 0xFFFFFFFF, true);
+    badge.setGravity(android.view.Gravity.CENTER);
+    badge.setBackground(Store.box(MushafSkin.GREEN, 17, this, 0, 0));
+    badge.setMinWidth(Store.dp(this, 34));
+    badge.setMinHeight(Store.dp(this, 34));
+    topRow.addView(badge, MushafSkin.lp(-2, Store.dp(this, 34), 0f));
+    card.addView(topRow);
+
+    String verse = "";
+    if (qi != null) for (int i = 0; i < qi.count; i++) if (qi.surah[i] == surah && qi.ayah[i] == ayah) { verse = qi.text[i]; break; }
+    if (verse.length() > 220) verse = verse.substring(0, 220) + "…";
+    TextView body = MushafSkin.tv(this, verse, 17, MushafSkin.INK, false);
+    body.setTypeface(MushafSkin.naskh());
+    body.setLineSpacing(0, 1.7f);
+    body.setPadding(0, Store.dp(this, 8), 0, Store.dp(this, 6));
+    card.addView(body);
+
+    String note = MushafStore.note(this, surah, ayah);
+    if (note.length() > 0) {
+      TextView n = MushafSkin.tv(this, "\uD83D\uDCDD " + note, 12, MushafSkin.GREEN, false);
+      n.setBackground(Store.box(MushafSkin.MINT, 10, this, 0, 0));
+      n.setPadding(Store.dp(this, 8), Store.dp(this, 6), Store.dp(this, 8), Store.dp(this, 6));
+      card.addView(n);
+    }
+
+    LinearLayout foot = new LinearLayout(this);
+    foot.setGravity(android.view.Gravity.CENTER_VERTICAL);
+    foot.setPadding(0, Store.dp(this, 8), 0, 0);
+    foot.addView(MushafSkin.tv(this, "الصفحة " + pg, 11, MushafSkin.MUTED, false), MushafSkin.lp(0, -2, 1f));
+    if (!isLast) {
+      TextView del = MushafSkin.tv(this, "حذف", 11, 0xFF9B2C2C, true);
+      del.setPadding(Store.dp(this, 8), 0, 0, 0);
+      del.setOnClickListener(v -> { MushafStore.toggleBookmark(this, surah, ayah); showSaved(); });
+      foot.addView(del, MushafSkin.lp(-2, -2, 0f));
+    }
+    card.addView(foot);
+
+    card.setOnClickListener(v -> {
+      int target = pg > 0 ? pg : WahyGlyphs.pageOf(this, surah, ayah);
+      if (target > 0) { page = target; pendingSel = new int[]{surah, ayah}; render(); }
+    });
+    LinearLayout.LayoutParams l = MushafSkin.lp(-1, -2, 0f);
+    l.bottomMargin = Store.dp(this, 8);
+    card.setLayoutParams(l);
+    return card;
   }
 
   /** Text search over the Uthmani text; tap a result to jump to its page. */
@@ -258,35 +411,123 @@ public class MushafActivity extends Activity {
         }).setNegativeButton("\u0625\u0644\u063A\u0627\u0621", null).show();
   }
 
-  /** Dark bottom-sheet style surah list. */
+  /** Surah index in the mushaf's own cream-and-green look: search field, numbered rows, page pills. */
   private void showSurahList() {
     if (qi == null) { showPageJump(); return; }
     final android.app.Dialog dlg = new android.app.Dialog(this);
     dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
-    final int n = QuranIndex.SURAHS;
-    final String[] rows = new String[n];
-    for (int s = 1; s <= n; s++) rows[s - 1] = s + "   " + qi.surahLabel(s) + "   \u2022   \u0635 " + qi.pageOfSurah(s);
-    android.widget.ListView lv = new android.widget.ListView(this);
+
+    LinearLayout root = new LinearLayout(this);
+    root.setOrientation(LinearLayout.VERTICAL);
+    root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    root.setBackground(Store.box(MushafSkin.PAPER, 22, this, 0, 0));
+    int pd = Store.dp(this, 12);
+    root.setPadding(pd, pd, pd, Store.dp(this, 6));
+
+    LinearLayout headRow = new LinearLayout(this);
+    headRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+    LinearLayout titleCol = new LinearLayout(this);
+    titleCol.setOrientation(LinearLayout.VERTICAL);
+    titleCol.addView(MushafSkin.tv(this, "فهرس السور", 19, MushafSkin.INK, true));
+    titleCol.addView(MushafSkin.tv(this, "114 سورة • " + WahyGlyphs.PAGES + " صفحة", 11, MushafSkin.MUTED, false));
+    TextView close = MushafSkin.tv(this, "\u2715", 17, MushafSkin.MUTED, false);
+    close.setGravity(android.view.Gravity.CENTER);
+    close.setMinWidth(Store.dp(this, 40));
+    close.setOnClickListener(v -> dlg.dismiss());
+    headRow.addView(titleCol, MushafSkin.lp(0, -2, 1f));
+    headRow.addView(close, MushafSkin.lp(-2, -2, 0f));
+    root.addView(headRow, MushafSkin.lp(-1, -2, 0f));
+
+    final android.widget.EditText search = new android.widget.EditText(this);
+    search.setHint("ابحث باسم السورة أو رقمها");
+    search.setSingleLine(true);
+    search.setTextSize(14);
+    search.setTextColor(MushafSkin.INK);
+    search.setHintTextColor(MushafSkin.MUTED);
+    search.setBackground(Store.box(MushafSkin.CARD, 14, this, MushafSkin.HAIR, 1));
+    search.setPadding(Store.dp(this, 12), Store.dp(this, 8), Store.dp(this, 12), Store.dp(this, 8));
+    LinearLayout.LayoutParams sl = MushafSkin.lp(-1, -2, 0f);
+    sl.topMargin = Store.dp(this, 10);
+    root.addView(search, sl);
+
+    final List<Integer> shown = new ArrayList<Integer>();
+    for (int i = 1; i <= QuranIndex.SURAHS; i++) shown.add(i);
+
+    final android.widget.ListView lv = new android.widget.ListView(this);
     lv.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-    lv.setBackgroundColor(0xFF14171C);
-    lv.setDivider(new android.graphics.drawable.ColorDrawable(0xFF2A303A));
-    lv.setDividerHeight(1);
-    lv.setAdapter(new android.widget.ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, rows) {
+    lv.setDivider(new android.graphics.drawable.ColorDrawable(0x00000000));
+    lv.setDividerHeight(0);
+    lv.setSelector(new android.graphics.drawable.ColorDrawable(0x00000000));
+    lv.setCacheColorHint(0x00000000);
+    lv.setBackgroundColor(MushafSkin.PAPER);
+    final android.widget.BaseAdapter adapter = new android.widget.BaseAdapter() {
+      public int getCount() { return shown.size(); }
+      public Object getItem(int i) { return shown.get(i); }
+      public long getItemId(int i) { return shown.get(i); }
       public View getView(int pos, View cv, android.view.ViewGroup parent) {
-        TextView t = (TextView) super.getView(pos, cv, parent);
-        t.setTextColor(0xFFEDE7DA); t.setTextSize(17); t.setGravity(android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.RIGHT);
-        t.setPadding(Store.dp(MushafActivity.this, 18), Store.dp(MushafActivity.this, 10), Store.dp(MushafActivity.this, 18), Store.dp(MushafActivity.this, 10));
-        t.setBackgroundColor(0xFF14171C);
-        return t;
+        int s = shown.get(pos);
+        LinearLayout row = new LinearLayout(MushafActivity.this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        row.setPadding(Store.dp(MushafActivity.this, 8), Store.dp(MushafActivity.this, 9),
+            Store.dp(MushafActivity.this, 8), Store.dp(MushafActivity.this, 9));
+        row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+
+        TextView num = MushafSkin.tv(MushafActivity.this, String.valueOf(s), 14, MushafSkin.CARD, true);
+        num.setGravity(android.view.Gravity.CENTER);
+        num.setBackground(Store.box(MushafSkin.GREEN, 10, MushafActivity.this, 0, 0));
+        num.setMinWidth(Store.dp(MushafActivity.this, 34));
+        num.setMinHeight(Store.dp(MushafActivity.this, 34));
+        row.addView(num, MushafSkin.lp(-2, Store.dp(MushafActivity.this, 34), 0f));
+
+        LinearLayout nameCol = new LinearLayout(MushafActivity.this);
+        nameCol.setOrientation(LinearLayout.VERTICAL);
+        nameCol.setPadding(Store.dp(MushafActivity.this, 10), 0, 0, 0);
+        nameCol.addView(MushafSkin.tv(MushafActivity.this, qi.surahLabel(s), 16, MushafSkin.INK, true));
+        int ayahs = qi.ayahCount[s];
+        int juz = 1;
+        for (int i = 0; i < qi.count; i++) if (qi.surah[i] == s) { juz = qi.juz[i]; break; }
+        nameCol.addView(MushafSkin.tv(MushafActivity.this, ayahs + " آية • الجزء " + juz, 10, MushafSkin.MUTED, false));
+        row.addView(nameCol, MushafSkin.lp(0, -2, 1f));
+
+        TextView page = MushafSkin.pill(MushafActivity.this, "ص " + qi.pageOfSurah(s), MushafSkin.MINT, MushafSkin.GREEN, 11);
+        row.addView(page, MushafSkin.lp(-2, -2, 0f));
+        return row;
+      }
+    };
+    lv.setAdapter(adapter);
+    lv.setOnItemClickListener((p, v, pos, id) -> {
+      int s = shown.get(pos);
+      dlg.dismiss();
+      int pg = Math.max(1, Math.min(WahyGlyphs.PAGES, qi.pageOfSurah(s)));
+      page = pg;
+      pendingSel = new int[]{s, 1};
+      render();
+    });
+    root.addView(lv, MushafSkin.lp(-1, 0, 1f));
+
+    search.addTextChangedListener(new android.text.TextWatcher() {
+      public void beforeTextChanged(CharSequence c, int a, int b, int d) { }
+      public void onTextChanged(CharSequence c, int a, int b, int d) { }
+      public void afterTextChanged(android.text.Editable e) {
+        String q = Store.normArabic(e.toString()).trim();
+        shown.clear();
+        for (int i = 1; i <= QuranIndex.SURAHS; i++) {
+          if (q.length() == 0
+              || Store.normArabic(qi.surahLabel(i)).contains(q)
+              || String.valueOf(i).equals(q)) shown.add(i);
+        }
+        adapter.notifyDataSetChanged();
       }
     });
-    lv.setOnItemClickListener((p, v, pos, id) -> { dlg.dismiss(); page = Math.max(1, Math.min(WahyGlyphs.PAGES, qi.pageOfSurah(pos + 1))); render(); });
-    dlg.setContentView(lv);
+
+    dlg.setContentView(root);
     android.view.Window w = dlg.getWindow();
     if (w != null) {
-      w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xFF14171C));
+      w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
       w.setGravity(android.view.Gravity.BOTTOM);
-      w.setLayout(-1, (int) (getResources().getDisplayMetrics().heightPixels * 0.72f));
+      w.setLayout(-1, (int) (getResources().getDisplayMetrics().heightPixels * 0.82f));
+      w.setDimAmount(0.3f);
     }
     dlg.show();
   }

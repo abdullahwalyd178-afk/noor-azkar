@@ -15,6 +15,8 @@ public final class QuranIndex {
 
   public final int count;
   public final int[] surah, ayah, page, juz, weight;
+  /** Number of ayat in each surah, counted from the bundled text. */
+  public final int[] ayahCount = new int[SURAHS + 1];
   public final String[] text;
   public final String[] surahName = new String[SURAHS + 1];
   public final String[] basmala = new String[SURAHS + 1];
@@ -49,6 +51,7 @@ public final class QuranIndex {
       q.juz[k] = Integer.parseInt(p[3].trim());
       q.text[k] = p[4];
       q.weight[k] = p[4].length();
+      if (q.surah[k] >= 1 && q.surah[k] <= SURAHS) q.ayahCount[q.surah[k]]++;
       k++;
     }
     if (k != n) throw new IllegalStateException("parsed " + k + " of " + n + " ayat");

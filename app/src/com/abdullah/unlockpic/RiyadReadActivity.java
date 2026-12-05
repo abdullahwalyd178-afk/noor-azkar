@@ -144,13 +144,13 @@ public class RiyadReadActivity extends Activity {
 
     all.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
 
-    all.setBackgroundColor(Store.bg(this));
+    all.setBackgroundColor(MushafSkin.PAPER);
 
     LinearLayout band = new LinearLayout(this);
 
     band.setOrientation(LinearLayout.VERTICAL);
 
-    band.setBackground(Store.grad(T[0], T[1], 0, this, 0, 0));
+    band.setBackground(Store.box(MushafSkin.GREEN, 0, this, 0, 0));
 
     band.setPadding(Store.dp(this, 10), Store.dp(this, 10), Store.dp(this, 10), Store.dp(this, 10));
 
@@ -158,19 +158,19 @@ public class RiyadReadActivity extends Activity {
 
     top.setGravity(Gravity.CENTER_VERTICAL);
 
-    top.addView(iconBtn("\u2139", T[2], () -> showInfo()));
+    top.addView(iconBtn("\u2139", MushafSkin.GOLD2, () -> showInfo()));
 
-    top.addView(iconBtn("\u2315", T[2], () -> {
+    top.addView(iconBtn("\u2315", MushafSkin.GOLD2, () -> {
       if (query != null) query.requestFocus();
     }));
 
-    head = Ui.tv(this, "رياض الصالحين", 18, T[2], true);
+    head = Ui.tv(this, "رياض الصالحين", 18, MushafSkin.GOLD2, true);
 
     head.setGravity(Gravity.CENTER);
 
     top.addView(head, new LinearLayout.LayoutParams(0, -2, 1f));
 
-    star = Ui.tv(this, "\u2606", 24, T[2], false);
+    star = Ui.tv(this, "\u2606", 24, MushafSkin.GOLD2, false);
 
     star.setPadding(Store.dp(this, 10), 0, Store.dp(this, 10), 0);
 
@@ -192,11 +192,11 @@ public class RiyadReadActivity extends Activity {
 
     query.setTextSize(15 * Store.fs(this));
 
-    query.setTextColor(Store.tx(this));
+    query.setTextColor(MushafSkin.INK);
 
-    query.setHintTextColor(Store.tx2(this));
+    query.setHintTextColor(MushafSkin.MUTED);
 
-    query.setBackground(Store.box(Store.cardBg(this), 16, this, Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
+    query.setBackground(Store.box(MushafSkin.CARD, 16, this, MushafSkin.HAIR, 1));
 
     LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(-1, -2);
 
@@ -222,7 +222,7 @@ public class RiyadReadActivity extends Activity {
 
     col.addView(results);
 
-    chapter = Ui.tv(this, "", 17, Store.tx(this), true);
+    chapter = Ui.tv(this, "", 16, MushafSkin.GREEN, true);
 
     chapter.setGravity(Gravity.CENTER);
 
@@ -238,15 +238,27 @@ public class RiyadReadActivity extends Activity {
 
     col.addView(body);
 
-    grade = Ui.tv(this, "", 11, Store.tx2(this), false);
+    grade = Ui.tv(this, "", 11, MushafSkin.MUTED, false);
 
     grade.setPadding(0, Store.dp(this, 14), 0, 0);
 
     col.addView(grade);
 
-    meaningCard = Ui.card(this, col, "المعنى");
+    meaningCard = MushafSkin.card(this, 16);
 
-    meaningText = Ui.tv(this, "", 15, Store.tx(this), false);
+    meaningCard.setPadding(Store.dp(this, 12), Store.dp(this, 10), Store.dp(this, 12), Store.dp(this, 10));
+
+    TextView meaningTitle = Ui.tv(this, "المعنى", 13, MushafSkin.GREEN, true);
+
+    meaningCard.addView(meaningTitle);
+
+    LinearLayout.LayoutParams mcl = new LinearLayout.LayoutParams(-1, -2);
+
+    mcl.topMargin = Store.dp(this, 14);
+
+    col.addView(meaningCard, mcl);
+
+    meaningText = Ui.tv(this, "", 15, MushafSkin.INK, false);
 
     meaningText.setLineSpacing(0, 1.5f);
 
@@ -262,7 +274,7 @@ public class RiyadReadActivity extends Activity {
 
     nav.setGravity(Gravity.CENTER);
 
-    nav.setBackgroundColor(Store.cardBg(this));
+    nav.setBackgroundColor(MushafSkin.CARD);
 
     nav.setPadding(Store.dp(this, 4), Store.dp(this, 6), Store.dp(this, 4), Store.dp(this, 2));
 
@@ -282,7 +294,7 @@ public class RiyadReadActivity extends Activity {
 
     tabs.setGravity(Gravity.CENTER);
 
-    tabs.setBackgroundColor(Store.cardBg(this));
+    tabs.setBackgroundColor(MushafSkin.CARD);
 
     tabs.setPadding(Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 8));
 
@@ -332,7 +344,7 @@ public class RiyadReadActivity extends Activity {
 
   /** Our own warm palette for the hadith text (not the other app's colours). */
   private int hadithColor() {
-    return Store.dark(this) ? 0xFFE6C68F : 0xFF7A4A16;
+    return 0xFF3A2B12;
   }
 
   private Button iconBtn(String glyph, int fg, Runnable run) {
@@ -354,11 +366,11 @@ public class RiyadReadActivity extends Activity {
 
     t.setGravity(Gravity.CENTER);
 
-    TextView g = Ui.tv(this, glyph, 17, Store.theme(this)[1], false);
+    TextView g = Ui.tv(this, glyph, 17, MushafSkin.GREEN, false);
 
     g.setGravity(Gravity.CENTER);
 
-    TextView l = Ui.tv(this, label, 10, Store.tx2(this), false);
+    TextView l = Ui.tv(this, label, 10, MushafSkin.MUTED, false);
 
     l.setGravity(Gravity.CENTER);
 
@@ -551,9 +563,9 @@ public class RiyadReadActivity extends Activity {
   }
 
   private Button navBtn(String label, Runnable run) {
-    Button b = flatBtn(label, Store.tx(this));
+    Button b = flatBtn(label, MushafSkin.GREEN);
 
-    b.setBackground(Store.box(Store.bg(this), 12, this, Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
+    b.setBackground(Store.box(MushafSkin.MINT, 12, this, 0, 0));
 
     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Store.dp(this, 46), 1f);
 
