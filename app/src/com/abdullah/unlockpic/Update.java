@@ -94,49 +94,126 @@ public final class Update {
     throw new Exception("too many redirects");
   }
 
+  /** What one look at the newest release produced. */
+  private static final class Found {
+    int version = -1;
+    String apk = "";
+    String error;
+  }
+
+  /** Decides whether a look gave a usable update, and says what is wrong when it did not. */
+  private static String judge(Found f) {
+    if (f.version <= 0) return "آخر إصدار مالوش رقم واضح.";
+    if (f.apk.length() == 0) return "آخر إصدار مالوش ملف APK مرفق.";
+    if (!ReleaseInfo.isAllowedApkUrl(f.apk)) return "رابط ملف التحديث غير موثوق؛ لن يتم تنزيله.";
+    return null;
+  }
+
+  /** Asks the GitHub API for the newest release. Never downloads here. */
+  private static Found viaApi() throws Exception {
+    Found f = new Found();
+    HttpURLConnection c = open(API_LATEST);
+    try {
+      int code = c.getResponseCode();
+      if (code == 404) {
+        f.error = "التحديثات مش متاحة دلوقتي. لو الريبو بقى خاص، التطبيق مش بيعرف يشوف الإصدارات، ونزّل النسخة الجديدة من اللينك اللي بيوصلك.";
+        return f;
+      }
+      if (code == 403 || code == 429) {
+        f.error = "GitHub رافض الطلبات دلوقتي (حد الطلبات). جرّب بعد شوية.";
+        return f;
+      }
+      if (code != 200) {
+        f.error = "GitHub رد بخطأ " + code + ".";
+        return f;
+      }
+      StringBuilder b = new StringBuilder();
+      BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), "UTF-8"));
+      String line;
+      while ((line = r.readLine()) != null) b.append(line).append('\n');
+      r.close();
+      String json = b.toString();
+      f.version = ReleaseInfo.versionFromTag(ReleaseInfo.tag(json));
+      f.apk = ReleaseInfo.apkUrl(json);
+      f.error = judge(f);
+      return f;
+    } finally {
+      c.disconnect();
+    }
+  }
+
+  /**
+   * The same answer from GitHub's plain release pages, without the API: /releases/latest redirects
+   * to the newest tag, and the release's file list page carries the APK link. These pages are not
+   * subject to the anonymous API limit (60 calls an hour per IP, shared behind mobile networks).
+   */
+  private static Found viaWeb() throws Exception {
+    HttpURLConnection c = (HttpURLConnection) new URL(RELEASES + "/latest").openConnection();
+    String tag;
+    try {
+      c.setConnectTimeout(10000);
+      c.setReadTimeout(15000);
+      c.setInstanceFollowRedirects(false);
+      c.setRequestProperty("User-Agent", UA);
+      int code = c.getResponseCode();
+      if (code < 300 || code >= 400) return null;
+      tag = ReleaseInfo.tagFromLocation(c.getHeaderField("Location"));
+    } finally {
+      c.disconnect();
+    }
+    if (tag.length() == 0) return null;
+    HttpURLConnection a =
+        (HttpURLConnection) new URL(RELEASES + "/expanded_assets/" + tag).openConnection();
+    try {
+      a.setConnectTimeout(10000);
+      a.setReadTimeout(15000);
+      a.setRequestProperty("User-Agent", UA);
+      if (a.getResponseCode() != 200) return null;
+      StringBuilder b = new StringBuilder();
+      BufferedReader r = new BufferedReader(new InputStreamReader(a.getInputStream(), "UTF-8"));
+      String line;
+      while ((line = r.readLine()) != null && b.length() < 200000) b.append(line).append('\n');
+      r.close();
+      Found f = new Found();
+      f.version = ReleaseInfo.versionFromTag(tag);
+      f.apk = ReleaseInfo.apkUrlFromAssetsPage(b.toString());
+      f.error = judge(f);
+      return f;
+    } finally {
+      a.disconnect();
+    }
+  }
+
   /** Reads the newest release and compares it with the installed build. Never downloads here. */
   public static void check(final Activity a, final Callback cb) {
     final Handler h = new Handler(Looper.getMainLooper());
     final int local = localVersionCode(a);
     new Thread(new Runnable() {
       public void run() {
-        int remote = -1;
-        String apk = "";
-        String err = null;
-        HttpURLConnection c = null;
+        Found f = null;
         try {
-          c = open(API_LATEST);
-          int code = c.getResponseCode();
-          if (code == 404) {
-            err = "التحديثات مش متاحة دلوقتي. لو الريبو بقى خاص، التطبيق مش بيعرف يشوف الإصدارات، ونزّل النسخة الجديدة من اللينك اللي بيوصلك.";
-          } else if (code == 403) {
-            err = "GitHub رافض الطلب دلوقتي (حد الطلبات). جرّب بعد شوية.";
-          } else if (code != 200) {
-            err = "GitHub رد بخطأ " + code + ".";
-          } else {
-            StringBuilder b = new StringBuilder();
-            BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), "UTF-8"));
-            String line;
-            while ((line = r.readLine()) != null) b.append(line).append('\n');
-            r.close();
-            String json = b.toString();
-            remote = ReleaseInfo.versionFromTag(ReleaseInfo.tag(json));
-            apk = ReleaseInfo.apkUrl(json);
-            if (remote <= 0) err = "آخر إصدار مالوش رقم واضح.";
-            else if (apk.length() == 0) err = "آخر إصدار مالوش ملف APK مرفق.";
-            else if (!ReleaseInfo.isAllowedApkUrl(apk)) err = "رابط ملف التحديث غير موثوق؛ لن يتم تنزيله.";
-          }
-        } catch (Throwable e) {
-          err = "تعذّر الاتصال بـ GitHub. اتأكد من الإنترنت.";
-        } finally {
-          if (c != null) c.disconnect();
+          f = viaApi();
+        } catch (Throwable ignored) {
+          f = null;
         }
+        if (f == null || f.error != null) {
+          Found web = null;
+          try {
+            web = viaWeb();
+          } catch (Throwable ignored) {
+            web = null;
+          }
+          if (web != null) f = web;
+        }
+        String err = null;
+        if (f == null) err = "تعذّر الاتصال بـ GitHub. اتأكد من الإنترنت.";
+        else if (f.error != null) err = f.error;
+        final int remote = f == null ? -1 : f.version;
+        final String apk = f == null ? "" : f.apk;
         final boolean newer = err == null && ReleaseInfo.isNewer(remote, local);
-        final int rr = remote;
-        final String aa = apk;
         final String ee = err;
         h.post(new Runnable() {
-          public void run() { cb.onResult(newer, rr, aa, ee); }
+          public void run() { cb.onResult(newer, remote, apk, ee); }
         });
       }
     }).start();
@@ -164,6 +241,27 @@ public final class Update {
     }
   }
 
+  /**
+   * The update the user already agreed to and is waiting on Android's install permission.
+   * It is remembered so the download continues by itself when the user comes back.
+   */
+  public static void rememberPending(Activity a, int version, String apkUrl) {
+    Store.p(a).edit().putInt("upd_pend_ver", version).putString("upd_pend_url", apkUrl == null ? "" : apkUrl).apply();
+  }
+
+  public static void clearPending(Activity a) {
+    Store.p(a).edit().remove("upd_pend_ver").remove("upd_pend_url").apply();
+  }
+
+  public static int pendingVersion(Activity a) {
+    return Store.p(a).getInt("upd_pend_ver", 0);
+  }
+
+  public static String pendingUrl(Activity a) {
+    String url = Store.p(a).getString("upd_pend_url", "");
+    return url == null ? "" : url;
+  }
+
   public static void openReleases(Activity a) {
     try {
       a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES)));
@@ -186,12 +284,20 @@ public final class Update {
         try {
           if (version <= 0 || !ReleaseInfo.isAllowedApkUrl(apkUrl)) throw new SecurityException("invalid release URL or version");
           if (!dir.isDirectory() && !dir.mkdirs()) throw new Exception("no dir");
+          out = new File(dir, ReleaseInfo.downloadName(version));
+          part = new File(dir, ReleaseInfo.downloadName(version) + ".part");
+          if (out.isFile() && out.length() > 0) {
+            // A file only gets its final name after the size and APK-header checks, so one that is
+            // already there for this version is complete: hand it to the installer, do not re-download.
+            if (part.exists()) part.delete();
+            final File ready = out;
+            h.post(new Runnable() { public void run() { cb.onDone(ready, null); } });
+            return;
+          }
           File[] old = dir.listFiles();
           if (old != null) for (File file : old) {
             if (file.getName().endsWith(".apk") || file.getName().endsWith(".part")) file.delete();
           }
-          out = new File(dir, ReleaseInfo.downloadName(version));
-          part = new File(dir, ReleaseInfo.downloadName(version) + ".part");
           connection = openReleaseAsset(apkUrl);
           int code = connection.getResponseCode();
           if (code != 200) throw new Exception("http " + code);
@@ -253,8 +359,21 @@ public final class Update {
 
   /** Opens the Android installer on a downloaded APK. The user still has to tap "install". */
   public static void install(Activity a, File apk) {
+    if (apk == null || !apk.isFile()) {
+      Toast.makeText(a, "ملف التحديث مش موجود. نزّله تاني.", Toast.LENGTH_LONG).show();
+      return;
+    }
     try {
       Intent i = new Intent(Intent.ACTION_VIEW);
+      i.setDataAndType(ApkProvider.uriFor(apk), "application/vnd.android.package-archive");
+      i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+      a.startActivity(i);
+      return;
+    } catch (Throwable ignored) {
+      // Some builds refuse ACTION_VIEW for a package; the explicit installer action is the fallback.
+    }
+    try {
+      Intent i = new Intent(Intent.ACTION_INSTALL_PACKAGE);
       i.setDataAndType(ApkProvider.uriFor(apk), "application/vnd.android.package-archive");
       i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
       a.startActivity(i);

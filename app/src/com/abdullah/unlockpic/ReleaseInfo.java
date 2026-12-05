@@ -74,6 +74,35 @@ public final class ReleaseInfo {
   }
 
 
+  static final Pattern TAG_PATH = Pattern.compile("/releases/tag/([^/?#\"]+)");
+
+  /**
+   * Tag from the redirect of the plain /releases/latest page, e.g.
+   * "https://github.com/o/r/releases/tag/v33" -> "v33". Empty when there is none.
+   */
+  public static String tagFromLocation(String location) {
+    if (location == null) return "";
+    Matcher m = TAG_PATH.matcher(location);
+    return m.find() ? m.group(1) : "";
+  }
+
+  static final Pattern ASSET_HREF =
+      Pattern.compile("href=\"(/[^\"]*/releases/download/[^\"]*\\.apk)\"", Pattern.CASE_INSENSITIVE);
+
+  /**
+   * Absolute APK link taken from the plain release file-list page (the one GitHub shows under a
+   * release), e.g. href="/o/r/releases/download/v33/App.apk" -> https://github.com/o/r/...
+   * Empty when the page lists no APK.
+   */
+  public static String apkUrlFromAssetsPage(String html) {
+    if (html == null) return "";
+    Matcher m = ASSET_HREF.matcher(html);
+    if (!m.find()) return "";
+    String path = m.group(1);
+    if (!path.startsWith("/")) return "";
+    return "https://github.com" + path;
+  }
+
   /** HTTPS hosts permitted only after GitHub redirects a release asset to its CDN. */
   public static boolean isAllowedRedirectUrl(String value) {
     if (value == null || value.trim().isEmpty()) return false;

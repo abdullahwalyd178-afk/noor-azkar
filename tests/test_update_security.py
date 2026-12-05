@@ -32,6 +32,20 @@ class UpdateSecurityTests(unittest.TestCase):
         self.assertIn("try (InputStream in = connection.getInputStream()", update)
         self.assertIn("finally {\n          if (connection != null) connection.disconnect();", update)
 
+    def test_check_falls_back_to_plain_pages_when_the_api_refuses(self):
+        update = read("Update.java")
+        self.assertIn("viaApi()", update)
+        self.assertIn("viaWeb()", update)
+        self.assertIn('RELEASES + "/latest"', update)
+        self.assertIn('RELEASES + "/expanded_assets/" + tag', update)
+        self.assertIn("ReleaseInfo.tagFromLocation(", update)
+        self.assertIn("ReleaseInfo.apkUrlFromAssetsPage(", update)
+        # whatever the fallback finds is judged by the same URL rule before it is offered
+        self.assertIn("ReleaseInfo.isAllowedApkUrl(f.apk)", update)
+        rel = read("ReleaseInfo.java")
+        self.assertIn("tagFromLocation", rel)
+        self.assertIn("apkUrlFromAssetsPage", rel)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

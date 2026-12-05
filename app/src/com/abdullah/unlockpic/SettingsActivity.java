@@ -51,7 +51,13 @@ public class SettingsActivity extends Activity {
       Update.check(this, (newer, remote, apkUrl, err) -> {
         chk.setEnabled(true);
         if (err != null) { upT.setText(err); return; }
-        if (!newer) { upT.setText("إنت على آخر إصدار (" + Update.localVersionCode(this) + ")."); return; }
+        if (!newer) {
+          int local = Update.localVersionCode(this);
+          upT.setText(remote > 0 && remote < local
+              ? "آخر إصدار منشور على GitHub v" + remote + "، وإنت على نسخة أحدث منها (" + local + ")."
+              : "إنت على آخر إصدار (" + local + ").");
+          return;
+        }
         upT.setText("في نسخة أحدث (v" + remote + ").");
         chk.setText("نزّل وثبّت v" + remote);
         chk.setOnClickListener(v2 -> startUpdate(remote, apkUrl, upT, chk));
@@ -61,6 +67,13 @@ public class SettingsActivity extends Activity {
     Button repo = Ui.btn(this, "افتح صفحة الإصدارات", 0xFFE6DCC3, T[0]);
     repo.setOnClickListener(v -> Update.openReleases(this));
     up.addView(repo);
+    final int pendV = Update.pendingVersion(this);
+    final String pendU = Update.pendingUrl(this);
+    if (pendV > 0 && pendU.length() > 0 && Update.canInstall(this)) {
+      Update.clearPending(this);
+      upT.setText("الإذن اتدّى. بنكمّل تنزيل v" + pendV + "...");
+      startUpdate(pendV, pendU, upT, chk);
+    }
     ds.addView(Ui.tv(this, "حجم الخط", 15, Color.DKGRAY, true));
     RadioGroup fg = new RadioGroup(this); fg.setOrientation(RadioGroup.HORIZONTAL);
     String[] fn = {"صغير", "عادي", "كبير", "كبير جدًا"};
@@ -319,7 +332,8 @@ public class SettingsActivity extends Activity {
   /** Downloads the release APK and hands it to the Android installer. */
   private void startUpdate(final int version, final String apkUrl, final TextView status, final Button act) {
     if (!Update.canInstall(this)) {
-      status.setText("أول مرة أندرويد بيطلب منك تسمح للتطبيق بتثبيت تطبيقات. دوست الزرّار ده هيفتح الإعدادات، سمح وارجع.");
+      Update.rememberPending(this, version, apkUrl);
+      status.setText("أول مرة أندرويد بيطلب منك تسمح للتطبيق بتثبيت تطبيقات. الزرّار ده بيفتح الإعدادات، سمح وارجع والتنزيل هيكمّل لوحده.");
       act.setText("اسمح للتطبيق بتثبيت التطبيقات");
       act.setEnabled(true);
       act.setOnClickListener(v -> Update.askInstallPermission(this));

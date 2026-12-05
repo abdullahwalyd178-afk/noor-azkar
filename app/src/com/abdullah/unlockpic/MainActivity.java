@@ -18,19 +18,27 @@ public class MainActivity extends Activity {
     autoUpdateCheck();
   }
 
+  /** A failed check retries after about half an hour instead of burning the whole 12-hour window. */
+  static final long CHECK_RETRY_AFTER_FAIL = 11L * 60L * 60L * 1000L + 30L * 60L * 1000L;
+
   /** Looks for a newer GitHub release once every 12 hours, and offers to install it. */
   private void autoUpdateCheck() {
     final SharedPreferences sp = Store.p(this);
     long last = sp.getLong("upd_last", 0L);
     if (System.currentTimeMillis() - last < 12L * 60L * 60L * 1000L) return;
-    sp.edit().putLong("upd_last", System.currentTimeMillis()).apply();
     Update.check(this, (newer, remote, apkUrl, err) -> {
-      if (err != null || !newer) return;
+      if (err != null) {
+        // Offline, or GitHub refused the call: try again in ~30 minutes, not after 12 hours.
+        sp.edit().putLong("upd_last", System.currentTimeMillis() - CHECK_RETRY_AFTER_FAIL).apply();
+        return;
+      }
+      sp.edit().putLong("upd_last", System.currentTimeMillis()).apply();
+      if (!newer) return;
       if (sp.getInt("upd_asked", 0) >= remote) return;
       sp.edit().putInt("upd_asked", remote).apply();
       new android.app.AlertDialog.Builder(this)
           .setTitle("في نسخة جديدة v" + remote)
-          .setMessage("تنزّلها وتثبّتها من جوه التطبيق؟ أندرويد هيسألك تدوس \"تثبيت\" في الآخر، وأول مرة هيسألك تسمح للتطبيق بتثبيت تطبيقات.")
+          .setMessage("تنزّلها وتثبّتها من جوه التطبيق؟ الملف ممكن يكون كبير، فالأفضل تكون على واي فاي. أندرويد هيسألك تدوس \"تثبيت\" في الآخر، وأول مرة هيسألك تسمح للتطبيق بتثبيت تطبيقات.")
           .setPositiveButton("نزّل وثبّت", (d, w) -> startUpdateFromHome(remote, apkUrl))
           .setNegativeButton("لاحقًا", null)
           .show();
@@ -39,7 +47,8 @@ public class MainActivity extends Activity {
 
   private void startUpdateFromHome(final int version, final String apkUrl) {
     if (!Update.canInstall(this)) {
-      Toast.makeText(this, "اسمح للتطبيق بتثبيت التطبيقات، وبعدين جرّب من الإعدادات > التحديث.", Toast.LENGTH_LONG).show();
+      Update.rememberPending(this, version, apkUrl);
+      Toast.makeText(this, "اسمح للتطبيق بتثبيت التطبيقات، والتنزيل هيكمّل لوحده لما ترجع للتطبيق.", Toast.LENGTH_LONG).show();
       Update.askInstallPermission(this);
       return;
     }
@@ -71,7 +80,17 @@ public class MainActivity extends Activity {
     }
     hh.postDelayed(this, 1000);
   } };
-  protected void onResume() { super.onResume(); build(); hh.removeCallbacks(cdTick); hh.post(cdTick); }
+  protected void onResume() { super.onResume(); build(); resumePendingUpdate(); hh.removeCallbacks(cdTick); hh.post(cdTick); }
+
+  /** After the user allows "install unknown apps", continue the update without pressing anything again. */
+  private void resumePendingUpdate() {
+    final int version = Update.pendingVersion(this);
+    final String apkUrl = Update.pendingUrl(this);
+    if (version <= 0 || apkUrl.length() == 0) return;
+    if (!Update.canInstall(this)) return;
+    Update.clearPending(this);
+    startUpdateFromHome(version, apkUrl);
+  }
   protected void onPause() { super.onPause(); hh.removeCallbacks(cdTick); }
   private void build() {
     final SharedPreferences sp = Store.p(this);
