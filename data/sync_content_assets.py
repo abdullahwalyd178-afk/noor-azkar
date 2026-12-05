@@ -15,6 +15,7 @@ ASSET_PAIRS = (
     ("data/tajweed_lessons_v1.json", "app/assets/tajweed_lessons_v1.json"),
     ("data/mutashabih_v1.json", "app/assets/mutashabih_v1.json"),
     ("data/ayah_fawaid_v1.json", "app/assets/ayah_fawaid_v1.json"),
+            ("data/word_meanings_v1.json", "app/assets/word_meanings_v1.json"),
 )
 
 

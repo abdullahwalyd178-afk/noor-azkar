@@ -25,6 +25,8 @@ import java.util.List;
 public final class WahyContent {
   public static final String MUTASHABIH = "mutashabih_v1.json";
   public static final String FAWAID = "ayah_fawaid_v1.json";
+  public static final String MEANINGS = "word_meanings_v1.json";
+  private static JSONObject mnCache;
 
   private static JSONObject mutCache;
   private static JSONObject fawCache;
@@ -52,6 +54,34 @@ public final class WahyContent {
   public static synchronized JSONObject fawaid(Context c) {
     if (fawCache == null) fawCache = parse(Store.asset(c, FAWAID));
     return fawCache;
+  }
+
+  public static synchronized JSONObject meaningsDoc(Context c) {
+    if (mnCache == null) mnCache = parse(Store.asset(c, MEANINGS));
+    return mnCache;
+  }
+
+  /**
+   * Word meanings (غريب القرآن) for one ayah: each entry is {book name, word, meaning}, in the
+   * source order, text untouched. Empty when the sources list nothing for the ayah.
+   */
+  public static List<String[]> meanings(JSONObject doc, int surah, int ayah) {
+    List<String[]> out = new ArrayList<String[]>();
+    try {
+      JSONArray arr = doc.optJSONObject("ayahs").optJSONArray(surah + ":" + ayah);
+      if (arr == null) return out;
+      JSONArray books = doc.optJSONArray("books");
+      for (int i = 0; i < arr.length(); i++) {
+        JSONArray e = arr.getJSONArray(i);
+        String name = "";
+        for (int k = 0; books != null && k < books.length(); k++) {
+          if (books.getJSONObject(k).optInt("id") == e.optInt(0)) name = books.getJSONObject(k).optString("name");
+        }
+        out.add(new String[] {name, e.optString(1), e.optString(2)});
+      }
+    } catch (Throwable ignored) {
+    }
+    return out;
   }
 
   private static JSONObject parse(String text) {
