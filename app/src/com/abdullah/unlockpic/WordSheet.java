@@ -58,6 +58,7 @@ public final class WordSheet {
 
   public static void show(final Activity a, final WahyGlyphs.Glyph g, final Typeface pageFace,
                           final int page, final QuranIndex qi, final Nav nav) {
+    MushafSkin.apply(a);
     final String word = WahyGlyphs.wordArabic(a, g.wordId);
     MushafStore.setLastRead(a, g.sura, g.ayah, page);
     final Dialog dlg = new Dialog(a);
@@ -370,9 +371,10 @@ public final class WordSheet {
   /** The three tabs with no bundled, licensed data say so instead of inventing an answer. */
   private static void renderMissing(Activity a, LinearLayout body, int tab) {
     String[] what = {"", "التصريف", "الإعراب", "القراءات"};
-    body.addView(MushafSkin.tv(a, "قسم " + what[tab] + " لسه من غير مصدر موثّق مرفق بالتطبيق.", 14, INK, true));
+    body.addView(MushafSkin.tv(a, "قسم " + what[tab] + " — غير متاح بعد", 14, INK, true));
     TextView note = MushafSkin.tv(a,
-        "مش هنكتب شرح من عندنا. لما يتأكد مصدر مفتوح الترخيص للقسم ده، هيتضاف هنا بنصه وأصله.",
+        "مفيش مصدر مفتوح الترخيص للقسم ده، ومش هنستخدم بيانات مرخّصة بـ GPL ولا نكتب شرح من عندنا. "
+            + "لما يتوفر مصدر نضيف الترخيص، هيتضاف هنا بنصه وأصله.",
         12, MushafSkin.MUTED, false);
     note.setPadding(0, Store.dp(a, 6), 0, 0);
     note.setLineSpacing(0, 1.4f);

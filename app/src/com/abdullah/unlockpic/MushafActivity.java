@@ -35,6 +35,7 @@ public class MushafActivity extends Activity {
 
   protected void onCreate(Bundle state) {
     super.onCreate(state);
+    MushafSkin.apply(this);
     boolean dark = Store.dark(this);
     int barBg = dark ? 0xFF0F1713 : 0xFF0B5D3B;
     int gold = 0xFFF1D77B;
@@ -150,17 +151,28 @@ public class MushafActivity extends Activity {
 
   private void showMenu() {
     final String[] items = {"القارئ: " + MushafStore.RECITER_NAMES[MushafStore.reciter(this)],
+        "الثيم: " + MushafSkin.THEME_NAMES[MushafSkin.theme(this)],
         "النص العادي والاستماع", "معاني ومتشابهات وفوائد الآية", "خطة ورد القرآن"};
     new AlertDialog.Builder(this).setItems(items, (d, w) -> {
       if (w == 0) pickReciter();
-      else if (w == 1) {
+      else if (w == 1) pickTheme();
+      else if (w == 2) {
         Intent it = new Intent(this, QuranReaderActivity.class);
         it.putExtra("text", true);
         it.putExtra("page", page);
         startActivity(it);
-      } else if (w == 2) pickAyah();
+      } else if (w == 3) pickAyah();
       else startActivity(new Intent(this, WirdActivity.class));
     }).show();
+  }
+
+  private void pickTheme() {
+    new AlertDialog.Builder(this).setTitle("الثيم")
+        .setSingleChoiceItems(MushafSkin.THEME_NAMES, MushafSkin.theme(this), (d, w) -> {
+          MushafSkin.setTheme(this, w);
+          d.dismiss();
+          recreate();
+        }).show();
   }
 
   private void pickReciter() {
@@ -192,7 +204,15 @@ public class MushafActivity extends Activity {
   }
 
   /** Saved panel: last read, notes and bookmarked ayat as cards over the mushaf colours. */
+  // Saved-panel state: tab, folder filter, and multi-select for the edit/delete bar.
+  private int savedTab = 0;
+  private String savedFolder = "";
+  private boolean savedEdit = false;
+  private final java.util.LinkedHashSet<String> savedSel = new java.util.LinkedHashSet<String>();
+
   private void showSaved() {
+    savedSel.clear();
+    savedEdit = false;
     final android.app.Dialog dlg = new android.app.Dialog(this);
     dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
 
@@ -203,113 +223,224 @@ public class MushafActivity extends Activity {
     int pd = Store.dp(this, 12);
     root.setPadding(pd, pd, pd, pd);
 
+    // Tool row: back arrow on the right, then list / edit / new folder.
     LinearLayout tools = new LinearLayout(this);
     tools.setGravity(android.view.Gravity.CENTER_VERTICAL);
-    TextView tList = MushafSkin.round(this, "\u2630", MushafSkin.MINT, MushafSkin.GREEN);
-    TextView tNote = MushafSkin.round(this, "\u270E", MushafSkin.MINT, MushafSkin.GREEN);
-    TextView tAdd = MushafSkin.round(this, "\uD83D\uDD16", MushafSkin.MINT, MushafSkin.GREEN);
-    TextView tClose = MushafSkin.round(this, "\u2192", MushafSkin.MINT, MushafSkin.GREEN);
+    TextView tClose = MushafSkin.round(this, "\u2192", MushafSkin.CARD, MushafSkin.GREEN);
     tClose.setOnClickListener(v -> dlg.dismiss());
+    TextView tList = MushafSkin.round(this, "\u2630", MushafSkin.CARD, MushafSkin.GREEN);
     tList.setOnClickListener(v -> { dlg.dismiss(); showSurahList(); });
-    tools.addView(tList, MushafSkin.lp(-2, -2, 0f));
-    tools.addView(tNote, MushafSkin.lp(-2, -2, 0f));
-    tools.addView(tAdd, MushafSkin.lp(-2, -2, 0f));
-    tools.addView(new View(this), MushafSkin.lp(0, -2, 1f));
+    TextView tPen = MushafSkin.round(this, "\u270E", MushafSkin.CARD, MushafSkin.GREEN);
+    TextView tFolder = MushafSkin.round(this, "\uFF0B", MushafSkin.CARD, MushafSkin.GREEN);
     tools.addView(tClose, MushafSkin.lp(-2, -2, 0f));
+    tools.addView(new View(this), MushafSkin.lp(0, -2, 1f));
+    tools.addView(tList, MushafSkin.lp(-2, -2, 0f));
+    tools.addView(tPen, MushafSkin.lp(-2, -2, 0f));
+    tools.addView(tFolder, MushafSkin.lp(-2, -2, 0f));
     root.addView(tools, MushafSkin.lp(-1, -2, 0f));
+
+    // Category tabs: icon card, label, and a green underline for the active one.
+    final String[] tabNames = {"آخر قراءة", "الملاحظات", "آيات علّمت"};
+    final String[] tabIcons = {"\u2691", "\u270E", "\u2605"};
+    LinearLayout tabRow = new LinearLayout(this);
+    tabRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+    final List<TextView> tabLabels = new ArrayList<TextView>();
+    final List<View> tabBars = new ArrayList<View>();
+    for (int i = 0; i < tabNames.length; i++) {
+      LinearLayout one = new LinearLayout(this);
+      one.setOrientation(LinearLayout.VERTICAL);
+      one.setGravity(android.view.Gravity.CENTER);
+      one.setBackground(Store.box(MushafSkin.CARD, 14, this, MushafSkin.HAIR, 1));
+      one.setPadding(0, Store.dp(this, 9), 0, 0);
+      TextView ic = MushafSkin.tv(this, tabIcons[i], 17, MushafSkin.GREEN, false);
+      ic.setGravity(android.view.Gravity.CENTER);
+      TextView lb = MushafSkin.tv(this, tabNames[i], 12, MushafSkin.MUTED, true);
+      lb.setGravity(android.view.Gravity.CENTER);
+      View bar = new View(this);
+      bar.setBackgroundColor(MushafSkin.GREEN);
+      LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(Store.dp(this, 44), Store.dp(this, 3));
+      bl.topMargin = Store.dp(this, 6);
+      one.addView(ic, MushafSkin.lp(-1, -2, 0f));
+      one.addView(lb, MushafSkin.lp(-1, -2, 0f));
+      one.addView(bar, bl);
+      LinearLayout.LayoutParams ol = MushafSkin.lp(0, -2, 1f);
+      ol.leftMargin = Store.dp(this, 4);
+      ol.rightMargin = Store.dp(this, 4);
+      ol.topMargin = Store.dp(this, 8);
+      tabRow.addView(one, ol);
+      tabLabels.add(lb);
+      tabBars.add(bar);
+    }
+    root.addView(tabRow, MushafSkin.lp(-1, -2, 0f));
+
+    // Green toolbar: surah name + sort on the right, delete and edit on the left.
+    final LinearLayout toolbar = new LinearLayout(this);
+    toolbar.setGravity(android.view.Gravity.CENTER_VERTICAL);
+    toolbar.setBackground(Store.box(MushafSkin.BAND, 14, this, 0, 0));
+    toolbar.setPadding(Store.dp(this, 10), Store.dp(this, 6), Store.dp(this, 10), Store.dp(this, 6));
+    final TextView del = MushafSkin.tv(this, "\u2212", 18, 0xFFB3261E, true);
+    del.setGravity(android.view.Gravity.CENTER);
+    del.setBackground(Store.box(0xFFFFFFFF, 18, this, 0, 0));
+    del.setMinWidth(Store.dp(this, 34));
+    del.setMinHeight(Store.dp(this, 34));
+    final TextView edit = MushafSkin.tv(this, "\u270E", 15, MushafSkin.GREEN, false);
+    edit.setGravity(android.view.Gravity.CENTER);
+    edit.setBackground(Store.box(0xFFFFFFFF, 18, this, 0, 0));
+    edit.setMinWidth(Store.dp(this, 34));
+    edit.setMinHeight(Store.dp(this, 34));
+    toolbar.addView(MushafSkin.tv(this, "السورة", 13, MushafSkin.GOLD2, true), MushafSkin.lp(0, -2, 1f));
+    toolbar.addView(MushafSkin.tv(this, "\u21C5", 16, MushafSkin.GOLD2, false), MushafSkin.lp(-2, -2, 0f));
+    toolbar.addView(del, MushafSkin.lp(-2, -2, 0f));
+    toolbar.addView(edit, MushafSkin.lp(-2, -2, 0f));
+    LinearLayout.LayoutParams tbl = MushafSkin.lp(-1, -2, 0f);
+    tbl.topMargin = Store.dp(this, 8);
+    root.addView(toolbar, tbl);
+
+    // Folder chips: الكل + user folders + a "+" chip that creates one.
+    final LinearLayout chipHost = new LinearLayout(this);
+    chipHost.setOrientation(LinearLayout.HORIZONTAL);
+    chipHost.setGravity(android.view.Gravity.CENTER_VERTICAL);
+    android.widget.HorizontalScrollView chipScroll = new android.widget.HorizontalScrollView(this);
+    chipScroll.setHorizontalScrollBarEnabled(false);
+    chipScroll.addView(chipHost);
+    LinearLayout.LayoutParams csl = MushafSkin.lp(-1, -2, 0f);
+    csl.topMargin = Store.dp(this, 8);
+    root.addView(chipScroll, csl);
 
     final LinearLayout content = new LinearLayout(this);
     content.setOrientation(LinearLayout.VERTICAL);
     final android.widget.ScrollView sv = new android.widget.ScrollView(this);
     sv.addView(content);
-
-    final int[] tab = {0};
-    final String[] names = {"آخر قراءة", "الملاحظات", "آيات علّمت"};
-    LinearLayout tabRow = new LinearLayout(this);
-    tabRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
-    final List<TextView> tabViews = new ArrayList<TextView>();
-    for (int i = 0; i < names.length; i++) {
-      TextView t = MushafSkin.tv(this, names[i], 13, MushafSkin.MUTED, true);
-      t.setGravity(android.view.Gravity.CENTER);
-      t.setPadding(0, Store.dp(this, 8), 0, Store.dp(this, 8));
-      tabRow.addView(t, MushafSkin.lp(0, -2, 1f));
-      tabViews.add(t);
-    }
-    LinearLayout.LayoutParams tl = MushafSkin.lp(-1, -2, 0f);
-    tl.topMargin = Store.dp(this, 8);
-    root.addView(tabRow, tl);
-    root.addView(MushafSkin.rule(this), MushafSkin.lp(-1, -2, 0f));
-
-    final LinearLayout toolbar = new LinearLayout(this);
-    toolbar.setGravity(android.view.Gravity.CENTER_VERTICAL);
-    toolbar.setBackground(Store.box(MushafSkin.GREEN, 14, this, 0, 0));
-    toolbar.setPadding(Store.dp(this, 10), Store.dp(this, 8), Store.dp(this, 10), Store.dp(this, 8));
-    toolbar.addView(MushafSkin.tv(this, "السورة", 13, MushafSkin.GOLD2, true), MushafSkin.lp(0, -2, 1f));
-    toolbar.addView(MushafSkin.tv(this, "\u2193\u2191", 15, MushafSkin.GOLD2, false), MushafSkin.lp(-2, -2, 0f));
-    LinearLayout.LayoutParams tbl = MushafSkin.lp(-1, -2, 0f);
-    tbl.topMargin = Store.dp(this, 8);
-    tbl.bottomMargin = Store.dp(this, 8);
-    root.addView(toolbar, tbl);
-
     root.addView(sv, MushafSkin.lp(-1, 0, 1f));
 
     final Runnable[] draw = new Runnable[1];
     draw[0] = () -> {
-      for (int i = 0; i < tabViews.size(); i++) {
-        boolean on = i == tab[0];
-        tabViews.get(i).setTextColor(on ? MushafSkin.GREEN : MushafSkin.MUTED);
-        tabViews.get(i).setBackground(Store.box(0x00000000, 0, this, 0, 0));
+      for (int i = 0; i < tabLabels.size(); i++) {
+        boolean on = i == savedTab;
+        tabLabels.get(i).setTextColor(on ? MushafSkin.GREEN : MushafSkin.MUTED);
+        tabBars.get(i).setBackgroundColor(on ? MushafSkin.GREEN : 0x00000000);
       }
+      edit.setText(savedEdit ? "\u2713" : "\u270E");
+      edit.setTextColor(savedEdit ? 0xFFFFFFFF : MushafSkin.GREEN);
+      edit.setBackground(Store.box(savedEdit ? MushafSkin.GREEN2 : 0xFFFFFFFF, 18, this, 0, 0));
+
+      chipHost.removeAllViews();
+      List<String> folders = MushafStore.folders(this);
+      List<String> chips = new ArrayList<String>();
+      chips.add("");
+      chips.addAll(folders);
+      for (String f : chips) {
+        boolean on = f.equals(savedFolder);
+        TextView chip = MushafSkin.tv(this, f.length() == 0 ? "كل العلامات" : f, 12,
+            on ? MushafSkin.CARD : MushafSkin.GREEN, true);
+        chip.setBackground(Store.box(on ? MushafSkin.GREEN : MushafSkin.CARD, 20, this,
+            on ? 0 : MushafSkin.HAIR, on ? 0 : 1));
+        chip.setPadding(Store.dp(this, 12), Store.dp(this, 6), Store.dp(this, 12), Store.dp(this, 6));
+        chip.setOnClickListener(v -> { savedFolder = f; draw[0].run(); });
+        LinearLayout.LayoutParams cl = MushafSkin.lp(-2, -2, 0f);
+        cl.leftMargin = Store.dp(this, 4);
+        chipHost.addView(chip, cl);
+      }
+      TextView plus = MushafSkin.tv(this, "\uFF0B", 14, MushafSkin.GREEN, true);
+      plus.setBackground(Store.box(MushafSkin.MINT, 20, this, 0, 0));
+      plus.setPadding(Store.dp(this, 12), Store.dp(this, 6), Store.dp(this, 12), Store.dp(this, 6));
+      plus.setOnClickListener(v -> askFolderName(draw[0]));
+      LinearLayout.LayoutParams pl = MushafSkin.lp(-2, -2, 0f);
+      pl.leftMargin = Store.dp(this, 4);
+      chipHost.addView(plus, pl);
+
       content.removeAllViews();
       List<int[]> cards = new ArrayList<int[]>();
       int[] last = MushafStore.lastRead(this);
       List<String> bms = MushafStore.bookmarks(this);
-      if (tab[0] == 0) {
+      if (savedTab == 0) {
         if (last != null) cards.add(new int[]{last[0], last[1], last[2]});
-      } else if (tab[0] == 1) {
-        for (String k : bms) {
-          String[] v = k.split(":");
-          int s = Integer.parseInt(v[0]), a = Integer.parseInt(v[1]);
-          if (MushafStore.note(this, s, a).length() > 0) cards.add(new int[]{s, a, WahyGlyphs.pageOf(this, s, a)});
-        }
       } else {
         for (String k : bms) {
           String[] v = k.split(":");
           int s = Integer.parseInt(v[0]), a = Integer.parseInt(v[1]);
+          if (savedTab == 1 && MushafStore.note(this, s, a).length() == 0) continue;
+          String folder = MushafStore.folderOf(this, s, a);
+          if (savedFolder.length() > 0 && !savedFolder.equals(folder)) continue;
           cards.add(new int[]{s, a, WahyGlyphs.pageOf(this, s, a)});
         }
       }
       if (cards.isEmpty()) {
-        content.addView(MushafSkin.tv(this, tab[0] == 0
+        content.addView(MushafSkin.tv(this, savedTab == 0
             ? "لسه مفتحتش صفحة من المصحف."
-            : (tab[0] == 1 ? "مفيش ملاحظات محفوظة." : "لسه مفيش آيات متعلّمة. اضغط على كلمة في آية واختار العلامة."),
+            : (savedTab == 1 ? "مفيش ملاحظات محفوظة." : "لسه مفيش آيات متعلّمة. اضغط على كلمة في آية واختار العلامة."),
             13, MushafSkin.MUTED, false));
         return;
       }
-      for (int[] c : cards) content.addView(savedCard(c[0], c[1], c[2], tab[0] == 0));
+      for (int[] c : cards) content.addView(savedCard(c[0], c[1], c[2], savedTab == 0, draw[0]));
     };
-    for (int i = 0; i < tabViews.size(); i++) {
-      final int k = i;
-      tabViews.get(i).setOnClickListener(v -> { tab[0] = k; draw[0].run(); });
-    }
-    draw[0].run();
 
+    for (int i = 0; i < tabLabels.size(); i++) {
+      final int k = i;
+      tabLabels.get(i).setOnClickListener(v -> { savedTab = k; savedEdit = false; savedSel.clear(); draw[0].run(); });
+    }
+    tabRow.setOnClickListener(v -> { });
+    edit.setOnClickListener(v -> {
+      savedEdit = !savedEdit;
+      savedSel.clear();
+      draw[0].run();
+    });
+    del.setOnClickListener(v -> {
+      if (savedSel.isEmpty()) {
+        android.widget.Toast.makeText(this, "اختار الآيات الأول بالقلم، وبعدين امسح.", android.widget.Toast.LENGTH_SHORT).show();
+        return;
+      }
+      for (String k : new ArrayList<String>(savedSel)) {
+        String[] parts = k.split(":");
+        MushafStore.toggleBookmark(this, Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
+        MushafStore.setFolder(this, Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), "");
+      }
+      savedSel.clear();
+      draw[0].run();
+    });
+    tFolder.setOnClickListener(v -> askFolderName(draw[0]));
+    tPen.setOnClickListener(v -> {
+      savedEdit = !savedEdit;
+      savedSel.clear();
+      draw[0].run();
+    });
+
+    draw[0].run();
     dlg.setContentView(root);
     android.view.Window w = dlg.getWindow();
     if (w != null) {
       w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
       w.setGravity(android.view.Gravity.END);
-      w.setLayout((int) (getResources().getDisplayMetrics().widthPixels * 0.9f),
-          (int) (getResources().getDisplayMetrics().heightPixels * 0.92f));
+      w.setLayout((int) (getResources().getDisplayMetrics().widthPixels * 0.88f),
+          (int) (getResources().getDisplayMetrics().heightPixels * 0.94f));
       w.setDimAmount(0.3f);
     }
     dlg.show();
   }
 
-  /** One saved ayah: the verse itself, its number badge, and where it lives in the mushaf. */
-  private View savedCard(int surah, int ayah, int pg, boolean isLast) {
+  private void askFolderName(Runnable after) {
+    final android.widget.EditText in = new android.widget.EditText(this);
+    in.setHint("اسم المجلد");
+    in.setSingleLine(true);
+    in.setTextSize(14);
+    in.setPadding(Store.dp(this, 16), Store.dp(this, 8), Store.dp(this, 16), Store.dp(this, 8));
+    new AlertDialog.Builder(this)
+        .setTitle("مجلد جديد")
+        .setView(in)
+        .setPositiveButton("حفظ", (d, w) -> {
+          MushafStore.addFolder(this, in.getText().toString());
+          after.run();
+        })
+        .setNegativeButton("إلغاء", null)
+        .show();
+  }
+
+  /** One saved ayah: number badge, verse, note/folder chips, and where it lives in the mushaf. */
+  private View savedCard(int surah, int ayah, int pg, boolean isLast, Runnable redraw) {
+    final String key = surah + ":" + ayah;
     LinearLayout card = MushafSkin.card(this, 16);
     card.setPadding(Store.dp(this, 12), Store.dp(this, 10), Store.dp(this, 12), Store.dp(this, 10));
+    if (savedEdit && savedSel.contains(key)) card.setBackground(Store.box(0xFFF1F7EC, 16, this, MushafSkin.GREEN, 2));
 
     LinearLayout topRow = new LinearLayout(this);
     topRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
@@ -336,11 +467,25 @@ public class MushafActivity extends Activity {
     card.addView(body);
 
     String note = MushafStore.note(this, surah, ayah);
-    if (note.length() > 0) {
-      TextView n = MushafSkin.tv(this, "\uD83D\uDCDD " + note, 12, MushafSkin.GREEN, false);
-      n.setBackground(Store.box(MushafSkin.MINT, 10, this, 0, 0));
-      n.setPadding(Store.dp(this, 8), Store.dp(this, 6), Store.dp(this, 8), Store.dp(this, 6));
-      card.addView(n);
+    String folder = MushafStore.folderOf(this, surah, ayah);
+    if (note.length() > 0 || folder.length() > 0) {
+      LinearLayout chips = new LinearLayout(this);
+      chips.setGravity(android.view.Gravity.CENTER_VERTICAL);
+      if (note.length() > 0) {
+        TextView n = MushafSkin.tv(this, note, 12, MushafSkin.GREEN, false);
+        n.setBackground(Store.box(MushafSkin.MINT, 10, this, 0, 0));
+        n.setPadding(Store.dp(this, 8), Store.dp(this, 5), Store.dp(this, 8), Store.dp(this, 5));
+        chips.addView(n, MushafSkin.lp(-2, -2, 0f));
+      }
+      if (folder.length() > 0) {
+        TextView f = MushafSkin.tv(this, "\uD83D\uDCC1 " + folder, 11, MushafSkin.GREEN, false);
+        f.setBackground(Store.box(MushafSkin.MINT, 10, this, 0, 0));
+        f.setPadding(Store.dp(this, 8), Store.dp(this, 5), Store.dp(this, 8), Store.dp(this, 5));
+        LinearLayout.LayoutParams fl = MushafSkin.lp(-2, -2, 0f);
+        fl.rightMargin = Store.dp(this, 6);
+        chips.addView(f, fl);
+      }
+      card.addView(chips);
     }
 
     LinearLayout foot = new LinearLayout(this);
@@ -348,14 +493,27 @@ public class MushafActivity extends Activity {
     foot.setPadding(0, Store.dp(this, 8), 0, 0);
     foot.addView(MushafSkin.tv(this, "الصفحة " + pg, 11, MushafSkin.MUTED, false), MushafSkin.lp(0, -2, 1f));
     if (!isLast) {
-      TextView del = MushafSkin.tv(this, "حذف", 11, 0xFF9B2C2C, true);
-      del.setPadding(Store.dp(this, 8), 0, 0, 0);
-      del.setOnClickListener(v -> { MushafStore.toggleBookmark(this, surah, ayah); showSaved(); });
-      foot.addView(del, MushafSkin.lp(-2, -2, 0f));
+      TextView mv = MushafSkin.tv(this, "المجلد", 11, MushafSkin.GREEN, true);
+      mv.setPadding(Store.dp(this, 8), 0, Store.dp(this, 8), 0);
+      mv.setOnClickListener(v -> pickFolder(surah, ayah, redraw));
+      foot.addView(mv, MushafSkin.lp(-2, -2, 0f));
+      TextView dl = MushafSkin.tv(this, "حذف", 11, 0xFF9B2C2C, true);
+      dl.setPadding(Store.dp(this, 8), 0, 0, 0);
+      dl.setOnClickListener(v -> {
+        MushafStore.toggleBookmark(this, surah, ayah);
+        MushafStore.setFolder(this, surah, ayah, "");
+        redraw.run();
+      });
+      foot.addView(dl, MushafSkin.lp(-2, -2, 0f));
     }
     card.addView(foot);
 
     card.setOnClickListener(v -> {
+      if (savedEdit) {
+        if (!savedSel.remove(key)) savedSel.add(key);
+        redraw.run();
+        return;
+      }
       int target = pg > 0 ? pg : WahyGlyphs.pageOf(this, surah, ayah);
       if (target > 0) { page = target; pendingSel = new int[]{surah, ayah}; render(); }
     });
@@ -365,7 +523,20 @@ public class MushafActivity extends Activity {
     return card;
   }
 
-  /** Text search over the Uthmani text; tap a result to jump to its page. */
+  private void pickFolder(final int surah, final int ayah, Runnable after) {
+    final List<String> folders = MushafStore.folders(this);
+    final List<String> opts = new ArrayList<String>();
+    opts.add("بدون مجلد");
+    opts.addAll(folders);
+    new AlertDialog.Builder(this)
+        .setTitle("حط الآية في مجلد")
+        .setItems(opts.toArray(new String[0]), (d, w) -> {
+          MushafStore.setFolder(this, surah, ayah, w == 0 ? "" : opts.get(w));
+          after.run();
+        })
+        .show();
+  }
+
   private void showSearch() {
     if (qi == null) return;
     final android.widget.EditText in = new android.widget.EditText(this);
@@ -469,8 +640,8 @@ public class MushafActivity extends Activity {
         LinearLayout row = new LinearLayout(MushafActivity.this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        row.setPadding(Store.dp(MushafActivity.this, 8), Store.dp(MushafActivity.this, 9),
-            Store.dp(MushafActivity.this, 8), Store.dp(MushafActivity.this, 9));
+        row.setPadding(Store.dp(MushafActivity.this, 8), Store.dp(MushafActivity.this, 14),
+            Store.dp(MushafActivity.this, 8), Store.dp(MushafActivity.this, 12));
         row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
 
         TextView num = MushafSkin.tv(MushafActivity.this, String.valueOf(s), 14, MushafSkin.CARD, true);
@@ -492,7 +663,17 @@ public class MushafActivity extends Activity {
 
         TextView page = MushafSkin.pill(MushafActivity.this, "ص " + qi.pageOfSurah(s), MushafSkin.MINT, MushafSkin.GREEN, 11);
         row.addView(page, MushafSkin.lp(-2, -2, 0f));
-        return row;
+
+        // Hairline sits in its own row below the text so it never touches the subtitle.
+        LinearLayout wrap = new LinearLayout(MushafActivity.this);
+        wrap.setOrientation(LinearLayout.VERTICAL);
+        wrap.addView(row, MushafSkin.lp(-1, -2, 0f));
+        View hair = new View(MushafActivity.this);
+        hair.setBackgroundColor(0x2EA98B45);
+        LinearLayout.LayoutParams hp = MushafSkin.lp(-1, Math.max(1, Store.dp(MushafActivity.this, 1)), 0f);
+        hp.setMargins(Store.dp(MushafActivity.this, 10), 0, Store.dp(MushafActivity.this, 10), 0);
+        wrap.addView(hair, hp);
+        return wrap;
       }
     };
     lv.setAdapter(adapter);

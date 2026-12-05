@@ -73,4 +73,34 @@ public final class MushafStore {
     try { return new int[]{Integer.parseInt(v[0]), Integer.parseInt(v[1]), Integer.parseInt(v[2])}; }
     catch (NumberFormatException e) { return null; }
   }
+
+  // ---- folders for bookmarks ----
+  public static List<String> folders(Context c) {
+    List<String> out = new ArrayList<String>();
+    for (String s : p(c).getString("mushaf_folders", "").split(";")) {
+      String t = s.trim();
+      if (t.length() > 0 && !out.contains(t)) out.add(t);
+    }
+    return out;
+  }
+  public static void addFolder(Context c, String name) {
+    if (name == null) return;
+    String t = name.trim().replace(";", "").replace(":", "");
+    if (t.length() == 0) return;
+    List<String> l = folders(c);
+    if (l.contains(t)) return;
+    l.add(t);
+    p(c).edit().putString("mushaf_folders", android.text.TextUtils.join(";", l)).apply();
+  }
+  public static String folderOf(Context c, int s, int a) {
+    try { return new JSONObject(p(c).getString("mushaf_bm_folder", "{}")).optString(s + ":" + a, ""); }
+    catch (Throwable t) { return ""; }
+  }
+  public static void setFolder(Context c, int s, int a, String folder) {
+    try {
+      JSONObject o = new JSONObject(p(c).getString("mushaf_bm_folder", "{}"));
+      if (folder == null || folder.length() == 0) o.remove(s + ":" + a); else o.put(s + ":" + a, folder);
+      p(c).edit().putString("mushaf_bm_folder", o.toString()).apply();
+    } catch (Throwable ignored) { }
+  }
 }

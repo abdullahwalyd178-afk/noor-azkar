@@ -13,18 +13,87 @@ import android.widget.TextView;
  * like they belong to the page instead of floating above a different app.
  */
 public final class MushafSkin {
-  public static final int PAPER = 0xFFFBF4E2;   // sheet background
-  public static final int CARD = 0xFFFFFCF2;    // raised card / field
-  public static final int GREEN = 0xFF0B5D3B;   // deep header green
-  public static final int GREEN2 = 0xFF2E7D4F;  // accent green (buttons, quotes)
-  public static final int MINT = 0xFFDDEBD6;    // pale green fill
-  public static final int GOLD = 0xFFC9A227;    // rule and ornament gold
-  public static final int GOLD2 = 0xFFE8C86A;   // bright gold on green
-  public static final int INK = 0xFF2A2118;     // body text
-  public static final int MUTED = 0xFF7A6A4A;   // secondary text
-  public static final int HAIR = 0x33A98B45;    // hairline gold
+  // Palette values are resolved from the chosen theme, so every screen follows one switch.
+  public static int PAPER;   // sheet background
+  public static int CARD;    // raised card / field
+  public static int GREEN;   // header band, primary
+  public static int GREEN2;  // accent (buttons, quotes)
+  public static int MINT;    // pale fill
+  public static int GOLD;    // rule and ornament gold
+  public static int GOLD2;   // bright gold on the band
+  public static int INK;     // body text
+  public static int MUTED;   // secondary text
+  public static int HAIR;    // hairline
+  public static int BAND;    // header band background (kept dark enough for gold text)
+
+  public static final int THEME_LIGHT = 0, THEME_SEPIA = 1, THEME_DARK = 2, THEME_ROYAL = 3,
+      THEME_FOREST = 4, THEME_PURPLE = 5, THEME_ROSE = 6, THEME_AMOLED = 7;
+  public static final String[] THEME_NAMES = {"فاتح", "سيبيا", "ليلي", "أزرق ملكي", "أخضر غامق",
+      "بنفسجي", "وردي", "أسود عميق"};
+
+  static {
+    light();
+  }
 
   private MushafSkin() {}
+
+  public static int theme(Context c) { return Store.p(c).getInt("mushaf_theme", THEME_LIGHT); }
+
+  public static void setTheme(Context c, int t) {
+    Store.p(c).edit().putInt("mushaf_theme", t).apply();
+    apply(c);
+  }
+
+  /** Resolve the palette for the saved theme. Call once before building a screen. */
+  public static void apply(Context c) {
+    switch (theme(c)) {
+      case THEME_SEPIA:
+        set(0xFFF0E4C8, 0xFFFAF2DE, 0xFF2F6B5A, 0xFF438570, 0xFFE2D8BA, 0xFFB98B2E, 0xFFE0C482,
+            0xFF3A2E1E, 0xFF7E6E52, 0x55C7B288);
+        break;
+      case THEME_DARK:
+        set(0xFF0D1715, 0xFF182722, 0xFF4AAA96, 0xFF7ED0BE, 0xFF20362F, 0xFFE4BE68, 0xFFF0D698,
+            0xFFF8F7F2, 0xFFC4CCC6, 0x55465C52);
+        break;
+      case THEME_ROYAL:
+        set(0xFFEEF2F8, 0xFFFFFFFF, 0xFF1B3A6B, 0xFF2E5C9A, 0xFFDCE6F3, 0xFFB98A2E, 0xFFE6C98A,
+            0xFF14202E, 0xFF5C6B7E, 0x55C8D2E0);
+        break;
+      case THEME_FOREST:
+        set(0xFFF1F5EE, 0xFFFFFFFF, 0xFF1F4D2E, 0xFF35754A, 0xFFDDEBD9, 0xFFA88A3C, 0xFFE0C98E,
+            0xFF1B2A1F, 0xFF64746A, 0x55CBD8C6);
+        break;
+      case THEME_PURPLE:
+        set(0xFFF5F1F8, 0xFFFFFFFF, 0xFF4B2C6B, 0xFF6E4A94, 0xFFE8DEF2, 0xFFB08A3E, 0xFFE3C98F,
+            0xFF241A2E, 0xFF6E6179, 0x55D6CBE0);
+        break;
+      case THEME_ROSE:
+        set(0xFFFAF2F1, 0xFFFFFFFF, 0xFF7B2D3E, 0xFFA24A5C, 0xFFF2DEE0, 0xFFB08A3E, 0xFFE6C98F,
+            0xFF2C1A1E, 0xFF7A6469, 0x55E0CDCF);
+        break;
+      case THEME_AMOLED:
+        set(0xFF000000, 0xFF0B0B0B, 0xFF4FB3A0, 0xFF7ED0BE, 0xFF10201C, 0xFFD8B35F, 0xFFEBD79C,
+            0xFFFFFFFF, 0xFFB9C2BE, 0x5524302C);
+        break;
+      default:
+        light();
+    }
+    BAND = GREEN;
+    if (theme(c) == THEME_DARK) BAND = 0xFF1E5A4E;
+    if (theme(c) == THEME_AMOLED) BAND = 0xFF10483C;
+  }
+
+  private static void set(int paper, int card, int green, int green2, int mint, int gold, int gold2,
+                          int ink, int muted, int hair) {
+    PAPER = paper; CARD = card; GREEN = green; GREEN2 = green2; MINT = mint;
+    GOLD = gold; GOLD2 = gold2; INK = ink; MUTED = muted; HAIR = hair;
+  }
+
+  private static void light() {
+    PAPER = 0xFFF7F4EC; CARD = 0xFFFFFFFF; GREEN = 0xFF146356; GREEN2 = 0xFF2A8375;
+    MINT = 0xFFDCEBE4; GOLD = 0xFFC09A3E; GOLD2 = 0xFFE7CE93;
+    INK = 0xFF1C2B2A; MUTED = 0xFF5F6C68; HAIR = 0x55D6CDB8; BAND = GREEN;
+  }
 
   static TextView tv(Context c, String s, int sp, int color, boolean bold) {
     TextView t = Ui.tv(c, s, sp, color, bold);
@@ -49,7 +118,7 @@ public final class MushafSkin {
   static LinearLayout band(Context c, String right, String mid, String left) {
     LinearLayout row = new LinearLayout(c);
     row.setGravity(Gravity.CENTER_VERTICAL);
-    row.setBackground(Store.box(GREEN, 16, c, 0, 0));
+    row.setBackground(Store.box(BAND, 16, c, 0, 0));
     row.setPadding(Store.dp(c, 12), Store.dp(c, 9), Store.dp(c, 12), Store.dp(c, 9));
     if (right != null) row.addView(tv(c, right, 16, GOLD2, true), lp(0, -2, 1f));
     if (mid != null) {

@@ -26,6 +26,7 @@ public class TafsirActivity extends Activity {
 
   protected void onCreate(Bundle b) {
     super.onCreate(b);
+    MushafSkin.apply(this);
     Intent it = getIntent();
     surah = Math.max(1, Math.min(QuranIndex.SURAHS, it.getIntExtra("surah", 1)));
     ayah = Math.max(1, it.getIntExtra("ayah", 1));

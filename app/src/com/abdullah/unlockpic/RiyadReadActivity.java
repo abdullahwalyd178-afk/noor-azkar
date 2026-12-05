@@ -73,6 +73,7 @@ public class RiyadReadActivity extends Activity {
   @Override
   protected void onCreate(Bundle b) {
     super.onCreate(b);
+    MushafSkin.apply(this);
 
     load();
 
@@ -150,7 +151,7 @@ public class RiyadReadActivity extends Activity {
 
     band.setOrientation(LinearLayout.VERTICAL);
 
-    band.setBackground(Store.box(MushafSkin.GREEN, 0, this, 0, 0));
+    band.setBackground(Store.box(MushafSkin.BAND, 0, this, 0, 0));
 
     band.setPadding(Store.dp(this, 10), Store.dp(this, 10), Store.dp(this, 10), Store.dp(this, 10));
 
