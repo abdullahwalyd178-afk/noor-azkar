@@ -50,9 +50,13 @@
 - بطاقة «المعنى» في `HadithDetailActivity` و`RiyadReadActivity` (وزر «الشرح» في قارئ رياض الصالحين)
   تعرض نصًا حرفيًا موثقًا من الأصل `app/assets/hadith_sharh.json` **فقط حيث يوجد إدخال**،
   مع سطر المصدر، وملاحظة «مقتطف من الشرح» عند الإدخالات المقتطفة.
+- في `HadithDetailActivity` يعرض كل حديث نووي **شرحين** في قسمين موسومين: «شرح ابن عثيمين (ت 1421هـ)»
+  ثم «شرح المنسوب إلى ابن دقيق العيد (ت 702هـ)»، كلٌّ بنصه ومصدره وملاحظة الاقتطاف الخاصة به؛
+  وإن وُجد شرح واحد فقط عُرض وحده.
 - حيث لا يوجد إدخال تظهر عبارة صريحة بأن الشرح لم يُرفق بعد مع تسمية المصدر الكلاسيكي المقترح —
   التطبيق لا يكتب أي شرح من نفسه أبدًا.
-- التغطية الحالية: النووي 2 من 42 (مقتطفات حرفية)، القدسي 0، رياض الصالحين 0.
+- التغطية الحالية: النووي 42 من 42 بشرحين (ابن عثيمين مقتطفات، والمنسوب إلى ابن دقيق العيد نص كامل
+  مقيّد عدا الحديث 42 الجزئي)، القدسي 0، رياض الصالحين 0.
   التفاصيل الكاملة للمصادر وما ينقص: `docs/SHARH_SOURCES.md`.
 
 ### إضافة إدخالات شرح جديدة
@@ -63,6 +67,9 @@
    `{"collection":"nawawi"|"qudsi"|"riyad","num":<رقم الحديث>,"text":"…","source":"…","ref":"…","excerpt":true|false}`.
    - `excerpt:true` إن كان النص مقتطفًا من الشرح لا نصه الكامل.
    - القيم النصية يجب ألا تحتوي `}` غير مهرّبة (محلّل `HadithSharah` يعتمد على ذلك).
+   - للنووي: كل إدخال يحمل شرحين في حقول مسطّحة مزدوجة — `text`/`source`/`ref`/`excerpt` لابن عثيمين،
+     و`text_ibn_daqiq`/`source_ibn_daqiq`/`ref_ibn_daqiq`/`excerpt_ibn_daqiq` للشرح المنسوب إلى ابن
+     دقيق العيد؛ ولا تُستخدم كائنات متداخلة أبدًا (المحلّل مسطّح).
 3. حدّث سطر `coverage` في `meta`، وارفع رقم `version` إن تغيّرت التغطية.
 4. شغّل `bash tests/test_hadith_sharh.sh` وتأكد من نجاحه.
 
@@ -75,7 +82,7 @@
 - `app/src/com/abdullah/unlockpic/RiyadReadActivity.java` — + بطاقة «المعنى» + تبويب «الشرح».
 - `app/src/com/abdullah/unlockpic/HadithSharah.java` — محلّل/بحث خالص (بدون أندرويد).
 - `app/src/com/abdullah/unlockpic/HadithCollectionPresentation.java` — + `libraryTitle` / `filterLabel` / `riyadBadge`.
-- `app/assets/hadith_sharh.json` — إدخالات الشرح الموثقة (2 حاليًا).
+- `app/assets/hadith_sharh.json` — إدخالات الشرح الموثقة (42 إدخالًا نوويًا، كلٌّ بشرحين).
 - `tests/HadithSharahTest.java` + `tests/test_hadith_sharh.sh` — اختبار خالص بـ JDK.
 - `tests/HadithCollectionPresentationTest.java` — ممدود بفحوصات تسميات المكتبة.
 

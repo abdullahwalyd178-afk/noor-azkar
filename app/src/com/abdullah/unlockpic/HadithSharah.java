@@ -6,15 +6,22 @@ package com.abdullah.unlockpic;
  *
  * <p>Pure Java (no Android types, no org.json) so the desktop tests can run it.
  * The asset is a small hand-maintained file: a {@code meta} object and an
- * {@code entries} array of flat objects ({@code collection}, {@code num},
- * {@code text}, {@code source}, {@code ref}, {@code excerpt}). Only entries
- * that were copied verbatim from a named public-domain / openly licensed
- * source are listed; anything else is reported as missing, never invented.</p>
+ * {@code entries} array of flat objects. Each Nawawi entry carries TWO
+ * sharhs side by side as paired flat fields: the Ibn Uthaymeen excerpt in
+ * {@code text} / {@code source} / {@code ref} / {@code excerpt}, and the
+ * sharh attributed to Ibn Daqiq al-Eid in {@code text_ibn_daqiq} /
+ * {@code source_ibn_daqiq} / {@code ref_ibn_daqiq} /
+ * {@code excerpt_ibn_daqiq}. Only entries that were copied verbatim from a
+ * named source are listed; anything else is reported as missing, never
+ * invented.</p>
  *
  * <p>Collections: {@code nawawi} (the 42 of the Arba'in), {@code qudsi} (the
  * Qudsi set) and {@code riyad} (Riyadh as-Salihin, numbered 1..1896). Entry
  * objects must stay flat (no nested objects) and their string values must not
- * contain an unescaped {@code } brace}; the parser below relies on that.</p>
+ * contain an unescaped {@code } brace}; the parser below relies on that.
+ * The {@code text} / {@code source} / {@code excerpt} fields are the FIRST
+ * (Ibn Uthaymeen) sharh, so the older single-sharh methods keep working
+ * unchanged; the per-sharh methods below address either sharh by key.</p>
  */
 public final class HadithSharah {
 
@@ -27,6 +34,11 @@ public final class HadithSharah {
   public static final String COLLECTION_QUDSI = "qudsi";
   public static final String COLLECTION_RIYAD = "riyad";
 
+  /** Key of the first sharh in each entry: Ibn Uthaymeen (d. 1421H). */
+  public static final String SHARH_UTHAYMEEN = "uthaymeen";
+  /** Key of the second sharh in each entry: the sharh attributed to Ibn Daqiq al-Eid (d. 702H). */
+  public static final String SHARH_IBN_DAQIQ = "ibn-daqiq";
+
   /**
    * The sharh collection a hadith_v2 record belongs to, from its {@code kind}.
    * Returns "" for kinds with no sharh collection (e.g. the appended nabawi
@@ -38,7 +50,11 @@ public final class HadithSharah {
     return "";
   }
 
-  /** The meaning text for one hadith, or "" when the asset has no entry for it. */
+  /**
+   * The meaning text for one hadith, or "" when the asset has no entry for it.
+   * This is the FIRST sharh (Ibn Uthaymeen); use {@link #lookupSharah} for
+   * the other sharh.
+   */
   public static String lookup(String sharhJson, String collection, int num) {
     return entryField(sharhJson, collection, num, "text");
   }
@@ -48,10 +64,42 @@ public final class HadithSharah {
     return entryField(sharhJson, collection, num, "source");
   }
 
-  /** True when the stored text is a verbatim excerpt, not the full commentary. */
+  /**
+   * True when the stored text is a verbatim excerpt, not the full commentary.
+   * Reads the boolean field (either {@code "excerpt":true} or
+   * {@code "excerpt": true}); the old substring check missed the spaced form
+   * the asset file actually uses, so the "excerpt" label never showed.
+   */
   public static boolean isExcerpt(String sharhJson, String collection, int num) {
     String entry = findEntry(sharhJson, collection, num);
-    return entry != null && entry.contains("\"excerpt\":true");
+    return entry != null && booleanField(entry, "excerpt");
+  }
+
+  /** The text of one named sharh for one hadith, or "" when it is absent. */
+  public static String lookupSharah(String sharhJson, String collection, int num, String sharh) {
+    String field = sharhTextField(sharh);
+    if (field.length() == 0) return "";
+    return entryField(sharhJson, collection, num, field);
+  }
+
+  /** The attributed source line for one named sharh, or "" when it is absent. */
+  public static String sourceOfSharah(String sharhJson, String collection, int num, String sharh) {
+    String field = sharhSourceField(sharh);
+    if (field.length() == 0) return "";
+    return entryField(sharhJson, collection, num, field);
+  }
+
+  /** True when the named sharh text is a verbatim excerpt, not the full commentary. */
+  public static boolean isExcerptSharah(String sharhJson, String collection, int num, String sharh) {
+    String field = sharhExcerptField(sharh);
+    if (field.length() == 0) return false;
+    String entry = findEntry(sharhJson, collection, num);
+    return entry != null && booleanField(entry, field);
+  }
+
+  /** True when the named sharh exists for the hadith. */
+  public static boolean hasSharah(String sharhJson, String collection, int num, String sharh) {
+    return lookupSharah(sharhJson, collection, num, sharh).length() > 0;
   }
 
   /** Number of entries in the asset (0 when the asset is missing or malformed). */
@@ -72,7 +120,7 @@ public final class HadithSharah {
    */
   public static String missingNote(String collection) {
     if (COLLECTION_NAWAWI.equals(collection)) {
-      return "لم يُرفق شرح لهذا الحديث بعد. الشرح المقترح: «شرح الأربعين النووية» لابن عثيمين (ت 1421هـ).";
+      return "لم يُرفق شرح لهذا الحديث بعد. الشرحان المقترحان: «شرح الأربعين النووية» لابن عثيمين (ت 1421هـ) و«شرح الأربعين النووية» المنسوب إلى ابن دقيق العيد (ت 702هـ).";
     }
     if (COLLECTION_QUDSI.equals(collection)) {
       return "لم يُرفق شرح لهذا الحديث بعد، ولا يوجد شرح كلاسيكي مرفق للأحاديث القدسية حتى الآن.";
@@ -140,6 +188,38 @@ public final class HadithSharah {
     int quote = obj.indexOf('"', colon + 1);
     if (quote < 0) return "";
     return parseJsonString(obj, quote);
+  }
+
+  /** JSON field holding the text of one sharh key, or "" for an unknown key. */
+  private static String sharhTextField(String sharh) {
+    if (SHARH_IBN_DAQIQ.equals(sharh)) return "text_ibn_daqiq";
+    if (SHARH_UTHAYMEEN.equals(sharh)) return "text";
+    return "";
+  }
+
+  /** JSON field holding the source line of one sharh key, or "" for an unknown key. */
+  private static String sharhSourceField(String sharh) {
+    if (SHARH_IBN_DAQIQ.equals(sharh)) return "source_ibn_daqiq";
+    if (SHARH_UTHAYMEEN.equals(sharh)) return "source";
+    return "";
+  }
+
+  /** JSON field holding the excerpt flag of one sharh key, or "" for an unknown key. */
+  private static String sharhExcerptField(String sharh) {
+    if (SHARH_IBN_DAQIQ.equals(sharh)) return "excerpt_ibn_daqiq";
+    if (SHARH_UTHAYMEEN.equals(sharh)) return "excerpt";
+    return "";
+  }
+
+  /** Value of a boolean field inside one flat object; false when absent or malformed. */
+  private static boolean booleanField(String obj, String field) {
+    int key = obj.indexOf("\"" + field + "\"");
+    if (key < 0) return false;
+    int colon = obj.indexOf(':', key + field.length() + 2);
+    if (colon < 0) return false;
+    int i = colon + 1;
+    while (i < obj.length() && (obj.charAt(i) == ' ' || obj.charAt(i) == '\n' || obj.charAt(i) == '\r' || obj.charAt(i) == '\t')) i++;
+    return obj.startsWith("true", i);
   }
 
   /** Value of an integer field inside one flat object, or -1. */

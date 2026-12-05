@@ -51,23 +51,44 @@ public class HadithDetailActivity extends Activity {
 
     // المعنى: from the bundled sharh asset when the entry exists, verbatim and
     // attributed; otherwise an honest "not attached yet" line. Nothing here is
-    // written by the app itself.
+    // written by the app itself. Each Nawawi entry carries two sharhs, shown
+    // as two labelled sections (Ibn Uthaymeen first, then the sharh attributed
+    // to Ibn Daqiq al-Eid); a collection with no entry shows the missing note.
     String sharhCollection = HadithSharah.collectionForKind(kind);
     String sharhJson = Store.asset(this, HadithSharah.ASSET);
-    String meaning = sharhCollection.length() > 0
-        ? HadithSharah.lookup(sharhJson, sharhCollection, o.optInt("num")) : "";
     LinearLayout m = Ui.card(this, root, "المعنى");
-    if (meaning.length() > 0) {
-      TextView mt = Ui.tv(this, meaning, 16, Store.tx(this), false);
-      mt.setLineSpacing(0, 1.4f);
-      mt.setTextIsSelectable(true);
-      m.addView(mt);
-      String src = HadithSharah.sourceOf(sharhJson, sharhCollection, o.optInt("num"));
-      if (src.length() > 0) m.addView(Ui.tv(this, "المصدر: " + src, 12, Color.GRAY, false));
-      if (HadithSharah.isExcerpt(sharhJson, sharhCollection, o.optInt("num"))) {
-        m.addView(Ui.tv(this, "مقتطف من الشرح — النص الكامل في المصدر.", 12, Color.GRAY, false));
+    boolean anySharah = false;
+    if (sharhCollection.length() > 0) {
+      String t1 = HadithSharah.lookupSharah(sharhJson, sharhCollection, o.optInt("num"), HadithSharah.SHARH_UTHAYMEEN);
+      if (t1.length() > 0) {
+        anySharah = true;
+        m.addView(Ui.tv(this, "شرح ابن عثيمين (ت 1421هـ)", 15, Store.tx(this), true));
+        TextView mt1 = Ui.tv(this, t1, 16, Store.tx(this), false);
+        mt1.setLineSpacing(0, 1.4f);
+        mt1.setTextIsSelectable(true);
+        m.addView(mt1);
+        String src1 = HadithSharah.sourceOfSharah(sharhJson, sharhCollection, o.optInt("num"), HadithSharah.SHARH_UTHAYMEEN);
+        if (src1.length() > 0) m.addView(Ui.tv(this, "المصدر: " + src1, 12, Color.GRAY, false));
+        if (HadithSharah.isExcerptSharah(sharhJson, sharhCollection, o.optInt("num"), HadithSharah.SHARH_UTHAYMEEN)) {
+          m.addView(Ui.tv(this, "مقتطف من الشرح — النص الكامل في المصدر.", 12, Color.GRAY, false));
+        }
       }
-    } else {
+      String t2 = HadithSharah.lookupSharah(sharhJson, sharhCollection, o.optInt("num"), HadithSharah.SHARH_IBN_DAQIQ);
+      if (t2.length() > 0) {
+        anySharah = true;
+        m.addView(Ui.tv(this, "شرح المنسوب إلى ابن دقيق العيد (ت 702هـ)", 15, Store.tx(this), true));
+        TextView mt2 = Ui.tv(this, t2, 16, Store.tx(this), false);
+        mt2.setLineSpacing(0, 1.4f);
+        mt2.setTextIsSelectable(true);
+        m.addView(mt2);
+        String src2 = HadithSharah.sourceOfSharah(sharhJson, sharhCollection, o.optInt("num"), HadithSharah.SHARH_IBN_DAQIQ);
+        if (src2.length() > 0) m.addView(Ui.tv(this, "المصدر: " + src2, 12, Color.GRAY, false));
+        if (HadithSharah.isExcerptSharah(sharhJson, sharhCollection, o.optInt("num"), HadithSharah.SHARH_IBN_DAQIQ)) {
+          m.addView(Ui.tv(this, "مقتطف من الشرح — النص الكامل في المصدر.", 12, Color.GRAY, false));
+        }
+      }
+    }
+    if (!anySharah) {
       m.addView(Ui.tv(this, HadithSharah.missingNote(sharhCollection), 14, Color.GRAY, false));
     }
 
