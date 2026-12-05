@@ -1,0 +1,51 @@
+name: publish-release
+on:
+  workflow_dispatch:
+    inputs:
+      patch_url:
+        description: Source patch URL (optional)
+        required: false
+      apk_url:
+        description: Full signed APK URL
+        required: true
+      tag:
+        description: Release tag
+        required: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integration/all-features
+          fetch-depth: 0
+      - name: Download APK
+        run: |
+          mkdir -p releases
+          curl -sSL -o "releases/NoorAzkar-release-${TAG}.apk" "${{ inputs.apk_url }}"
+          ls -l releases
+          sha256sum "releases/NoorAzkar-release-${TAG}.apk"
+      - name: Apply source patch
+        if: inputs.patch_url != ''
+        run: |
+          curl -sSL -o /tmp/fix.patch "${{ inputs.patch_url }}"
+          git apply /tmp/fix.patch
+      - name: Commit and push
+        run: |
+          git config user.name "Instinct Agent"
+          git config user.email "agent@instinct.com"
+          git add -A
+          git commit -m "v${TAG}: full signed build with bundled assets, notes, test fixes"
+          git push origin HEAD:integration/all-features
+      - name: Publish release
+        run: |
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "releases/NoorAzkar-release-${TAG}.apk" --clobber
+          else
+            gh release create "${TAG}" --title "Noor Azkar v${TAG}" --notes-file "releases/${TAG}-notes.md" "releases/NoorAzkar-release-${TAG}.apk"
+          fi
