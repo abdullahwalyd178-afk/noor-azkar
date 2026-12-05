@@ -1,0 +1,95 @@
+{
+ "assets_fonts": [
+  {
+   "file": "Cairo-Bold.ttf",
+   "size_bytes": 154184
+  },
+  {
+   "file": "Cairo-Light.ttf",
+   "size_bytes": 143888
+  },
+  {
+   "file": "Cairo-Medium.ttf",
+   "size_bytes": 162588
+  },
+  {
+   "file": "Cairo-Regular.ttf",
+   "size_bytes": 151580
+  },
+  {
+   "file": "Eurostile-Bold.ttf",
+   "size_bytes": 44304
+  },
+  {
+   "file": "Eurostile-Regular.ttf",
+   "size_bytes": 29236
+  },
+  {
+   "file": "Roboto-Bold.ttf",
+   "size_bytes": 170348
+  },
+  {
+   "file": "Roboto-Light.ttf",
+   "size_bytes": 170012
+  },
+  {
+   "file": "Roboto-Medium.ttf",
+   "size_bytes": 171656
+  },
+  {
+   "file": "Roboto-Regular.ttf",
+   "size_bytes": 171272
+  },
+  {
+   "file": "Rubik-Bold.ttf",
+   "size_bytes": 136068
+  },
+  {
+   "file": "Rubik-Light.ttf",
+   "size_bytes": 130688
+  },
+  {
+   "file": "Rubik-Medium.ttf",
+   "size_bytes": 136332
+  },
+  {
+   "file": "Rubik-Regular.ttf",
+   "size_bytes": 133376
+  },
+  {
+   "file": "Seravek-Medium.ttf",
+   "size_bytes": 173872
+  },
+  {
+   "file": "font.ttf",
+   "size_bytes": 35908
+  }
+ ],
+ "res_ttf_duplicates_noted_not_copied": [
+  {
+   "file": "08.ttf",
+   "size_bytes": 35908
+  },
+  {
+   "file": "9n.ttf",
+   "size_bytes": 151580
+  },
+  {
+   "file": "BX.ttf",
+   "size_bytes": 133376
+  },
+  {
+   "file": "QB.ttf",
+   "size_bytes": 171656
+  },
+  {
+   "file": "bj.ttf",
+   "size_bytes": 171272
+  },
+  {
+   "file": "uM.ttf",
+   "size_bytes": 136332
+  }
+ ],
+ "note": "res/*.ttf match assets/fonts files by byte size; staged once."
+}

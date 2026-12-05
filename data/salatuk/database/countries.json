@@ -1,0 +1,2261 @@
+[
+ {
+  "country_code": "AD",
+  "country_name": "Andorra",
+  "country_continent": "EU",
+  "country_languages": "ca",
+  "country_name_ar": "أندورا",
+  "country_name_fr": "Andorre",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "AE",
+  "country_name": "United Arab Emirates",
+  "country_continent": "AS",
+  "country_languages": "ar-AE,fa,en,hi,ur",
+  "country_name_ar": "الإمارات العربية المتحدة",
+  "country_name_fr": "Emirats Arabes Unis",
+  "calc_method": "emirates"
+ },
+ {
+  "country_code": "AF",
+  "country_name": "Afghanistan",
+  "country_continent": "AS",
+  "country_languages": "fa-AF,ps,uz-AF,tk",
+  "country_name_ar": "أفغانستان",
+  "country_name_fr": "Afghanistan",
+  "calc_method": "karachi"
+ },
+ {
+  "country_code": "AG",
+  "country_name": "Antigua and Barbuda",
+  "country_continent": "NA",
+  "country_languages": "en-AG",
+  "country_name_ar": "أنتيغوا وبربودا",
+  "country_name_fr": "Antigua-et-Barbuda",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "AI",
+  "country_name": "Anguilla",
+  "country_continent": "NA",
+  "country_languages": "en-AI",
+  "country_name_ar": "أنغيلا",
+  "country_name_fr": "Anguilla",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "AL",
+  "country_name": "Albania",
+  "country_continent": "EU",
+  "country_languages": "sq,el",
+  "country_name_ar": "ألبانيا",
+  "country_name_fr": "Albanie",
+  "calc_method": "karachi"
+ },
+ {
+  "country_code": "AM",
+  "country_name": "Armenia",
+  "country_continent": "AS",
+  "country_languages": "hy",
+  "country_name_ar": "أرمينيا",
+  "country_name_fr": "Arménie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "AO",
+  "country_name": "Angola",
+  "country_continent": "AF",
+  "country_languages": "pt-AO",
+  "country_name_ar": "أنغولا",
+  "country_name_fr": "Angola",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "AQ",
+  "country_name": "Antarctica",
+  "country_continent": "AN",
+  "country_languages": "en",
+  "country_name_ar": "أنتاركتيكا",
+  "country_name_fr": "Antarctique",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "AR",
+  "country_name": "Argentina",
+  "country_continent": "SA",
+  "country_languages": "es-AR,en,it,de,fr,gn",
+  "country_name_ar": "الأرجنتين",
+  "country_name_fr": "Argentine",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "AS",
+  "country_name": "American Samoa",
+  "country_continent": "OC",
+  "country_languages": "en-AS,sm,to",
+  "country_name_ar": "ساموا الأمريكية",
+  "country_name_fr": "Samoa américaines",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "AT",
+  "country_name": "Austria",
+  "country_continent": "EU",
+  "country_languages": "de-AT,hr,hu,sl",
+  "country_name_ar": "النمسا",
+  "country_name_fr": "L'Autriche",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "AU",
+  "country_name": "Australia",
+  "country_continent": "OC",
+  "country_languages": "en-AU",
+  "country_name_ar": "أستراليا",
+  "country_name_fr": "Australie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "AW",
+  "country_name": "Aruba",
+  "country_continent": "NA",
+  "country_languages": "nl-AW,es,en",
+  "country_name_ar": "أروبا",
+  "country_name_fr": "Aruba",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "AX",
+  "country_name": "Aland Islands",
+  "country_continent": "EU",
+  "country_languages": "sv-AX",
+  "country_name_ar": "جزر آلاند",
+  "country_name_fr": "Iles Aland",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "AZ",
+  "country_name": "Azerbaijan",
+  "country_continent": "AS",
+  "country_languages": "az,ru,hy",
+  "country_name_ar": "أذربيجان",
+  "country_name_fr": "Azerbaïdjan",
+  "calc_method": "karachi"
+ },
+ {
+  "country_code": "BA",
+  "country_name": "Bosnia and Herzegovina",
+  "country_continent": "EU",
+  "country_languages": "bs,hr-BA,sr-BA",
+  "country_name_ar": "البوسنة والهرسك",
+  "country_name_fr": "Bosnie Herzégovine",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "BB",
+  "country_name": "Barbados",
+  "country_continent": "NA",
+  "country_languages": "en-BB",
+  "country_name_ar": "بربادوس",
+  "country_name_fr": "Barbade",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "BD",
+  "country_name": "Bangladesh",
+  "country_continent": "AS",
+  "country_languages": "bn-BD,en",
+  "country_name_ar": "بنغلاديش",
+  "country_name_fr": "Bangladesh",
+  "calc_method": "karachi"
+ },
+ {
+  "country_code": "BE",
+  "country_name": "Belgium",
+  "country_continent": "EU",
+  "country_languages": "nl-BE,fr-BE,de-BE",
+  "country_name_ar": "بلجيكا",
+  "country_name_fr": "Belgique",
+  "calc_method": "belgium"
+ },
+ {
+  "country_code": "BF",
+  "country_name": "Burkina Faso",
+  "country_continent": "AF",
+  "country_languages": "fr-BF",
+  "country_name_ar": "بوركينا فاسو",
+  "country_name_fr": "Burkina Faso",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "BG",
+  "country_name": "Bulgaria",
+  "country_continent": "EU",
+  "country_languages": "bg,tr-BG",
+  "country_name_ar": "بلغاريا",
+  "country_name_fr": "Bulgarie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "BH",
+  "country_name": "Bahrain",
+  "country_continent": "AS",
+  "country_languages": "ar-BH,en,fa,ur",
+  "country_name_ar": "البحرين",
+  "country_name_fr": "Bahrein",
+  "calc_method": "makkah"
+ },
+ {
+  "country_code": "BI",
+  "country_name": "Burundi",
+  "country_continent": "AF",
+  "country_languages": "fr-BI,rn",
+  "country_name_ar": "بوروندي",
+  "country_name_fr": "Burundi",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "BJ",
+  "country_name": "Benin",
+  "country_continent": "AF",
+  "country_languages": "fr-BJ",
+  "country_name_ar": "بنين",
+  "country_name_fr": "Bénin",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "BL",
+  "country_name": "Saint Barthalemy",
+  "country_continent": "NA",
+  "country_languages": "fr",
+  "country_name_ar": "سانت بارتي ليمي",
+  "country_name_fr": "Saint Barthélemy",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "BM",
+  "country_name": "Bermuda",
+  "country_continent": "NA",
+  "country_languages": "en-BM,pt",
+  "country_name_ar": "برمودا",
+  "country_name_fr": "Bermudes",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "BN",
+  "country_name": "Brunei",
+  "country_continent": "AS",
+  "country_languages": "ms-BN,en-BN",
+  "country_name_ar": "بروناي",
+  "country_name_fr": "Brunei",
+  "calc_method": "malaysia"
+ },
+ {
+  "country_code": "BO",
+  "country_name": "Bolivia",
+  "country_continent": "SA",
+  "country_languages": "es-BO,qu,ay",
+  "country_name_ar": "بوليفيا",
+  "country_name_fr": "Bolivie",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "BQ",
+  "country_name": "Bonaire, Saint Eustatius and Saba",
+  "country_continent": "NA",
+  "country_languages": "nl,pap,en",
+  "country_name_ar": "بونير وسانت يوستاتيوس وسابا",
+  "country_name_fr": "Bonaire, Saint-Eustache et Saba",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "BR",
+  "country_name": "Brazil",
+  "country_continent": "SA",
+  "country_languages": "pt-BR,es,en,fr",
+  "country_name_ar": "البرازيل",
+  "country_name_fr": "Brésil",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "BS",
+  "country_name": "Bahamas",
+  "country_continent": "NA",
+  "country_languages": "en-BS",
+  "country_name_ar": "جزر البهاما",
+  "country_name_fr": "Bahamas",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "BT",
+  "country_name": "Bhutan",
+  "country_continent": "AS",
+  "country_languages": "dz",
+  "country_name_ar": "بوتان",
+  "country_name_fr": "Bhoutan",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "BV",
+  "country_name": "Bouvet Island",
+  "country_continent": "AN",
+  "country_languages": "en",
+  "country_name_ar": "جزيرة بوفيت",
+  "country_name_fr": "Île Bouvet",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "BW",
+  "country_name": "Botswana",
+  "country_continent": "AF",
+  "country_languages": "en-BW,tn-BW",
+  "country_name_ar": "بوتسوانا",
+  "country_name_fr": "Botswana",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "BY",
+  "country_name": "Belarus",
+  "country_continent": "EU",
+  "country_languages": "be,ru",
+  "country_name_ar": "روسيا البيضاء",
+  "country_name_fr": "Biélorussie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "BZ",
+  "country_name": "Belize",
+  "country_continent": "NA",
+  "country_languages": "en-BZ,es",
+  "country_name_ar": "بليز",
+  "country_name_fr": "Belize",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "CA",
+  "country_name": "Canada",
+  "country_continent": "NA",
+  "country_languages": "en-CA,fr-CA,iu",
+  "country_name_ar": "كندا",
+  "country_name_fr": "Canada",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "CC",
+  "country_name": "Cocos Islands",
+  "country_continent": "AS",
+  "country_languages": "ms-CC,en",
+  "country_name_ar": "جزر كوكوس",
+  "country_name_fr": "Îles Cocos",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "CD",
+  "country_name": "Democratic Republic of the Congo",
+  "country_continent": "AF",
+  "country_languages": "fr-CD,ln,kg",
+  "country_name_ar": "الكونغو الديموقراطية",
+  "country_name_fr": "République Démocratique du Congo",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "CF",
+  "country_name": "Central African Republic",
+  "country_continent": "AF",
+  "country_languages": "fr-CF,sg,ln,kg",
+  "country_name_ar": "افريقيا الوسطى",
+  "country_name_fr": "République centrafricaine",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "CG",
+  "country_name": "Republic of the Congo",
+  "country_continent": "AF",
+  "country_languages": "fr-CG,kg,ln-CG",
+  "country_name_ar": "جمهورية الكونغو",
+  "country_name_fr": "République du Congo",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "CH",
+  "country_name": "Switzerland",
+  "country_continent": "EU",
+  "country_languages": "de-CH,fr-CH,it-CH,rm",
+  "country_name_ar": "سويسرا",
+  "country_name_fr": "Suisse",
+  "calc_method": "switzerland"
+ },
+ {
+  "country_code": "CI",
+  "country_name": "Ivory Coast",
+  "country_continent": "AF",
+  "country_languages": "fr-CI",
+  "country_name_ar": "ساحل العاج",
+  "country_name_fr": "Côte d'Ivoire",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "CK",
+  "country_name": "Cook Islands",
+  "country_continent": "OC",
+  "country_languages": "en-CK,mi",
+  "country_name_ar": "جزر كوك",
+  "country_name_fr": "les Îles Cook",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "CL",
+  "country_name": "Chile",
+  "country_continent": "SA",
+  "country_languages": "es-CL",
+  "country_name_ar": "تشيلي",
+  "country_name_fr": "Chili",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "CM",
+  "country_name": "Cameroon",
+  "country_continent": "AF",
+  "country_languages": "en-CM,fr-CM",
+  "country_name_ar": "الكاميرون",
+  "country_name_fr": "Cameroun",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "CN",
+  "country_name": "China",
+  "country_continent": "AS",
+  "country_languages": "zh-CN,yue,wuu,dta,ug,za",
+  "country_name_ar": "الصين",
+  "country_name_fr": "Chine",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "CO",
+  "country_name": "Colombia",
+  "country_continent": "SA",
+  "country_languages": "es-CO",
+  "country_name_ar": "كولومبيا",
+  "country_name_fr": "Colombie",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "CR",
+  "country_name": "Costa Rica",
+  "country_continent": "NA",
+  "country_languages": "es-CR,en",
+  "country_name_ar": "كوستا ريكا",
+  "country_name_fr": "Costa Rica",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "CU",
+  "country_name": "Cuba",
+  "country_continent": "NA",
+  "country_languages": "es-CU",
+  "country_name_ar": "كوبا",
+  "country_name_fr": "Cuba",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "CV",
+  "country_name": "Cape Verde",
+  "country_continent": "AF",
+  "country_languages": "pt-CV",
+  "country_name_ar": "الرأس الأخضر",
+  "country_name_fr": "Cap-Vert",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "CW",
+  "country_name": "CuraÃ§ao",
+  "country_continent": "NA",
+  "country_languages": "nl,pap",
+  "country_name_ar": "كوراساو",
+  "country_name_fr": "Curaçao",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "CX",
+  "country_name": "Christmas Island",
+  "country_continent": "AS",
+  "country_languages": "en,zh,ms-CC",
+  "country_name_ar": "جزيرة الكريسماس",
+  "country_name_fr": "L'île de noël",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "CY",
+  "country_name": "Cyprus",
+  "country_continent": "EU",
+  "country_languages": "el-CY,tr-CY,en",
+  "country_name_ar": "قبرص",
+  "country_name_fr": "Chypre",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "CZ",
+  "country_name": "Czech Republic",
+  "country_continent": "EU",
+  "country_languages": "cs,sk",
+  "country_name_ar": "جمهورية التشيك",
+  "country_name_fr": "République Tchèque",
+  "calc_method": "czech"
+ },
+ {
+  "country_code": "DE",
+  "country_name": "Germany",
+  "country_continent": "EU",
+  "country_languages": "de",
+  "country_name_ar": "ألمانيا",
+  "country_name_fr": "Allemagne",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "DJ",
+  "country_name": "Djibouti",
+  "country_continent": "AF",
+  "country_languages": "fr-DJ,ar,so-DJ,aa",
+  "country_name_ar": "جيبوتي",
+  "country_name_fr": "Djibouti",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "DK",
+  "country_name": "Denmark",
+  "country_continent": "EU",
+  "country_languages": "da-DK,en,fo,de-DK",
+  "country_name_ar": "الدنمارك",
+  "country_name_fr": "Danemark",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "DM",
+  "country_name": "Dominica",
+  "country_continent": "NA",
+  "country_languages": "en-DM",
+  "country_name_ar": "دومينيكا",
+  "country_name_fr": "Dominique",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "DO",
+  "country_name": "Dominican Republic",
+  "country_continent": "NA",
+  "country_languages": "es-DO",
+  "country_name_ar": "جمهورية الدومنيكان",
+  "country_name_fr": "République Dominicaine",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "DZ",
+  "country_name": "Algeria",
+  "country_continent": "AF",
+  "country_languages": "ar-DZ",
+  "country_name_ar": "الجزائر",
+  "country_name_fr": "Algérie",
+  "calc_method": "algeria"
+ },
+ {
+  "country_code": "EC",
+  "country_name": "Ecuador",
+  "country_continent": "SA",
+  "country_languages": "es-EC",
+  "country_name_ar": "إكوادور",
+  "country_name_fr": "Équateur",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "EE",
+  "country_name": "Estonia",
+  "country_continent": "EU",
+  "country_languages": "et,ru",
+  "country_name_ar": "إستونيا",
+  "country_name_fr": "Estonie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "EG",
+  "country_name": "Egypt",
+  "country_continent": "AF",
+  "country_languages": "ar-EG,en,fr",
+  "country_name_ar": "مصر",
+  "country_name_fr": "Egypte",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "ER",
+  "country_name": "Eritrea",
+  "country_continent": "AF",
+  "country_languages": "aa-ER,ar,tig,kun,ti-ER",
+  "country_name_ar": "إريتريا",
+  "country_name_fr": "Érythrée",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "ES",
+  "country_name": "Spain",
+  "country_continent": "EU",
+  "country_languages": "es-ES,ca,gl,eu,oc",
+  "country_name_ar": "إسبانيا",
+  "country_name_fr": "Espagne",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "ET",
+  "country_name": "Ethiopia",
+  "country_continent": "AF",
+  "country_languages": "am,en-ET,om-ET,ti-ET,so-ET,sid",
+  "country_name_ar": "أثيوبيا",
+  "country_name_fr": "Ethiopie",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "FI",
+  "country_name": "Finland",
+  "country_continent": "EU",
+  "country_languages": "fi-FI,sv-FI,smn",
+  "country_name_ar": "فنلندا",
+  "country_name_fr": "Finlande",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "FJ",
+  "country_name": "Fiji",
+  "country_continent": "OC",
+  "country_languages": "en-FJ,fj",
+  "country_name_ar": "فيجي",
+  "country_name_fr": "Fidji",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "FK",
+  "country_name": "Falkland Islands",
+  "country_continent": "SA",
+  "country_languages": "en-FK",
+  "country_name_ar": "جزر فوكلاند",
+  "country_name_fr": "les îles Falkland",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "FM",
+  "country_name": "Micronesia",
+  "country_continent": "OC",
+  "country_languages": "en-FM,chk,pon,yap,kos,uli,woe,nkr,kpg",
+  "country_name_ar": "ميكرونيزيا",
+  "country_name_fr": "Micronésie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "FO",
+  "country_name": "Faroe Islands",
+  "country_continent": "EU",
+  "country_languages": "fo,da-FO",
+  "country_name_ar": "جزر فاروس",
+  "country_name_fr": "Îles Féroé",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "FR",
+  "country_name": "France",
+  "country_continent": "EU",
+  "country_languages": "fr-FR,frp,br,co,ca,eu,oc",
+  "country_name_ar": "فرنسا",
+  "country_name_fr": "France",
+  "calc_method": "uoif"
+ },
+ {
+  "country_code": "GA",
+  "country_name": "Gabon",
+  "country_continent": "AF",
+  "country_languages": "fr-GA",
+  "country_name_ar": "الغابون",
+  "country_name_fr": "Gabon",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "GB",
+  "country_name": "United Kingdom",
+  "country_continent": "EU",
+  "country_languages": "en-GB,cy-GB,gd",
+  "country_name_ar": "المملكة المتحدة",
+  "country_name_fr": "Royaume-Uni",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "GD",
+  "country_name": "Grenada",
+  "country_continent": "NA",
+  "country_languages": "en-GD",
+  "country_name_ar": "غرينادا",
+  "country_name_fr": "Grenade",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "GE",
+  "country_name": "Georgia",
+  "country_continent": "AS",
+  "country_languages": "ka,ru,hy,az",
+  "country_name_ar": "جورجيا",
+  "country_name_fr": "Géorgie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "GF",
+  "country_name": "French Guiana",
+  "country_continent": "SA",
+  "country_languages": "fr-GF",
+  "country_name_ar": "غيانا الفرنسية",
+  "country_name_fr": "Guyane Française",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "GG",
+  "country_name": "Guernsey",
+  "country_continent": "EU",
+  "country_languages": "en,fr",
+  "country_name_ar": "غيرنسي",
+  "country_name_fr": "Guernesey",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "GH",
+  "country_name": "Ghana",
+  "country_continent": "AF",
+  "country_languages": "en-GH,ak,ee,tw",
+  "country_name_ar": "غانا",
+  "country_name_fr": "Ghana",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "GI",
+  "country_name": "Gibraltar",
+  "country_continent": "EU",
+  "country_languages": "en-GI,es,it,pt",
+  "country_name_ar": "جبل طارق",
+  "country_name_fr": "Gibraltar",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "GL",
+  "country_name": "Greenland",
+  "country_continent": "NA",
+  "country_languages": "kl,da-GL,en",
+  "country_name_ar": "الأرض الخضراء",
+  "country_name_fr": "Groenland",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "GM",
+  "country_name": "Gambia",
+  "country_continent": "AF",
+  "country_languages": "en-GM,mnk,wof,wo,ff",
+  "country_name_ar": "غامبيا",
+  "country_name_fr": "Gambie",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "GN",
+  "country_name": "Guinea",
+  "country_continent": "AF",
+  "country_languages": "fr-GN",
+  "country_name_ar": "غينيا",
+  "country_name_fr": "Guinée",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "GP",
+  "country_name": "Guadeloupe",
+  "country_continent": "NA",
+  "country_languages": "fr-GP",
+  "country_name_ar": "غواديلوب",
+  "country_name_fr": "Guadeloupe",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "GQ",
+  "country_name": "Equatorial Guinea",
+  "country_continent": "AF",
+  "country_languages": "es-GQ,fr",
+  "country_name_ar": "غينيا الإستوائية",
+  "country_name_fr": "Guinée Équatoriale",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "GR",
+  "country_name": "Greece",
+  "country_continent": "EU",
+  "country_languages": "el-GR,en,fr",
+  "country_name_ar": "اليونان",
+  "country_name_fr": "Grèce",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "GS",
+  "country_name": "South Georgia and the South Sandwich Islands",
+  "country_continent": "AN",
+  "country_languages": "en",
+  "country_name_ar": "جورجيا الجنوبية وجزر ساندويتش الجنوبية",
+  "country_name_fr": "Géorgie du Sud et îles Sandwich du Sud",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "GT",
+  "country_name": "Guatemala",
+  "country_continent": "NA",
+  "country_languages": "es-GT",
+  "country_name_ar": "غواتيمالا",
+  "country_name_fr": "Guatemala",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "GU",
+  "country_name": "Guam",
+  "country_continent": "OC",
+  "country_languages": "en-GU,ch-GU",
+  "country_name_ar": "غوام",
+  "country_name_fr": "Guam",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "GW",
+  "country_name": "Guinea-Bissau",
+  "country_continent": "AF",
+  "country_languages": "pt-GW,pov",
+  "country_name_ar": "غينيا - بيساو",
+  "country_name_fr": "Guinée-Bissau",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "GY",
+  "country_name": "Guyana",
+  "country_continent": "SA",
+  "country_languages": "en-GY",
+  "country_name_ar": "غيانا",
+  "country_name_fr": "Guyane",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "HK",
+  "country_name": "Hong Kong",
+  "country_continent": "AS",
+  "country_languages": "zh-HK,yue,zh,en",
+  "country_name_ar": "هونج كونج",
+  "country_name_fr": "Hong Kong",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "HM",
+  "country_name": "Heard Island and McDonald Islands",
+  "country_continent": "AN",
+  "country_languages": "en",
+  "country_name_ar": "قلب الجزيرة وجزر ماكدونالز",
+  "country_name_fr": "Îles Heard et McDonald",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "HN",
+  "country_name": "Honduras",
+  "country_continent": "NA",
+  "country_languages": "es-HN",
+  "country_name_ar": "هندوراس",
+  "country_name_fr": "Honduras",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "HR",
+  "country_name": "Croatia",
+  "country_continent": "EU",
+  "country_languages": "hr-HR,sr",
+  "country_name_ar": "كرواتيا",
+  "country_name_fr": "Croatie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "HT",
+  "country_name": "Haiti",
+  "country_continent": "NA",
+  "country_languages": "ht,fr-HT",
+  "country_name_ar": "هايتي",
+  "country_name_fr": "Haïti",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "HU",
+  "country_name": "Hungary",
+  "country_continent": "EU",
+  "country_languages": "hu-HU",
+  "country_name_ar": "هنغاريا",
+  "country_name_fr": "Hongrie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "ID",
+  "country_name": "Indonesia",
+  "country_continent": "AS",
+  "country_languages": "id,en,nl,jv",
+  "country_name_ar": "إندونيسيا",
+  "country_name_fr": "Indonésie",
+  "calc_method": "indonesia"
+ },
+ {
+  "country_code": "IE",
+  "country_name": "Ireland",
+  "country_continent": "EU",
+  "country_languages": "en-IE,ga-IE",
+  "country_name_ar": "أيرلندا",
+  "country_name_fr": "Irlande",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "IL",
+  "country_name": "Palestine",
+  "country_continent": "AS",
+  "country_languages": "he,ar-IL,en-IL,",
+  "country_name_ar": "فلسطين",
+  "country_name_fr": "Palestine",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "IM",
+  "country_name": "Isle of Man",
+  "country_continent": "EU",
+  "country_languages": "en,gv",
+  "country_name_ar": "جزيرة آيل أوف مان",
+  "country_name_fr": "île de Man",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "IN",
+  "country_name": "India",
+  "country_continent": "AS",
+  "country_languages": "en-IN,hi,bn,te,mr,ta,ur,gu,kn,ml,or,pa,as,bh,sat,ks,ne,sd,kok,doi,mni,sit,sa,fr,lus,inc",
+  "country_name_ar": "الهند",
+  "country_name_fr": "Inde",
+  "calc_method": "karachi"
+ },
+ {
+  "country_code": "IO",
+  "country_name": "British Indian Ocean Territory",
+  "country_continent": "AS",
+  "country_languages": "en-IO",
+  "country_name_ar": "إقليم المحيط البريطاني الهندي",
+  "country_name_fr": "Territoire britannique de l'océan Indien",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "IQ",
+  "country_name": "Iraq",
+  "country_continent": "AS",
+  "country_languages": "ar-IQ,ku,hy",
+  "country_name_ar": "العراق",
+  "country_name_fr": "Irak",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "IR",
+  "country_name": "Iran",
+  "country_continent": "AS",
+  "country_languages": "fa-IR,ku",
+  "country_name_ar": "إيران",
+  "country_name_fr": "L'Iran",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "IS",
+  "country_name": "Iceland",
+  "country_continent": "EU",
+  "country_languages": "is,en,de,da,sv,no",
+  "country_name_ar": "أيسلندا",
+  "country_name_fr": "Islande",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "IT",
+  "country_name": "Italy",
+  "country_continent": "EU",
+  "country_languages": "it-IT,de-IT,fr-IT,sc,ca,co,sl",
+  "country_name_ar": "إيطاليا",
+  "country_name_fr": "Italie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "JE",
+  "country_name": "Jersey",
+  "country_continent": "EU",
+  "country_languages": "en,pt",
+  "country_name_ar": "جيرسي",
+  "country_name_fr": "Jersey",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "JM",
+  "country_name": "Jamaica",
+  "country_continent": "NA",
+  "country_languages": "en-JM",
+  "country_name_ar": "جامايكا",
+  "country_name_fr": "Jamaïque",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "JO",
+  "country_name": "Jordan",
+  "country_continent": "AS",
+  "country_languages": "ar-JO,en",
+  "country_name_ar": "الأردن",
+  "country_name_fr": "Jordan",
+  "calc_method": "jordan"
+ },
+ {
+  "country_code": "JP",
+  "country_name": "Japan",
+  "country_continent": "AS",
+  "country_languages": "ja",
+  "country_name_ar": "اليابان",
+  "country_name_fr": "Japon",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "KE",
+  "country_name": "Kenya",
+  "country_continent": "AF",
+  "country_languages": "en-KE,sw-KE",
+  "country_name_ar": "كينيا",
+  "country_name_fr": "Kenya",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "KG",
+  "country_name": "Kyrgyzstan",
+  "country_continent": "AS",
+  "country_languages": "ky,uz,ru",
+  "country_name_ar": "قيرغيزستان",
+  "country_name_fr": "Kirghizistan",
+  "calc_method": "karachi"
+ },
+ {
+  "country_code": "KH",
+  "country_name": "Cambodia",
+  "country_continent": "AS",
+  "country_languages": "km,fr,en",
+  "country_name_ar": "كمبوديا",
+  "country_name_fr": "Cambodge",
+  "calc_method": "malaysia"
+ },
+ {
+  "country_code": "KI",
+  "country_name": "Kiribati",
+  "country_continent": "OC",
+  "country_languages": "en-KI,gil",
+  "country_name_ar": "كيريباتي",
+  "country_name_fr": "Kiribati",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "KM",
+  "country_name": "Comoros",
+  "country_continent": "AF",
+  "country_languages": "ar,fr-KM",
+  "country_name_ar": "جزر القمر",
+  "country_name_fr": "Comores",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "KN",
+  "country_name": "Saint Kitts and Nevis",
+  "country_continent": "NA",
+  "country_languages": "en-KN",
+  "country_name_ar": "سانت كيتس ونيفيس",
+  "country_name_fr": "Saint-Christophe-et-Niévès",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "KP",
+  "country_name": "North Korea",
+  "country_continent": "AS",
+  "country_languages": "ko-KP",
+  "country_name_ar": "كوريا الشمالية",
+  "country_name_fr": "Corée du Nord",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "KR",
+  "country_name": "South Korea",
+  "country_continent": "AS",
+  "country_languages": "ko-KR,en",
+  "country_name_ar": "كوريا الجنوبية",
+  "country_name_fr": "Corée du Sud",
+  "calc_method": "southkorea"
+ },
+ {
+  "country_code": "XK",
+  "country_name": "Kosovo",
+  "country_continent": "EU",
+  "country_languages": "sq,sr",
+  "country_name_ar": "كوسوفو",
+  "country_name_fr": "Kosovo",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "KW",
+  "country_name": "Kuwait",
+  "country_continent": "AS",
+  "country_languages": "ar-KW,en",
+  "country_name_ar": "الكويت",
+  "country_name_fr": "Koweit",
+  "calc_method": "kuwait"
+ },
+ {
+  "country_code": "KY",
+  "country_name": "Cayman Islands",
+  "country_continent": "NA",
+  "country_languages": "en-KY",
+  "country_name_ar": "جزر كايمان",
+  "country_name_fr": "Îles Caïmans",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "KZ",
+  "country_name": "Kazakhstan",
+  "country_continent": "AS",
+  "country_languages": "kk,ru",
+  "country_name_ar": "كازاخستان",
+  "country_name_fr": "Kazakhstan",
+  "calc_method": "kazakhstan"
+ },
+ {
+  "country_code": "LA",
+  "country_name": "Laos",
+  "country_continent": "AS",
+  "country_languages": "lo,fr,en",
+  "country_name_ar": "لاوس",
+  "country_name_fr": "Laos",
+  "calc_method": "malaysia"
+ },
+ {
+  "country_code": "LB",
+  "country_name": "Lebanon",
+  "country_continent": "AS",
+  "country_languages": "ar-LB,fr-LB,en,hy",
+  "country_name_ar": "لبنان",
+  "country_name_fr": "Liban",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "LC",
+  "country_name": "Saint Lucia",
+  "country_continent": "NA",
+  "country_languages": "en-LC",
+  "country_name_ar": "سانت لوسيا",
+  "country_name_fr": "Sainte-Lucie",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "LI",
+  "country_name": "Liechtenstein",
+  "country_continent": "EU",
+  "country_languages": "de-LI",
+  "country_name_ar": "ليختنشتاين",
+  "country_name_fr": "Liechtenstein",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "LK",
+  "country_name": "Sri Lanka",
+  "country_continent": "AS",
+  "country_languages": "si,ta,en",
+  "country_name_ar": "سيريلانكا",
+  "country_name_fr": "Sri Lanka",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "LR",
+  "country_name": "Liberia",
+  "country_continent": "AF",
+  "country_languages": "en-LR",
+  "country_name_ar": "ليبيريا",
+  "country_name_fr": "Libéria",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "LS",
+  "country_name": "Lesotho",
+  "country_continent": "AF",
+  "country_languages": "en-LS,st,zu,xh",
+  "country_name_ar": "ليسوتو",
+  "country_name_fr": "Lesotho",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "LT",
+  "country_name": "Lithuania",
+  "country_continent": "EU",
+  "country_languages": "lt,ru,pl",
+  "country_name_ar": "ليتوانيا",
+  "country_name_fr": "Lituanie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "LU",
+  "country_name": "Luxembourg",
+  "country_continent": "EU",
+  "country_languages": "lb,de-LU,fr-LU",
+  "country_name_ar": "لوكسمبورج",
+  "country_name_fr": "Luxembourg",
+  "calc_method": "luxembourg"
+ },
+ {
+  "country_code": "LV",
+  "country_name": "Latvia",
+  "country_continent": "EU",
+  "country_languages": "lv,ru,lt",
+  "country_name_ar": "لاتفيا",
+  "country_name_fr": "Lettonie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "LY",
+  "country_name": "Libya",
+  "country_continent": "AF",
+  "country_languages": "ar-LY,it,en",
+  "country_name_ar": "ليبيا",
+  "country_name_fr": "Libye",
+  "calc_method": "libya"
+ },
+ {
+  "country_code": "MA",
+  "country_name": "Morocco",
+  "country_continent": "AF",
+  "country_languages": "ar-MA,fr",
+  "country_name_ar": "المغرب",
+  "country_name_fr": "Maroc",
+  "calc_method": "morocco"
+ },
+ {
+  "country_code": "MC",
+  "country_name": "Monaco",
+  "country_continent": "EU",
+  "country_languages": "fr-MC,en,it",
+  "country_name_ar": "موناكو",
+  "country_name_fr": "Monaco",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "MD",
+  "country_name": "Moldova",
+  "country_continent": "EU",
+  "country_languages": "ro,ru,gag,tr",
+  "country_name_ar": "مولدوفا",
+  "country_name_fr": "Moldova",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "ME",
+  "country_name": "Montenegro",
+  "country_continent": "EU",
+  "country_languages": "sr,hu,bs,sq,hr,rom",
+  "country_name_ar": "الجبل الأسود",
+  "country_name_fr": "Monténégro",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "MF",
+  "country_name": "Saint Martin",
+  "country_continent": "NA",
+  "country_languages": "fr",
+  "country_name_ar": "سانت مارتن",
+  "country_name_fr": "Saint Martin",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "MG",
+  "country_name": "Madagascar",
+  "country_continent": "AF",
+  "country_languages": "fr-MG,mg",
+  "country_name_ar": "مدغشقر",
+  "country_name_fr": "Madagascar",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "MH",
+  "country_name": "Marshall Islands",
+  "country_continent": "OC",
+  "country_languages": "mh,en-MH",
+  "country_name_ar": "جزر مارشال",
+  "country_name_fr": "Iles Marshall",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "MK",
+  "country_name": "Macedonia",
+  "country_continent": "EU",
+  "country_languages": "mk,sq,tr,rmm,sr",
+  "country_name_ar": "مقدونيا",
+  "country_name_fr": "Macédoine",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "ML",
+  "country_name": "Mali",
+  "country_continent": "AF",
+  "country_languages": "fr-ML,bm",
+  "country_name_ar": "مالي",
+  "country_name_fr": "Mali",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "MM",
+  "country_name": "Myanmar",
+  "country_continent": "AS",
+  "country_languages": "my",
+  "country_name_ar": "ميانمار",
+  "country_name_fr": "Myanmar",
+  "calc_method": "malaysia"
+ },
+ {
+  "country_code": "MN",
+  "country_name": "Mongolia",
+  "country_continent": "AS",
+  "country_languages": "mn,ru",
+  "country_name_ar": "منغوليا",
+  "country_name_fr": "Mongolie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "MO",
+  "country_name": "Macao",
+  "country_continent": "AS",
+  "country_languages": "zh,zh-MO,pt",
+  "country_name_ar": "ماكاو",
+  "country_name_fr": "Macao",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "MP",
+  "country_name": "Northern Mariana Islands",
+  "country_continent": "OC",
+  "country_languages": "fil,tl,zh,ch-MP,en-MP",
+  "country_name_ar": "جزر مريانا الشمالية",
+  "country_name_fr": "Îles Mariannes du Nord",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "MQ",
+  "country_name": "Martinique",
+  "country_continent": "NA",
+  "country_languages": "fr-MQ",
+  "country_name_ar": "مارتينيك",
+  "country_name_fr": "Martinique",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "MR",
+  "country_name": "Mauritania",
+  "country_continent": "AF",
+  "country_languages": "ar-MR,fuc,snk,fr,mey,wo",
+  "country_name_ar": "موريتانيا",
+  "country_name_fr": "Mauritanie",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "MS",
+  "country_name": "Montserrat",
+  "country_continent": "NA",
+  "country_languages": "en-MS",
+  "country_name_ar": "مونتسيرات",
+  "country_name_fr": "Montserrat",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "MT",
+  "country_name": "Malta",
+  "country_continent": "EU",
+  "country_languages": "mt,en-MT",
+  "country_name_ar": "مالطا",
+  "country_name_fr": "Malte",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "MU",
+  "country_name": "Mauritius",
+  "country_continent": "AF",
+  "country_languages": "en-MU,bho,fr",
+  "country_name_ar": "موريشيوس",
+  "country_name_fr": "Maurice",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "MV",
+  "country_name": "Maldives",
+  "country_continent": "AS",
+  "country_languages": "dv,en",
+  "country_name_ar": "جزر المالديف",
+  "country_name_fr": "Maldives",
+  "calc_method": "maldives"
+ },
+ {
+  "country_code": "MW",
+  "country_name": "Malawi",
+  "country_continent": "AF",
+  "country_languages": "ny,yao,tum,swk",
+  "country_name_ar": "ملاوي",
+  "country_name_fr": "Malawi",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "MX",
+  "country_name": "Mexico",
+  "country_continent": "NA",
+  "country_languages": "es-MX",
+  "country_name_ar": "المكسيك",
+  "country_name_fr": "Mexique",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "MY",
+  "country_name": "Malaysia",
+  "country_continent": "AS",
+  "country_languages": "ms-MY,en,zh,ta,te,ml,pa,th",
+  "country_name_ar": "ماليزيا",
+  "country_name_fr": "Malaisie",
+  "calc_method": "malaysia2"
+ },
+ {
+  "country_code": "MZ",
+  "country_name": "Mozambique",
+  "country_continent": "AF",
+  "country_languages": "pt-MZ,vmw",
+  "country_name_ar": "موزمبيق",
+  "country_name_fr": "Mozambique",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "NA",
+  "country_name": "Namibia",
+  "country_continent": "AF",
+  "country_languages": "en-NA,af,de,hz,naq",
+  "country_name_ar": "ناميبيا",
+  "country_name_fr": "Namibie",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "NC",
+  "country_name": "New Caledonia",
+  "country_continent": "OC",
+  "country_languages": "fr-NC",
+  "country_name_ar": "كاليدونيا الجديدة",
+  "country_name_fr": "Nouvelle Calédonie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "NE",
+  "country_name": "Niger",
+  "country_continent": "AF",
+  "country_languages": "fr-NE,ha,kr,dje",
+  "country_name_ar": "النيجر",
+  "country_name_fr": "Niger",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "NF",
+  "country_name": "Norfolk Island",
+  "country_continent": "OC",
+  "country_languages": "en-NF",
+  "country_name_ar": "جزيرة نورفولك",
+  "country_name_fr": "l'ile de Norfolk",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "NG",
+  "country_name": "Nigeria",
+  "country_continent": "AF",
+  "country_languages": "en-NG,ha,yo,ig,ff",
+  "country_name_ar": "نيجيريا",
+  "country_name_fr": "Nigeria",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "NI",
+  "country_name": "Nicaragua",
+  "country_continent": "NA",
+  "country_languages": "es-NI,en",
+  "country_name_ar": "نيكاراغوا",
+  "country_name_fr": "Nicaragua",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "NL",
+  "country_name": "Netherlands",
+  "country_continent": "EU",
+  "country_languages": "nl-NL,fy-NL",
+  "country_name_ar": "هولندا",
+  "country_name_fr": "Pays-Bas",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "NO",
+  "country_name": "Norway",
+  "country_continent": "EU",
+  "country_languages": "no,nb,nn,se,fi",
+  "country_name_ar": "النرويج",
+  "country_name_fr": "Norvège",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "NP",
+  "country_name": "Nepal",
+  "country_continent": "AS",
+  "country_languages": "ne,en",
+  "country_name_ar": "نيبال",
+  "country_name_fr": "Népal",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "NR",
+  "country_name": "Nauru",
+  "country_continent": "OC",
+  "country_languages": "na,en-NR",
+  "country_name_ar": "ناورو",
+  "country_name_fr": "Nauru",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "NU",
+  "country_name": "Niue",
+  "country_continent": "OC",
+  "country_languages": "niu,en-NU",
+  "country_name_ar": "نيوي",
+  "country_name_fr": "Niue",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "NZ",
+  "country_name": "New Zealand",
+  "country_continent": "OC",
+  "country_languages": "en-NZ,mi",
+  "country_name_ar": "نيوزيلندا",
+  "country_name_fr": "Nouvelle-Zélande",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "OM",
+  "country_name": "Oman",
+  "country_continent": "AS",
+  "country_languages": "ar-OM,en,bal,ur",
+  "country_name_ar": "سلطنة عمان",
+  "country_name_fr": "Oman",
+  "calc_method": "oman"
+ },
+ {
+  "country_code": "PA",
+  "country_name": "Panama",
+  "country_continent": "NA",
+  "country_languages": "es-PA,en",
+  "country_name_ar": "بنما",
+  "country_name_fr": "Panama",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "PE",
+  "country_name": "Peru",
+  "country_continent": "SA",
+  "country_languages": "es-PE,qu,ay",
+  "country_name_ar": "بيرو",
+  "country_name_fr": "Pérou",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "PF",
+  "country_name": "French Polynesia",
+  "country_continent": "OC",
+  "country_languages": "fr-PF,ty",
+  "country_name_ar": "بولينيزيا الفرنسية",
+  "country_name_fr": "Polynésie française",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "PG",
+  "country_name": "Papua New Guinea",
+  "country_continent": "OC",
+  "country_languages": "en-PG,ho,meu,tpi",
+  "country_name_ar": "بابوا غينيا الجديدة",
+  "country_name_fr": "Papouasie Nouvelle Guinée",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "PH",
+  "country_name": "Philippines",
+  "country_continent": "AS",
+  "country_languages": "tl,en-PH,fil",
+  "country_name_ar": "الفلبين",
+  "country_name_fr": "Philippines",
+  "calc_method": "malaysia"
+ },
+ {
+  "country_code": "PK",
+  "country_name": "Pakistan",
+  "country_continent": "AS",
+  "country_languages": "ur-PK,en-PK,pa,sd,ps,brh",
+  "country_name_ar": "باكستان",
+  "country_name_fr": "Pakistan",
+  "calc_method": "karachi"
+ },
+ {
+  "country_code": "PL",
+  "country_name": "Poland",
+  "country_continent": "EU",
+  "country_languages": "pl",
+  "country_name_ar": "بولندا",
+  "country_name_fr": "Pologne",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "PM",
+  "country_name": "Saint Pierre and Miquelon",
+  "country_continent": "NA",
+  "country_languages": "fr-PM",
+  "country_name_ar": "سانت بيير وميكلون",
+  "country_name_fr": "Saint-Pierre-et-Miquelon",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "PN",
+  "country_name": "Pitcairn",
+  "country_continent": "OC",
+  "country_languages": "en-PN",
+  "country_name_ar": "بيتكيرن",
+  "country_name_fr": "Pitcairn",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "PR",
+  "country_name": "Puerto Rico",
+  "country_continent": "NA",
+  "country_languages": "en-PR,es-PR",
+  "country_name_ar": "بورتوريكو",
+  "country_name_fr": "Porto Rico",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "PS",
+  "country_name": "Palestine",
+  "country_continent": "AS",
+  "country_languages": "ar-PS",
+  "country_name_ar": "فلسطين",
+  "country_name_fr": "Palestine",
+  "calc_method": "palestine"
+ },
+ {
+  "country_code": "PT",
+  "country_name": "Portugal",
+  "country_continent": "EU",
+  "country_languages": "pt-PT,mwl",
+  "country_name_ar": "البرتغال",
+  "country_name_fr": "le Portugal",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "PW",
+  "country_name": "Palau",
+  "country_continent": "OC",
+  "country_languages": "pau,sov,en-PW,tox,ja,fil,zh",
+  "country_name_ar": "بالاو",
+  "country_name_fr": "Palau",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "PY",
+  "country_name": "Paraguay",
+  "country_continent": "SA",
+  "country_languages": "es-PY,gn",
+  "country_name_ar": "باراغواي",
+  "country_name_fr": "Paraguay",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "QA",
+  "country_name": "Qatar",
+  "country_continent": "AS",
+  "country_languages": "ar-QA,es",
+  "country_name_ar": "دولة قطر",
+  "country_name_fr": "Qatar",
+  "calc_method": "qatar"
+ },
+ {
+  "country_code": "RE",
+  "country_name": "Reunion",
+  "country_continent": "AF",
+  "country_languages": "fr-RE",
+  "country_name_ar": "ريونيون",
+  "country_name_fr": "Réunion",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "RO",
+  "country_name": "Romania",
+  "country_continent": "EU",
+  "country_languages": "ro,hu,rom",
+  "country_name_ar": "رومانيا",
+  "country_name_fr": "Roumanie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "RS",
+  "country_name": "Serbia",
+  "country_continent": "EU",
+  "country_languages": "sr,hu,bs,rom",
+  "country_name_ar": "صربيا",
+  "country_name_fr": "Serbie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "RU",
+  "country_name": "Russia",
+  "country_continent": "EU",
+  "country_languages": "ru,tt,xal,cau,ady,kv,ce,tyv,cv,udm,tut,mns,bua,myv,mdf,chm,ba,inh,tut,kbd,krc,ava,sah,nog",
+  "country_name_ar": "روسيا",
+  "country_name_fr": "Russie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "RW",
+  "country_name": "Rwanda",
+  "country_continent": "AF",
+  "country_languages": "rw,en-RW,fr-RW,sw",
+  "country_name_ar": "رواندا",
+  "country_name_fr": "Rwanda",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "SA",
+  "country_name": "Saudi Arabia",
+  "country_continent": "AS",
+  "country_languages": "ar-SA",
+  "country_name_ar": "المملكة العربية السعودية",
+  "country_name_fr": "Arabie Saoudite",
+  "calc_method": "makkah"
+ },
+ {
+  "country_code": "SB",
+  "country_name": "Solomon Islands",
+  "country_continent": "OC",
+  "country_languages": "en-SB,tpi",
+  "country_name_ar": "جزر سليمان",
+  "country_name_fr": "Les îles Salomon",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "SC",
+  "country_name": "Seychelles",
+  "country_continent": "AF",
+  "country_languages": "en-SC,fr-SC",
+  "country_name_ar": "سيشيل",
+  "country_name_fr": "les Seychelles",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "SD",
+  "country_name": "Sudan",
+  "country_continent": "AF",
+  "country_languages": "ar-SD,en,fia",
+  "country_name_ar": "السودان",
+  "country_name_fr": "Soudan",
+  "calc_method": "sudan"
+ },
+ {
+  "country_code": "SS",
+  "country_name": "South Sudan",
+  "country_continent": "AF",
+  "country_languages": "en",
+  "country_name_ar": "جنوب السودان",
+  "country_name_fr": "Soudan du sud",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "SE",
+  "country_name": "Sweden",
+  "country_continent": "EU",
+  "country_languages": "sv-SE,se,sma,fi-SE",
+  "country_name_ar": "السويد",
+  "country_name_fr": "Suède",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "SG",
+  "country_name": "Singapore",
+  "country_continent": "AS",
+  "country_languages": "cmn,en-SG,ms-SG,ta-SG,zh-SG",
+  "country_name_ar": "سنغافورة",
+  "country_name_fr": "Singapour",
+  "calc_method": "malaysia"
+ },
+ {
+  "country_code": "SH",
+  "country_name": "Saint Helena",
+  "country_continent": "AF",
+  "country_languages": "en-SH",
+  "country_name_ar": "سانت هيلانة",
+  "country_name_fr": "Sainte-Hélène",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "SI",
+  "country_name": "Slovenia",
+  "country_continent": "EU",
+  "country_languages": "sl,sh",
+  "country_name_ar": "سلوفينيا",
+  "country_name_fr": "Slovénie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "SJ",
+  "country_name": "Svalbard and Jan Mayen",
+  "country_continent": "EU",
+  "country_languages": "no,ru",
+  "country_name_ar": "سفالبارد وجان ماين",
+  "country_name_fr": "Svalbard et Jan Mayen",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "SK",
+  "country_name": "Slovakia",
+  "country_continent": "EU",
+  "country_languages": "sk,hu",
+  "country_name_ar": "سلوفاكيا",
+  "country_name_fr": "Slovaquie",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "SL",
+  "country_name": "Sierra Leone",
+  "country_continent": "AF",
+  "country_languages": "en-SL,men,tem",
+  "country_name_ar": "سيراليون",
+  "country_name_fr": "Sierra Leone",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "SM",
+  "country_name": "San Marino",
+  "country_continent": "EU",
+  "country_languages": "it-SM",
+  "country_name_ar": "سان مارينو",
+  "country_name_fr": "Saint Marin",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "SN",
+  "country_name": "Senegal",
+  "country_continent": "AF",
+  "country_languages": "fr-SN,wo,fuc,mnk",
+  "country_name_ar": "السنغال",
+  "country_name_fr": "Sénégal",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "SO",
+  "country_name": "Somalia",
+  "country_continent": "AF",
+  "country_languages": "so-SO,ar-SO,it,en-SO",
+  "country_name_ar": "الصومال",
+  "country_name_fr": "Somalie",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "SR",
+  "country_name": "Suriname",
+  "country_continent": "SA",
+  "country_languages": "nl-SR,en,srn,hns,jv",
+  "country_name_ar": "سورينام",
+  "country_name_fr": "Suriname",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "ST",
+  "country_name": "Sao Tome and Principe",
+  "country_continent": "AF",
+  "country_languages": "pt-ST",
+  "country_name_ar": "سان تومي وبرينسيبي",
+  "country_name_fr": "Sao Tomé et Principe",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "SV",
+  "country_name": "El Salvador",
+  "country_continent": "NA",
+  "country_languages": "es-SV",
+  "country_name_ar": "السلفادور",
+  "country_name_fr": "Le Salvador",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "SX",
+  "country_name": "Sint Maarten",
+  "country_continent": "NA",
+  "country_languages": "nl,en",
+  "country_name_ar": "سينت مارتن",
+  "country_name_fr": "Sint Maarten",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "SY",
+  "country_name": "Syria",
+  "country_continent": "AS",
+  "country_languages": "ar-SY,ku,hy,arc,fr,en",
+  "country_name_ar": "سوريا",
+  "country_name_fr": "Syrie",
+  "calc_method": "syria"
+ },
+ {
+  "country_code": "SZ",
+  "country_name": "Swaziland",
+  "country_continent": "AF",
+  "country_languages": "en-SZ,ss-SZ",
+  "country_name_ar": "سوازيلاند",
+  "country_name_fr": "Swaziland",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "TC",
+  "country_name": "Turks and Caicos Islands",
+  "country_continent": "NA",
+  "country_languages": "en-TC",
+  "country_name_ar": "جزر تركس وكايكوس",
+  "country_name_fr": "îles Turques-et-Caïques",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "TD",
+  "country_name": "Chad",
+  "country_continent": "AF",
+  "country_languages": "fr-TD,ar-TD,sre",
+  "country_name_ar": "تشاد",
+  "country_name_fr": "Tchad",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "TF",
+  "country_name": "French Southern Territories",
+  "country_continent": "AN",
+  "country_languages": "fr",
+  "country_name_ar": "المناطق الجنوبية لفرنسا",
+  "country_name_fr": "Territoires français du Sud",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "TG",
+  "country_name": "Togo",
+  "country_continent": "AF",
+  "country_languages": "fr-TG,ee,hna,kbp,dag,ha",
+  "country_name_ar": "توجو",
+  "country_name_fr": "Aller",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "TH",
+  "country_name": "Thailand",
+  "country_continent": "AS",
+  "country_languages": "th,en",
+  "country_name_ar": "تايلاند",
+  "country_name_fr": "Thaïlande",
+  "calc_method": "malaysia"
+ },
+ {
+  "country_code": "TJ",
+  "country_name": "Tajikistan",
+  "country_continent": "AS",
+  "country_languages": "tg,ru",
+  "country_name_ar": "طاجيكستان",
+  "country_name_fr": "Tadjikistan",
+  "calc_method": "tajikistan"
+ },
+ {
+  "country_code": "TK",
+  "country_name": "Tokelau",
+  "country_continent": "OC",
+  "country_languages": "tkl,en-TK",
+  "country_name_ar": "توكيلاو",
+  "country_name_fr": "Tokelau",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "TL",
+  "country_name": "East Timor",
+  "country_continent": "OC",
+  "country_languages": "tet,pt-TL,id,en",
+  "country_name_ar": "تيمور الشرقية",
+  "country_name_fr": "Timor oriental",
+  "calc_method": "malaysia"
+ },
+ {
+  "country_code": "TM",
+  "country_name": "Turkmenistan",
+  "country_continent": "AS",
+  "country_languages": "tk,ru,uz",
+  "country_name_ar": "تركمانستان",
+  "country_name_fr": "Turkménistan",
+  "calc_method": "karachi"
+ },
+ {
+  "country_code": "TN",
+  "country_name": "Tunisia",
+  "country_continent": "AF",
+  "country_languages": "ar-TN,fr",
+  "country_name_ar": "تونس",
+  "country_name_fr": "Tunisie",
+  "calc_method": "tunisia"
+ },
+ {
+  "country_code": "TO",
+  "country_name": "Tonga",
+  "country_continent": "OC",
+  "country_languages": "to,en-TO",
+  "country_name_ar": "تونغا",
+  "country_name_fr": "Tonga",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "TR",
+  "country_name": "Turkey",
+  "country_continent": "AS",
+  "country_languages": "tr-TR,ku,diq,az,av",
+  "country_name_ar": "تركيا",
+  "country_name_fr": "Turquie\n",
+  "calc_method": "turkey"
+ },
+ {
+  "country_code": "TT",
+  "country_name": "Trinidad and Tobago",
+  "country_continent": "NA",
+  "country_languages": "en-TT,hns,fr,es,zh",
+  "country_name_ar": "ترينداد وتوباغو",
+  "country_name_fr": "Trinité-et-Tobago",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "TV",
+  "country_name": "Tuvalu",
+  "country_continent": "OC",
+  "country_languages": "tvl,en,sm,gil",
+  "country_name_ar": "توفالو",
+  "country_name_fr": "Tuvalu",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "TW",
+  "country_name": "Taiwan",
+  "country_continent": "AS",
+  "country_languages": "zh-TW,zh,nan,hak",
+  "country_name_ar": "تايوان",
+  "country_name_fr": "Taïwan",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "TZ",
+  "country_name": "Tanzania",
+  "country_continent": "AF",
+  "country_languages": "sw-TZ,en,ar",
+  "country_name_ar": "تنزانيا",
+  "country_name_fr": "Tanzanie",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "UA",
+  "country_name": "Ukraine",
+  "country_continent": "EU",
+  "country_languages": "uk,ru-UA,rom,pl,hu",
+  "country_name_ar": "أوكرانيا",
+  "country_name_fr": "Ukraine",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "UG",
+  "country_name": "Uganda",
+  "country_continent": "AF",
+  "country_languages": "en-UG,lg,sw,ar",
+  "country_name_ar": "أوغندا",
+  "country_name_fr": "Ouganda",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "UM",
+  "country_name": "United States Minor Outlying Islands",
+  "country_continent": "OC",
+  "country_languages": "en-UM",
+  "country_name_ar": "جزر الولايات المتحدة البعيدة الصغرى",
+  "country_name_fr": "Îles mineures éloignées des États-Unis",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "US",
+  "country_name": "United States",
+  "country_continent": "NA",
+  "country_languages": "en-US,es-US,haw,fr",
+  "country_name_ar": "الولايات المتحدة الأمريكية",
+  "country_name_fr": "États Unis",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "UY",
+  "country_name": "Uruguay",
+  "country_continent": "SA",
+  "country_languages": "es-UY",
+  "country_name_ar": "أوروغواي",
+  "country_name_fr": "Uruguay",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "UZ",
+  "country_name": "Uzbekistan",
+  "country_continent": "AS",
+  "country_languages": "uz,ru,tg",
+  "country_name_ar": "أوزبكستان",
+  "country_name_fr": "Ouzbékistan",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "VA",
+  "country_name": "Vatican",
+  "country_continent": "EU",
+  "country_languages": "la,it,fr",
+  "country_name_ar": "الفاتيكان",
+  "country_name_fr": "Vatican",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "VC",
+  "country_name": "Saint Vincent and the Grenadines",
+  "country_continent": "NA",
+  "country_languages": "en-VC,fr",
+  "country_name_ar": "سانت فنسنت وجزر غرينادين",
+  "country_name_fr": "Saint-Vincent-et-les-Grenadines",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "VE",
+  "country_name": "Venezuela",
+  "country_continent": "SA",
+  "country_languages": "es-VE",
+  "country_name_ar": "فنزويلا",
+  "country_name_fr": "Venezuela",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "VG",
+  "country_name": "British Virgin Islands",
+  "country_continent": "NA",
+  "country_languages": "en-VG",
+  "country_name_ar": "جزر فيرجن البريطانية",
+  "country_name_fr": "Îles Vierges britanniques",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "VI",
+  "country_name": "U.S. Virgin Islands",
+  "country_continent": "NA",
+  "country_languages": "en-VI",
+  "country_name_ar": "جزر فيرجن الأمريكية",
+  "country_name_fr": "Îles Vierges américaines",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "VN",
+  "country_name": "Vietnam",
+  "country_continent": "AS",
+  "country_languages": "vi,en,fr,zh,km",
+  "country_name_ar": "فيتنام",
+  "country_name_fr": "Vietnam",
+  "calc_method": "malaysia"
+ },
+ {
+  "country_code": "VU",
+  "country_name": "Vanuatu",
+  "country_continent": "OC",
+  "country_languages": "bi,en-VU,fr-VU",
+  "country_name_ar": "فانواتو",
+  "country_name_fr": "Vanuatu",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "WF",
+  "country_name": "Wallis and Futuna",
+  "country_continent": "OC",
+  "country_languages": "wls,fud,fr-WF",
+  "country_name_ar": "واليس وفوتونا",
+  "country_name_fr": "Wallis et Futuna",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "WS",
+  "country_name": "Samoa",
+  "country_continent": "OC",
+  "country_languages": "sm,en-WS",
+  "country_name_ar": "ساموا",
+  "country_name_fr": "Samoa",
+  "calc_method": "mwl"
+ },
+ {
+  "country_code": "YE",
+  "country_name": "Yemen",
+  "country_continent": "AS",
+  "country_languages": "ar-YE",
+  "country_name_ar": "اليمن",
+  "country_name_fr": "Yémen",
+  "calc_method": "makkah"
+ },
+ {
+  "country_code": "YT",
+  "country_name": "Mayotte",
+  "country_continent": "AF",
+  "country_languages": "fr-YT",
+  "country_name_ar": "مايوت",
+  "country_name_fr": "Mayotte",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "ZA",
+  "country_name": "South Africa",
+  "country_continent": "AF",
+  "country_languages": "zu,xh,af,nso,en-ZA,tn,st,ts,ss,ve,nr",
+  "country_name_ar": "جنوب أفريقيا",
+  "country_name_fr": "Afrique du Sud",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "ZM",
+  "country_name": "Zambia",
+  "country_continent": "AF",
+  "country_languages": "en-ZM,bem,loz,lun,lue,ny,toi",
+  "country_name_ar": "زامبيا",
+  "country_name_fr": "Zambie",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "ZW",
+  "country_name": "Zimbabwe",
+  "country_continent": "AF",
+  "country_languages": "en-ZW,sn,nr,nd",
+  "country_name_ar": "زيمبابوي",
+  "country_name_fr": "Zimbabwe",
+  "calc_method": "egypt"
+ },
+ {
+  "country_code": "CS",
+  "country_name": "Serbia and Montenegro",
+  "country_continent": "EU",
+  "country_languages": "cu,hu,sq,sr",
+  "country_name_ar": "صربيا والجبل الأسود",
+  "country_name_fr": "Serbie et Monténégro",
+  "calc_method": "isna"
+ },
+ {
+  "country_code": "AN",
+  "country_name": "Netherlands Antilles",
+  "country_continent": "NA",
+  "country_languages": "nl-AN,en,es",
+  "country_name_ar": "جزر الأنتيل الهولندية",
+  "country_name_fr": "Antilles néerlandaises",
+  "calc_method": "isna"
+ }
+]

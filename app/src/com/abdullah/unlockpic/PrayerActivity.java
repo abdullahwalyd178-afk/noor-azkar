@@ -47,7 +47,7 @@ public class PrayerActivity extends Activity {
       r.setPadding(0, Store.dp(this, 8), 0, Store.dp(this, 8)); c.addView(r);
     }
     boolean cust = sp.getBoolean("pcustom", false);
-    String note = "حساب فلكي بدون إنترنت. الطريقة: " + PrayerCalc.METHOD_NAMES[PrayerTimes.method(this)] + "؛ المنطقة الزمنية: " + PrayerTimes.zone(this) + (cust ? " (إحداثيات يدوية: منطقة الجهاز)" : "")
+    String note = "حساب فلكي بدون إنترنت. الطريقة: " + PrayerCalc.METHOD_NAMES[PrayerTimes.method(this)] + "؛ المنطقة الزمنية: " + PrayerTimes.zone(this) + (cust ? (sp.getString("pzone", "").length() > 0 ? " (مدينة من قاعدة بيانات صلاتك)" : " (إحداثيات يدوية: منطقة الجهاز)") : "")
       + ". قد تختلف عن التقويم الرسمي بدقيقة أو اثنتين؛ تحقق من التقويم المحلي."
       + (hasAdj(res) ? " * الوقت معدّل بطريقة خطوط العرض العالية (حسب الليل)." : "")
       + (hasUndef(res) ? " «غير متاح»: الوقت غير موجود فلكيًا في هذا المكان والتاريخ." : "");
@@ -90,6 +90,54 @@ public class PrayerActivity extends Activity {
       bt.setOnClickListener(v -> { sp.edit().putInt("city", kk).putBoolean("pcustom", false).apply(); root_rebuild(); });
       cc.addView(bt);
     }
+    // ---- search the Salatuk city database (218,034 cities, offline) ----
+    LinearLayout sc = Ui.card(this, root, "بحث في مدن العالم (صلاتك)");
+    sc.addView(Ui.tv(this, "بحث في قاعدة بيانات صلاتك (218 ألف مدينة) بالعربي أو الإنجليزي. اختيار مدينة يحدد الإحداثيات والمنطقة الزمنية وطريقة الحساب تلقائيًا.", 12, Color.GRAY, false));
+    final EditText sq = new EditText(this);
+    sq.setHint("اكتب اسم المدينة، مثل: الجيزة أو Cairo");
+    sc.addView(sq);
+    final TextView sstat = Ui.tv(this, "", 13, Store.tx2(this), false);
+    final LinearLayout sres = new LinearLayout(this);
+    sres.setOrientation(LinearLayout.VERTICAL);
+    Button sb = Ui.btn(this, "بحث", Store.theme(this)[2], Store.theme(this)[0]);
+    sb.setOnClickListener(v -> {
+      final String q = sq.getText().toString().trim();
+      if (q.length() < 2) { sstat.setText("اكتب حرفين على الأقل."); return; }
+      sstat.setText("ببحث...");
+      sres.removeAllViews();
+      new Thread(new Runnable() {
+        public void run() {
+          final java.util.List<SalatukDb.City> found = SalatukDb.search(PrayerActivity.this, q, 8);
+          runOnUiThread(new Runnable() {
+            public void run() {
+              if (found.isEmpty()) {
+                sstat.setText(SalatukDb.bundled(PrayerActivity.this)
+                    ? "مفيش نتيجة مطابقة."
+                    : "قاعدة بيانات المدن مش مضمّنة في التطبيق لسه — لازم تضاف ملفات assets أولًا (شوف docs/PRAYER_ADHAN_COUNTDOWN.md).");
+                return;
+              }
+              sstat.setText("اختار المدينة:");
+              for (final SalatukDb.City city : found) {
+                Button rb = Ui.btn(PrayerActivity.this, city.displayName(), Store.dark(PrayerActivity.this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(PrayerActivity.this));
+                rb.setOnClickListener(v2 -> {
+                  sp.edit().putLong("plat", Double.doubleToLongBits(city.lat)).putLong("plng", Double.doubleToLongBits(city.lng))
+                      .putBoolean("pcustom", true).putString("pname", city.displayName())
+                      .putString("pzone", city.timezone).putInt("pmethod", SalatukDb.mapMethod(city.calcMethod)).apply();
+                  Alarms.scheduleAll(PrayerActivity.this);
+                  PrayerCountdownService.ensureRunning(PrayerActivity.this);
+                  Toast.makeText(PrayerActivity.this, "تم اختيار " + city.displayName(), Toast.LENGTH_SHORT).show();
+                  root_rebuild();
+                });
+                sres.addView(rb);
+              }
+            }
+          });
+        }
+      }).start();
+    });
+    sc.addView(sb);
+    sc.addView(sstat);
+    sc.addView(sres);
     LinearLayout cu = Ui.card(this, root, "إحداثيات يدوية");
     final EditText la = new EditText(this), lo = new EditText(this);
     la.setHint("خط العرض مثل 30.01"); lo.setHint("خط الطول مثل 31.20");
@@ -103,6 +151,34 @@ public class PrayerActivity extends Activity {
       sp.edit().putLong("plat", Double.doubleToLongBits(a)).putLong("plng", Double.doubleToLongBits(o)).putBoolean("pcustom", true).apply(); root_rebuild();
     } catch (Exception e) { Toast.makeText(this, "أرقام غير صحيحة (العرض من -90 إلى 90 والطول من -180 إلى 180)", Toast.LENGTH_SHORT).show(); } });
     cu.addView(sv);
+    // ---- adhan + persistent countdown ----
+    LinearLayout ac = Ui.card(this, root, "الأذان والعدّاد");
+    ac.addView(Ui.tv(this, "الأذان يشتغل على صوت المنبّه، فبيسمع حتى لو التليفون صامت. ملاحظات مهمة: «عدم الإزعاج» ممكن يكتمه إلا لو سمحت للتطبيق كاستثناء، والبطارية ممكن تأخره على بعض الأجهزة — التفاصيل في docs/PRAYER_ADHAN_COUNTDOWN.md.", 12, Color.GRAY, false));
+    Button ab = Ui.btn(this, "الأذان عند كل صلاة  " + (sp.getBoolean("adhan_on", true) ? "✓" : "✗"), Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+    ab.setOnClickListener(v -> { sp.edit().putBoolean("adhan_on", !sp.getBoolean("adhan_on", true)).apply(); Alarms.scheduleAll(PrayerActivity.this); root_rebuild(); });
+    ac.addView(ab);
+    ac.addView(Ui.tv(this, "صوت الأذان:", 13, Store.tx2(this), false));
+    for (int si = 0; si < AdhanPlan.STYLES.length; si++) {
+      final String st = AdhanPlan.STYLES[si];
+      Button stb = Ui.btn(this, AdhanPlan.STYLE_NAMES_AR[si] + (sp.getString("adhan_style", AdhanPlan.DEFAULT_STYLE).equals(st) ? "  ✓" : ""), Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+      stb.setOnClickListener(v -> { sp.edit().putString("adhan_style", st).apply(); root_rebuild(); });
+      ac.addView(stb);
+    }
+    ac.addView(Ui.tv(this, "المؤذن:", 13, Store.tx2(this), false));
+    for (int vi = 1; vi <= 2; vi++) {
+      final int vv = vi;
+      Button vb = Ui.btn(this, "المؤذن " + vi + (sp.getInt("adhan_voice", 1) == vi ? "  ✓" : ""), Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+      vb.setOnClickListener(v -> { sp.edit().putInt("adhan_voice", vv).apply(); root_rebuild(); });
+      ac.addView(vb);
+    }
+    Button cb = Ui.btn(this, "إشعار العدّاد الثابت  " + (sp.getBoolean("countdown_on", true) ? "✓" : "✗"), Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+    cb.setOnClickListener(v -> {
+      boolean on = !sp.getBoolean("countdown_on", true);
+      sp.edit().putBoolean("countdown_on", on).apply();
+      if (on) PrayerCountdownService.ensureRunning(PrayerActivity.this); else PrayerCountdownService.stop(PrayerActivity.this);
+      root_rebuild();
+    });
+    ac.addView(cb);
     Ui.tint(root, this);
   }
   private static boolean hasAdj(PrayerCalc.Result r) { for (int f : r.flag) if (f == PrayerCalc.F_ADJUSTED) return true; return false; }
@@ -113,4 +189,3 @@ public class PrayerActivity extends Activity {
     if (req == LocFix.REQ) Toast.makeText(this, LocFix.granted(this) ? "تم السماح بالموقع، اضغط زر الموقع." : "لم يُسمح بالموقع، تقدر تحدد المدينة يدويًا.", Toast.LENGTH_LONG).show();
   }
 }
-

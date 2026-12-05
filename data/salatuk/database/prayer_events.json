@@ -1,0 +1,233 @@
+[
+ {
+  "id": 1,
+  "prayer_index": 1,
+  "start_time": -30,
+  "end_time": 0,
+  "message_ar": "الْحَمْدُ للَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 2,
+  "prayer_index": 1,
+  "start_time": 30,
+  "end_time": 95,
+  "message_ar": "أصبحنا وأصبح الملك لله ، والحمد لله، لا إله إلا الله وحده لا شريك له",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 3,
+  "prayer_index": 1,
+  "start_time": 3,
+  "end_time": 10,
+  "message_ar": "اللهم رب هذه الدعوة التامة، والصلاة القائمة، آت محمدًا الوسيلة والفضيلة، وابعثه مقامًا محمودًا الذي وعدته إنك لا تخلف الميعاد",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 1
+ },
+ {
+  "id": 4,
+  "prayer_index": 3,
+  "start_time": 3,
+  "end_time": 10,
+  "message_ar": "اللهم رب هذه الدعوة التامة، والصلاة القائمة، آت محمدًا الوسيلة والفضيلة، وابعثه مقامًا محمودًا الذي وعدته إنك لا تخلف الميعاد",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 1
+ },
+ {
+  "id": 5,
+  "prayer_index": 4,
+  "start_time": 3,
+  "end_time": 10,
+  "message_ar": "اللهم رب هذه الدعوة التامة، والصلاة القائمة، آت محمدًا الوسيلة والفضيلة، وابعثه مقامًا محمودًا الذي وعدته إنك لا تخلف الميعاد",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 1
+ },
+ {
+  "id": 6,
+  "prayer_index": 5,
+  "start_time": 3,
+  "end_time": 10,
+  "message_ar": "اللهم رب هذه الدعوة التامة، والصلاة القائمة، آت محمدًا الوسيلة والفضيلة، وابعثه مقامًا محمودًا الذي وعدته إنك لا تخلف الميعاد",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 1
+ },
+ {
+  "id": 7,
+  "prayer_index": 6,
+  "start_time": 3,
+  "end_time": 10,
+  "message_ar": "اللهم رب هذه الدعوة التامة، والصلاة القائمة، آت محمدًا الوسيلة والفضيلة، وابعثه مقامًا محمودًا الذي وعدته إنك لا تخلف الميعاد",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 1
+ },
+ {
+  "id": 8,
+  "prayer_index": 1,
+  "start_time": 30,
+  "end_time": 60,
+  "message_ar": "اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 9,
+  "prayer_index": 3,
+  "start_time": 30,
+  "end_time": 60,
+  "message_ar": "اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 10,
+  "prayer_index": 4,
+  "start_time": 30,
+  "end_time": 60,
+  "message_ar": "اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 11,
+  "prayer_index": 5,
+  "start_time": 30,
+  "end_time": 60,
+  "message_ar": "اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 12,
+  "prayer_index": 6,
+  "start_time": 30,
+  "end_time": 60,
+  "message_ar": "اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 13,
+  "prayer_index": 4,
+  "start_time": -10,
+  "end_time": 10,
+  "message_ar": "سبحان الله وبحمده",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 14,
+  "prayer_index": 6,
+  "start_time": 60,
+  "end_time": 180,
+  "message_ar": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لاَ كَافِيَ لَهُ وَلاَ مُؤْوِيَ",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 15,
+  "prayer_index": 3,
+  "start_time": -120,
+  "end_time": -60,
+  "message_ar": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 16,
+  "prayer_index": 5,
+  "start_time": -120,
+  "end_time": -60,
+  "message_ar": "اللَّهُمَّ اكْفِنِي بِحَلاَلِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكِ عَمَّنْ سِوَاكَ",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 17,
+  "prayer_index": 1,
+  "start_time": 95,
+  "end_time": 155,
+  "message_ar": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 18,
+  "prayer_index": 5,
+  "start_time": -60,
+  "end_time": 60,
+  "message_ar": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ المصير",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 0,
+  "priority": 2
+ },
+ {
+  "id": 19,
+  "prayer_index": 6,
+  "start_time": 30,
+  "end_time": 90,
+  "message_ar": "تذكير بصيام يوم الاثنين",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 1,
+  "priority": 1
+ },
+ {
+  "id": 20,
+  "prayer_index": 1,
+  "start_time": 90,
+  "end_time": 150,
+  "message_ar": "تذكير بقراءة صورة الكهف",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 6,
+  "priority": 1
+ },
+ {
+  "id": 21,
+  "prayer_index": 6,
+  "start_time": 30,
+  "end_time": 90,
+  "message_ar": "تذكير بصيام يوم الخميس",
+  "message_en": null,
+  "message_fr": null,
+  "day_index": 4,
+  "priority": 1
+ }
+]

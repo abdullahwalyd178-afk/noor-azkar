@@ -7,9 +7,9 @@ import java.util.Arrays;
  * Plain-JDK tests for AdhanPlan (the pure-Java decisions of the adhan feature).
  *
  * Same harness style as PrayerTest: compile the real class, run, exit 1 on any failure.
- * Adapted from the 30 Nov 2026 data/salatuk-import version: the Salatuk method mapping and
- * the countdown formatting were dropped with the countdown service and the city database
- * (out of scope now), and the default style is standard, not haramayn.
+ * Merged with the 30 Nov 2026 data/salatuk-import version: the Salatuk method mapping
+ * (mapMethod) and the countdown formatting (formatCountdown) are back with the countdown
+ * service and the city database; the default style stays standard, not haramayn.
  */
 public class AdhanFeatureTest {
 
@@ -22,6 +22,16 @@ public class AdhanFeatureTest {
     // defaults
     eq(AdhanPlan.DEFAULT_STYLE, "standard", "default style is standard");
     ok(AdhanPlan.DEFAULT_VOICE == 1, "default voice is 1");
+
+    // Salatuk method -> PrayerCalc method
+    ok(AdhanPlan.mapMethod("egypt") == PrayerCalc.M_EGYPT, "egypt -> M_EGYPT");
+    ok(AdhanPlan.mapMethod("Egypt") == PrayerCalc.M_EGYPT, "Egypt (case) -> M_EGYPT");
+    ok(AdhanPlan.mapMethod(" makkah ") == PrayerCalc.M_UMM_AL_QURA, "makkah (spaces) -> M_UMM_AL_QURA");
+    ok(AdhanPlan.mapMethod("karachi") == PrayerCalc.M_MWL, "karachi -> M_MWL fallback");
+    ok(AdhanPlan.mapMethod("isna") == PrayerCalc.M_MWL, "isna -> M_MWL fallback");
+    ok(AdhanPlan.mapMethod("mwl") == PrayerCalc.M_MWL, "mwl -> M_MWL");
+    ok(AdhanPlan.mapMethod(null) == PrayerCalc.M_MWL, "null -> M_MWL");
+    ok(AdhanPlan.mapMethod("") == PrayerCalc.M_MWL, "empty -> M_MWL");
 
     // style / voice normalization (unknown falls back to the default, standard)
     eq(AdhanPlan.styleOrDefault("maghrebi"), "maghrebi", "style maghrebi");
@@ -59,6 +69,14 @@ public class AdhanFeatureTest {
     eq(Arrays.toString(AdhanPlan.playlistFor(PrayerCalc.ASR, "bogus", 9)),
         "[adhans/standard/01/01-debut.ogg, adhans/standard/01/01-milieu.ogg, adhans/standard/01/01-fin.ogg]",
         "bad style/voice fall back to standard/01");
+
+    // countdown formatting
+    eq(AdhanPlan.formatCountdown(0), "00:00:00", "0 ms");
+    eq(AdhanPlan.formatCountdown(1000), "00:00:01", "1 s");
+    eq(AdhanPlan.formatCountdown(3661000), "01:01:01", "1h1m1s");
+    eq(AdhanPlan.formatCountdown(45296000), "12:34:56", "12h34m56s");
+    eq(AdhanPlan.formatCountdown(-5000), "00:00:00", "negative clamps to zero");
+    eq(AdhanPlan.formatCountdown(90061000), "25:01:01", "hours can exceed 24");
 
     System.out.println("adhan feature: " + pass + " passed, " + fail + " failed");
     if (fail > 0) System.exit(1);

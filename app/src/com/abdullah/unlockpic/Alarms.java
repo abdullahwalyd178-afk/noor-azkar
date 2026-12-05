@@ -45,6 +45,9 @@ public final class Alarms {
     try { schedulePrayers(c); } catch (Throwable e) { }
     try { scheduleFasting(c); } catch (Throwable e) { }
     try { scheduleKahf(c); } catch (Throwable e) { }
+    // The persistent countdown notification belongs to a foreground service: keep it running
+    // (it restarts itself on boot via BootReceiver -> scheduleAll).
+    try { PrayerCountdownService.ensureRunning(c); } catch (Throwable e) { }
   }
 
   // ---- real alarms (setAlarmClock: exact, shows the alarm icon, rings on the alarm stream) ----

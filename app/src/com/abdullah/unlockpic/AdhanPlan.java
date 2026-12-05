@@ -1,25 +1,25 @@
 package com.abdullah.unlockpic;
 
 /**
- * Pure-Java decisions for the adhan (no Android classes, so it is unit-testable
+ * Pure-Java decisions for the adhan + countdown feature (no Android classes, so it is unit-testable
  * on a plain JDK, like PrayerCalc and Qibla).
  *
- * Which adhan audio files to play for a prayer (Salatuk splits the call into segments:
- * debut/milieu/fin, and a single file for Fajr).
+ * Covers:
+ * - mapping Salatuk's per-country calculation-method strings (from data/salatuk/database, table
+ *   `countries.calc_method` / `cities.calc_method`) to this app's three PrayerCalc methods;
+ * - which adhan audio files to play for a prayer (Salatuk splits the call into segments:
+ *   debut/milieu/fin, and a single file for Fajr);
+ * - formatting the remaining time for the countdown notification.
  *
- * Audio layout in the APK (assets/adhans/, copied from the Salatuk set — see docs/ADHAN.md):
+ * Audio layout in the APK (assets/adhans/, the Salatuk set — see docs/ADHAN.md).
+ * Default style is standard (WP1); mapMethod and formatCountdown serve the countdown
+ * service and the Salatuk city database.
  *   haramayn/01/01-debut.ogg, 01-milieu.ogg, 01-fin.ogg, 01-fajr.ogg (and the same under 02/)
  *   maghrebi/01/... , standard/01/... (same four files under 01/ and 02/).
  * ASSUMPTION (verify by listening on the phone): for a normal prayer the full call is the three
  * segments in order debut -> milieu -> fin; for Fajr the single *-fajr.ogg file is the whole call.
- *
- * Adapted from the 30 Nov 2026 data/salatuk-import version: the Salatuk calculation-method
- * mapping (mapMethod) and the countdown formatting (formatCountdown) were dropped with the
- * countdown service and the city database, which are out of scope for this feature. The
- * default style changed from haramayn to standard.
  */
 public final class AdhanPlan {
-
   private AdhanPlan() {}
 
   /** Adhan styles (Salatuk muezzin groups). */
@@ -42,6 +42,20 @@ public final class AdhanPlan {
   }
 
   /**
+   * Map a Salatuk calc_method string to a PrayerCalc method. Only Egypt and Makkah have an exact
+   * match in this app; every other Salatuk method (karachi, isna, ...) falls back to the Muslim
+   * World League, which is the closest generic method this app ships. The user can always pick a
+   * method by hand in PrayerActivity.
+   */
+  public static int mapMethod(String raw) {
+    if (raw == null) return PrayerCalc.M_MWL;
+    String v = raw.trim().toLowerCase(java.util.Locale.US);
+    if ("egypt".equals(v)) return PrayerCalc.M_EGYPT;
+    if ("makkah".equals(v)) return PrayerCalc.M_UMM_AL_QURA;
+    return PrayerCalc.M_MWL;
+  }
+
+  /**
    * Asset paths (relative to assets/) of the adhan clips for a prayer. Fajr gets its own single
    * file; any other prayer gets the three segments in order. Sunrise never has an adhan.
    * Returns an empty array for Sunrise or an unknown index.
@@ -57,4 +71,10 @@ public final class AdhanPlan {
     return new String[]{base + n + "-debut.ogg", base + n + "-milieu.ogg", base + n + "-fin.ogg"};
   }
 
+  /** "01:23:45" for a remaining duration; never negative, hours can exceed 24. */
+  public static String formatCountdown(long millisLeft) {
+    long s = Math.max(0L, millisLeft / 1000L);
+    long h = s / 3600L, m = (s % 3600L) / 60L, sec = s % 60L;
+    return String.format(java.util.Locale.US, "%02d:%02d:%02d", h, m, sec);
+  }
 }
