@@ -52,6 +52,7 @@
     <activity android:name=".QuranReaderActivity" android:exported="false"/>
     <activity android:name=".KhatmaActivity" android:exported="false"/>
     <activity android:name=".KhatmaEditActivity" android:exported="false"/>
+    <receiver android:name=".WirdReminder$Receiver" android:exported="false"/>
     <activity android:name=".WirdAlarmActivity" android:exported="false" android:showWhenLocked="true" android:turnScreenOn="true" android:excludeFromRecents="true"/>
     <activity android:name=".MushafActivity" android:exported="false"/>
     <activity android:name=".TafsirActivity" android:exported="false"/>

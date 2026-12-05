@@ -479,6 +479,7 @@ public class KhatmaEditActivity extends Activity {
       plan.active = Khatma.all(this).isEmpty();
     }
     plan.save(this);
+    WirdReminder.schedule(this);
     Toast.makeText(this, k == null ? "اتعملت الختمة." : "اتحفظت.", Toast.LENGTH_SHORT).show();
     finish();
   }

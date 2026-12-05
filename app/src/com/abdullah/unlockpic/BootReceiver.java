@@ -10,6 +10,7 @@ public class BootReceiver extends BroadcastReceiver {
     // Reminders are rescheduled on boot, app update, clock change and time-zone change.
     try { Remind.schedule(c); } catch (Throwable e) {}
     try { Alarms.scheduleAll(c); } catch (Throwable e) {}
+    try { WirdReminder.schedule(c); } catch (Throwable e) {}
     ZekrWidget.refresh(c);
     if (!Intent.ACTION_BOOT_COMPLETED.equals(a) && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) return;
     try {

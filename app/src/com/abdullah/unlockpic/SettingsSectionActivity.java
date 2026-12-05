@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.*;
 import android.graphics.*;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.InputType;
@@ -352,6 +353,58 @@ public class SettingsSectionActivity extends Activity {
   // ---- الصلاحيات ----
 
   private void buildPermissions() {
+
+    // Wird reminder permissions: notifications, exact alarms, full-screen intent and DND access.
+    LinearLayout wr = Ui.card(this, root, "تذكير الورد");
+    wr.addView(Ui.tv(this, "التذكير محتاج إذن الإشعارات، وإذن المنبهات الدقيقة، ولو عايز الشاشة الكاملة تفتح من نفسه محتاج إذن الشاشة الكاملة.", 13, Store.tx2(this), false));
+    Button notif = Ui.btn(this, "إذن الإشعارات", T[2], T[0]);
+    notif.setOnClickListener(v -> {
+      if (Build.VERSION.SDK_INT >= 33) {
+        requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 91);
+      } else {
+        Intent i2 = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+        i2.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+        startActivity(i2);
+      }
+    });
+    wr.addView(notif);
+    Button exact = Ui.btn(this, "إذن المنبهات الدقيقة", T[2], T[0]);
+    exact.setOnClickListener(v -> {
+      if (Build.VERSION.SDK_INT >= 31) {
+        try {
+          startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+              android.net.Uri.parse("package:" + getPackageName())));
+        } catch (Exception e) {
+          startActivity(new Intent(Settings.ACTION_SETTINGS));
+        }
+      } else {
+        Toast.makeText(this, "مش محتاج إذن على النسخة دي.", Toast.LENGTH_SHORT).show();
+      }
+    });
+    wr.addView(exact);
+    Button full = Ui.btn(this, "إذن الشاشة الكاملة", T[2], T[0]);
+    full.setOnClickListener(v -> {
+      if (Build.VERSION.SDK_INT >= 34) {
+        try {
+          startActivity(new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT",
+              android.net.Uri.parse("package:" + getPackageName())));
+        } catch (Exception e) {
+          startActivity(new Intent(Settings.ACTION_SETTINGS));
+        }
+      } else {
+        Toast.makeText(this, "الشاشة الكاملة مسموحة على النسخة دي.", Toast.LENGTH_SHORT).show();
+      }
+    });
+    wr.addView(full);
+    Button dnd = Ui.btn(this, "إذن الوصول لعدم الإزعاج", T[2], T[0]);
+    dnd.setOnClickListener(v -> {
+      try {
+        startActivity(new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS));
+      } catch (Exception e) {
+        startActivity(new Intent(Settings.ACTION_SETTINGS));
+      }
+    });
+    wr.addView(dnd);
     LinearLayout g = Ui.card(this, root, "الصلاحيات (مهم)");
     g.addView(Ui.tv(this, "1) اسمح بالظهور فوق التطبيقات.\n2) إعدادات التطبيق > استخدام البطارية > اسمح بالنشاط في الخلفية.\n3) فعّل التشغيل التلقائي (Auto-launch).\n4) في الريسنت اضغط على القفل 🔒 فوق التطبيق.", 14, Color.DKGRAY, false));
     Button o = Ui.btn(this, "السماح بالظهور فوق التطبيقات", 0xFFE6DCC3, T[0]); g.addView(o);
