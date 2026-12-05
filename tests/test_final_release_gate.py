@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Final repository, manifest, content-mirror, and CI release-gate checks."""
 import os
-import subprocess
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -40,9 +39,10 @@ class FinalReleaseGateTests(unittest.TestCase):
         self.assertIn("never generates or replaces a release key", build.lower())
         release_section = build.split('if [[ "$MODE" == release ]]; then', 1)[1].split("\nfi\n", 1)[0]
         self.assertNotIn("keytool", release_section)
-        tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
-        keys = [f for f in tracked if f.endswith((".jks", ".keystore"))]
-        self.assertEqual(keys, [], "no signing key may be committed to the repository")
+        for current, dirs, files in os.walk(ROOT):
+            dirs[:] = [d for d in dirs if d not in (".git", "build", ".gradle")]
+            for name in files:
+                self.assertFalse(name.endswith((".jks", ".keystore")), os.path.join(current, name))
 
     def test_ci_contains_all_final_validation_and_build_gates(self):
         workflow = read(".github/workflows/ci.yml")
@@ -54,7 +54,7 @@ class FinalReleaseGateTests(unittest.TestCase):
             "tests/test_update_security.py",
             "tests/test_final_release_gate.py",
             "data/sync_content_assets.py --check",
-            "bash build.sh 21 21.0",
+            "bash build.sh 35 35.0",
             "gradlew --no-daemon :app:assembleDebug :app:lintDebug",
             "apksigner",
         ):

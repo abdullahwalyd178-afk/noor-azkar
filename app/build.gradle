@@ -10,8 +10,8 @@ android {
         applicationId 'com.abdullah.unlockpic'
         minSdk 26
         targetSdk 33
-        versionCode 21
-        versionName '21.0'
+        versionCode 35
+        versionName '35.0'
     }
 
     // The project keeps the classic layout (not src/main/...). Map it explicitly.
