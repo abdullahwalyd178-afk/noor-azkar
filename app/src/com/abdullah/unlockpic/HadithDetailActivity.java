@@ -181,7 +181,27 @@ Store.dp(this, 14), 0);
 
     root.addView(fv, fp);
 
+    final Button nb = Ui.btn(this, HadithBar.note(this, hid).length() > 0 ? "✎ ملاحظتي (تعديل)" : "✎ اكتب ملاحظة", T[1], Color.WHITE);
+    nb.setOnClickListener(v -> HadithBar.editNote(this, hid, () -> nb.setText(HadithBar.note(this, hid).length() > 0 ? "✎ ملاحظتي (تعديل)" : "✎ اكتب ملاحظة")));
+    root.addView(nb, fp);
+    String mine = HadithBar.note(this, hid);
+    if (mine.length() > 0) {
+      LinearLayout nc = Ui.card(this, root, "ملاحظتي");
+      nc.addView(Ui.tv(this, mine, 15, Store.tx(this), false));
+    }
+
+    LinearLayout step = new LinearLayout(this);
+    final int curNum = o.optInt("num");
+    final String pre = hid.replaceAll("[0-9]+$", "");
+    Button pv = Ui.btn(this, "السابق", T[2], T[0]), nx = Ui.btn(this, "التالي", T[2], T[0]);
+    pv.setOnClickListener(v -> startActivity(new Intent(this, HadithDetailActivity.class).putExtra("id", pre + (curNum - 1))));
+    nx.setOnClickListener(v -> startActivity(new Intent(this, HadithDetailActivity.class).putExtra("id", pre + (curNum + 1))));
+    step.addView(pv, bp);
+    step.addView(nx, bp);
+    root.addView(step);
+
     root.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 24)));
+    try { HadithBar.attach(this, (LinearLayout) ((View) root.getParent()).getParent()); } catch (Exception ignored) { }
 
   }
 
