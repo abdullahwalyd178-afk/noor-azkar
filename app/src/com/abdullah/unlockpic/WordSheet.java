@@ -33,6 +33,10 @@ public final class WordSheet {
     if (w.length() == 0) return out;
     for (String[] e : ayahEntries) {
       String phrase = Store.normArabic(e[1]);
+      if (w.length() <= 3) { // short particles (لا، في، من) only match when the phrase is that word alone
+        if (phrase.trim().equals(w)) out.add(e);
+        continue;
+      }
       for (String tok : phrase.split("\\s+")) {
         if (tok.equals(w)) { out.add(e); break; }
       }

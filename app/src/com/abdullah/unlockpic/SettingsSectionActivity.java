@@ -162,6 +162,19 @@ public class SettingsSectionActivity extends Activity {
       picsCount.setText("عدد صورك: " + Pics.count(this) + " — بتتعرض واحدة كل مرة عند فتح القفل");
       Toast.makeText(this, "اتمسح " + n + " صورة", Toast.LENGTH_SHORT).show();
     });
+    u.addView(Ui.tv(this, "شكل الصورة على الشاشة", 14, Store.tx(this), true));
+    final String[] fitNames = {"ملء الشاشة بالقص (الافتراضي)", "الصورة كاملة بدون قص", "تمديد لتملأ الشاشة"};
+    RadioGroup fg = new RadioGroup(this);
+    final int[] fitIds = new int[fitNames.length];
+    for (int i = 0; i < fitNames.length; i++) {
+      RadioButton rb = new RadioButton(this); rb.setText(fitNames[i]); rb.setTextColor(Store.tx(this));
+      fitIds[i] = View.generateViewId(); rb.setId(fitIds[i]); fg.addView(rb);
+    }
+    fg.check(fitIds[Math.max(0, Math.min(fitNames.length - 1, sp.getInt("img_fit", 0)))]);
+    fg.setOnCheckedChangeListener((g, id) -> {
+      for (int i = 0; i < fitIds.length; i++) if (fitIds[i] == id) { sp.edit().putInt("img_fit", i).apply(); WatchService.refresh(); break; }
+    });
+    u.addView(fg);
     Button tu = Ui.btn(this, "جرّب الآن", T[1], Color.WHITE); u.addView(tu);
     tu.setOnClickListener(v -> test("TEST_UNLOCK"));
   }
@@ -264,35 +277,14 @@ public class SettingsSectionActivity extends Activity {
 
   protected void onActivityResult(int rq, int rs, Intent d) {
     if (rq == 7 && rs == RESULT_OK && d != null && d.getData() != null) {
-      File tmp = new File(getFilesDir(), "pic.tmp");
-      boolean ok = false;
-      InputStream in = null; OutputStream out = null;
-      try {
-        in = getContentResolver().openInputStream(d.getData());
-        if (in == null) throw new IOException("no input stream");
-        out = new FileOutputStream(tmp);
-        byte[] buf = new byte[8192]; int n; long total = 0;
-        while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); total += n; if (total > 40L * 1024 * 1024) throw new IOException("file too large"); }
-        out.flush(); out.close(); out = null;
-        BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true;
-        BitmapFactory.decodeFile(tmp.getPath(), o);
-        if (o.outWidth <= 0 || o.outHeight <= 0) throw new IOException("not a valid image");
-        File dst = new File(getFilesDir(), "pic");
-        if (dst.exists() && !dst.delete()) throw new IOException("cannot replace old image");
-        if (!tmp.renameTo(dst)) throw new IOException("cannot save image");
-        ok = true;
-      } catch (Exception e) {
-        Toast.makeText(this, "فشل حفظ الصورة: " + e.getMessage(), Toast.LENGTH_LONG).show();
-      } finally {
-        try { if (in != null) in.close(); } catch (IOException e) {}
-        try { if (out != null) out.close(); } catch (IOException e) {}
-        if (!ok && tmp.exists()) tmp.delete();
-      }
-      if (ok) {
+      File dst = new File(getFilesDir(), "pic");
+      if (ImageNorm.saveNormalised(this, d.getData(), dst)) {
         Store.p(this).edit().putInt("mode", 3).apply();
         WatchService.refresh();
         Toast.makeText(this, "تم حفظ الصورة", Toast.LENGTH_SHORT).show();
         build();
+      } else {
+        Toast.makeText(this, "الصورة دي مش اتقرت (صيغة مش مدعومة على التليفون ده). جرّب صورة تانية.", Toast.LENGTH_LONG).show();
       }
     }
     if (rq == 8 && rs == RESULT_OK && d != null) {
@@ -315,26 +307,7 @@ public class SettingsSectionActivity extends Activity {
 
   /** Copies one picked picture into the app's private folder. It is never uploaded anywhere. */
   private boolean savePic(Uri uri, File dst) {
-    InputStream in = null; OutputStream out = null; File tmp = new File(dst.getPath() + ".tmp");
-    try {
-      in = getContentResolver().openInputStream(uri);
-      if (in == null) return false;
-      out = new FileOutputStream(tmp);
-      byte[] buf = new byte[8192]; int n; long total = 0;
-      while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); total += n; if (total > 40L * 1024 * 1024) throw new IOException("file too large"); }
-      out.flush(); out.close(); out = null;
-      BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true;
-      BitmapFactory.decodeFile(tmp.getPath(), o);
-      if (o.outWidth <= 0 || o.outHeight <= 0) throw new IOException("not a valid image");
-      if (!tmp.renameTo(dst)) throw new IOException("cannot save image");
-      return true;
-    } catch (Exception e) {
-      return false;
-    } finally {
-      try { if (in != null) in.close(); } catch (IOException e) {}
-      try { if (out != null) out.close(); } catch (IOException e) {}
-      if (tmp.exists()) tmp.delete();
-    }
+    return ImageNorm.saveNormalised(this, uri, dst);
   }
 
   /** Downloads the release APK and hands it to the Android installer. */

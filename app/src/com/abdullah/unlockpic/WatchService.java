@@ -72,6 +72,7 @@ public class WatchService extends Service {
   }
   private View preView; private WindowManager.LayoutParams preP;
   private Bitmap decode(String path, int res) {
+    if (path != null) { Bitmap nb = ImageNorm.decode(new File(path), ImageNorm.maxSide(this)); if (nb != null) return nb; }
     DisplayMetrics dm = getResources().getDisplayMetrics();
     int target = Math.max(dm.widthPixels, dm.heightPixels);
     BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true;
@@ -127,8 +128,10 @@ public class WatchService extends Service {
     ImageView iv = new ImageView(this);
     int bgc = Color.BLACK;
     try { if (b.getWidth() > 2 && b.getHeight() > 2) bgc = b.getPixel(2, 2); } catch (Throwable t) {}
+    if (Store.p(this).getInt("img_fit", 0) == 1) bgc = Color.BLACK; // letterbox bars for the "whole picture" mode
     iv.setBackgroundColor(bgc);
-    iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+    int fit = Store.p(this).getInt("img_fit", 0);
+    iv.setScaleType(fit == 1 ? ImageView.ScaleType.FIT_CENTER : fit == 2 ? ImageView.ScaleType.FIT_XY : ImageView.ScaleType.CENTER_CROP);
     iv.setImageBitmap(b);
     return iv;
   }
