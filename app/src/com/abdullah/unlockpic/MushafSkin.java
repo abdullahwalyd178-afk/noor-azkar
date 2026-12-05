@@ -195,7 +195,8 @@ public final class MushafSkin {
   private static Typeface uiRegular, uiBold;
 
   /**
-   * The interface face: Tajawal (OFL), a clear Arabic sans with a slightly heavy weight, used for the
+   * The interface face: Tajawal (OFL), the face the approved mockups were drawn in, so the built screens
+   * match the reference; IBM Plex Sans Arabic is the runner-up from the font comparison. Used for the
    * khatma cards and the other reading screens so the numbers and labels stay legible.
    */
   static Typeface ui(Context c, boolean bold) {
