@@ -112,7 +112,7 @@ public class KhatmaActivity extends Activity {
 
     LinearLayout nameRow = new LinearLayout(this);
     nameRow.setGravity(Gravity.CENTER_VERTICAL);
-    TextView name = MushafSkin.tv(this, k.name, 18, MushafSkin.GREEN, true);
+    TextView name = MushafSkin.tv(this, k.name, 22, MushafSkin.GREEN, true);
     nameRow.addView(name, MushafSkin.lp(0, -2, 1f));
     TextView pen = MushafSkin.tv(this, "\u270E", 17, MushafSkin.GREEN, false);
     pen.setGravity(Gravity.CENTER);
@@ -130,16 +130,16 @@ public class KhatmaActivity extends Activity {
     LinearLayout commit = new LinearLayout(this);
     commit.setGravity(Gravity.CENTER_VERTICAL);
     commit.setPadding(0, Store.dp(this, 4), 0, 0);
-    commit.addView(new Ring(this, pct), MushafSkin.lp(Store.dp(this, 44), Store.dp(this, 44), 0f));
+    commit.addView(new Ring(this, pct), MushafSkin.lp(Store.dp(this, 56), Store.dp(this, 56), 0f));
     String status = late > 0 ? "متأخر (" + late + " جلسة)" : "ملتزم";
-    TextView st = MushafSkin.tv(this, status, 15, late > 0 ? 0xFFC0392B : MushafSkin.GREEN, true);
+    TextView st = MushafSkin.tv(this, status, 17, late > 0 ? 0xFFC0392B : MushafSkin.GREEN, true);
     st.setGravity(Gravity.CENTER);
     st.setPadding(Store.dp(this, 8), 0, Store.dp(this, 8), 0);
     commit.addView(st, MushafSkin.lp(0, -2, 1f));
     inner.addView(commit);
     card.addView(inner, MushafSkin.lp(-1, -2, 0f));
 
-    TextView cur = MushafSkin.tv(this, "الورد الحالي (" + k.portionNumber(today) + "):", 14,
+    TextView cur = MushafSkin.tv(this, "الورد الحالي " + k.portionNumber(today) + ":", 18,
         MushafSkin.INK, true);
     LinearLayout.LayoutParams cl = MushafSkin.lp(-1, -2, 0f);
     cl.topMargin = Store.dp(this, 12);
@@ -149,7 +149,7 @@ public class KhatmaActivity extends Activity {
     portionRow.setGravity(Gravity.CENTER_VERTICAL);
     LinearLayout.LayoutParams prl = MushafSkin.lp(-1, -2, 0f);
     prl.topMargin = Store.dp(this, 6);
-    TextView badge = MushafSkin.pill(this, ref(portion[0]), MushafSkin.GREEN, MushafSkin.CARD, 14);
+    TextView badge = MushafSkin.pill(this, ref(portion[0]), MushafSkin.GREEN, MushafSkin.CARD, 17);
     portionRow.addView(badge, MushafSkin.lp(-2, -2, 0f));
     View page = Icons.page(this, MushafSkin.GREEN, MushafSkin.CARD);
     LinearLayout.LayoutParams pl = MushafSkin.lp(Store.dp(this, 30), Store.dp(this, 30), 0f);
@@ -157,7 +157,14 @@ public class KhatmaActivity extends Activity {
     portionRow.addView(page, pl);
     card.addView(portionRow, prl);
 
-    // Portion bar: start on the right, end on the left, the marker in the middle.
+    // Portion bar: the current ayah on a green pill above it, then the track with its marker.
+    LinearLayout above = new LinearLayout(this);
+    above.setGravity(Gravity.CENTER);
+    TextView here = MushafSkin.pill(this, ref(portion[0]), MushafSkin.GREEN, MushafSkin.CARD, 14);
+    above.addView(here, MushafSkin.lp(-2, -2, 0f));
+    LinearLayout.LayoutParams ab = MushafSkin.lp(-1, -2, 0f);
+    ab.topMargin = Store.dp(this, 12);
+    card.addView(above, ab);
     PortionBar bar = new PortionBar(this, portion[0], portion[1]);
     LinearLayout.LayoutParams barl = MushafSkin.lp(-1, Store.dp(this, 26), 0f);
     barl.topMargin = Store.dp(this, 10);
@@ -165,8 +172,8 @@ public class KhatmaActivity extends Activity {
 
     LinearLayout ends = new LinearLayout(this);
     ends.setGravity(Gravity.CENTER_VERTICAL);
-    TextView from = MushafSkin.pill(this, ref(portion[0]), MushafSkin.CARD, MushafSkin.GREEN2, 12);
-    TextView to = MushafSkin.pill(this, ref(portion[1]), MushafSkin.CARD, MushafSkin.GREEN2, 12);
+    TextView from = MushafSkin.pill(this, ref(portion[0]), MushafSkin.CARD, MushafSkin.GREEN2, 15);
+    TextView to = MushafSkin.pill(this, ref(portion[1]), MushafSkin.CARD, MushafSkin.GREEN2, 15);
     ends.addView(from, MushafSkin.lp(-2, -2, 0f));
     ends.addView(new View(this), MushafSkin.lp(0, -2, 1f));
     ends.addView(to, MushafSkin.lp(-2, -2, 0f));
@@ -174,7 +181,7 @@ public class KhatmaActivity extends Activity {
     el.topMargin = Store.dp(this, 6);
     card.addView(ends, el);
 
-    TextView doneBtn = MushafSkin.tv(this, done ? "\u2713 تم الورد" : "\u2713 أتممت الورد", 16,
+    TextView doneBtn = MushafSkin.tv(this, done ? "\u2713 تم الورد" : "\u2713 أتممت الورد", 20,
         MushafSkin.CARD, true);
     doneBtn.setGravity(Gravity.CENTER);
     doneBtn.setBackground(Store.box(done ? MushafSkin.GREEN2 : MushafSkin.GREEN, 20, this, 0, 0));
@@ -201,10 +208,10 @@ public class KhatmaActivity extends Activity {
     LinearLayout row = new LinearLayout(this);
     row.setGravity(Gravity.CENTER_VERTICAL);
     row.setPadding(0, Store.dp(this, 8), 0, 0);
-    TextView l = MushafSkin.pill(this, label, MushafSkin.CARD, MushafSkin.GREEN, 13);
+    TextView l = MushafSkin.pill(this, label, MushafSkin.CARD, MushafSkin.GREEN, 15);
     row.addView(l, MushafSkin.lp(-2, -2, 0f));
     if (value != null) {
-      TextView v = MushafSkin.tv(this, value, 14, MushafSkin.INK, false);
+      TextView v = MushafSkin.tv(this, value, 16, MushafSkin.INK, false);
       v.setGravity(Gravity.CENTER);
       v.setBackground(Store.box(MushafSkin.CARD, 12, this, 0, 0));
       v.setPadding(Store.dp(this, 10), Store.dp(this, 6), Store.dp(this, 10), Store.dp(this, 6));
@@ -273,7 +280,7 @@ public class KhatmaActivity extends Activity {
       arc.setColor(MushafSkin.GREEN);
       text.setColor(MushafSkin.GREEN);
       text.setTextAlign(Paint.Align.CENTER);
-      text.setTextSize(Store.dp(a, 10));
+      text.setTextSize(Store.dp(a, 11));
       android.graphics.Typeface f = MushafSkin.naskh();
       if (f != null) text.setTypeface(f);
     }
