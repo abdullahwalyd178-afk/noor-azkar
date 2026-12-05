@@ -10,7 +10,7 @@ public class Ui {
   static int design(Context c) { return Store.p(c).getInt("design", 0); }
   static boolean calm(Context c) { return design(c) == 1; }
   static TextView tv(Context c, String s, int sp, int color, boolean bold) {
-    TextView t = new TextView(c); t.setText(s); t.setTextSize(sp >= 40 ? sp : sp * Store.fs(c));
+    TextView t = new TextView(c); t.setText(Num.latin(s)); t.setTextSize(sp >= 40 ? sp : sp * Store.fs(c));
     if (calm(c)) { t.setIncludeFontPadding(true); t.setLineSpacing(Store.dp(c, 2), 1.08f); }
     else { t.setIncludeFontPadding(false); t.setFontFeatureSettings("kern"); t.setLetterSpacing(0f); }
     t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
@@ -21,7 +21,7 @@ public class Ui {
     return t;
   }
   static Button btn(Context c, String s, int bg, int fg) {
-    Button x = new Button(c); x.setText(s); x.setTextColor(ColorContrast.ensureContrast(fg, bg, bg)); x.setAllCaps(false);
+    Button x = new Button(c); x.setText(Num.latin(s)); x.setTextColor(ColorContrast.ensureContrast(fg, bg, bg)); x.setAllCaps(false);
     x.setTextSize((calm(c) ? 15 : 14) * Store.fs(c));
     x.setTypeface(Typeface.create("sans-serif-medium", calm(c) ? Typeface.BOLD : Typeface.NORMAL));
     x.setBackground(calm(c) ? Store.box(bg, 16, c, 0, 0) : Store.box(bg, 15, c, Store.dark(c) ? 0xFF4A5364 : 0xFFE4E8DF, 1));
