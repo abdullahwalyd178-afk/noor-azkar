@@ -69,6 +69,10 @@ public class MushafView extends View {
 
     // Measure every line at a reference size, then pick the largest size that fits the widest line
     // and the tallest row.
+    // NOTE: the QCF Uthmani face has very tall diacritic stacks, so its ink spans far more than
+    // the nominal text size. Sizing from rowH * 0.68 made neighbouring lines' glyphs overlap
+    // (the bug seen on dense pages such as Al-An'am p.150). Size from the faces' real
+    // ascent+descent instead, so one line's full ink fits inside one row.
     final float ref = 100f;
     wordPaint.setTextSize(ref);
     bannerPaint.setTextSize(ref);
@@ -80,14 +84,22 @@ public class MushafView extends View {
       if (total > widest) widest = total;
     }
     if (widest <= 0f) return;
-    float size = Math.min(ref * (availW / widest), rowH * 0.68f);
+    Paint.FontMetrics wordFm = wordPaint.getFontMetrics();
+    Paint.FontMetrics bannerFm = bannerPaint.getFontMetrics();
+    float span = Math.max(wordFm.descent - wordFm.ascent, bannerFm.descent - bannerFm.ascent);
+    if (span <= 0f) span = ref;
+    float sizeByHeight = ref * (rowH * 0.94f / span);
+    float size = Math.min(ref * (availW / widest), sizeByHeight);
     if (size < 4f) size = 4f;
     float k = size / ref;
     wordPaint.setTextSize(size);
     bannerPaint.setTextSize(size);
     numberPaint.setTextSize(size * 0.62f);
 
-    float baseline = pad + rowH * 0.72f;
+    // Centre each line's full ink span inside its row, instead of a fixed 0.72 fraction.
+    float ascent = Math.min(wordFm.ascent, bannerFm.ascent) * k;
+    float inkSpan = span * k;
+    float baseline = pad + (-ascent) + (rowH - inkSpan) / 2f;
     for (WahyGlyphs.Line line : lines) {
       float total = 0f;
       for (WahyGlyphs.Glyph g : line.glyphs) total += advance(g) * k;
