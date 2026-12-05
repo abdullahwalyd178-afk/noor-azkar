@@ -16,6 +16,8 @@ public class MainActivity extends Activity {
     if (android.os.Build.VERSION.SDK_INT >= 33)
       requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
     autoUpdateCheck();
+    try { WirdReminder.schedule(this); } catch (Throwable ignored) { }
+    maybeWirdSheet();
   }
 
   /** A failed check retries after about half an hour instead of burning the whole 12-hour window. */
@@ -111,6 +113,8 @@ public class MainActivity extends Activity {
     gear.setOnClickListener(v -> Ui.go(this, 4));
     bar.addView(gear);
     root.addView(bar);
+    View wird = wirdCard();
+    if (wird != null) root.addView(wird);
     // hero: next prayer with live countdown
     try {
       double[] pt = PrayerTimes.today(this).t;
@@ -336,6 +340,95 @@ public class MainActivity extends Activity {
   }
   private void reload() {
     if (Store.p(this).getBoolean("on", true)) startForegroundService(new Intent(this, WatchService.class));
+  }
+
+  /** "وردك النهاردة": the active plan, today's ayah, the portion bar and the done button. */
+  private View wirdCard() {
+    final Khatma k = Khatma.active(this);
+    if (k == null) return null;
+    QuranIndex qi;
+    try { qi = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt")); } catch (Exception e) { return null; }
+    MushafSkin.apply(this);
+    final String today = Khatma.today();
+    final int[] portion = k.portion(qi, today);
+    final boolean done = Khatma.doneOn(this, k.id, today);
+    int pct = k.percent(qi, this);
+
+    LinearLayout card = new LinearLayout(this);
+    card.setOrientation(LinearLayout.VERTICAL);
+    card.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    card.setBackground(Store.box(MushafSkin.CARD, 22, this, MushafSkin.HAIR, 1));
+    card.setPadding(Store.dp(this, 16), Store.dp(this, 14), Store.dp(this, 16), Store.dp(this, 14));
+    LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
+    cl.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
+    card.setLayoutParams(cl);
+
+    LinearLayout head = new LinearLayout(this);
+    head.setGravity(Gravity.CENTER_VERTICAL);
+    head.addView(Ui.tv(this, "وردك النهاردة", 13, MushafSkin.MUTED, false), new LinearLayout.LayoutParams(0, -2, 1f));
+    head.addView(Ui.tv(this, k.name, 14, MushafSkin.GREEN, true));
+    card.addView(head);
+
+    TextView where = Ui.tv(this, qi.surahName[qi.surah[portion[0]]] + " " + qi.ayah[portion[0]] + " — " + k.portionNumber(today) + " من " + k.days, 20, MushafSkin.INK, true);
+    where.setPadding(0, Store.dp(this, 6), 0, Store.dp(this, 8));
+    card.addView(where);
+
+    // Portion bar: green from the start side, the rest pale.
+    LinearLayout bar = new LinearLayout(this);
+    bar.setOrientation(LinearLayout.HORIZONTAL);
+    bar.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    bar.setBackground(Store.box(MushafSkin.MINT, 8, this, 0, 0));
+    int filled = Math.max(2, Math.min(100, pct));
+    View on = new View(this);
+    on.setBackground(Store.box(MushafSkin.GREEN, 8, this, 0, 0));
+    View off = new View(this);
+    bar.addView(on, new LinearLayout.LayoutParams(0, Store.dp(this, 8), filled));
+    bar.addView(off, new LinearLayout.LayoutParams(0, Store.dp(this, 8), 100 - filled));
+    card.addView(bar, new LinearLayout.LayoutParams(-1, Store.dp(this, 8)));
+
+    TextView stat = Ui.tv(this, pct + "% • " + (done ? "تم ورد النهاردة" : "لسه فاضل " + (portion[1] - portion[0] + 1) + " آية"),
+        12, done ? MushafSkin.GREEN : MushafSkin.MUTED, false);
+    stat.setPadding(0, Store.dp(this, 8), 0, Store.dp(this, 10));
+    card.addView(stat);
+
+    TextView btn = Ui.tv(this, done ? "\u2713 تم الورد" : "\u2713 أتممت الورد", 15, MushafSkin.CARD, true);
+    btn.setGravity(Gravity.CENTER);
+    btn.setBackground(Store.box(done ? MushafSkin.GREEN2 : MushafSkin.GREEN, 18, this, 0, 0));
+    btn.setPadding(0, Store.dp(this, 10), 0, Store.dp(this, 10));
+    btn.setOnClickListener(v -> {
+      boolean now = !Khatma.doneOn(this, k.id, today);
+      Khatma.setDone(this, k.id, today, now);
+      build();
+    });
+    card.addView(btn);
+
+    card.setOnClickListener(v -> startActivity(new android.content.Intent(this, KhatmaActivity.class)));
+    return card;
+  }
+
+  /** The first time the app opens each day with the portion unfinished, ask about it once. */
+  private void maybeWirdSheet() {
+    final Khatma k = Khatma.active(this);
+    if (k == null) return;
+    final String today = Khatma.today();
+    if (Khatma.doneOn(this, k.id, today)) return;
+    if (today.equals(Store.p(this).getString("wird_sheet_day", ""))) return;
+    QuranIndex qi;
+    try { qi = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt")); } catch (Exception e) { return; }
+    int[] portion = k.portion(qi, today);
+    Store.p(this).edit().putString("wird_sheet_day", today).apply();
+    final int sura = qi.surah[portion[0]], aya = qi.ayah[portion[0]];
+    new android.app.AlertDialog.Builder(this)
+        .setTitle("وردك النهاردة")
+        .setMessage(k.name + "\n" + qi.surahName[sura] + " " + aya)
+        .setPositiveButton("افتح الورد", (d, w) -> {
+          android.content.Intent it = new android.content.Intent(this, MushafActivity.class);
+          it.putExtra("surah", sura);
+          it.putExtra("ayah", aya);
+          startActivity(it);
+        })
+        .setNegativeButton("أجّله", null)
+        .show();
   }
 }
 
