@@ -95,6 +95,13 @@ public class RemindersActivity extends Activity {
     ad.setChecked(sp.getBoolean("adhan_on", true));
     ad.setOnCheckedChangeListener((v, on) -> { sp.edit().putBoolean("adhan_on", on).apply(); Alarms.scheduleAll(this); });
     ac.addView(ad);
+    Switch flip = new Switch(this);
+    flip.setText("إسكات الأذان بقلب الموبايل على وشه");
+    flip.setTextColor(Store.tx(this));
+    flip.setChecked(sp.getBoolean("flip_silence", true));
+    flip.setOnCheckedChangeListener((v, on) -> sp.edit().putBoolean("flip_silence", on).apply());
+    ac.addView(flip);
+    ac.addView(Ui.tv(this, "لو شغّلت الخيار ده، وهو شغّال افتراضيًا: وأنت بتسمع الأذان، اقلب الموبايل على وشه على سطح مستوي فيسكت.", 12, Color.GRAY, false));
     ac.addView(Ui.tv(this, "صوت الأذان:", 13, Store.tx2(this), false));
     for (int si = 0; si < AdhanPlan.STYLES.length; si++) {
       final String st = AdhanPlan.STYLES[si];

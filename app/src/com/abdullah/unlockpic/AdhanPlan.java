@@ -71,6 +71,20 @@ public final class AdhanPlan {
     return new String[]{base + n + "-debut.ogg", base + n + "-milieu.ogg", base + n + "-fin.ogg"};
   }
 
+
+  /**
+   * True when the accelerometer reading says the phone is lying face-down on a flat surface:
+   * gravity pulls towards -z, and the phone is not tilted much in x or y. Used to silence a
+   * playing adhan when the phone is flipped over. The thresholds are deliberately generous so a
+   * hand-held tilt never stops the adhan, only a real flip onto its face.
+   */
+  public static boolean isFaceDown(float x, float y, float z) {
+    return z < -8.0f && Math.abs(x) < 4.0f && Math.abs(y) < 4.0f;
+  }
+
+  /** How long the phone must stay face-down before the adhan stops, in milliseconds. */
+  public static final long FLIP_HOLD_MS = 400L;
+
   /** "01:23:45" for a remaining duration; never negative, hours can exceed 24. */
   public static String formatCountdown(long millisLeft) {
     long s = Math.max(0L, millisLeft / 1000L);

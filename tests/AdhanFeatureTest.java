@@ -19,6 +19,14 @@ public class AdhanFeatureTest {
   static void eq(String got, String want, String msg) { ok(want.equals(got), msg + " got '" + got + "' want '" + want + "'"); }
 
   public static void main(String[] args) {
+    // flip-to-silence: face-down means gravity on -z with little tilt
+    ok(AdhanPlan.isFaceDown(0f, 0f, -9.8f), "flat face-down reading stops the adhan");
+    ok(!AdhanPlan.isFaceDown(0f, 0f, 9.8f), "face-up never stops the adhan");
+    ok(!AdhanPlan.isFaceDown(0f, 0f, 0f), "a phone in free fall is not face-down");
+    ok(!AdhanPlan.isFaceDown(7.0f, 0f, -7.0f), "a tilted phone is not face-down");
+    ok(!AdhanPlan.isFaceDown(0f, 5.0f, -8.5f), "leaning on its side is not face-down");
+    ok(AdhanPlan.FLIP_HOLD_MS >= 200L && AdhanPlan.FLIP_HOLD_MS <= 2000L, "hold window is sane");
+
     // defaults
     eq(AdhanPlan.DEFAULT_STYLE, "standard", "default style is standard");
     ok(AdhanPlan.DEFAULT_VOICE == 1, "default voice is 1");
