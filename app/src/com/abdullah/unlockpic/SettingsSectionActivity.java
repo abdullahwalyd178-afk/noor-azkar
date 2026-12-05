@@ -55,10 +55,8 @@ public class SettingsSectionActivity extends Activity {
     sp = Store.p(this);
     T = Store.theme(this);
     String sec = sec();
-    root = Ui.page(this, titleFor(sec), -1);
-    Button back = Ui.btn(this, "‹ رجوع للأقسام", 0xFFE6DCC3, T[0]);
-    back.setOnClickListener(v -> finish());
-    root.addView(back);
+    root = Ui.page(this, null, -1);
+    SettingsActivity.banner(this, root, titleFor(sec), "إعدادات القسم بتتحفظ فورًا", true);
     if ("popup".equals(sec)) buildPopup();
     else if ("lock".equals(sec)) buildLock();
     else if ("appearance".equals(sec)) buildAppearance();

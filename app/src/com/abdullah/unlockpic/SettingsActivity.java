@@ -25,36 +25,87 @@ public class SettingsActivity extends Activity {
 
   protected void onResume() { super.onResume(); build(); }
 
+  /** Gradient banner shown above every settings page: optional back arrow, title, one-line subtitle. */
+  static void banner(final android.app.Activity a, LinearLayout root, String title, String sub, boolean back) {
+    int[] T = Store.theme(a);
+    LinearLayout band = new LinearLayout(a);
+    band.setOrientation(LinearLayout.HORIZONTAL);
+    band.setGravity(Gravity.CENTER_VERTICAL);
+    band.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    band.setBackground(Store.grad(T[0], T[1], 0, a, 0, 0));
+    band.setPadding(Store.dp(a, 18), Store.dp(a, 26), Store.dp(a, 18), Store.dp(a, 20));
+    if (back) {
+      TextView b = Ui.tv(a, "\u203A", 30, Color.WHITE, true);
+      b.setPadding(Store.dp(a, 4), 0, Store.dp(a, 14), Store.dp(a, 4));
+      b.setOnClickListener(v -> a.finish());
+      band.addView(b);
+    }
+    TextView ic = Ui.tv(a, "\u2699", 24, Color.WHITE, false);
+    ic.setGravity(Gravity.CENTER);
+    ic.setBackground(Store.box(0x33FFFFFF, 26, a, 0, 0));
+    LinearLayout.LayoutParams il = new LinearLayout.LayoutParams(Store.dp(a, 52), Store.dp(a, 52));
+    il.setMargins(0, 0, Store.dp(a, 14), 0);
+    band.addView(ic, il);
+    LinearLayout tx = new LinearLayout(a);
+    tx.setOrientation(LinearLayout.VERTICAL);
+    tx.addView(Ui.tv(a, title, 22, Color.WHITE, true));
+    if (sub != null && sub.length() > 0) {
+      TextView st = Ui.tv(a, sub, 12, 0xCCFFFFFF, false);
+      st.setPadding(0, Store.dp(a, 3), 0, 0);
+      tx.addView(st);
+    }
+    band.addView(tx, new LinearLayout.LayoutParams(0, -2, 1f));
+    try { ((LinearLayout) ((View) root.getParent()).getParent()).addView(band, 0); } catch (Exception ignored) { }
+  }
+
+  private void groupHeader(LinearLayout root, String title) {
+    TextView h = Ui.tv(this, title, 13, Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[0], true);
+    h.setPadding(Store.dp(this, 22), Store.dp(this, 16), Store.dp(this, 22), Store.dp(this, 0));
+    root.addView(h);
+  }
+
   private void build() {
-    LinearLayout root = Ui.page(this, "المزيد والإعدادات", 4);
-    LinearLayout hub = Ui.card(this, root, "الأقسام");
-    String[][] rows = {
-      {"\u26A1", "التشغيل", "تشغيل أو إيقاف خدمة الأذكار", "power"},
-      {"\uD83D\uDD4C", "الصلاة والأذان", "الأذان عند كل صلاة، إشعارات الصلوات، وأذكار بعد الصلاة", "adhan"},
-      {"\uD83D\uDCAC", "الأذكار الصغيرة والنافذة", "نافذة ذكر كل فترة: تشغيلها وحجمها ومكانها وما يظهر فيها", "popup"},
-      {"\uD83D\uDD14", "شاشة القفل", "الذكر لما تفتح الهاتف واختيار الصورة", "lock"},
-      {"\uD83C\uDFA8", "المظهر والقراءة", "الوضع الليلي والدافئ وحجم الخط", "appearance"},
-      {"\uD83D\uDCBE", "النسخ الاحتياطي", "احفظ إعداداتك أو استعدها على نفس الجهاز", "backup"},
-      {"\u2B06", "التحديث", "التحقق من إصدار جديد وتنزيله", "update"},
-      {"\uD83D\uDD10", "الصلاحيات", "الظهور فوق التطبيقات والبطارية", "permissions"},
+    LinearLayout root = Ui.page(this, null, 4);
+    banner(this, root, "المزيد والإعدادات", "اضبط الأذان والأذكار والمظهر في مكان واحد", false);
+    String[][][] groups = {
+      {{"الأساسيات"},
+       {"\u26A1", "التشغيل", "تشغيل أو إيقاف خدمة الأذكار", "power"},
+       {"\uD83D\uDD4C", "الصلاة والأذان", "الأذان عند كل صلاة، شاشة الأذان الكاملة، إسكات الأذان بقلب الموبايل", "adhan"},
+       {"\uD83D\uDCAC", "الأذكار الصغيرة والنافذة", "نافذة ذكر كل فترة: حجمها ومكانها وما يظهر فيها", "popup"}},
+      {{"الواجهة"},
+       {"\uD83D\uDD14", "شاشة القفل", "الذكر لما تفتح الهاتف واختيار الصورة", "lock"},
+       {"\uD83C\uDFA8", "المظهر والقراءة", "الوضع الليلي والدافئ وحجم الخط", "appearance"}},
+      {{"النظام"},
+       {"\uD83D\uDCBE", "النسخ الاحتياطي", "احفظ إعداداتك أو استعدها على نفس الجهاز", "backup"},
+       {"\u2B06", "التحديث", "التحقق من إصدار جديد وتنزيله", "update"},
+       {"\uD83D\uDD10", "الصلاحيات", "الظهور فوق التطبيقات والبطارية", "permissions"}},
+      {{"عن التطبيق"},
+       {"\u2139", "الحقوق والمصادر", "مصادر البيانات والشكر لأصحابها", "about"}},
     };
-    for (int i = 0; i < rows.length; i++) {
-      final String sec = rows[i][3];
-      hub.addView(sectionRow(rows[i][0], rows[i][1], rows[i][2], () -> openSection(sec)));
-      if (i < rows.length - 1) {
-        View line = new View(this);
-        line.setBackgroundColor(Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC);
-        LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(-1, Math.max(1, Store.dp(this, 0.7f)));
-        ll.setMargins(Store.dp(this, 4), 0, Store.dp(this, 4), 0);
-        hub.addView(line, ll);
+    for (String[][] g : groups) {
+      groupHeader(root, g[0][0]);
+      LinearLayout card = Ui.card(this, root, null);
+      card.setPadding(Store.dp(this, 14), Store.dp(this, 6), Store.dp(this, 14), Store.dp(this, 6));
+      for (int i = 1; i < g.length; i++) {
+        final String sec = g[i][3];
+        card.addView(sectionRow(g[i][0], g[i][1], g[i][2], () -> openSection(sec)));
+        if (i < g.length - 1) {
+          View line = new View(this);
+          line.setBackgroundColor(Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC);
+          LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(-1, Math.max(1, Store.dp(this, 0.7f)));
+          ll.setMargins(Store.dp(this, 58), 0, Store.dp(this, 4), 0);
+          card.addView(line, ll);
+        }
       }
     }
+    root.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 16)));
     Ui.tint(root, this);
   }
 
   /** Opens a section page. Prayer/adhan settings live in RemindersActivity (with the prayer toggles). */
   private void openSection(String sec) {
     if ("adhan".equals(sec)) { startActivity(new Intent(this, RemindersActivity.class)); return; }
+    if ("about".equals(sec)) { startActivity(new Intent(this, About.class)); return; }
     Intent i = new Intent(this, SettingsSectionActivity.class);
     i.putExtra("sec", sec);
     startActivity(i);
