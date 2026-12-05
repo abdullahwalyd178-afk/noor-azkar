@@ -11,9 +11,12 @@ package com.abdullah.unlockpic;
  * {@code text} / {@code source} / {@code ref} / {@code excerpt}, and the
  * sharh attributed to Ibn Daqiq al-Eid in {@code text_ibn_daqiq} /
  * {@code source_ibn_daqiq} / {@code ref_ibn_daqiq} /
- * {@code excerpt_ibn_daqiq}. Only entries that were copied verbatim from a
- * named source are listed; anything else is reported as missing, never
- * invented.</p>
+ * {@code excerpt_ibn_daqiq}. Each Riyadh entry carries the same two-sharh
+ * pattern: the Ibn Uthaymeen excerpt in {@code text} / {@code source} /
+ * {@code ref} / {@code excerpt}, and Dalil al-Falihin in {@code text_dalil} /
+ * {@code source_dalil} / {@code ref_dalil} / {@code excerpt_dalil}. Only
+ * entries that were copied verbatim from a named source are listed; anything
+ * else is reported as missing, never invented.</p>
  *
  * <p>Collections: {@code nawawi} (the 42 of the Arba'in), {@code qudsi} (the
  * Qudsi set) and {@code riyad} (Riyadh as-Salihin, numbered 1..1896). Entry
@@ -38,6 +41,8 @@ public final class HadithSharah {
   public static final String SHARH_UTHAYMEEN = "uthaymeen";
   /** Key of the second sharh in each entry: the sharh attributed to Ibn Daqiq al-Eid (d. 702H). */
   public static final String SHARH_IBN_DAQIQ = "ibn-daqiq";
+  /** Key of the second sharh for Riyadh entries: Dalil al-Falihin by Ibn Allan (d. 1057H). */
+  public static final String SHARH_DALIL = "dalil";
 
   /**
    * The sharh collection a hadith_v2 record belongs to, from its {@code kind}.
@@ -126,7 +131,7 @@ public final class HadithSharah {
       return "الشرح مش متاح للحديث ده، ومفيش شرح كلاسيكي مرفق للأحاديث القدسية.";
     }
     if (COLLECTION_RIYAD.equals(collection)) {
-      return "الشرح مش متاح للحديث ده. المرجع اللي بيغطيه: «دليل الفالحين» لابن علان (ت 1057هـ).";
+      return "الشرح مش متاح للحديث ده. المرجعان اللي بيغطوه: «شرح رياض الصالحين» لابن عثيمين (ت 1421هـ) و«دليل الفالحين» لابن علان (ت 1057هـ).";
     }
     return "الشرح مش متاح للحديث ده.";
   }
@@ -193,6 +198,7 @@ public final class HadithSharah {
   /** JSON field holding the text of one sharh key, or "" for an unknown key. */
   private static String sharhTextField(String sharh) {
     if (SHARH_IBN_DAQIQ.equals(sharh)) return "text_ibn_daqiq";
+    if (SHARH_DALIL.equals(sharh)) return "text_dalil";
     if (SHARH_UTHAYMEEN.equals(sharh)) return "text";
     return "";
   }
@@ -200,6 +206,7 @@ public final class HadithSharah {
   /** JSON field holding the source line of one sharh key, or "" for an unknown key. */
   private static String sharhSourceField(String sharh) {
     if (SHARH_IBN_DAQIQ.equals(sharh)) return "source_ibn_daqiq";
+    if (SHARH_DALIL.equals(sharh)) return "source_dalil";
     if (SHARH_UTHAYMEEN.equals(sharh)) return "source";
     return "";
   }
@@ -207,6 +214,7 @@ public final class HadithSharah {
   /** JSON field holding the excerpt flag of one sharh key, or "" for an unknown key. */
   private static String sharhExcerptField(String sharh) {
     if (SHARH_IBN_DAQIQ.equals(sharh)) return "excerpt_ibn_daqiq";
+    if (SHARH_DALIL.equals(sharh)) return "excerpt_dalil";
     if (SHARH_UTHAYMEEN.equals(sharh)) return "excerpt";
     return "";
   }

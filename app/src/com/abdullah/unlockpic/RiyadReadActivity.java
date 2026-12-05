@@ -379,15 +379,33 @@ public class RiyadReadActivity extends Activity {
     new AlertDialog.Builder(this).setMessage(message).setPositiveButton("تمام", null).show();
   }
 
+  /**
+   * The attached sharhs for one Riyadh hadith as two labelled sections
+   * (Ibn Uthaymeen first, then Dalil al-Falihin), following the same
+   * two-section pattern as the Nawawi reader; "" when neither exists.
+   */
+  private String sharhText(String json, int num) {
+    String[][] sh = {{HadithSharah.SHARH_UTHAYMEEN, "شرح ابن عثيمين (ت 1421هـ)"}, {HadithSharah.SHARH_DALIL, "شرح دليل الفالحين لابن علان (ت 1057هـ)"}};
+    StringBuilder sb = new StringBuilder();
+    for (String[] s : sh) {
+      String t = HadithSharah.lookupSharah(json, HadithSharah.COLLECTION_RIYAD, num, s[0]);
+      if (t.length() == 0) continue;
+      if (sb.length() > 0) sb.append("\n\n");
+      sb.append(s[1]).append("\n").append(t);
+      String src = HadithSharah.sourceOfSharah(json, HadithSharah.COLLECTION_RIYAD, num, s[0]);
+      if (src.length() > 0) sb.append("\n\nالمصدر: ").append(src);
+      if (HadithSharah.isExcerptSharah(json, HadithSharah.COLLECTION_RIYAD, num, s[0])) sb.append("\nمقتطف من الشرح — النص الكامل في المصدر.");
+    }
+    return sb.toString();
+  }
+
   /** The "الشرح" tab: the attached sharh entry with its source, or the honest gap note. */
   private void showSharah() {
     if (nums.length == 0) return;
     String json = Store.asset(this, HadithSharah.ASSET);
-    String text = HadithSharah.lookup(json, HadithSharah.COLLECTION_RIYAD, nums[idx]);
+    String text = sharhText(json, nums[idx]);
     if (text.length() > 0) {
-      String src = HadithSharah.sourceOf(json, HadithSharah.COLLECTION_RIYAD, nums[idx]);
-      say((src.length() > 0 ? "المصدر: " + src + "\n\n" : "") + text
-          + (HadithSharah.isExcerpt(json, HadithSharah.COLLECTION_RIYAD, nums[idx]) ? "\n\nمقتطف من الشرح — النص الكامل في المصدر." : ""));
+      say(text);
     } else {
       say(HadithSharah.missingNote(HadithSharah.COLLECTION_RIYAD));
     }
@@ -582,11 +600,9 @@ public class RiyadReadActivity extends Activity {
   private void updateMeaning() {
     if (meaningText == null || nums.length == 0) return;
     String json = Store.asset(this, HadithSharah.ASSET);
-    String text = HadithSharah.lookup(json, HadithSharah.COLLECTION_RIYAD, nums[idx]);
+    String text = sharhText(json, nums[idx]);
     if (text.length() > 0) {
-      String src = HadithSharah.sourceOf(json, HadithSharah.COLLECTION_RIYAD, nums[idx]);
-      meaningText.setText(text + (src.length() > 0 ? "\n\nالمصدر: " + src : "")
-          + (HadithSharah.isExcerpt(json, HadithSharah.COLLECTION_RIYAD, nums[idx]) ? "\nمقتطف من الشرح — النص الكامل في المصدر." : ""));
+      meaningText.setText(text);
     } else {
       meaningText.setText(HadithSharah.missingNote(HadithSharah.COLLECTION_RIYAD));
     }
