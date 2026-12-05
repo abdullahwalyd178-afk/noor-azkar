@@ -1,0 +1,34 @@
+name: publish-asset
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: APK download url
+        required: true
+      tag:
+        description: release tag
+        required: true
+      asset:
+        description: asset file name
+        required: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+      ASSET: ${{ inputs.asset }}
+    steps:
+      - name: Download the APK
+        run: curl -sSL -o "/tmp/$ASSET" "${{ inputs.url }}"
+      - name: Check the bytes
+        run: |
+          ls -l "/tmp/$ASSET"
+          sha256sum "/tmp/$ASSET"
+      - name: Create the release and attach the APK
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "نسخة جديدة من نور الأذكار: إصلاح تحقق التحديث واستكمال التنزيل بعد إذن التثبيت."
+          gh release upload "$TAG" "/tmp/$ASSET" --clobber

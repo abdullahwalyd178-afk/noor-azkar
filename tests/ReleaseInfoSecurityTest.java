@@ -24,6 +24,16 @@ public final class ReleaseInfoSecurityTest {
     check(!ReleaseInfo.isAllowedRedirectUrl("https://release-assets.githubusercontent.com.evil.test/file"), "reject lookalike CDN host");
     check(!ReleaseInfo.isAllowedRedirectUrl("https://evil.test/file"), "reject arbitrary redirect host");
     check(ReleaseInfo.MAX_APK_BYTES == 104857600L, "100 MiB download cap");
+    // The API-free fallback reads the same facts from GitHub's plain pages.
+    check("v33".equals(ReleaseInfo.tagFromLocation("https://github.com/abdullahwalyd178-afk/noor-azkar/releases/tag/v33")), "tag from latest redirect");
+    check(ReleaseInfo.tagFromLocation("https://github.com/o/r/releases/latest").isEmpty(), "no tag in a latest URL");
+    check(ReleaseInfo.tagFromLocation(null).isEmpty(), "null location");
+    String page = "<a href=\"/abdullahwalyd178-afk/noor-azkar/releases/download/v33/NoorAzkar-release-v33.apk\" rel=\"nofollow\">";
+    String fromPage = ReleaseInfo.apkUrlFromAssetsPage(page);
+    check("https://github.com/abdullahwalyd178-afk/noor-azkar/releases/download/v33/NoorAzkar-release-v33.apk".equals(fromPage), "apk url from the plain assets page");
+    check(ReleaseInfo.isAllowedApkUrl(fromPage), "the fallback link passes the same URL check");
+    check(ReleaseInfo.apkUrlFromAssetsPage("<a href=\"/o/r/releases/download/v1/app.zip\">").isEmpty(), "ignore non-APK assets");
+    check(ReleaseInfo.apkUrlFromAssetsPage("https://evil.test/o/r/releases/download/v1/app.apk").isEmpty(), "ignore a bare foreign URL");
     System.out.println("RELEASE URL SECURITY OK");
   }
 }
