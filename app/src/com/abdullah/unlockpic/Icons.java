@@ -98,4 +98,29 @@ final class Icons {
       }
     };
   }
+
+  /** Open-mushaf mark: a rounded page with two lines, used next to the current portion. */
+  static View page(Context c, final int line, final int paper) {
+    return new View(c) {
+      @Override protected void onDraw(Canvas cv) {
+        int w = getWidth(), h = getHeight();
+        float pad = Math.min(w, h) * 0.12f;
+        RectF body = new RectF(pad, pad, w - pad, h - pad);
+        Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+        bg.setColor(paper);
+        cv.drawRoundRect(body, pad * 0.9f, pad * 0.9f, bg);
+        Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+        stroke.setStyle(Paint.Style.STROKE);
+        stroke.setStrokeWidth(Math.max(2f, w * 0.055f));
+        stroke.setColor(line);
+        cv.drawRoundRect(body, pad * 0.9f, pad * 0.9f, stroke);
+        Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG);
+        ink.setColor(line);
+        float lh = Math.max(2f, h * 0.05f);
+        cv.drawRect(w * 0.30f, h * 0.34f, w * 0.70f, h * 0.34f + lh, ink);
+        cv.drawRect(w * 0.30f, h * 0.50f, w * 0.70f, h * 0.50f + lh, ink);
+        cv.drawRect(w * 0.30f, h * 0.66f, w * 0.56f, h * 0.66f + lh, ink);
+      }
+    };
+  }
 }

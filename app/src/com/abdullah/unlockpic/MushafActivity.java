@@ -152,7 +152,7 @@ public class MushafActivity extends Activity {
   private void showMenu() {
     final String[] items = {"القارئ: " + MushafStore.RECITER_NAMES[MushafStore.reciter(this)],
         "الثيم: " + MushafSkin.THEME_NAMES[MushafSkin.theme(this)],
-        "النص العادي والاستماع", "معاني ومتشابهات وفوائد الآية", "خطة ورد القرآن"};
+        "النص العادي والاستماع", "معاني ومتشابهات وفوائد الآية", "خطة ورد القرآن", "الختمات"};
     new AlertDialog.Builder(this).setItems(items, (d, w) -> {
       if (w == 0) pickReciter();
       else if (w == 1) pickTheme();
@@ -162,7 +162,8 @@ public class MushafActivity extends Activity {
         it.putExtra("page", page);
         startActivity(it);
       } else if (w == 3) pickAyah();
-      else startActivity(new Intent(this, WirdActivity.class));
+      else if (w == 4) startActivity(new Intent(this, WirdActivity.class));
+      else startActivity(new Intent(this, KhatmaActivity.class));
     }).show();
   }
 
