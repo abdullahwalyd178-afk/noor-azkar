@@ -46,7 +46,12 @@ public final class MushafSkin {
 
   /** Resolve the palette for the saved theme. Call once before building a screen. */
   public static void apply(Context c) {
-    switch (theme(c)) {
+    applyPalette(theme(c));
+  }
+
+  /** Resolve a palette by theme number, without needing a Context. */
+  public static void applyPalette(int t) {
+    switch (t) {
       case THEME_SEPIA:
         set(0xFFF0E4C8, 0xFFFAF2DE, 0xFF2F6B5A, 0xFF438570, 0xFFE2D8BA, 0xFFB98B2E, 0xFFE0C482,
             0xFF3A2E1E, 0xFF7E6E52, 0x55C7B288);
@@ -79,8 +84,22 @@ public final class MushafSkin {
         light();
     }
     BAND = GREEN;
-    if (theme(c) == THEME_DARK) BAND = 0xFF1E5A4E;
-    if (theme(c) == THEME_AMOLED) BAND = 0xFF10483C;
+    if (t == THEME_DARK) BAND = 0xFF1E5A4E;
+    if (t == THEME_AMOLED) BAND = 0xFF10483C;
+  }
+
+  /**
+   * One theme's colours without switching to it, for previews: {paper, card, green, mint, gold2,
+   * ink, muted, band, hair}. The live palette is restored before returning.
+   */
+  public static int[] preview(int t) {
+    int p = PAPER, cd = CARD, g = GREEN, g2 = GREEN2, m = MINT, go = GOLD, go2 = GOLD2,
+        i = INK, mu = MUTED, h = HAIR, b = BAND;
+    applyPalette(t);
+    int[] r = {PAPER, CARD, GREEN, MINT, GOLD2, INK, MUTED, BAND, HAIR};
+    PAPER = p; CARD = cd; GREEN = g; GREEN2 = g2; MINT = m; GOLD = go; GOLD2 = go2;
+    INK = i; MUTED = mu; HAIR = h; BAND = b;
+    return r;
   }
 
   private static void set(int paper, int card, int green, int green2, int mint, int gold, int gold2,

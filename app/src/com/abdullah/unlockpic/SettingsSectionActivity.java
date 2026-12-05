@@ -182,6 +182,55 @@ public class SettingsSectionActivity extends Activity {
   // ---- المظهر والقراءة ----
 
   private void buildAppearance() {
+    // Theme picker: the same eight palettes the mushaf menu offers, in the reading section.
+    LinearLayout th = Ui.card(this, root, "الثيم");
+    th.addView(Ui.tv(this, "٨ ثيمات للقراءة، بيتطبق على المصحف والتفاسير والقرآن.", 13, Store.tx2(this), false));
+    LinearLayout grid = null;
+    for (int i = 0; i < MushafSkin.THEME_NAMES.length; i++) {
+      if (i % 4 == 0) {
+        grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.HORIZONTAL);
+        th.addView(grid);
+      }
+      LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(0, -2, 1f);
+      cl.setMargins(Store.dp(this, 3), Store.dp(this, 6), Store.dp(this, 3), 0);
+      grid.addView(themeCell(i), cl);
+    }
+
+    // Reciter and the tafsir that opens first from the mushaf.
+    LinearLayout rc = Ui.card(this, root, "القارئ");
+    final TextView rn = Ui.tv(this, MushafStore.RECITER_NAMES[MushafStore.reciter(this)], 15, Store.tx(this), true);
+    rc.addView(rn);
+    Button cr = Ui.btn(this, "تغيير القارئ", T[2], T[0]);
+    cr.setOnClickListener(v -> new android.app.AlertDialog.Builder(this).setTitle("اختار القارئ")
+        .setSingleChoiceItems(MushafStore.RECITER_NAMES, MushafStore.reciter(this), (d, w) -> {
+          MushafStore.setReciter(this, w);
+          AyahAudio.stop();
+          rn.setText(MushafStore.RECITER_NAMES[w]);
+          d.dismiss();
+        }).show());
+    rc.addView(cr);
+
+    LinearLayout tf = Ui.card(this, root, "التفسير المفضّل");
+    tf.addView(Ui.tv(this, "التفسير اللي يفتح أول لما تضغط تفسير من المصحف.", 13, Store.tx2(this), false));
+    RadioGroup tg = new RadioGroup(this);
+    final int[] tids = new int[Tafsir.SHORT.length];
+    for (int i = 0; i < Tafsir.SHORT.length; i++) {
+      RadioButton rb = new RadioButton(this);
+      rb.setText(Tafsir.SHORT[i]);
+      rb.setTextColor(Store.tx(this));
+      tids[i] = View.generateViewId();
+      rb.setId(tids[i]);
+      tg.addView(rb);
+    }
+    tg.check(tids[Math.max(0, Math.min(Tafsir.SHORT.length - 1, sp.getInt("tafsir_book", 0)))]);
+    tg.setOnCheckedChangeListener((g2, id) -> {
+      for (int i = 0; i < tids.length; i++) {
+        if (tids[i] == id) { sp.edit().putInt("tafsir_book", i).apply(); break; }
+      }
+    });
+    tf.addView(tg);
+
     LinearLayout ds = Ui.card(this, root, "المظهر");
     Switch dk = new Switch(this); dk.setText("الوضع الليلي"); dk.setChecked(Store.dark(this));
     dk.setTextColor(Store.tx(this)); ds.addView(dk);
@@ -209,6 +258,53 @@ public class SettingsSectionActivity extends Activity {
       }
     });
     ds.addView(fg);
+  }
+
+  /** One theme's miniature preview: a band, two text lines and a chip, in that theme's own colours. */
+  private View themeCell(final int idx) {
+    int[] c = MushafSkin.preview(idx);
+    boolean on = MushafSkin.theme(this) == idx;
+    LinearLayout cell = new LinearLayout(this);
+    cell.setOrientation(LinearLayout.VERTICAL);
+    cell.setGravity(Gravity.CENTER_HORIZONTAL);
+    LinearLayout mini = new LinearLayout(this);
+    mini.setOrientation(LinearLayout.VERTICAL);
+    mini.setBackground(Store.box(c[0], 10, this, on ? c[2] : c[8], on ? 2 : 1));
+    mini.setPadding(Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 5));
+    TextView band = Ui.tv(this, "سورة", 8, c[4], true);
+    band.setGravity(Gravity.CENTER);
+    band.setBackground(Store.box(c[7], 5, this, 0, 0));
+    mini.addView(band, new LinearLayout.LayoutParams(-1, Store.dp(this, 13)));
+    View l1 = new View(this);
+    l1.setBackgroundColor(c[5]);
+    LinearLayout.LayoutParams ll1 = new LinearLayout.LayoutParams(-1, Store.dp(this, 2));
+    ll1.topMargin = Store.dp(this, 7);
+    ll1.leftMargin = Store.dp(this, 4);
+    mini.addView(l1, ll1);
+    View l2 = new View(this);
+    l2.setBackgroundColor(c[6]);
+    LinearLayout.LayoutParams ll2 = new LinearLayout.LayoutParams(-1, Store.dp(this, 2));
+    ll2.topMargin = Store.dp(this, 5);
+    ll2.rightMargin = Store.dp(this, 12);
+    mini.addView(l2, ll2);
+    TextView chip = Ui.tv(this, "ذكر", 8, c[2], true);
+    chip.setGravity(Gravity.CENTER);
+    chip.setBackground(Store.box(c[3], 5, this, 0, 0));
+    LinearLayout.LayoutParams cl2 = new LinearLayout.LayoutParams(Store.dp(this, 28), Store.dp(this, 13));
+    cl2.topMargin = Store.dp(this, 7);
+    mini.addView(chip, cl2);
+    cell.addView(mini, new LinearLayout.LayoutParams(-1, Store.dp(this, 76)));
+    TextView name = Ui.tv(this, (on ? "\u2713 " : "") + MushafSkin.THEME_NAMES[idx], 11,
+        on ? c[2] : Store.tx2(this), on);
+    name.setGravity(Gravity.CENTER);
+    cell.addView(name);
+    cell.setOnClickListener(v -> {
+      MushafSkin.setTheme(this, idx);
+      Store.p(this).edit().putBoolean("dark",
+          idx == MushafSkin.THEME_DARK || idx == MushafSkin.THEME_AMOLED).apply();
+      build();
+    });
+    return cell;
   }
 
   // ---- النسخ الاحتياطي والاستعادة ----

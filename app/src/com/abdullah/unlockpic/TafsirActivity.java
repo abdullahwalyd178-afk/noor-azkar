@@ -30,7 +30,7 @@ public class TafsirActivity extends Activity {
     Intent it = getIntent();
     surah = Math.max(1, Math.min(QuranIndex.SURAHS, it.getIntExtra("surah", 1)));
     ayah = Math.max(1, it.getIntExtra("ayah", 1));
-    book = Math.max(0, Math.min(2, it.getIntExtra("book", 0)));
+    book = Math.max(0, Math.min(2, it.getIntExtra("book", Store.p(this).getInt("tafsir_book", 0))));
 
     LinearLayout root = new LinearLayout(this);
     root.setOrientation(LinearLayout.VERTICAL);
