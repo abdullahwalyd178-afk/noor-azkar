@@ -1,0 +1,29 @@
+# Add these to your Flutter app's pubspec.yaml.
+# Versions are the latest compatible ones at the time of writing (Nov 2026);
+# run `flutter pub outdated` and adjust if needed.
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # On-device TFLite inference (used by src/evaluator.dart).
+  tflite_flutter: ^0.11.0
+  # Microphone recording to WAV (used to capture recitations).
+  # Record with: AudioEncoder.wav, sampleRate: 16000, numChannels: 1.
+  record: ^6.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Only needed to run test/tajweedmate_eval_test.dart.
+  test: ^1.25.0
+
+flutter:
+  assets:
+    # Copy from the branch: app/src/main/assets/tajweedmate.tflite
+    - assets/tajweedmate.tflite
+    # Copy from the branch: data/tajweed/course/*.json
+    - assets/tajweed/course/answers.json
+    - assets/tajweed/course/examples.json
+    - assets/tajweed/course/explanations.json
+    # Copy from the branch: data/tajweed/audio-lesson-map.json
+    - assets/tajweed/audio-lesson-map.json

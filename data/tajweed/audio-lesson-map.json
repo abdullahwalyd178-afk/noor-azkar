@@ -1,0 +1,4286 @@
+[
+ {
+  "audio_file": "courseAudios/002b_001.mp3",
+  "lesson": "Fathah",
+  "text": "بَعَثَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_001.jpg' matches audio filename exactly; its word line equals Fathah.json entry 28 ('بَعَثَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_002.mp3",
+  "lesson": "Fathah",
+  "text": "اَخَذَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_002.jpg' matches audio filename exactly; its word line equals Fathah.json entry 29 ('اَخَذَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_003.mp3",
+  "lesson": "Fathah",
+  "text": "سَاَلَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_003.jpg' matches audio filename exactly; its word line equals Fathah.json entry 30 ('سَاَلَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_004.mp3",
+  "lesson": "Fathah",
+  "text": "ذَرَاَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_004.jpg' matches audio filename exactly; its word line equals Fathah.json entry 31 ('ذَرَاَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_005.mp3",
+  "lesson": "Fathah",
+  "text": "وَجَدَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_005.jpg' matches audio filename exactly; its word line equals Fathah.json entry 32 ('وَجَدَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_006.mp3",
+  "lesson": "Fathah",
+  "text": "بَدَاَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_006.jpg' matches audio filename exactly; its word line equals Fathah.json entry 33 ('بَدَاَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_007.mp3",
+  "lesson": "Fathah",
+  "text": "صَبَرَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_007.jpg' matches audio filename exactly; its word line equals Fathah.json entry 34 ('صَبَرَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_008.mp3",
+  "lesson": "Fathah",
+  "text": "ذَهَبَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_008.jpg' matches audio filename exactly; its word line equals Fathah.json entry 35 ('ذَهَبَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_009.mp3",
+  "lesson": "Fathah",
+  "text": "حَمَلَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_009.jpg' matches audio filename exactly; its word line equals Fathah.json entry 36 ('حَمَلَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_010.mp3",
+  "lesson": "Fathah",
+  "text": "تَرَكَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_010.jpg' matches audio filename exactly; its word line equals Fathah.json entry 37 ('تَرَكَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_011.mp3",
+  "lesson": "Fathah",
+  "text": "فَتَحَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_011.jpg' matches audio filename exactly; its word line equals Fathah.json entry 38 ('فَتَحَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_012.mp3",
+  "lesson": "Fathah",
+  "text": "سَكَتَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_012.jpg' matches audio filename exactly; its word line equals Fathah.json entry 39 ('سَكَتَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_013.mp3",
+  "lesson": "Fathah",
+  "text": "شَرَحَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_013.jpg' matches audio filename exactly; its word line equals Fathah.json entry 40 ('شَرَحَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_014.mp3",
+  "lesson": "Fathah",
+  "text": "مَثَلَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_014.jpg' matches audio filename exactly; its word line equals Fathah.json entry 41 ('مَثَلَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_015.mp3",
+  "lesson": "Fathah",
+  "text": "خَتَمَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_015.jpg' matches audio filename exactly; its word line equals Fathah.json entry 42 ('خَتَمَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_016.mp3",
+  "lesson": "Fathah",
+  "text": "وَنَفَخَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_016.jpg' matches audio filename exactly; its word line equals Fathah.json entry 43 ('وَنَفَخَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_021.mp3",
+  "lesson": "Fathah",
+  "text": "تَرَكَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_021.jpg' matches audio filename exactly; its word line equals Fathah.json entry 44 ('تَرَكَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_022.mp3",
+  "lesson": "Fathah",
+  "text": "عَزَمَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_022.jpg' matches audio filename exactly; its word line equals Fathah.json entry 45 ('عَزَمَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_023.mp3",
+  "lesson": "Fathah",
+  "text": "ظَلَمَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_023.jpg' matches audio filename exactly; its word line equals Fathah.json entry 46 ('ظَلَمَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_024.mp3",
+  "lesson": "Fathah",
+  "text": "نَظَرَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_024.jpg' matches audio filename exactly; its word line equals Fathah.json entry 47 ('نَظَرَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_025.mp3",
+  "lesson": "Fathah",
+  "text": "عَبَدَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_025.jpg' matches audio filename exactly; its word line equals Fathah.json entry 48 ('عَبَدَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_026.mp3",
+  "lesson": "Fathah",
+  "text": "جَعَلَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_026.jpg' matches audio filename exactly; its word line equals Fathah.json entry 49 ('جَعَلَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_027.mp3",
+  "lesson": "Fathah",
+  "text": "غَفَرَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_027.jpg' matches audio filename exactly; its word line equals Fathah.json entry 50 ('غَفَرَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_028.mp3",
+  "lesson": "Fathah",
+  "text": "اَفَلَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_028.jpg' matches audio filename exactly; its word line equals Fathah.json entry 51 ('اَفَلَ')."
+ },
+ {
+  "audio_file": "courseAudios/002b_029.mp3",
+  "lesson": "Fathah",
+  "text": "صَرَفَ",
+  "confidence": "certain",
+  "evidence": "LessonXXX key '002b_029.jpg' matches audio filename exactly; its word line equals Fathah.json entry 52 ('صَرَفَ')."
+ },
+ {
+  "audio_file": "courseAudios/018001.mp3",
+  "lesson": "Saktah",
+  "text": "1) لَّهُ عِوَجَا – قَيِّماً لِّيُنْذِرَ",
+  "confidence": "certain",
+  "evidence": "Filename is surah:ayah (18:1) of the exact phrase in Saktah.json entry 0 ('1) لَّهُ عِوَجَا – قَيِّماً لِّيُنْذِرَ'); the four files are the four obligatory saktahs, in the same order as the numbered entries."
+ },
+ {
+  "audio_file": "courseAudios/036052.mp3",
+  "lesson": "Saktah",
+  "text": "2) مَرْقَدِنَا ۜ ۗ- هَٰذَا",
+  "confidence": "certain",
+  "evidence": "Filename is surah:ayah (36:52) of the exact phrase in Saktah.json entry 1 ('2) مَرْقَدِنَا ۜ ۗ- هَٰذَا'); the four files are the four obligatory saktahs, in the same order as the numbered entries."
+ },
+ {
+  "audio_file": "courseAudios/075027.mp3",
+  "lesson": "Saktah",
+  "text": "3) وَقِيلَ مَنْ ۜ- رَاقٍ",
+  "confidence": "certain",
+  "evidence": "Filename is surah:ayah (75:27) of the exact phrase in Saktah.json entry 2 ('3) وَقِيلَ مَنْ ۜ- رَاقٍ'); the four files are the four obligatory saktahs, in the same order as the numbered entries."
+ },
+ {
+  "audio_file": "courseAudios/083014.mp3",
+  "lesson": "Saktah",
+  "text": "4) كَلَّا ۖ بَلْ ۜ- رَانَ",
+  "confidence": "certain",
+  "evidence": "Filename is surah:ayah (83:14) of the exact phrase in Saktah.json entry 3 ('4) كَلَّا ۖ بَلْ ۜ- رَانَ'); the four files are the four obligatory saktahs, in the same order as the numbered entries."
+ },
+ {
+  "audio_file": "courseAudios/54.1.m4a",
+  "lesson": "Qalqalah",
+  "text": "تَقْتُلُ",
+  "confidence": "certain",
+  "evidence": "Whisper transcription (small+medium models agree) matches Qalqalah entry 0 'تَقْتُلُ' (e.g. 54.3='صَبْرَهُ', 54.6='ابراهيم'=اِبْرٰهِيمَ, 54.12='قَبْلَهُمْ'); 12 files = 12 Qalqalah entries."
+ },
+ {
+  "audio_file": "courseAudios/54.10.m4a",
+  "lesson": "Qalqalah",
+  "text": "يَدْخُلُونَ",
+  "confidence": "inferred",
+  "evidence": "Whisper transcription (small+medium models agree) says this clip is 'يَدْخُلُونَ' (Qalqalah entry 10), i.e. files 54.10/54.11 are swapped relative to lesson order (54.10=يَدْخُلُونَ=entry 10, 54.11=تَقْرِضُهُمْ=entry 9); all other 10 files follow file-number order."
+ },
+ {
+  "audio_file": "courseAudios/54.11.m4a",
+  "lesson": "Qalqalah",
+  "text": "تَقْرِضُهُمْ",
+  "confidence": "inferred",
+  "evidence": "Whisper transcription (small+medium models agree) says this clip is 'تَقْرِضُهُمْ' (Qalqalah entry 9), i.e. files 54.10/54.11 are swapped relative to lesson order (54.10=يَدْخُلُونَ=entry 10, 54.11=تَقْرِضُهُمْ=entry 9); all other 10 files follow file-number order."
+ },
+ {
+  "audio_file": "courseAudios/54.12.m4a",
+  "lesson": "Qalqalah",
+  "text": "قَبْْلَهُمْ",
+  "confidence": "certain",
+  "evidence": "Whisper transcription (small+medium models agree) matches Qalqalah entry 11 'قَبْْلَهُمْ' (e.g. 54.3='صَبْرَهُ', 54.6='ابراهيم'=اِبْرٰهِيمَ, 54.12='قَبْلَهُمْ'); 12 files = 12 Qalqalah entries."
+ },
+ {
+  "audio_file": "courseAudios/54.2.m4a",
+  "lesson": "Qalqalah",
+  "text": "نَطْمِسُ",
+  "confidence": "certain",
+  "evidence": "Whisper transcription (small+medium models agree) matches Qalqalah entry 1 'نَطْمِسُ' (e.g. 54.3='صَبْرَهُ', 54.6='ابراهيم'=اِبْرٰهِيمَ, 54.12='قَبْلَهُمْ'); 12 files = 12 Qalqalah entries."
+ },
+ {
+  "audio_file": "courseAudios/54.3.m4a",
+  "lesson": "Qalqalah",
+  "text": "صَبْرَهُ",
+  "confidence": "certain",
+  "evidence": "Whisper transcription (small+medium models agree) matches Qalqalah entry 2 'صَبْرَهُ' (e.g. 54.3='صَبْرَهُ', 54.6='ابراهيم'=اِبْرٰهِيمَ, 54.12='قَبْلَهُمْ'); 12 files = 12 Qalqalah entries."
+ },
+ {
+  "audio_file": "courseAudios/54.4.m4a",
+  "lesson": "Qalqalah",
+  "text": "اَلَمْ يَجْعَلْ",
+  "confidence": "certain",
+  "evidence": "Whisper transcription (small+medium models agree) matches Qalqalah entry 3 'اَلَمْ يَجْعَلْ' (e.g. 54.3='صَبْرَهُ', 54.6='ابراهيم'=اِبْرٰهِيمَ, 54.12='قَبْلَهُمْ'); 12 files = 12 Qalqalah entries."
+ },
+ {
+  "audio_file": "courseAudios/54.5.m4a",
+  "lesson": "Qalqalah",
+  "text": "وَاقْتَرِبْ",
+  "confidence": "certain",
+  "evidence": "Whisper transcription (small+medium models agree) matches Qalqalah entry 4 'وَاقْتَرِبْ' (e.g. 54.3='صَبْرَهُ', 54.6='ابراهيم'=اِبْرٰهِيمَ, 54.12='قَبْلَهُمْ'); 12 files = 12 Qalqalah entries."
+ },
+ {
+  "audio_file": "courseAudios/54.6.m4a",
+  "lesson": "Qalqalah",
+  "text": "اِبْرٰهِيمَ",
+  "confidence": "certain",
+  "evidence": "Whisper transcription (small+medium models agree) matches Qalqalah entry 5 'اِبْرٰهِيمَ' (e.g. 54.3='صَبْرَهُ', 54.6='ابراهيم'=اِبْرٰهِيمَ, 54.12='قَبْلَهُمْ'); 12 files = 12 Qalqalah entries."
+ },
+ {
+  "audio_file": "courseAudios/54.7.m4a",
+  "lesson": "Qalqalah",
+  "text": "تَجْرِهِ",
+  "confidence": "certain",
+  "evidence": "Whisper transcription (small+medium models agree) matches Qalqalah entry 6 'تَجْرِهِ' (e.g. 54.3='صَبْرَهُ', 54.6='ابراهيم'=اِبْرٰهِيمَ, 54.12='قَبْلَهُمْ'); 12 files = 12 Qalqalah entries."
+ },
+ {
+  "audio_file": "courseAudios/54.8.m4a",
+  "lesson": "Qalqalah",
+  "text": "فَقَدْ",
+  "confidence": "certain",
+  "evidence": "Whisper transcription (small+medium models agree) matches Qalqalah entry 7 'فَقَدْ' (e.g. 54.3='صَبْرَهُ', 54.6='ابراهيم'=اِبْرٰهِيمَ, 54.12='قَبْلَهُمْ'); 12 files = 12 Qalqalah entries."
+ },
+ {
+  "audio_file": "courseAudios/54.9.m4a",
+  "lesson": "Qalqalah",
+  "text": "صَدْرَكَ",
+  "confidence": "certain",
+  "evidence": "Whisper transcription (small+medium models agree) matches Qalqalah entry 8 'صَدْرَكَ' (e.g. 54.3='صَبْرَهُ', 54.6='ابراهيم'=اِبْرٰهِيمَ, 54.12='قَبْلَهُمْ'); 12 files = 12 Qalqalah entries."
+ },
+ {
+  "audio_file": "courseAudios/AaaaalAAAne.m4a",
+  "lesson": "LessonXXX",
+  "text": "اٰۤلْاٰنَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'AaaaalAAAne.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/AataahumMinfadlih.m4a",
+  "lesson": "LessonXXX",
+  "text": "اٰتٰـهُـمْ مِنْ فَضْلِه۪",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'AataahumMinfadlih.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Adniyyadkhuluu.m4a",
+  "lesson": "LessonXXX",
+  "text": "عَدْنٍ يَدْخُـلُوا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Adniyyadkhuluu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/AleykumMinKhayrin.m4a",
+  "lesson": "LessonXXX",
+  "text": "عَلَيْكُـمْ مِنْ خَيْـرٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'AleykumMinKhayrin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/AleykumMuSadeh.m4a",
+  "lesson": "LessonXXX",
+  "text": "عَلَيْكُـمْ مُؤْصَدَةٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'AleykumMuSadeh.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Aleyyyh.m4a",
+  "lesson": "LessonXXX",
+  "text": "عَلَـيْـهِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Aleyyyh.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Ansalatihim.m4a",
+  "lesson": "LessonXXX",
+  "text": "عَنْ صَلَاتِـهِـمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Ansalatihim.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Ansebiilih.m4a",
+  "lesson": "LessonXXX",
+  "text": "عَنْ سَب۪يلِه۪",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Ansebiilih.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/AseeeEllaa.m4a",
+  "lesson": "LessonXXX",
+  "text": "عَسٰۤى اَلاَّ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'AseeeEllaa.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/AshhaduEllaaIlahaIllAllahu.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَشْـهَدُ اَنْ لاَۤاِلٰهَ اِلاَّاللّٰهُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'AshhaduEllaaIlahaIllAllahu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Ayn.m4a",
+  "lesson": "Letters",
+  "text": "ع",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ع'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Ayyyn.m4a",
+  "lesson": "LessonXXX",
+  "text": "عَـيْـنْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Ayyyn.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/AzaabunMuhiin.m4a",
+  "lesson": "LessonXXX",
+  "text": "عَذَابٌ مُه۪ينٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'AzaabunMuhiin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/AzabunAziim.m4a",
+  "lesson": "LessonXXX",
+  "text": "عَذَابٌ عَظ۪يمٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'AzabunAziim.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Bee.m4a",
+  "lesson": "Letters",
+  "text": "ب",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ب'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/BelLeccu.m4a",
+  "lesson": "LessonXXX",
+  "text": "بَلْ لَـجُّوا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'BelLeccu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/BiDaarriine.m4a",
+  "lesson": "LessonXXX",
+  "text": "بِـضَۤارّ۪ينَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'BiDaarriine.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/BiNimetihiIkhvana.m4a",
+  "lesson": "LessonXXX",
+  "text": "بِنِعْمَتِـه۪ۤ اِخْوَانًا  ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'BiNimetihiIkhvana.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/BihimMinessemai.m4a",
+  "lesson": "LessonXXX",
+  "text": "بِهِـمْ مِنَ السَّمَۤاءِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'BihimMinessemai.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/BimaAsawWekanu.m4a",
+  "lesson": "LessonXXX",
+  "text": "بِـمَا عَصَوْا وَكَانُوا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'BimaAsawWekanu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Bizemmbihim.m4a",
+  "lesson": "LessonXXX",
+  "text": "بِذَنْبِهِـمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Bizemmbihim.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/CennaatinTecrii.m4a",
+  "lesson": "LessonXXX",
+  "text": "جَنَّاتٍ تَجْـر۪ى",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'CennaatinTecrii.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Ciim.m4a",
+  "lesson": "Letters",
+  "text": "ج",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ج'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Daad.m4a",
+  "lesson": "Letters",
+  "text": "ض",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ض'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Deel.m4a",
+  "lesson": "Letters",
+  "text": "د",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'د'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/EgulLeke.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَقُلْ لَكَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'EgulLeke.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/ElAAlemiin.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَلْعَالَم۪ينَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'ElAAlemiin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/ElMustaqiim.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَلْمُسْتَـق۪يمَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'ElMustaqiim.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Elbeyyyt.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَلْبَـيْتِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Elbeyyyt.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Elhaaaqqah.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَلْـحَۤاقَّةُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Elhaaaqqah.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Elif.m4a",
+  "lesson": "Letters",
+  "text": "ا",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ا'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/ElifLaammmiim.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَلِفْلاَۤمّـ۪ٓـيمْ = الۤــمۤ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'ElifLaammmiim.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Elmelaaaaiketi.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَلْمَلٰۤئِكِةِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Elmelaaaaiketi.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Embihumbiesmaaaihim.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَنْبِئْهُـمْ بِاَسْمَۤائِهِـمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Embihumbiesmaaaihim.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/EmwaalehumRiaaaennasi.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَمْوَالَهُمْ رِئٰۤاءَ النَّاسِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'EmwaalehumRiaaaennasi.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/EnNeKulu.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَنْ نَـاْ كُلُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'EnNeKulu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/EnfusihimMin.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَنْفُسِـهِـمْ مِنْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'EnfusihimMin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Enfusuhum.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَنْفُسُهُـمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Enfusuhum.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/EnidribBiasake.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَنِضْـرِبْ بِعَـصَاكَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'EnidribBiasake.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/EnnaBudu.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَنْ نَعْبُدُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'EnnaBudu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/EnnehumMulagu.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَنَّـهُـمْ مُلاَقُوا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'EnnehumMulagu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/EnnemaaLehuuAkhledehu.m4a",
+  "lesson": "LessonXXX",
+  "text": "اَنَّ مَالَـهُۤ اَخْلَدَهُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'EnnemaaLehuuAkhledehu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/FadlanMinAllahi.m4a",
+  "lesson": "LessonXXX",
+  "text": "فَضْلاً مِنَ اللّٰهِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'FadlanMinAllahi.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Fee.m4a",
+  "lesson": "Letters",
+  "text": "ف",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ف'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/FelehumEcrunGayruMemnun.m4a",
+  "lesson": "LessonXXX",
+  "text": "فَلَهُمْ اَجْرٌ غَيْرُ مَمْنُونٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'FelehumEcrunGayruMemnun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/FemenFerada.m4a",
+  "lesson": "LessonXXX",
+  "text": "فَمَنْ فَـرَضَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'FemenFerada.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Gaaaimetun.m4a",
+  "lesson": "LessonXXX",
+  "text": "قَۤائِمَةٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Gaaaimetun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Gaaf.m4a",
+  "lesson": "Letters",
+  "text": "ق",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ق'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/GadiruuneAleyha.m4a",
+  "lesson": "LessonXXX",
+  "text": "قَادِرُونَ عَلَيْهَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'GadiruuneAleyha.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/GaluuEkhafu.m4a",
+  "lesson": "LessonXXX",
+  "text": "قَالُۤوا اَخَافُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'GaluuEkhafu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Ghafururrahiimun.m4a",
+  "lesson": "LessonXXX",
+  "text": "غَفُورٌ رَح۪يـمٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Ghafururrahiimun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/GhaniyyunKeriimun.m4a",
+  "lesson": "LessonXXX",
+  "text": "غَنِـيٌّ كَر۪يـمٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'GhaniyyunKeriimun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Ghayn.m4a",
+  "lesson": "Letters",
+  "text": "غ",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'غ'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Haa.m4a",
+  "lesson": "Letters",
+  "text": "ح",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ح'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Haaccetun.m4a",
+  "lesson": "LessonXXX",
+  "text": "حَۤاجَّـةٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Haaccetun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Hasena.m4a",
+  "lesson": "LessonXXX",
+  "text": "حَسَنَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Hasena.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Hee.m4a",
+  "lesson": "Letters",
+  "text": "ه",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ه'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Ileyyyh.m4a",
+  "lesson": "LessonXXX",
+  "text": "اِلَـيْـهِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Ileyyyh.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Inniiizen.m4a",
+  "lesson": "LessonXXX",
+  "text": "اِنّ۪ۤى اِذًا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Inniiizen.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/IzaCaaae.m4a",
+  "lesson": "LessonXXX",
+  "text": "اِذَا جَۤاءَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'IzaCaaae.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/IzhebBikitabi-1.m4a",
+  "lesson": "LessonXXX",
+  "text": "اِذْهَبْ بِـكِتَاب۪ـي",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'IzhebBikitabi-1.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Izzehebe.m4a",
+  "lesson": "LessonXXX",
+  "text": "اِذْ ذَهَبَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Izzehebe.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/KazibetinKhatietin.m4a",
+  "lesson": "LessonXXX",
+  "text": "كَاذِبَةٍ خَاطِئَةٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'KazibetinKhatietin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Kebaaaira.m4a",
+  "lesson": "LessonXXX",
+  "text": "كَــبَۤائِرَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Kebaaaira.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Keef.m4a",
+  "lesson": "Letters",
+  "text": "ك",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ك'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/KemMinFietin.m4a",
+  "lesson": "LessonXXX",
+  "text": "كَـمْ مِنْ فِئَةٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'KemMinFietin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Khaa.m4a",
+  "lesson": "Letters",
+  "text": "خ",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'خ'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Khayyyr.m4a",
+  "lesson": "LessonXXX",
+  "text": "خَـيْـرٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Khayyyr.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/KulliDaabbetin.m4a",
+  "lesson": "LessonXXX",
+  "text": "كُلِّ دَۤابَّةٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'KulliDaabbetin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/LaTudaaarra.m4a",
+  "lesson": "LessonXXX",
+  "text": "لاَ تُضَۤارَّ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'LaTudaaarra.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/LatifunKhabiir.m4a",
+  "lesson": "LessonXXX",
+  "text": "لَط۪يفٌ خَـبِـيـرٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'LatifunKhabiir.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Lehaafizuune.m4a",
+  "lesson": "LessonXXX",
+  "text": "لَـحَافِـظُونَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Lehaafizuune.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Lem.m4a",
+  "lesson": "Letters",
+  "text": "ل",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ل'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/LemtestetiAleyhi.m4a",
+  "lesson": "LessonXXX",
+  "text": "لَـمْ تَسْتَطِـعْ عَلَيْهِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'LemtestetiAleyhi.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/MaaElfeyna.m4a",
+  "lesson": "LessonXXX",
+  "text": "مَۤا اَلْفَيْنَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'MaaElfeyna.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/MenEnsariiIlAllahi.m4a",
+  "lesson": "LessonXXX",
+  "text": "مَنْ اَنْصَار۪ٓى اِلَى اللهِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'MenEnsariiIlAllahi.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/MenHaacera.m4a",
+  "lesson": "LessonXXX",
+  "text": "مَنْ هَاجَرَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'MenHaacera.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Mim.m4a",
+  "lesson": "Letters",
+  "text": "م",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'م'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Mimbakhiiratin.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِنْ بَخ۪يـرَةٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Mimbakhiiratin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Mimmbaglihaa.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِنْ بَقْلِـهَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Mimmbaglihaa.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/MinHaysu.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِنْ حَيْثُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'MinHaysu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/MinKhavvvf.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِنْ خَوْفٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'MinKhavvvf.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/MinNar.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِنْ نَارٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'MinNar.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/MinNefsin.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِنْ نَفْسٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'MinNefsin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Minennevvm.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِنَ النَّـوْمِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Minennevvm.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/MinkumMinNisaihim.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِـنْكُـمْ مِنْ نِسَۤائِـهِـمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'MinkumMinNisaihim.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Minnaarin.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِنْ نَارٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Minnaarin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Mirribbihim.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِنْ رِبِّـهِـمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Mirribbihim.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Mirrizgihi.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِنْ رِزْقِـه۪",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Mirrizgihi.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Mudhaaammetaani.m4a",
+  "lesson": "LessonXXX",
+  "text": "مُدْهَۤامَّتَانِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Mudhaaammetaani.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Naleyyyk.m4a",
+  "lesson": "LessonXXX",
+  "text": "نَعْلَيْكَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Naleyyyk.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Nesteiin.m4a",
+  "lesson": "LessonXXX",
+  "text": "نَسْتَع۪ينُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Nesteiin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/NuhiiIleyhim.m4a",
+  "lesson": "LessonXXX",
+  "text": "نُوح۪ٓى اِلَيْهِمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'NuhiiIleyhim.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Nun.m4a",
+  "lesson": "Letters",
+  "text": "ن",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ن'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/NuuHiiHaa.m4a",
+  "lesson": "LessonXXX",
+  "text": "نُوح۪يهَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'NuuHiiHaa.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Nuun.m4a",
+  "lesson": "LessonXXX",
+  "text": "نُۤونْ = نۤ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Nuun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Qaaff.m4a",
+  "lesson": "LessonXXX",
+  "text": "قَۤافْ = قۤ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Qaaff.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Qurayyysh.m4a",
+  "lesson": "LessonXXX",
+  "text": "قُرَيْـشٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Qurayyysh.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Raa.m4a",
+  "lesson": "Letters",
+  "text": "ر",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ر'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/RabbenaInnena.m4a",
+  "lesson": "LessonXXX",
+  "text": "رَبَّــنَۤا اِنَّـنَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'RabbenaInnena.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/RabihatTicaratuhum.m4a",
+  "lesson": "LessonXXX",
+  "text": "رَبِـحَتْ تِـجَـارَتُـهُـمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'RabihatTicaratuhum.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/RahmetullilMuminine.m4a",
+  "lesson": "LessonXXX",
+  "text": "رَحْمَةٌ لِلْـمُؤْمِـن۪يـنَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'RahmetullilMuminine.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Rizgallilibaadi.m4a",
+  "lesson": "LessonXXX",
+  "text": "رِزْقاً لِلْعِـبَادِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Rizgallilibaadi.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Saad.m4a",
+  "lesson": "Letters",
+  "text": "ص",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ص'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Saaffaatin.m4a",
+  "lesson": "LessonXXX",
+  "text": "صَۤافَّاتٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Saaffaatin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Saalihiine.m4a",
+  "lesson": "LessonXXX",
+  "text": "صَالِح۪ينَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Saalihiine.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Sebiine.m4a",
+  "lesson": "LessonXXX",
+  "text": "سَبْع۪ينَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Sebiine.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/See.m4a",
+  "lesson": "Letters",
+  "text": "ث",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ث'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Semihuu.m4a",
+  "lesson": "LessonXXX",
+  "text": "سَمِحُوا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Semihuu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Semiiiumbasiirun.m4a",
+  "lesson": "LessonXXX",
+  "text": "سَم۪يعٌ بَص۪يـرٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Semiiiumbasiirun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Sevaaaimbeynena.m4a",
+  "lesson": "LessonXXX",
+  "text": "سَوَۤاءٍ بَيْنَـنَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Sevaaaimbeynena.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/SevaaaunAleyhim.m4a",
+  "lesson": "LessonXXX",
+  "text": "سَوَۤاءٌ عَلَيْهِمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'SevaaaunAleyhim.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Shahiidambeynenaa.m4a",
+  "lesson": "LessonXXX",
+  "text": "شَه۪يدًا بَيْنَـنَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Shahiidambeynenaa.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Sheyyyi.m4a",
+  "lesson": "LessonXXX",
+  "text": "شَـيْـئٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Sheyyyi.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Shiiiiie.m4a",
+  "lesson": "LessonXXX",
+  "text": "ش۪ۤىءَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Shiiiiie.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Shiin.m4a",
+  "lesson": "Letters",
+  "text": "ش",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ش'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Siin.m4a",
+  "lesson": "Letters",
+  "text": "س",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'س'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/SirranWaJahran.m4a",
+  "lesson": "LessonXXX",
+  "text": "سِرًّا وَ جَـهْـرًا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'SirranWaJahran.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/SuuuuE.m4a",
+  "lesson": "LessonXXX",
+  "text": "سُۤوءَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'SuuuuE.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Taa.m4a",
+  "lesson": "Letters",
+  "text": "ط",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ط'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Tahee.m4a",
+  "lesson": "LessonXXX",
+  "text": "طٰـهٰ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Tahee.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/TahtihelEnhaar.m4a",
+  "lesson": "LessonXXX",
+  "text": "تَـحْـتِـهَا الْاَنْـهَارِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'TahtihelEnhaar.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Tee.m4a",
+  "lesson": "Letters",
+  "text": "ت",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ت'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Tehdii.m4a",
+  "lesson": "LessonXXX",
+  "text": "تَهْد۪ى",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Tehdii.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Tewwaaburrahiim.m4a",
+  "lesson": "LessonXXX",
+  "text": "تَوَّابُ الرَّح۪يمُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Tewwaaburrahiim.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Ulaaaaike.m4a",
+  "lesson": "LessonXXX",
+  "text": "اُلٰۤئِكَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Ulaaaaike.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/UnzileBimaAmenna.m4a",
+  "lesson": "LessonXXX",
+  "text": "اُنْزِلَ بِمَۤا اٰمَنَّا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'UnzileBimaAmenna.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/UtullimBade.m4a",
+  "lesson": "LessonXXX",
+  "text": "عُتُلٍّ بَعْدَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'UtullimBade.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/VeEnAsa.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَ اَنْ عَسٰي",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'VeEnAsa.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/VeIyyaayeFettequun.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَاِيَّايَ فَاتَّـقُونِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'VeIyyaayeFettequun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/VeKhaleqalCaaanne.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَ خَلَقَ الْـجَۤانَّ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'VeKhaleqalCaaanne.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/VeMimmenKhalaqna.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَمِمَّنْ خَلَقْنَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'VeMimmenKhalaqna.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/VeiyyaeFerhebuun.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَاِيَّايَ فَارْهَبُونَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'VeiyyaeFerhebuun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/VelaNevm.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَلاَ نَوْمٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'VelaNevm.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Veleddaalline.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَلاَالضَّۤالّ۪ينَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Veleddaalline.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Vessayyyf.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَالصَّيْـفِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Vessayyyf.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Waemmbetnaa.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَاَنْبَتْـنَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Waemmbetnaa.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Wamimmaaain.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَ مِنْ مَۤاءٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Wamimmaaain.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Waw.m4a",
+  "lesson": "Letters",
+  "text": "و",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'و'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Waylullikulli.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَيْلٌ لِكُـلِّ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Waylullikulli.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/WeMenNuammirhu.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَمَنْ نُعَـمِّرْهُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'WeMenNuammirhu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/WeShurekaaau.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَشُرَكَۤاؤُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'WeShurekaaau.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Wegaddekhalu.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَقَدْ دَخَـلُوا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Wegaddekhalu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Wekuntum.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَ كُـنْتُـمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Wekuntum.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/WemaaaErselna.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَمَۤا اَرْسَلْنَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'WemaaaErselna.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/WezkurRabbeke.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَاذْ كُرْ رَبَّكَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'WezkurRabbeke.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/YaMayYaziidu.m4a",
+  "lesson": "LessonXXX",
+  "text": "يَامَنْ يَـز۪يدُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'YaMayYaziidu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/YaaaEyyuhaa.m4a",
+  "lesson": "LessonXXX",
+  "text": "يَۤا اَيُّـهَا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'YaaaEyyuhaa.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Yaamellahawla.m4a",
+  "lesson": "LessonXXX",
+  "text": "يَامَنْ لاَحَوْلَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Yaamellahawla.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Yaasiin.m4a",
+  "lesson": "LessonXXX",
+  "text": "يَاس۪ٓينْ = يٰـسۤ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Yaasiin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Yamehuun.m4a",
+  "lesson": "LessonXXX",
+  "text": "يَعْمَهُونَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Yamehuun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Yawmaizimbicehenneme.m4a",
+  "lesson": "LessonXXX",
+  "text": "يَوْمَئِذٍ بِجَـهَنَّـمَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Yawmaizimbicehenneme.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Yee.m4a",
+  "lesson": "Letters",
+  "text": "ى",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ى'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Yeguulu.m4a",
+  "lesson": "LessonXXX",
+  "text": "يَـقُولُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Yeguulu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/YeshUruun.m4a",
+  "lesson": "LessonXXX",
+  "text": "يَشْعُرُونَ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'YeshUruun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Yewmuddiin.m4a",
+  "lesson": "LessonXXX",
+  "text": "يَوْمُ الدّ۪ينِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Yewmuddiin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/YudrikKumulmevtu.m4a",
+  "lesson": "LessonXXX",
+  "text": "يُدْرِكْـكُـمُ الْـمَوْتُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'YudrikKumulmevtu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/YunezzilulMelaaaiketi.m4a",
+  "lesson": "LessonXXX",
+  "text": "يُنَزِّلُ الْمَلٰۤئِكَةِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'YunezzilulMelaaaiketi.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Zaa.m4a",
+  "lesson": "Letters",
+  "text": "ظ",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ظ'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Zalemuu.m4a",
+  "lesson": "LessonXXX",
+  "text": "ظَـلَمُوا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Zalemuu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Zawcimbehiicin.m4a",
+  "lesson": "LessonXXX",
+  "text": "زَوْجٍ بَه۪يجٍ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'Zawcimbehiicin.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/Zay.m4a",
+  "lesson": "Letters",
+  "text": "ز",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ز'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/Zeel.m4a",
+  "lesson": "Letters",
+  "text": "ذ",
+  "confidence": "certain",
+  "evidence": "Filename is the transliterated name of the letter 'ذ'; the 28 files are exactly the 28 Arabic letters in alphabetical order, matching Letters.json order; Elif.m4a transcribed as 'ألف'."
+ },
+ {
+  "audio_file": "courseAudios/ZuGuu.m4a",
+  "lesson": "LessonXXX",
+  "text": "ذُوقُوا",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'ZuGuu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_001.mp3",
+  "lesson": "Fathah",
+  "text": "أَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_002.mp3",
+  "lesson": "Fathah",
+  "text": "بَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_003.mp3",
+  "lesson": "Fathah",
+  "text": "تَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_004.mp3",
+  "lesson": "Fathah",
+  "text": "ثَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_005.mp3",
+  "lesson": "Fathah",
+  "text": "جَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_006.mp3",
+  "lesson": "Fathah",
+  "text": "حَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_007.mp3",
+  "lesson": "Fathah",
+  "text": "خَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_008.mp3",
+  "lesson": "Fathah",
+  "text": "دَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_009.mp3",
+  "lesson": "Fathah",
+  "text": "ذَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_010.mp3",
+  "lesson": "Fathah",
+  "text": "رَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_011.mp3",
+  "lesson": "Fathah",
+  "text": "زَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_012.mp3",
+  "lesson": "Fathah",
+  "text": "سَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_013.mp3",
+  "lesson": "Fathah",
+  "text": "شَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_014.mp3",
+  "lesson": "Fathah",
+  "text": "صَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_015.mp3",
+  "lesson": "Fathah",
+  "text": "ضَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_016.mp3",
+  "lesson": "Fathah",
+  "text": "طَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_017.mp3",
+  "lesson": "Fathah",
+  "text": "ظَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_018.mp3",
+  "lesson": "Fathah",
+  "text": "عَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_019.mp3",
+  "lesson": "Fathah",
+  "text": "غَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_020.mp3",
+  "lesson": "Fathah",
+  "text": "فَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_021.mp3",
+  "lesson": "Fathah",
+  "text": "قَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_022.mp3",
+  "lesson": "Fathah",
+  "text": "كَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_023.mp3",
+  "lesson": "Fathah",
+  "text": "لَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_024.mp3",
+  "lesson": "Fathah",
+  "text": "مَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_025.mp3",
+  "lesson": "Fathah",
+  "text": "نَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_026.mp3",
+  "lesson": "Fathah",
+  "text": "هَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_027.mp3",
+  "lesson": "Fathah",
+  "text": "وَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud002a_028.mp3",
+  "lesson": "Fathah",
+  "text": "يَ",
+  "confidence": "certain",
+  "evidence": "Paired with proven 002b (Fathah words): 002a+002b=53=Fathah total, split exactly at Fathah letters/words boundary (28/25); first files transcribed as single letters with fathah (e.g. aud002a_002='بأ'=بَ); Letters lesson is covered separately by the 28 letter-name files."
+ },
+ {
+  "audio_file": "courseAudios/aud003_001.mp3",
+  "lesson": "Kasrah",
+  "text": "إِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_002.mp3",
+  "lesson": "Kasrah",
+  "text": "إِرَمَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_003.mp3",
+  "lesson": "Kasrah",
+  "text": "بِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_004.mp3",
+  "lesson": "Kasrah",
+  "text": "حَبِطَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_005.mp3",
+  "lesson": "Kasrah",
+  "text": "تِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_006.mp3",
+  "lesson": "Kasrah",
+  "text": "أَبَتِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_007.mp3",
+  "lesson": "Kasrah",
+  "text": "ةِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_008.mp3",
+  "lesson": "Kasrah",
+  "text": "وَرَثَةِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_009.mp3",
+  "lesson": "Kasrah",
+  "text": "جِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_010.mp3",
+  "lesson": "Kasrah",
+  "text": "تَجِدَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_011.mp3",
+  "lesson": "Kasrah",
+  "text": "حِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_012.mp3",
+  "lesson": "Kasrah",
+  "text": "رَحِمَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_013.mp3",
+  "lesson": "Kasrah",
+  "text": "خِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_014.mp3",
+  "lesson": "Kasrah",
+  "text": "بَخِلَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_015.mp3",
+  "lesson": "Kasrah",
+  "text": "دِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_016.mp3",
+  "lesson": "Kasrah",
+  "text": "رَدِفَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_017.mp3",
+  "lesson": "Kasrah",
+  "text": "ذِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_018.mp3",
+  "lesson": "Kasrah",
+  "text": "أَذِنَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_019.mp3",
+  "lesson": "Kasrah",
+  "text": "رِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_020.mp3",
+  "lesson": "Kasrah",
+  "text": "أَثَرِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_021.mp3",
+  "lesson": "Kasrah",
+  "text": "زِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_022.mp3",
+  "lesson": "Kasrah",
+  "text": "فَفَزِعَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_023.mp3",
+  "lesson": "Kasrah",
+  "text": "سِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_024.mp3",
+  "lesson": "Kasrah",
+  "text": "خَسِرَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_025.mp3",
+  "lesson": "Kasrah",
+  "text": "شِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_026.mp3",
+  "lesson": "Kasrah",
+  "text": "شِيَعِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_027.mp3",
+  "lesson": "Kasrah",
+  "text": "ضِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_028.mp3",
+  "lesson": "Kasrah",
+  "text": "رَضِيَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_029.mp3",
+  "lesson": "Kasrah",
+  "text": "طِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_030.mp3",
+  "lesson": "Kasrah",
+  "text": "خَطِفَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_031.mp3",
+  "lesson": "Kasrah",
+  "text": "عِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_032.mp3",
+  "lesson": "Kasrah",
+  "text": "عِوَجَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_033.mp3",
+  "lesson": "Kasrah",
+  "text": "فِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_034.mp3",
+  "lesson": "Kasrah",
+  "text": "حَفِظَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_035.mp3",
+  "lesson": "Kasrah",
+  "text": "كِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_036.mp3",
+  "lesson": "Kasrah",
+  "text": "مَلِكِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_037.mp3",
+  "lesson": "Kasrah",
+  "text": "لِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_038.mp3",
+  "lesson": "Kasrah",
+  "text": "عَلِمَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_039.mp3",
+  "lesson": "Kasrah",
+  "text": "مِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_040.mp3",
+  "lesson": "Kasrah",
+  "text": "أَمِنَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_041.mp3",
+  "lesson": "Kasrah",
+  "text": "نِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_042.mp3",
+  "lesson": "Kasrah",
+  "text": "تَرَنِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_043.mp3",
+  "lesson": "Kasrah",
+  "text": "هِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_044.mp3",
+  "lesson": "Kasrah",
+  "text": "شَهِدَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_045.mp3",
+  "lesson": "Kasrah",
+  "text": "وِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_046.mp3",
+  "lesson": "Kasrah",
+  "text": "وَلَوِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_047.mp3",
+  "lesson": "Kasrah",
+  "text": "يِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud003_048.mp3",
+  "lesson": "Kasrah",
+  "text": "يَدَيِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 48 files = Kasrah only (no other lesson has 48); duration/text-length Spearman rho=+0.48; first file transcribed 'إي'=إِ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_001.mp3",
+  "lesson": "Dammah",
+  "text": "اُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_002.mp3",
+  "lesson": "Dammah",
+  "text": "اُفِكَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_003.mp3",
+  "lesson": "Dammah",
+  "text": "بُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_004.mp3",
+  "lesson": "Dammah",
+  "text": "خَبُثَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_005.mp3",
+  "lesson": "Dammah",
+  "text": "تُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_006.mp3",
+  "lesson": "Dammah",
+  "text": "تُطِعِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_007.mp3",
+  "lesson": "Dammah",
+  "text": "ثُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_008.mp3",
+  "lesson": "Dammah",
+  "text": "نَرِثُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_009.mp3",
+  "lesson": "Dammah",
+  "text": "جُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_010.mp3",
+  "lesson": "Dammah",
+  "text": "يَـلِجُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_011.mp3",
+  "lesson": "Dammah",
+  "text": "حُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_012.mp3",
+  "lesson": "Dammah",
+  "text": "حُشِرَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_013.mp3",
+  "lesson": "Dammah",
+  "text": "خُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_014.mp3",
+  "lesson": "Dammah",
+  "text": "خُمُسَهُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_015.mp3",
+  "lesson": "Dammah",
+  "text": "دُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_016.mp3",
+  "lesson": "Dammah",
+  "text": "دُبُرَهُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_017.mp3",
+  "lesson": "Dammah",
+  "text": "ذُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_018.mp3",
+  "lesson": "Dammah",
+  "text": "أُذُنُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_019.mp3",
+  "lesson": "Dammah",
+  "text": "رُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_020.mp3",
+  "lesson": "Dammah",
+  "text": "أَتَذَرُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_021.mp3",
+  "lesson": "Dammah",
+  "text": "زُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_022.mp3",
+  "lesson": "Dammah",
+  "text": "زُبُرِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_023.mp3",
+  "lesson": "Dammah",
+  "text": "سُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_024.mp3",
+  "lesson": "Dammah",
+  "text": "رُسُلُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_025.mp3",
+  "lesson": "Dammah",
+  "text": "صُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_026.mp3",
+  "lesson": "Dammah",
+  "text": "صُحُفِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_027.mp3",
+  "lesson": "Dammah",
+  "text": "ضُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_028.mp3",
+  "lesson": "Dammah",
+  "text": "ضُرِبَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_029.mp3",
+  "lesson": "Dammah",
+  "text": "طُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_030.mp3",
+  "lesson": "Dammah",
+  "text": "فَطُبِعَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_031.mp3",
+  "lesson": "Dammah",
+  "text": "ظُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_032.mp3",
+  "lesson": "Dammah",
+  "text": "ظُلِمَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_033.mp3",
+  "lesson": "Dammah",
+  "text": "عُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_034.mp3",
+  "lesson": "Dammah",
+  "text": "عُثِرَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_035.mp3",
+  "lesson": "Dammah",
+  "text": "غُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_036.mp3",
+  "lesson": "Dammah",
+  "text": "غُلِبَتِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_037.mp3",
+  "lesson": "Dammah",
+  "text": "فُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_038.mp3",
+  "lesson": "Dammah",
+  "text": "تَصِفُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_039.mp3",
+  "lesson": "Dammah",
+  "text": "قُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_040.mp3",
+  "lesson": "Dammah",
+  "text": "خُلُقُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_041.mp3",
+  "lesson": "Dammah",
+  "text": "كُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_042.mp3",
+  "lesson": "Dammah",
+  "text": "كُبِتَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_043.mp3",
+  "lesson": "Dammah",
+  "text": "لُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_044.mp3",
+  "lesson": "Dammah",
+  "text": "لُعِنَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_045.mp3",
+  "lesson": "Dammah",
+  "text": "مُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_046.mp3",
+  "lesson": "Dammah",
+  "text": "غَنَمُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_047.mp3",
+  "lesson": "Dammah",
+  "text": "نُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_048.mp3",
+  "lesson": "Dammah",
+  "text": "أُذُنُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_049.mp3",
+  "lesson": "Dammah",
+  "text": "هُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_050.mp3",
+  "lesson": "Dammah",
+  "text": "هُوَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_051.mp3",
+  "lesson": "Dammah",
+  "text": "وُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_052.mp3",
+  "lesson": "Dammah",
+  "text": "وُعِدَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_053.mp3",
+  "lesson": "Dammah",
+  "text": "يُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud004_054.mp3",
+  "lesson": "Dammah",
+  "text": "يُرِدِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 54 files = Dammah only (no other lesson has 54); duration/text-length Spearman rho=+0.37; first file transcribed 'اوه'=اُ."
+ },
+ {
+  "audio_file": "courseAudios/aud005_001.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تُبْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_002.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تُبْتُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_003.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "زُحْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_004.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "زُحْزِحَ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_005.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "أَتْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_006.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "فَأَتْبَعَ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_007.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تَخْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_008.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تَخْلُقُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_009.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "بِثْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_010.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "فَلَبِثْتَ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_011.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تُدْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_012.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تُدْهِنُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_013.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "أَفْصَحُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_014.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تُزِغْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_015.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "فَأَجْرُهُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_016.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "عُذْتُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_017.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تَقُلْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_018.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تَقْهَرْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_019.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تَسْطِعْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_020.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تُرْجَعُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_021.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "خَلَقَكُمْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_022.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تُكْرِهُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_023.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "أَشْهَدْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_024.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تَصْبِرْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_025.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "أَرْجِهْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud005_026.mp3",
+  "lesson": "JazmorSukoon",
+  "text": "تَنْهَرْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.55 vs JazmorSukoon, -0.09 vs Shadda; first file transcribed 'طوب'~تُبْ; cross-consistent with aud007=Shadda."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_001.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "إِذَا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_002.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "كَانَ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_003.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "تَابَ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_004.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "رَأَى",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_005.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "لَهَا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_006.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "لَنَا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_007.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "تَبَارَكَ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_008.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "قَالَ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_009.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "دَابِرَ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_010.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "خَادِعُهُمْ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_011.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "فَاتَكُمْ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_012.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "طَائِرُكُمْ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_013.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "مَهْمَا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_014.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "ضَاقَتْ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_015.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "سَالَتْ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_016.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "ظَاهِرَ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_017.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "أَبَى",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_018.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "زَالَتَا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_019.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "ثَالِثُ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_020.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "عَالِمُ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_021.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "يُجَاهِدُ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_022.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "رَابِعُهُمْ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_023.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "لَامَسْتُمْ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_024.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "أَعْطَى",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_025.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "هَوَى",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_026.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "شَانِئَكَ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_027.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "مَالِكِ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_028.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "أَعْطَيْنَاكَ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_029.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "وَأَلْفَيَا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_030.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "صَاحِبُهُ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_031.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "مَغَانِمَ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_032.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "فَسَقَى",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_033.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "طَعَامِ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_034.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "غَالِبَ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_035.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "وَأَصْلَحَا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006a_036.mp3",
+  "lesson": "MaddLetterAlif",
+  "text": "ءَادَمَ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.61 vs MaddLetterAlif, +0.13 vs Tanween; first file transcribed 'إده'~إِذَا; cross-consistent with aud009=Tanween."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_001.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "بِي",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_002.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "إِيتَاءِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_003.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "حِينَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_004.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "سَبِيلِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_005.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "أَخِي",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_006.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "وَيَهْدِي",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_007.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "لِإِيلَافِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_008.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "نُصْحِي",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_009.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "دِينِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_010.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "حَدِيثُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_011.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "يَأْتِيكُمْ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_012.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "أَرْضِي",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_013.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "جِيدِهَا",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_014.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "أُجِيبُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_015.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "تُثِيرُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_016.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "مُخْلِصِينَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_017.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "شِيعَتِهِ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_018.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "قِيلَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_019.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "وَتَشْتَكِي",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_020.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "فِيهَا",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_021.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "عِيسَى",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_022.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "لِي",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_023.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "رُسُلِي",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_024.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "يُعْطِيكَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_025.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "غِيضَ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_026.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "مِيرَاثُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_027.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "يُجِيرَنِي",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_028.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "نُجَازِي",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_029.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "يُحْيِيكُمْ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_030.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "يُرِيدُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_031.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "يَهِيجُ",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006b_032.mp3",
+  "lesson": "MaddLetterYaa",
+  "text": "نَفْسِي",
+  "confidence": "certain",
+  "evidence": "Count unique: 32 files = MaddLetterYaa only; duration/text-length Spearman rho=+0.92; first file transcribed 'بي'=بِي."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_001.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "دُونِهِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_002.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "أُوحِيَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_003.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "تُبْعَثُونَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_004.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "وَيَلْعَبُوا",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_005.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "تُوعَدُونَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_006.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "فَتَحُوا",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_007.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "وَيَرْجُوا",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_008.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "لَبِثُوا",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_009.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "رُوحِهِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_010.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "مُوسَى",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_011.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "أَشْكُو",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_012.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "وَيَبْغُونَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_013.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "يَكْنِزُونَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_014.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "نُورُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_015.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "قَالُوا",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_016.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "وَأَوْفُوا",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_017.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "سُوءَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_018.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "هُودُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_019.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "يَعْقُوبَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_020.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "تَنْقُصُوا",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_021.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "شُورَى",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_022.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "يُوسُفُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_023.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "دَاوُودَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_024.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "خُذُوا",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_025.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "وَيَدْعُونَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_026.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "وَيَحْفَظُوا",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_027.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "نَخُوضُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud006c_028.mp3",
+  "lesson": "MaddLetterWaaw",
+  "text": "طُوبَى",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.62 vs MaddLetterWaaw, -0.36 vs MoonandSunLetters; first file transcribed 'دوني هين'~دُونِهِ; cross-consistent with aud008=MoonandSunLetters."
+ },
+ {
+  "audio_file": "courseAudios/aud007_001.mp3",
+  "lesson": "Shadda",
+  "text": "يَـتَّبِعُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_002.mp3",
+  "lesson": "Shadda",
+  "text": "يَبُثُّ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_003.mp3",
+  "lesson": "Shadda",
+  "text": "لِحُبِّ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_004.mp3",
+  "lesson": "Shadda",
+  "text": "رَبُّكَ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_005.mp3",
+  "lesson": "Shadda",
+  "text": "حَقَّ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_006.mp3",
+  "lesson": "Shadda",
+  "text": "شَرُّ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_007.mp3",
+  "lesson": "Shadda",
+  "text": "فَصَلِّ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_008.mp3",
+  "lesson": "Shadda",
+  "text": "تَنَزَّلُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_009.mp3",
+  "lesson": "Shadda",
+  "text": "وَتَوَكَّلْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_010.mp3",
+  "lesson": "Shadda",
+  "text": "خَفَّتْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_011.mp3",
+  "lesson": "Shadda",
+  "text": "ثُمَّ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_012.mp3",
+  "lesson": "Shadda",
+  "text": "سَنَشُدُّ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_013.mp3",
+  "lesson": "Shadda",
+  "text": "وَبَشِّرِ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_014.mp3",
+  "lesson": "Shadda",
+  "text": "يَمَسُّهُمُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_015.mp3",
+  "lesson": "Shadda",
+  "text": "وَطَهَّرَكِ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_016.mp3",
+  "lesson": "Shadda",
+  "text": "حِجُّ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_017.mp3",
+  "lesson": "Shadda",
+  "text": "تَطَّلِعُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_018.mp3",
+  "lesson": "Shadda",
+  "text": "يَقُصُّ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_019.mp3",
+  "lesson": "Shadda",
+  "text": "سَوَّلَتْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_020.mp3",
+  "lesson": "Shadda",
+  "text": "حَرَّمَ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_021.mp3",
+  "lesson": "Shadda",
+  "text": "وَنُفَضِّلُ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_022.mp3",
+  "lesson": "Shadda",
+  "text": "شُحَّ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_023.mp3",
+  "lesson": "Shadda",
+  "text": "تَبَيَّنَ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_024.mp3",
+  "lesson": "Shadda",
+  "text": "يَظُنُّ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_025.mp3",
+  "lesson": "Shadda",
+  "text": "يُعَظِّمْ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud007_026.mp3",
+  "lesson": "Shadda",
+  "text": "كَذَّبَ",
+  "confidence": "inferred",
+  "evidence": "Count 26 matches JazmorSukoon/Shadda; duration/text-length Spearman rho=+0.87 vs Shadda, +0.20 vs JazmorSukoon; first file transcribed 'يتبعون'~يَتَّبِعُ; cross-consistent with aud005=JazmorSukoon."
+ },
+ {
+  "audio_file": "courseAudios/aud008_001.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْقَمَرُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_002.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْجِبَالِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_003.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْكَبِيرُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_004.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْعَابِدُونَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_005.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْمَاءُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_006.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْبَارِئُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_007.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْوَاحِدُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_008.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْقَادِرُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_009.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْخَالِقُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_010.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْغَارِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_011.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْوِرْدُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_012.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلْيَتِيمَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_013.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلشَّمْسُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_014.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلضُّعَفَاءِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_015.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلطِّفْلِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_016.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلصُّبْحُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_017.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلسُّبُلَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_018.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلرَّحْمَانُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_019.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلرِّبَا",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_020.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلثُّلُثُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_021.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلدُّعَاءِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_022.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلتِّجَارَةِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_023.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلشِّتَاءِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_024.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلزَّارِعُونَ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_025.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلنِّسَاءِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_026.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلذَّهَبِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_027.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَلظَّالِمِ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud008_028.mp3",
+  "lesson": "MoonandSunLetters",
+  "text": "اَللَّطِيفُ",
+  "confidence": "inferred",
+  "evidence": "Count 28 matches Letters/MaddLetterWaaw/MoonandSunLetters; duration/text-length Spearman rho=+0.75 vs MoonandSunLetters, -0.11 vs MaddLetterWaaw; first file transcribed 'القمر'=اَلْقَمَرُ; cross-consistent with aud006c=MaddLetterWaaw."
+ },
+ {
+  "audio_file": "courseAudios/aud009_001.mp3",
+  "lesson": "Tanween",
+  "text": "حَاسِدٍ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_002.mp3",
+  "lesson": "Tanween",
+  "text": "نَبَاتًا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_003.mp3",
+  "lesson": "Tanween",
+  "text": "مَوْجٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_004.mp3",
+  "lesson": "Tanween",
+  "text": "شَيْءٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_005.mp3",
+  "lesson": "Tanween",
+  "text": "يَوْمَئِذٍ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_006.mp3",
+  "lesson": "Tanween",
+  "text": "ثَلَاثَةً",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_007.mp3",
+  "lesson": "Tanween",
+  "text": "لَهَبٍ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_008.mp3",
+  "lesson": "Tanween",
+  "text": "خُشُبٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_009.mp3",
+  "lesson": "Tanween",
+  "text": "أَحَدًا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_010.mp3",
+  "lesson": "Tanween",
+  "text": "حَدِيثًا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_011.mp3",
+  "lesson": "Tanween",
+  "text": "نُوحٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_012.mp3",
+  "lesson": "Tanween",
+  "text": "أُخْتٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_013.mp3",
+  "lesson": "Tanween",
+  "text": "يُسْرًا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_014.mp3",
+  "lesson": "Tanween",
+  "text": "صَالِحًا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_015.mp3",
+  "lesson": "Tanween",
+  "text": "لَوْحٍ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_016.mp3",
+  "lesson": "Tanween",
+  "text": "مُؤْصَدَةٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_017.mp3",
+  "lesson": "Tanween",
+  "text": "صُحُفًا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_018.mp3",
+  "lesson": "Tanween",
+  "text": "خَوْفٍ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_019.mp3",
+  "lesson": "Tanween",
+  "text": "رِجْزٍ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_020.mp3",
+  "lesson": "Tanween",
+  "text": "وَحَرْثٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_021.mp3",
+  "lesson": "Tanween",
+  "text": "لَيْلاً",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_022.mp3",
+  "lesson": "Tanween",
+  "text": "فَلَكٍ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_023.mp3",
+  "lesson": "Tanween",
+  "text": "صِرَاطٍ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_024.mp3",
+  "lesson": "Tanween",
+  "text": "بَصِيـرٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_025.mp3",
+  "lesson": "Tanween",
+  "text": "قَوْمًا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_026.mp3",
+  "lesson": "Tanween",
+  "text": "ضَلَالٍ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_027.mp3",
+  "lesson": "Tanween",
+  "text": "قُرَيْشٍ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_028.mp3",
+  "lesson": "Tanween",
+  "text": "عَزِيزٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_029.mp3",
+  "lesson": "Tanween",
+  "text": "مِسْكِينًا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_030.mp3",
+  "lesson": "Tanween",
+  "text": "مُبِيـنٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_031.mp3",
+  "lesson": "Tanween",
+  "text": "وَنَقْصٍ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_032.mp3",
+  "lesson": "Tanween",
+  "text": "قَصَصًا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_033.mp3",
+  "lesson": "Tanween",
+  "text": "خُبْزًا",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_034.mp3",
+  "lesson": "Tanween",
+  "text": "سَمِيعٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_035.mp3",
+  "lesson": "Tanween",
+  "text": "مُبَارَكٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud009_036.mp3",
+  "lesson": "Tanween",
+  "text": "عَرْشٌ",
+  "confidence": "inferred",
+  "evidence": "Count 36 matches MaddLetterAlif/Tanween; duration/text-length Spearman rho=+0.65 vs Tanween, +0.06 vs MaddLetterAlif; first file transcribed 'حاسد'=حَاسِدٍ; cross-consistent with aud006a=MaddLetterAlif."
+ },
+ {
+  "audio_file": "courseAudios/aud010_001.mp3",
+  "lesson": "Lafzatullah",
+  "text": "اَللهُ",
+  "confidence": "inferred",
+  "evidence": "Count 11 matches AlIqlaabChanging/Lafzatullah; duration/text-length Spearman rho=+0.84 vs Lafzatullah, +0.41 vs AlIqlaabChanging; file 5 transcribed 'صبحانك الله هم'=سُبْحَانَكَ اللَّهُمَّ (the 11-letter entry, also the longest clip at 4.56s)."
+ },
+ {
+  "audio_file": "courseAudios/aud010_002.mp3",
+  "lesson": "Lafzatullah",
+  "text": "اَللَّهُمَّ",
+  "confidence": "inferred",
+  "evidence": "Count 11 matches AlIqlaabChanging/Lafzatullah; duration/text-length Spearman rho=+0.84 vs Lafzatullah, +0.41 vs AlIqlaabChanging; file 5 transcribed 'صبحانك الله هم'=سُبْحَانَكَ اللَّهُمَّ (the 11-letter entry, also the longest clip at 4.56s)."
+ },
+ {
+  "audio_file": "courseAudios/aud010_003.mp3",
+  "lesson": "Lafzatullah",
+  "text": "وَ اللهِ",
+  "confidence": "inferred",
+  "evidence": "Count 11 matches AlIqlaabChanging/Lafzatullah; duration/text-length Spearman rho=+0.84 vs Lafzatullah, +0.41 vs AlIqlaabChanging; file 5 transcribed 'صبحانك الله هم'=سُبْحَانَكَ اللَّهُمَّ (the 11-letter entry, also the longest clip at 4.56s)."
+ },
+ {
+  "audio_file": "courseAudios/aud010_004.mp3",
+  "lesson": "Lafzatullah",
+  "text": "إِنَّ اللهَ",
+  "confidence": "inferred",
+  "evidence": "Count 11 matches AlIqlaabChanging/Lafzatullah; duration/text-length Spearman rho=+0.84 vs Lafzatullah, +0.41 vs AlIqlaabChanging; file 5 transcribed 'صبحانك الله هم'=سُبْحَانَكَ اللَّهُمَّ (the 11-letter entry, also the longest clip at 4.56s)."
+ },
+ {
+  "audio_file": "courseAudios/aud010_005.mp3",
+  "lesson": "Lafzatullah",
+  "text": "سُبْحَانَكَ اللَّهُمَّ",
+  "confidence": "inferred",
+  "evidence": "Count 11 matches AlIqlaabChanging/Lafzatullah; duration/text-length Spearman rho=+0.84 vs Lafzatullah, +0.41 vs AlIqlaabChanging; file 5 transcribed 'صبحانك الله هم'=سُبْحَانَكَ اللَّهُمَّ (the 11-letter entry, also the longest clip at 4.56s)."
+ },
+ {
+  "audio_file": "courseAudios/aud010_006.mp3",
+  "lesson": "Lafzatullah",
+  "text": "فَضْلُ اللهِ",
+  "confidence": "inferred",
+  "evidence": "Count 11 matches AlIqlaabChanging/Lafzatullah; duration/text-length Spearman rho=+0.84 vs Lafzatullah, +0.41 vs AlIqlaabChanging; file 5 transcribed 'صبحانك الله هم'=سُبْحَانَكَ اللَّهُمَّ (the 11-letter entry, also the longest clip at 4.56s)."
+ },
+ {
+  "audio_file": "courseAudios/aud010_007.mp3",
+  "lesson": "Lafzatullah",
+  "text": "قَالُوا اللَّهُمَّ",
+  "confidence": "inferred",
+  "evidence": "Count 11 matches AlIqlaabChanging/Lafzatullah; duration/text-length Spearman rho=+0.84 vs Lafzatullah, +0.41 vs AlIqlaabChanging; file 5 transcribed 'صبحانك الله هم'=سُبْحَانَكَ اللَّهُمَّ (the 11-letter entry, also the longest clip at 4.56s)."
+ },
+ {
+  "audio_file": "courseAudios/aud010_008.mp3",
+  "lesson": "Lafzatullah",
+  "text": "قُلِ اللهُ",
+  "confidence": "inferred",
+  "evidence": "Count 11 matches AlIqlaabChanging/Lafzatullah; duration/text-length Spearman rho=+0.84 vs Lafzatullah, +0.41 vs AlIqlaabChanging; file 5 transcribed 'صبحانك الله هم'=سُبْحَانَكَ اللَّهُمَّ (the 11-letter entry, also the longest clip at 4.56s)."
+ },
+ {
+  "audio_file": "courseAudios/aud010_009.mp3",
+  "lesson": "Lafzatullah",
+  "text": "لِلَّهِ",
+  "confidence": "inferred",
+  "evidence": "Count 11 matches AlIqlaabChanging/Lafzatullah; duration/text-length Spearman rho=+0.84 vs Lafzatullah, +0.41 vs AlIqlaabChanging; file 5 transcribed 'صبحانك الله هم'=سُبْحَانَكَ اللَّهُمَّ (the 11-letter entry, also the longest clip at 4.56s)."
+ },
+ {
+  "audio_file": "courseAudios/aud010_010.mp3",
+  "lesson": "Lafzatullah",
+  "text": "فَلِلَّهِ",
+  "confidence": "inferred",
+  "evidence": "Count 11 matches AlIqlaabChanging/Lafzatullah; duration/text-length Spearman rho=+0.84 vs Lafzatullah, +0.41 vs AlIqlaabChanging; file 5 transcribed 'صبحانك الله هم'=سُبْحَانَكَ اللَّهُمَّ (the 11-letter entry, also the longest clip at 4.56s)."
+ },
+ {
+  "audio_file": "courseAudios/aud010_011.mp3",
+  "lesson": "Lafzatullah",
+  "text": "قُلِ اللَّهُمَّ",
+  "confidence": "inferred",
+  "evidence": "Count 11 matches AlIqlaabChanging/Lafzatullah; duration/text-length Spearman rho=+0.84 vs Lafzatullah, +0.41 vs AlIqlaabChanging; file 5 transcribed 'صبحانك الله هم'=سُبْحَانَكَ اللَّهُمَّ (the 11-letter entry, also the longest clip at 4.56s)."
+ },
+ {
+  "audio_file": "courseAudios/inkuntum.m4a",
+  "lesson": "LessonXXX",
+  "text": "اِنْ كُـنْتُـمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'inkuntum.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/khayranyarahuu.m4a",
+  "lesson": "LessonXXX",
+  "text": "خَـيْـرًا يَـرَهُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'khayranyarahuu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/milledunhu.m4a",
+  "lesson": "LessonXXX",
+  "text": "مِنْ لَدُنْهُ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'milledunhu.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/seyinqadirun.m4a",
+  "lesson": "LessonXXX",
+  "text": "شَيْـئٍ قَد۪يرٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'seyinqadirun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/shayawwahum.m4a",
+  "lesson": "LessonXXX",
+  "text": "شَيْـئً وَهُـمْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'shayawwahum.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/weecreunkebiirun.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَاَجْـرٌ كَب۪يـرٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'weecreunkebiirun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/welehumazabunsedidun.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَلَـهُـمْ عَذَابٌ شَد۪يدٌ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'welehumazabunsedidun.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/weliyyenfatirissemawaati.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَلِـيًّا فَاطِرِ السَّـمَاوَاتِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'weliyyenfatirissemawaati.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/wemeyyamel.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَمَنْ يَعْمَلْ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'wemeyyamel.png' exactly (basename)."
+ },
+ {
+  "audio_file": "courseAudios/wessemaaai.m4a",
+  "lesson": "LessonXXX",
+  "text": "وَالسَّمَۤاءِ",
+  "confidence": "certain",
+  "evidence": "Audio filename matches LessonXXX.json key 'wessemaaai.png' exactly (basename)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr439-2.m4a",
+  "lesson": "memorize/036_yaseen_1",
+  "text": "سُورَةُ يٰسۤ ﷽ يٰسٓۜ ﴿١﴾ وَالْقُرْاٰنِ الْحَك۪يمِۙ ﴿٢﴾ اِنَّ…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (439-2); pages ascend in the same order as the surah's text parts (part 1 of 6); duration/text-length Spearman rho=+0.43 for surah 036 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr440-1.m4a",
+  "lesson": "memorize/036_yaseen_2",
+  "text": "وَاضْرِبْ لَهُمْ مَثَلاً اَصْحَابَ الْقَرْيَةِۢ اِذْ جَٓاءَه…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (440-1); pages ascend in the same order as the surah's text parts (part 2 of 6); duration/text-length Spearman rho=+0.43 for surah 036 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr441-1.m4a",
+  "lesson": "memorize/036_yaseen_3",
+  "text": "وَمَٓا اَنْـزَلْـنَا عَلٰى قَوْمِه۪ مِنْ بَعْدِه۪ مِنْ جُنْـ…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (441-1); pages ascend in the same order as the surah's text parts (part 3 of 6); duration/text-length Spearman rho=+0.43 for surah 036 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr442-1.m4a",
+  "lesson": "memorize/036_yaseen_4",
+  "text": "وَاٰيَةٌ لَهُمْ اَنَّـا حَمَلْنَا ذُرِّيَّـتَهُمْ فِى الْفُل…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (442-1); pages ascend in the same order as the surah's text parts (part 4 of 6); duration/text-length Spearman rho=+0.43 for surah 036 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr443-1.m4a",
+  "lesson": "memorize/036_yaseen_5",
+  "text": "اِنَّ اَصْحَابَ الْجَـنَّةِ الْـيَوْمَ ف۪ى شُغُلٍ فَاكِـهُون…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (443-1); pages ascend in the same order as the surah's text parts (part 5 of 6); duration/text-length Spearman rho=+0.43 for surah 036 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr444-1.m4a",
+  "lesson": "memorize/036_yaseen_6",
+  "text": "اَوَلَمْ يَـرَوْا اَنَّا خَلَقْنَا لَهُمْ مِمَّا عَمِلَتْ اَ…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (444-1); pages ascend in the same order as the surah's text parts (part 6 of 6); duration/text-length Spearman rho=+0.43 for surah 036 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr510-1.m4a",
+  "lesson": "memorize/048_fath_1",
+  "text": "سُورَةُ الْفَتْحِ ﷽ اِنَّا فَـتَحْنَا لَكَ فَـتْحاً مُب۪يناً…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (510-1); pages ascend in the same order as the surah's text parts (part 1 of 6); duration/text-length Spearman rho=+0.83 for surah 048 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr511-1.m4a",
+  "lesson": "memorize/048_fath_2",
+  "text": "اِنَّ الَّذ۪ينَ يُـبَايِعُونَكَ اِنَّمَا يُـبَايِعُونَ اللّٰ…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (511-1); pages ascend in the same order as the surah's text parts (part 2 of 6); duration/text-length Spearman rho=+0.83 for surah 048 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr512-1.m4a",
+  "lesson": "memorize/048_fath_3",
+  "text": "قُلْ لِلْمُخَلَّف۪ينَ مِنَ الْاَعْرَابِ سَتُدْعَوْنَ اِلٰى ق…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (512-1); pages ascend in the same order as the surah's text parts (part 3 of 6); duration/text-length Spearman rho=+0.83 for surah 048 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr512-2.m4a",
+  "lesson": "memorize/048_fath_4",
+  "text": "لَقَدْ رَضِىَ اللّٰهُ عَنِ الْمُؤْمِن۪ينَ اِذْ يُـبَايِعُونَ…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (512-2); pages ascend in the same order as the surah's text parts (part 4 of 6); duration/text-length Spearman rho=+0.83 for surah 048 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr513-1.m4a",
+  "lesson": "memorize/048_fath_5",
+  "text": "وَهُوَ الَّذ۪ى كَـفَّ اَيْـدِيَهُمْ عَـنْـكُمْ وَاَيْدِيَـكُ…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (513-1); pages ascend in the same order as the surah's text parts (part 5 of 6); duration/text-length Spearman rho=+0.83 for surah 048 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr514-1.m4a",
+  "lesson": "memorize/048_fath_6",
+  "text": "مُحَمَّدٌ رَسُولُ اللّٰهِۜ وَالَّذ۪ينَ مَعَهُٓ اَشِدَّٓاءُ ع…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (514-1); pages ascend in the same order as the surah's text parts (part 6 of 6); duration/text-length Spearman rho=+0.83 for surah 048 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr561-1.m4a",
+  "lesson": "memorize/067_mulk_1",
+  "text": "سُورَةُ الْمُلْكِ ﷽ تَـبَارَكَ الَّذ۪ى بِيَدِهِ الْمُلْكُۘ و…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (561-1); pages ascend in the same order as the surah's text parts (part 1 of 3); duration/text-length Spearman rho=+1.00 for surah 067 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr562-1.m4a",
+  "lesson": "memorize/067_mulk_2",
+  "text": "وَاَسِرُّوا قَوْلَـكُمْ اَوِ اجْهَرُوا بِه۪ۜ اِنَّهُ عَل۪يمٌ…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (562-1); pages ascend in the same order as the surah's text parts (part 2 of 3); duration/text-length Spearman rho=+1.00 for surah 067 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr563-1.m4a",
+  "lesson": "memorize/067_mulk_3",
+  "text": "فَلَمَّا رَاَوْهُ زُلْفَةً س۪ٓيـَٔتْ وُجُوهُ الَّذ۪ينَ كَفَر…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (563-1); pages ascend in the same order as the surah's text parts (part 3 of 3); duration/text-length Spearman rho=+1.00 for surah 067 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr563-2.m4a",
+  "lesson": "memorize/068_qalam_1",
+  "text": "سُورَةُ الْقَلَمِ ﷽ نٓ وَالْقَلَمِ وَمَا يَسْطُرُونَۙ ﴿١﴾ مَ…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (563-2); pages ascend in the same order as the surah's text parts (part 1 of 3); duration/text-length Spearman rho=+1.00 for surah 068 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr564-1.m4a",
+  "lesson": "memorize/068_qalam_2",
+  "text": "سَنَسِمُهُ عَلَى الْخُرْطُومِ ﴿١٦﴾ اِنَّا بَلَوْنَاهُمْ كَمَ…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (564-1); pages ascend in the same order as the surah's text parts (part 2 of 3); duration/text-length Spearman rho=+1.00 for surah 068 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr565-1.m4a",
+  "lesson": "memorize/068_qalam_3",
+  "text": "خَاشِعَةً اَبْصَارُهُمْ تَرْهَقُهُمْ ذِلَّـةٌۜ  وَقَدْ كَانُ…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (565-1); pages ascend in the same order as the surah's text parts (part 3 of 3); duration/text-length Spearman rho=+1.00 for surah 068 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr581-1.m4a",
+  "lesson": "memorize/078_naba_1",
+  "text": "سُورَةُ النَّـبَاِ ﷽ عَمَّ يَـتَسَٓاءَلُونَۚ ﴿١﴾ عَنِ النَّـ…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (581-1); pages ascend in the same order as the surah's text parts (part 1 of 2); duration/text-length Spearman rho=+1.00 for surah 078 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/Kr582-1.m4a",
+  "lesson": "memorize/078_naba_2",
+  "text": "اِنَّ لِلْمُتَّـق۪ينَ مَفَازاًۙ ﴿٣١﴾ حَدَٓائِقَ وَاَعْنَاباً…",
+  "confidence": "inferred",
+  "evidence": "Filename 'Kr' + mushaf page number (582-1); pages ascend in the same order as the surah's text parts (part 2 of 2); duration/text-length Spearman rho=+1.00 for surah 078 (pooled rho=+0.86 over all 20 Kr files)."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem001.mp3",
+  "lesson": "memorize/001_fatihah",
+  "text": "سُورَةُ الْفَاتِحَةِ ﷽ ﴿١﴾ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَ…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 1; the memorize text file for that surah is memorize_001_fatihah.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem067.mp3",
+  "lesson": "memorize/067_mulk",
+  "text": "سُورَةُ الْمُلْكِ ﷽ تَـبَارَكَ الَّذ۪ى بِيَدِهِ الْمُلْكُۘ و…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 67 (Al-Mulk); duration 273.1s equals the sum of the three Kr part clips Kr561-1+Kr562-1+Kr563-1 (273.4s), i.e. the whole surah."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem093.mp3",
+  "lesson": "memorize/093_duha",
+  "text": "سُورَةُ الضُّحٰى ﷽ وَالضُّحٰىۙ ﴿١﴾ وَالَّيْلِ اِذَا سَجٰىۙ ﴿…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 93; the memorize text file for that surah is memorize_093_duha.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem094.mp3",
+  "lesson": "memorize/094_inshirah",
+  "text": "سُورَةُ الْاِنْشِرَاحِ  ﷽ اَلَمْ نَشْرَحْ لَكَ صَدْرَكَۙ ﴿١﴾…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 94; the memorize text file for that surah is memorize_094_inshirah.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem095.mp3",
+  "lesson": "memorize/095_teyn",
+  "text": "سُورَةُ التّ۪ينِ  ﷽ وَالتّ۪ينِ وَالزَّيْتُونِۙ ﴿١﴾ وَطُورِ س…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 95; the memorize text file for that surah is memorize_095_teyn.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem096.mp3",
+  "lesson": "memorize/096_alaq",
+  "text": "سُورَةُ الْعَلَقِ  ﷽ اِقْرَأْ بِاسْمِ رَبِّكَ الَّذ۪ى خَلَقَ…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 96; the memorize text file for that surah is memorize_096_alaq.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem097.mp3",
+  "lesson": "memorize/097_qadr",
+  "text": "سُورَةُ الْقَدْرِ  ﷽ اِنَّٓا اَنْـزَلْنَاهُ ف۪ى لَيْلَةِ الْ…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 97; the memorize text file for that surah is memorize_097_qadr.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem098.mp3",
+  "lesson": "memorize/098_bayyinah",
+  "text": "سُورَةُ الْبَـيِّنَةِ  ﷽ لَمْ يَـكُنِ الَّذ۪ينَ كَفَرُوا مِن…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 98; the memorize text file for that surah is memorize_098_bayyinah.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem099.mp3",
+  "lesson": "memorize/099_zilzal",
+  "text": "سُورَةُ الزِّلْزَالِ  ﷽ اِذَا زُلْزِلَتِ الْاَرْضُ زِلْزَالَ…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 99; the memorize text file for that surah is memorize_099_zilzal.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem100.mp3",
+  "lesson": "memorize/100_adiyat",
+  "text": "سُورَةُ الْعَادِيَاتِ  ﷽ وَالْعَـادِيَاتِ ضَبْـحاًۙ ﴿١﴾ فَال…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 100; the memorize text file for that surah is memorize_100_adiyat.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem101.mp3",
+  "lesson": "memorize/101_qaariah",
+  "text": "سُورَةُ الْقَارِعَةِ  ﷽ اَلْقَارِعَةُۙ ﴿١﴾ مَا الْقَارِعَةُۚ…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 101; the memorize text file for that surah is memorize_101_qaariah.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem102.mp3",
+  "lesson": "memorize/102_takaathur",
+  "text": "سُورَةُ التَّـكَاثُرِ  ﷽ اَلْهٰيكُمُ التَّـكَاثُـرُۙ ﴿١﴾ حَت…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 102; the memorize text file for that surah is memorize_102_takaathur.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem103.mp3",
+  "lesson": "memorize/103_asr",
+  "text": "سُورَةُ الْعَصْرِ  ﷽ وَالْعَصْرِۙ ﴿١﴾ اِنَّ الْاِنْسَانَ لَف…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 103; the memorize text file for that surah is memorize_103_asr.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem104.mp3",
+  "lesson": "memorize/104_humazah",
+  "text": "سُورَةُ الْهُمَزَةِ  ﷽ وَيْلٌ لِكُلِّ هُمَزَةٍ لُمَزَةٍۙ ﴿١﴾…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 104; the memorize text file for that surah is memorize_104_humazah.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem105.mp3",
+  "lesson": "memorize/105_feel",
+  "text": "سُورَةُ الْف۪يلِ  ﷽ اَلَمْ تَرَ كَـيْفَ فَـعَـلَ رَبُّكَ بِا…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 105; the memorize text file for that surah is memorize_105_feel.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem106.mp3",
+  "lesson": "memorize/106_quraysh",
+  "text": "سُورَةُ قُرَيْشٍ  ﷽ لِا۪يلَافِ قُرَيْشٍۙ ﴿١﴾ ا۪يلَافِهِمْ رِ…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 106; the memorize text file for that surah is memorize_106_quraysh.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem107.mp3",
+  "lesson": "memorize/107_maaoon",
+  "text": "سُورَةُ الْمَاعُونِ  ﷽ اَرَاَيْتَ الَّذ۪ى يُـكَذِّبُ بِالدّ۪…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 107; the memorize text file for that surah is memorize_107_maaoon.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem108.mp3",
+  "lesson": "memorize/108_kawthar",
+  "text": "سُورَةُ الْكَوْثَرِ  ﷽ اِنَّٓا اَعْطَيْنَاكَ الْـكَوْثَـرَۜ …",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 108; the memorize text file for that surah is memorize_108_kawthar.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem109.mp3",
+  "lesson": "memorize/109_kaafiroon",
+  "text": "سُورَةُ الْـكَافِـرُونَ  ﷽ قُلْ يَٓا اَيُّهَا الْـكَافِرُونَ…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 109; the memorize text file for that surah is memorize_109_kaafiroon.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem110.mp3",
+  "lesson": "memorize/110_nasr",
+  "text": "سُورَةُ النَّصْرِ  ﷽ اِذَا جَٓاءَ نَصْرُ اللّٰهِ وَالْفَتْحُ…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 110; the memorize text file for that surah is memorize_110_nasr.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem111.mp3",
+  "lesson": "memorize/111_masad",
+  "text": "سُورَةُ تَـبَّتْ ﷽ تَـبَّتْ يَدَٓا اَب۪ى لَهَبٍ وَتَبَّۜ ﴿١﴾…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 111; the memorize text file for that surah is memorize_111_masad.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem112.mp3",
+  "lesson": "memorize/112_ikhlaas",
+  "text": "سُورَةُ الْاِخْلَاصِ  ﷽ قُلْ هُوَ اللّٰهُ اَحَدٌۚ﴿١﴾ اَللّٰه…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 112; the memorize text file for that surah is memorize_112_ikhlaas.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem113.mp3",
+  "lesson": "memorize/113_falaq",
+  "text": "سُورَةُ الْفَلَقِ  ﷽ قُلْ اَعُوذُ بِرَبِّ الْفَلَقِۙ ﴿١﴾ مِن…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 113; the memorize text file for that surah is memorize_113_falaq.txt."
+ },
+ {
+  "audio_file": "memorizeTextAndAudio/mem114.mp3",
+  "lesson": "memorize/114_naas",
+  "text": "سُورَةُ النَّاسِ  ﷽ قُـلْ اَعُوذُ بِـرَبِّ النَّاسِۙ ﴿١﴾ مَل…",
+  "confidence": "certain",
+  "evidence": "Filename carries surah number 114; the memorize text file for that surah is memorize_114_naas.txt."
+ }
+]
