@@ -72,12 +72,13 @@ public class MainActivity extends Activity {
       }
     });
   }
-  private TextView cd; private long cdTarget;
+  private TextView cd; private TextView cd2; private long cdTarget;
   private final android.os.Handler hh = new android.os.Handler(android.os.Looper.getMainLooper());
   private final Runnable cdTick = new Runnable() { public void run() {
     if (cd != null && cdTarget > 0) {
       long s = Math.max(0, (cdTarget - System.currentTimeMillis()) / 1000);
-      cd.setText(String.format(java.util.Locale.US, "%02d:%02d:%02d", s / 3600, (s % 3600) / 60, s % 60));
+      cd.setText(Num.latin(String.format(java.util.Locale.US, "%02d:%02d:%02d", s / 3600, (s % 3600) / 60, s % 60)));
+      if (cd2 != null) cd2.setText(Num.latin(String.format(java.util.Locale.US, "%02d:%02d:%02d", s / 3600, (s % 3600) / 60, s % 60)));
       if (s == 0) { build(); return; }
     }
     hh.postDelayed(this, 1000);
@@ -153,6 +154,89 @@ public class MainActivity extends Activity {
       ps.setOnClickListener(v -> startActivity(new Intent(this, PrayerActivity.class)));
       root.addView(ps, psl);
     } catch (Exception e) { }
+    // ---- now / next cards ----
+    try {
+      double[] pt2 = PrayerTimes.today(this).t;
+      long nowMs = System.currentTimeMillis();
+      int nowIdx = -1;
+      for (int i = 0; i < 6; i++) {
+        if (i == 1) continue;
+        long m = PrayerTimes.millisFor(this, 0, i);
+        if (m > 0 && m <= nowMs) nowIdx = i;
+      }
+      PrayerCalc.Next pn2 = PrayerTimes.next(this);
+      int nx2 = pn2 == null ? -1 : pn2.index;
+      LinearLayout row = new LinearLayout(this);
+      row.setOrientation(LinearLayout.HORIZONTAL);
+      LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
+      rlp.setMargins(Store.dp(this, 6), Store.dp(this, 10), Store.dp(this, 6), 0);
+      root.addView(row, rlp);
+      LinearLayout c1 = Ui.card(this, row, null);
+      ((LinearLayout.LayoutParams) c1.getLayoutParams()).weight = 1;
+      c1.addView(Ui.tv(this, "الآن", 12, Store.theme(this)[2], true));
+      c1.addView(Ui.tv(this, nowIdx < 0 ? "—" : PrayerTimes.NAMES[nowIdx], 26, Store.tx(this), true));
+      c1.addView(Ui.tv(this, nowIdx < 0 ? "" : Num.latin(PrayerTimes.fmt(pt2[nowIdx])), 18, Color.GRAY, false));
+      LinearLayout c2 = Ui.card(this, row, null);
+      ((LinearLayout.LayoutParams) c2.getLayoutParams()).weight = 1;
+      c2.addView(Ui.tv(this, "القادمة", 12, Store.theme(this)[2], true));
+      c2.addView(Ui.tv(this, nx2 < 0 ? "—" : PrayerTimes.NAMES[nx2], 26, Store.tx(this), true));
+      c2.addView(Ui.tv(this, nx2 < 0 ? "" : Num.latin(PrayerTimes.fmt(pt2[nx2])), 18, Color.GRAY, false));
+      cd2 = Ui.tv(this, "--:--:--", 18, Store.theme(this)[2], true);
+      c2.addView(cd2);
+    } catch (Exception ignored) { }
+
+    // ---- prayer tracker ----
+    try {
+      LinearLayout tr = Ui.card(this, root, "متتبع الصلاة");
+      LinearLayout dots = new LinearLayout(this);
+      for (int i = 0; i < 6; i++) {
+        if (i == 1) continue;
+        final int idx = i;
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setGravity(Gravity.CENTER);
+        boolean done = sp.getBoolean("prayed_" + Store.today() + "_" + idx, false);
+        TextView dot = Ui.tv(this, done ? "●" : "○", 24, done ? Store.theme(this)[2] : Store.tx2(this), true);
+        dot.setGravity(Gravity.CENTER);
+        dot.setOnClickListener(v -> {
+          boolean cur = Store.p(this).getBoolean("prayed_" + Store.today() + "_" + idx, false);
+          Store.p(this).edit().putBoolean("prayed_" + Store.today() + "_" + idx, !cur).apply();
+          build();
+        });
+        col.addView(dot);
+        col.addView(Ui.tv(this, PrayerTimes.NAMES[i], 12, Store.tx2(this), false));
+        dots.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+      }
+      tr.addView(dots);
+      tr.addView(Ui.tv(this, "اضغط النقطة عشان تسجل الصلاة في وقتها", 12, Color.GRAY, false));
+    } catch (Exception ignored) { }
+
+    // ---- khatma session ----
+    try {
+      Khatma k = Khatma.active(this);
+      LinearLayout kc = Ui.card(this, root, "جلسة الختمة");
+      if (k == null) {
+        kc.addView(Ui.tv(this, "لسه مفيش ختمة شغالة. ابدأ واحدة وحدد الورد اليومي.", 13, Color.GRAY, false));
+      } else {
+        QuranIndex qi = Wird.q(this);
+        int pct = qi == null ? 0 : k.percent(qi, this);
+        kc.addView(Ui.tv(this, (k.name == null || k.name.trim().isEmpty() ? "ختمتي" : k.name), 18, Store.tx(this), true));
+        kc.addView(Ui.tv(this, Num.latin("خلصت " + pct + "% من الختمة"), 13, Color.GRAY, false));
+        ProgressBar kb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        kb.setMax(100); kb.setProgress(pct);
+        kc.addView(kb);
+      }
+      kc.setOnClickListener(v -> startActivity(new Intent(this, KhatmaActivity.class)));
+    } catch (Throwable ignored) { }
+
+    // ---- continue reading ----
+    try {
+      int page = sp.getInt("quran_reader_page", 1);
+      LinearLayout rc = Ui.card(this, root, "متابعة القراءة");
+      rc.addView(Ui.tv(this, Num.latin("آخر صفحة وقفت عندها: " + page + " من 604"), 14, Store.tx(this), false));
+      rc.setOnClickListener(v -> startActivity(new Intent(this, QuranReaderActivity.class)));
+    } catch (Throwable ignored) { }
+
     View wird = wirdCard();
     if (wird != null) root.addView(wird);
     // hero: next prayer with live countdown
