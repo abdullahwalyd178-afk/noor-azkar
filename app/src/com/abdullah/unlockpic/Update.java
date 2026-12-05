@@ -164,6 +164,27 @@ public final class Update {
     }
   }
 
+  /**
+   * The update the user already agreed to and is waiting on Android's install permission.
+   * It is remembered so the download continues by itself when the user comes back.
+   */
+  public static void rememberPending(Activity a, int version, String apkUrl) {
+    Store.p(a).edit().putInt("upd_pend_ver", version).putString("upd_pend_url", apkUrl == null ? "" : apkUrl).apply();
+  }
+
+  public static void clearPending(Activity a) {
+    Store.p(a).edit().remove("upd_pend_ver").remove("upd_pend_url").apply();
+  }
+
+  public static int pendingVersion(Activity a) {
+    return Store.p(a).getInt("upd_pend_ver", 0);
+  }
+
+  public static String pendingUrl(Activity a) {
+    String url = Store.p(a).getString("upd_pend_url", "");
+    return url == null ? "" : url;
+  }
+
   public static void openReleases(Activity a) {
     try {
       a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES)));

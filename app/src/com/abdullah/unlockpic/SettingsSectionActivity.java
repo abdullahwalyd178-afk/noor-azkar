@@ -233,6 +233,13 @@ public class SettingsSectionActivity extends Activity {
     Button repo = Ui.btn(this, "افتح صفحة الإصدارات", 0xFFE6DCC3, T[0]);
     repo.setOnClickListener(v -> Update.openReleases(this));
     up.addView(repo);
+    final int pendV = Update.pendingVersion(this);
+    final String pendU = Update.pendingUrl(this);
+    if (pendV > 0 && pendU.length() > 0 && Update.canInstall(this)) {
+      Update.clearPending(this);
+      upT.setText("الإذن اتدّى. بنكمّل تنزيل v" + pendV + "...");
+      startUpdate(pendV, pendU, upT, chk);
+    }
   }
 
   // ---- الصلاحيات ----
@@ -335,7 +342,8 @@ public class SettingsSectionActivity extends Activity {
   /** Downloads the release APK and hands it to the Android installer. */
   private void startUpdate(final int version, final String apkUrl, final TextView status, final Button act) {
     if (!Update.canInstall(this)) {
-      status.setText("أول مرة أندرويد بيطلب منك تسمح للتطبيق بتثبيت تطبيقات. دوست الزرّار ده هيفتح الإعدادات، سمح وارجع.");
+      Update.rememberPending(this, version, apkUrl);
+      status.setText("أول مرة أندرويد بيطلب منك تسمح للتطبيق بتثبيت تطبيقات. الزرّار ده بيفتح الإعدادات، سمح وارجع والتنزيل هيكمّل لوحده.");
       act.setText("اسمح للتطبيق بتثبيت التطبيقات");
       act.setEnabled(true);
       act.setOnClickListener(v -> Update.askInstallPermission(this));
