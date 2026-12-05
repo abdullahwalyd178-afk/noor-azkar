@@ -391,16 +391,44 @@ class AskIslam(unittest.TestCase):
         code = re.search(r"versionCode\s+(\d+)", gradle).group(1)
         apk = os.path.join(ROOT, "releases", "NoorAzkar-release-v%s.apk" % code)
         notes = os.path.join(ROOT, "releases", "v%s-notes.md" % code)
-        self.assertTrue(os.path.exists(apk), "missing " + apk)
+        marker = os.path.join(ROOT, "releases", "v%s-asset-only.txt" % code)
         self.assertTrue(os.path.exists(notes), "missing " + notes)
-        import zipfile
-        with zipfile.ZipFile(apk) as z:
-            self.assertIn("AndroidManifest.xml", z.namelist(), "the release APK is not an APK")
-        import hashlib
-        digest = hashlib.sha256(open(apk, "rb").read()).hexdigest()
-        self.assertIn(digest, read(notes), "the release notes must carry the real sha256 of the APK")
-        # the update code reads the release tag; the tag is the version number
-        self.assertIn("release-", os.path.basename(apk))
+        notes_text = read(notes)
+        if os.path.exists(apk):
+            import zipfile
+            with zipfile.ZipFile(apk) as z:
+                self.assertIn("AndroidManifest.xml", z.namelist(), "the release APK is not an APK")
+            import hashlib
+            digest = hashlib.sha256(open(apk, "rb").read()).hexdigest()
+            self.assertIn(digest, notes_text, "the release notes must carry the real sha256 of the APK")
+            # the update code reads the release tag; the tag is the version number
+            self.assertIn("release-", os.path.basename(apk))
+            return
+        # An APK bigger than GitHub's 100 MB per-file limit cannot be committed: it ships as a
+        # release asset only, and the marker records the real file so this stays checkable.
+        self.assertTrue(os.path.exists(marker), "missing " + apk + " and no asset-only marker " + marker)
+        m = read(marker)
+        self.assertIn("NoorAzkar-release-v%s.apk" % code, m)
+        size = re.search(r"size_bytes:\s*(\d+)", m)
+        self.assertIsNotNone(size, "the asset-only marker must record size_bytes")
+        self.assertGreater(int(size.group(1)), 100 * 1024 * 1024,
+                           "asset-only is only for APKs over the 100 MB repository file limit")
+        digest = re.search(r"sha256:\s*([0-9a-f]{64})", m)
+        self.assertIsNotNone(digest, "the asset-only marker must record the sha256")
+        self.assertIn(digest.group(1), notes_text, "the release notes must carry the real sha256 of the APK")
+
+    def test_build_stages_the_salatuk_city_database(self):
+        sh = read(os.path.join(ROOT, "build.sh"))
+        self.assertIn("data/salatuk/database/SalatukDB.db.gz", sh,
+                      "build.sh must stage the city database")
+        self.assertIn("app/assets/salatuk/SalatukDB.db.gz", sh,
+                      "build.sh must stage the city database where the app reads it")
+        src = os.path.join(ROOT, "data", "salatuk", "database", "SalatukDB.db.gz")
+        self.assertTrue(os.path.exists(src), "missing " + src)
+        self.assertGreater(os.path.getsize(src), 5 * 1024 * 1024, "the city database looks truncated")
+        db = read(os.path.join(ROOT, "app", "src", "com", "abdullah", "unlockpic", "SalatukDb.java"))
+        self.assertIn('ASSET_PATH = "salatuk/SalatukDB.db.gz"', db,
+                      "the app must read the database from the staged asset path")
 
 
 if __name__ == "__main__":

@@ -396,12 +396,25 @@ public class HadithLibraryActivity extends Activity {
       String badge = r.isRiyad ? HadithCollectionPresentation.riyadBadge()
           : HadithCollectionPresentation.recordLabel(r.kind);
       boolean fav = r.isRiyad ? ryFav.contains(r.bookNo + ":" + r.num) : Store.isFav(this, r.id);
-      String head = "الحديث " + r.num + "  (" + badge + ")" + (fav ? "  ★" : "");
-      c.addView(Ui.tv(this, head, 15, Store.dark(this) ? T[2] : T[1], true));
-
       String sub = r.isRiyad ? r.bookTitle
           : (r.narrator.length() > 0 ? "الراوي: " + r.narrator : "");
-      if (sub.length() > 0) c.addView(Ui.tv(this, sub, 12, Color.GRAY, false));
+
+      LinearLayout headRow = new LinearLayout(this);
+      headRow.setOrientation(LinearLayout.HORIZONTAL);
+      headRow.setGravity(Gravity.CENTER_VERTICAL);
+      TextView badgeTv = Ui.tv(this, String.valueOf(r.num), 14, Store.dark(this) ? T[2] : T[1], true);
+      badgeTv.setGravity(Gravity.CENTER);
+      badgeTv.setBackground(Store.box(Store.dark(this) ? 0x22394A6B : 0x12000000, 24, this, 0, 0));
+      int bsz = Store.dp(this, 34);
+      headRow.addView(badgeTv, new LinearLayout.LayoutParams(bsz, bsz));
+      LinearLayout titles = new LinearLayout(this);
+      titles.setOrientation(LinearLayout.VERTICAL);
+      titles.addView(Ui.tv(this, badge + (fav ? "  ★" : ""), 13, Store.dark(this) ? T[2] : T[1], true));
+      if (sub.length() > 0) titles.addView(Ui.tv(this, sub, 12, Color.GRAY, false));
+      LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, -2, 1f);
+      tlp.leftMargin = Store.dp(this, 10);
+      headRow.addView(titles, tlp);
+      c.addView(headRow);
 
       TextView t = Ui.tv(this, firstLine(r.text), 17, Store.tx(this), false);
       t.setLineSpacing(0, 1.3f);

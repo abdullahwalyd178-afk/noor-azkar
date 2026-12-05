@@ -19,3 +19,12 @@ zadapp.bak.v5/
 
 # Third-party PDF and course material stay out of the repository (bundled privately at build time).
 data/tajweed/kk.pdf
+
+# Staged copy of the Salatuk city database (the source of truth stays in data/salatuk/).
+app/assets/salatuk/
+
+# Staged copies of the mushaf assets (the sources stay in data/wahy/).
+app/assets/wahy/
+
+# Raw extracted page fonts (derivable from qcf4_fonts.zip).
+data/wahy/fonts/

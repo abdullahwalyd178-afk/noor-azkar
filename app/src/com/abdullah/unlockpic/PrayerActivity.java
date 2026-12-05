@@ -10,6 +10,8 @@ import android.os.Looper;
 public class PrayerActivity extends Activity {
   private final Handler countdownHandler = new Handler(Looper.getMainLooper());
   private TextView countdownView;
+  private TextView nextNameView;
+  private ProgressBar nextProgress;
   private final Runnable countdownTick = new Runnable() {
     public void run() { updateCountdown(); countdownHandler.postDelayed(this, 1000L); }
   };
@@ -19,14 +21,39 @@ public class PrayerActivity extends Activity {
   private void updateCountdown() {
     if (countdownView == null) return;
     PrayerCalc.Next next = PrayerTimes.next(this);
-    if (next == null) { countdownView.setText("تعذر تحديد الصلاة القادمة لهذه الإعدادات."); return; }
-    long ms = Math.max(0L, next.millis - System.currentTimeMillis());
+    if (next == null) {
+      countdownView.setText("--:--:--");
+      if (nextNameView != null) nextNameView.setText("مواقيت الصلاة");
+      return;
+    }
+    long now = System.currentTimeMillis();
+    long ms = Math.max(0L, next.millis - now);
     long seconds = ms / 1000L;
     long hours = seconds / 3600L, minutes = (seconds % 3600L) / 60L, secs = seconds % 60L;
-    String when = next.tomorrow ? "غدًا" : "اليوم";
-    countdownView.setText("الصلاة القادمة: " + PrayerTimes.NAMES[next.index] + " — " + when
-        + "\nمتبقي " + String.format(java.util.Locale.US, "%02d:%02d:%02d", hours, minutes, secs));
+    countdownView.setText(String.format(java.util.Locale.US, "%02d:%02d:%02d", hours, minutes, secs));
+    if (nextNameView != null) {
+      nextNameView.setText(PrayerTimes.NAMES[next.index] + (next.tomorrow ? " (غدًا)" : ""));
+    }
+    if (nextProgress != null) {
+      long prev = previousMillis(next);
+      if (prev > 0 && next.millis > prev) {
+        int pct = (int) Math.max(0, Math.min(100, (now - prev) * 100 / (next.millis - prev)));
+        nextProgress.setProgress(pct);
+      }
+    }
   }
+
+  /** Absolute time of the prayer that comes before `next`, or -1 when it cannot be computed. */
+  private long previousMillis(PrayerCalc.Next next) {
+    int day = next.tomorrow ? 1 : 0;
+    for (int i = next.index - 1; i >= 0; i--) {
+      if (i == 1) continue; // sunrise is not one of the five prayers
+      long m = PrayerTimes.millisFor(this, day, i);
+      if (m > 0) return m;
+    }
+    return PrayerTimes.millisFor(this, day - 1, 5); // before Fajr: yesterday's Isha
+  }
+
   private void build() {
     final SharedPreferences sp = Store.p(this);
     LinearLayout root = Ui.page(this, "مواقيت الصلاة", 2);
@@ -35,9 +62,19 @@ public class PrayerActivity extends Activity {
     PrayerCalc.Next pnx = PrayerTimes.next(this);
     int nx = pnx == null ? -1 : pnx.index; // sunrise is never "next"; after Isha it is tomorrow's Fajr
     LinearLayout nextCard = Ui.card(this, root, "الصلاة القادمة");
-    countdownView = Ui.tv(this, "جارٍ حساب الوقت المتبقي...", 19, Store.tx(this), true);
-    countdownView.setLineSpacing(0, 1.25f);
+    nextNameView = Ui.tv(this, "—", 26, Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1], true);
+    nextCard.addView(nextNameView);
+    countdownView = Ui.tv(this, "--:--:--", 34, Store.tx(this), true);
+    countdownView.setPadding(0, Store.dp(this, 2), 0, Store.dp(this, 2));
     nextCard.addView(countdownView);
+    nextCard.addView(Ui.tv(this, "متبقي على موعد الصلاة", 12, Color.GRAY, false));
+    nextProgress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+    nextProgress.setMax(100);
+    nextProgress.setProgress(0);
+    nextProgress.getProgressDrawable().setColorFilter(Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1], PorterDuff.Mode.SRC_IN);
+    LinearLayout.LayoutParams npl = new LinearLayout.LayoutParams(-1, Store.dp(this, 8));
+    npl.topMargin = Store.dp(this, 8);
+    nextCard.addView(nextProgress, npl);
     String where = sp.getBoolean("pcustom", false)
         ? (sp.getString("pname", "").length() > 0 ? sp.getString("pname", "") : "إحداثيات يدوية")
         : PrayerTimes.CITY[PrayerTimes.cityIndex(this)];
@@ -113,7 +150,7 @@ public class PrayerActivity extends Activity {
               if (found.isEmpty()) {
                 sstat.setText(SalatukDb.bundled(PrayerActivity.this)
                     ? "مفيش نتيجة مطابقة."
-                    : "قاعدة بيانات المدن مش مضمّنة في التطبيق لسه — لازم تضاف ملفات assets أولًا (شوف docs/PRAYER_ADHAN_COUNTDOWN.md).");
+                    : "البحث في قاعدة المدن مش متاح. استخدم قائمة المدن أو الإحداثيات اليدوية.");
                 return;
               }
               sstat.setText("اختار المدينة:");
@@ -153,7 +190,7 @@ public class PrayerActivity extends Activity {
     cu.addView(sv);
     // ---- adhan + persistent countdown ----
     LinearLayout ac = Ui.card(this, root, "الأذان والعدّاد");
-    ac.addView(Ui.tv(this, "الأذان يشتغل على صوت المنبّه، فبيسمع حتى لو التليفون صامت. ملاحظات مهمة: «عدم الإزعاج» ممكن يكتمه إلا لو سمحت للتطبيق كاستثناء، والبطارية ممكن تأخره على بعض الأجهزة — التفاصيل في docs/PRAYER_ADHAN_COUNTDOWN.md.", 12, Color.GRAY, false));
+    ac.addView(Ui.tv(this, "الأذان يشتغل على صوت المنبّه، فبيسمع حتى لو التليفون صامت. ملاحظات مهمة: «عدم الإزعاج» ممكن يكتمه إلا لو سمحت للتطبيق كاستثناء، والبطارية ممكن تأخره على بعض الأجهزة — راجع إعدادات عدم الإزعاج والبطارية.", 12, Color.GRAY, false));
     Button ab = Ui.btn(this, "الأذان عند كل صلاة  " + (sp.getBoolean("adhan_on", true) ? "✓" : "✗"), Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
     ab.setOnClickListener(v -> { sp.edit().putBoolean("adhan_on", !sp.getBoolean("adhan_on", true)).apply(); Alarms.scheduleAll(PrayerActivity.this); root_rebuild(); });
     ac.addView(ab);

@@ -1,0 +1,5 @@
+apk: NoorAzkar-release-v36.apk
+version: 36
+size_bytes: 179878913
+sha256: 8ca32d0952807be7fea527f7452cda415772bfa4b78f7ccde3ca077f89288e3f
+reason: the signed APK is larger than GitHub 100 MB per-file limit, so it ships as a release asset only and is not committed to the repository.

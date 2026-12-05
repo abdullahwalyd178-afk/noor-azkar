@@ -51,7 +51,7 @@ public class TajweedHome extends Activity {
         () -> open(Tajweed.class, "lessons"));
     entry(col, "التجويد", "مقدمة في علم التجويد وأحكامه (نص التطبيق الأصلي)",
         () -> open(TajweedIntro.class, null));
-    entry(col, "اختبار", "اختبار التلاوة — مش متاح في النسخة دي", this::testInfo);
+    entry(col, "اختبار", "اختبار التلاوة — غير متاح", this::testInfo);
     entry(col, "القرآن", "المصحف الملوّن بأحكام التجويد · 619 صفحة · جوّه التطبيق",
         () -> startActivity(new Intent(this, PdfActivity.class).putExtra("asset", "tj/kk.pdf")));
     entry(col, "حفظ", "سور للحفظ: النص مع التلاوة، 44 سورة ومقطع",
@@ -74,8 +74,8 @@ public class TajweedHome extends Activity {
   private void testInfo() {
     new AlertDialog.Builder(this)
         .setTitle("اختبار التلاوة")
-        .setMessage("الاختبار محتاج محرك بيحلّل التلاوة ويقارنها بالنص، والمحرك ده مش موجود في النسخة دي. "
-            + "فالشاشة دي مش متاحة في النسخة دي.")
+        .setMessage("اختبار التلاوة محتاج تحليل صوتي للتلاوة ومقارنتها بالنص، وده مش متاح دلوقتي. "
+            + "تقدر تسمع التلاوات وتقرأ الدروس من غير الاختبار.")
         .setPositiveButton("تمام", null)
         .show();
   }
