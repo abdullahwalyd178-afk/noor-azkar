@@ -37,6 +37,8 @@ public class RiyadReader extends Activity {
   private int idx;
   private int fs = 21;
   private TextView fsLabel;
+  private int wantNo = -1;
+  private Button starBtn;
   private String tab = "matn";
 
   private TextView head;
@@ -47,6 +49,7 @@ public class RiyadReader extends Activity {
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     book = getIntent().getIntExtra("book", 1);
+    wantNo = getIntent().getIntExtra("h", -1);
     fs = Math.max(15, Math.min(34, RiyadDb.parseInt(String.valueOf(Store0.fs(this)))));
     load();
     build();
@@ -86,6 +89,9 @@ public class RiyadReader extends Activity {
     rawi = r.toArray(new String[0]);
     aya = a.toArray(new String[0]);
     idx = Math.max(0, Math.min(Math.max(0, nums.length - 1), Store0.pos(this, book)));
+    if (wantNo > 0) {
+      for (int k = 0; k < nums.length; k++) if (nums[k] == wantNo) idx = k;
+    }
   }
 
   private static int[] toInts(List<Integer> l) {
@@ -113,15 +119,30 @@ public class RiyadReader extends Activity {
     head = Ui0.tv(this, "", 15, 0xFFFFFFFF, true);
     head.setGravity(Gravity.CENTER);
     top.addView(head, new LinearLayout.LayoutParams(0, -2, 1f));
+    starBtn = flat("\u2606", 0xFFFFFFFF);
+    starBtn.setTextSize(20);
+    starBtn.setOnClickListener(v -> {
+      if (nums.length == 0) return;
+      java.util.Set<String> f = new java.util.HashSet<String>(Store.p(this).getStringSet("ry_fav", new java.util.HashSet<String>()));
+      String key = book + ":" + nums[Math.max(0, Math.min(nums.length - 1, idx))];
+      if (!f.remove(key)) f.add(key);
+      Store.p(this).edit().putStringSet("ry_fav", f).apply();
+      starState();
+    });
+    Button noteBtn = flat("\u270E", 0xFFFFFFFF);
+    noteBtn.setTextSize(20);
+    noteBtn.setOnClickListener(v -> {
+      if (nums.length > 0) HadithBar.editNote(this, hid(), () -> toast("اتحفظت الملاحظة"));
+    });
+    top.addView(starBtn);
+    top.addView(noteBtn);
     band.addView(top);
     all.addView(band);
 
     tabsRow = new LinearLayout(this);
     tabsRow.setGravity(Gravity.CENTER);
     tabsRow.setBackgroundColor(Ui0.cardColor(this));
-    tabsRow.setPadding(Ui0.dp(this, 4), Ui0.dp(this, 8), Ui0.dp(this, 4), Ui0.dp(this, 8));
-    all.addView(tabsRow);
-    all.addView(hair());
+    tabsRow.setPadding(Ui0.dp(this, 4), Ui0.dp(this, 6), Ui0.dp(this, 4), Ui0.dp(this, 6));
 
     scroll = new ScrollView(this);
     scroll.setFillViewport(true);
@@ -146,25 +167,19 @@ public class RiyadReader extends Activity {
     LinearLayout nav = new LinearLayout(this);
     nav.setGravity(Gravity.CENTER_VERTICAL);
     nav.setBackgroundColor(Ui0.cardColor(this));
-    nav.setPadding(Ui0.dp(this, 8), Ui0.dp(this, 8), Ui0.dp(this, 8), Ui0.dp(this, 3));
+    nav.setPadding(Ui0.dp(this, 8), Ui0.dp(this, 8), Ui0.dp(this, 8), Ui0.dp(this, 4));
     nav.addView(navBtn("السابق", () -> step(-1)));
-    Button num = navBtn("حديث رقم", () -> askNumber());
+    nav.addView(navBtn("أ−", () -> setFs(fs - 2)));
+    nav.addView(navBtn("أ+", () -> setFs(fs + 2)));
+    nav.addView(navBtn("التالي", () -> step(1)));
+    Button num = navBtn("رقم", () -> askNumber());
     num.setTextColor(0xFFFFFFFF);
     num.setBackground(Ui0.round(Ui0.accColor(this), 12, 0, this));
     nav.addView(num);
-    nav.addView(navBtn("التالي", () -> step(1)));
     all.addView(nav);
-
-    LinearLayout nav2 = new LinearLayout(this);
-    nav2.setGravity(Gravity.CENTER_VERTICAL);
-    nav2.setBackgroundColor(Ui0.cardColor(this));
-    nav2.setPadding(Ui0.dp(this, 8), 0, Ui0.dp(this, 8), Ui0.dp(this, 8));
-    nav2.addView(navBtn("أ−", () -> setFs(fs - 2)));
-    nav2.addView(navBtn("أ+", () -> setFs(fs + 2)));
-    fsLabel = Ui0.tv(this, "حجم الخط " + fs, 12, Ui0.tx2Color(this), false);
-    fsLabel.setGravity(Gravity.CENTER);
-    nav2.addView(fsLabel, new LinearLayout.LayoutParams(0, -2, 1f));
-    all.addView(nav2);
+    fsLabel = Ui0.tv(this, "", 1, Ui0.tx2Color(this), false);
+    all.addView(hair());
+    all.addView(tabsRow);
 
     final GestureDetector gd = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
       @Override
@@ -188,20 +203,28 @@ public class RiyadReader extends Activity {
 
   private void buildTabs() {
     tabsRow.removeAllViews();
-    String[][] defs = {{"matn", "المتن"}, {"sharh", "الشرح"}, {"takh", "التخريج"}, {"rawi", "الراوي"}, {"aya", "الآية"}};
+    String[][] defs = {{"matn", "المتن", "\uD83D\uDCD6"}, {"sharh", "الشرح", "\uD83D\uDCA1"}, {"takh", "التخريج", "\uD83D\uDCCC"}, {"rawi", "الراوي", "\uD83D\uDC64"}, {"aya", "الآية", "\u2736"}};
     for (final String[] d : defs) {
       final boolean on = d[0].equals(tab);
-      Button b = flat(d[1], on ? 0xFFFFFFFF : Ui0.tx2Color(this));
-      b.setTextSize(12);
-      b.setBackground(Ui0.round(on ? Ui0.accColor(this) : Ui0.cardColor(this), 12, on ? 0 : Ui0.lineColor(this), this));
-      b.setOnClickListener(v -> {
+      LinearLayout item = new LinearLayout(this);
+      item.setOrientation(LinearLayout.VERTICAL);
+      item.setGravity(Gravity.CENTER);
+      item.setPadding(0, Ui0.dp(this, 4), 0, Ui0.dp(this, 4));
+      if (on) item.setBackground(Ui0.round(Ui0.accColor(this), 14, 0, this));
+      TextView ic = Ui0.tv(this, d[2], 18, on ? 0xFFFFFFFF : Ui0.tx2Color(this), false);
+      ic.setGravity(Gravity.CENTER);
+      TextView lb = Ui0.tv(this, d[1], 11, on ? 0xFFFFFFFF : Ui0.tx2Color(this), on);
+      lb.setGravity(Gravity.CENTER);
+      item.addView(ic);
+      item.addView(lb);
+      item.setOnClickListener(v -> {
         tab = d[0];
         buildTabs();
         render();
       });
-      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui0.dp(this, 40), 1f);
+      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
       lp.setMargins(Ui0.dp(this, 3), 0, Ui0.dp(this, 3), 0);
-      tabsRow.addView(b, lp);
+      tabsRow.addView(item, lp);
     }
   }
 
@@ -234,6 +257,12 @@ public class RiyadReader extends Activity {
     return b;
   }
 
+  private String hid() { return "r" + book + ":" + nums[Math.max(0, Math.min(nums.length - 1, idx))]; }
+
+  private void starState() {
+    if (starBtn != null && nums.length > 0) starBtn.setText(Store.p(this).getStringSet("ry_fav", new java.util.HashSet<String>()).contains(book + ":" + nums[Math.max(0, Math.min(nums.length - 1, idx))]) ? "\u2605" : "\u2606");
+  }
+
   private void show() {
     if (nums.length == 0) {
       head.setText("رياض الصالحين");
@@ -243,6 +272,7 @@ public class RiyadReader extends Activity {
     idx = Math.max(0, Math.min(nums.length - 1, idx));
     head.setText("حديث " + nums[idx] + " · " + (idx + 1) + "/" + nums.length);
     Store0.savePos(this, book, idx);
+    starState();
     scroll.scrollTo(0, 0);
     render();
   }

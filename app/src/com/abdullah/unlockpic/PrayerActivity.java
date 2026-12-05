@@ -4,6 +4,7 @@ import android.content.*;
 import android.graphics.*;
 import android.os.Bundle;
 import android.text.InputType;
+import android.view.Gravity;
 import android.widget.*;
 import android.os.Handler;
 import android.os.Looper;
@@ -11,7 +12,7 @@ public class PrayerActivity extends Activity {
   private final Handler countdownHandler = new Handler(Looper.getMainLooper());
   private TextView countdownView;
   private TextView nextNameView;
-  private ProgressBar nextProgress;
+  private RingView nextProgress;
   private final Runnable countdownTick = new Runnable() {
     public void run() { updateCountdown(); countdownHandler.postDelayed(this, 1000L); }
   };
@@ -62,19 +63,28 @@ public class PrayerActivity extends Activity {
     PrayerCalc.Next pnx = PrayerTimes.next(this);
     int nx = pnx == null ? -1 : pnx.index; // sunrise is never "next"; after Isha it is tomorrow's Fajr
     LinearLayout nextCard = Ui.card(this, root, "الصلاة القادمة");
-    nextNameView = Ui.tv(this, "—", 26, Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1], true);
+    int ringCol = Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1];
+    nextNameView = Ui.tv(this, "—", 26, ringCol, true);
+    nextNameView.setGravity(Gravity.CENTER);
     nextCard.addView(nextNameView);
+    nextProgress = new RingView(this, Store.dark(this) ? 0x33FFFFFF : 0x22000000, ringCol);
+    FrameLayout ringBox = new FrameLayout(this);
+    ringBox.addView(nextProgress, new FrameLayout.LayoutParams(-1, -1));
+    LinearLayout inner = new LinearLayout(this);
+    inner.setOrientation(LinearLayout.VERTICAL);
+    inner.setGravity(Gravity.CENTER);
     countdownView = Ui.tv(this, "--:--:--", 34, Store.tx(this), true);
-    countdownView.setPadding(0, Store.dp(this, 2), 0, Store.dp(this, 2));
-    nextCard.addView(countdownView);
-    nextCard.addView(Ui.tv(this, "متبقي على موعد الصلاة", 12, Color.GRAY, false));
-    nextProgress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-    nextProgress.setMax(100);
-    nextProgress.setProgress(0);
-    nextProgress.getProgressDrawable().setColorFilter(Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1], PorterDuff.Mode.SRC_IN);
-    LinearLayout.LayoutParams npl = new LinearLayout.LayoutParams(-1, Store.dp(this, 8));
-    npl.topMargin = Store.dp(this, 8);
-    nextCard.addView(nextProgress, npl);
+    countdownView.setGravity(Gravity.CENTER);
+    inner.addView(countdownView);
+    TextView lbl = Ui.tv(this, "متبقي على موعد الصلاة", 12, Color.GRAY, false);
+    lbl.setGravity(Gravity.CENTER);
+    inner.addView(lbl);
+    ringBox.addView(inner, new FrameLayout.LayoutParams(-1, -1));
+    LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(Store.dp(this, 230), Store.dp(this, 230));
+    rl.gravity = Gravity.CENTER_HORIZONTAL;
+    rl.topMargin = Store.dp(this, 8);
+    rl.bottomMargin = Store.dp(this, 6);
+    nextCard.addView(ringBox, rl);
     String where = sp.getBoolean("pcustom", false)
         ? (sp.getString("pname", "").length() > 0 ? sp.getString("pname", "") : "إحداثيات يدوية")
         : PrayerTimes.CITY[PrayerTimes.cityIndex(this)];

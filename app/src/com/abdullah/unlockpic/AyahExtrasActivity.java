@@ -32,12 +32,34 @@ public class AyahExtrasActivity extends Activity {
   }
 
   private void build() {
-    LinearLayout root = Ui.page(this, "متشابهات وفوائد الآية", 1);
+    LinearLayout root = Ui.page(this, "معاني ومتشابهات وفوائد الآية", 1);
     root.addView(Ui.tv(this, "سورة " + (surahName.length() > 0 ? surahName : String.valueOf(surah)) + " — الآية " + ayah,
         20, Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1], true));
 
     JSONObject mut = WahyContent.mutashabih(this);
     JSONObject faw = WahyContent.fawaid(this);
+
+    List<String[]> meanings = WahyContent.meanings(WahyContent.meaningsDoc(this), surah, ayah);
+    LinearLayout wc = Ui.card(this, root, "معاني الكلمات");
+    if (meanings.isEmpty()) {
+      wc.addView(Ui.tv(this, "مفيش معاني كلمات مسجّلة للآية دي في المصادر.", 14, Color.GRAY, false));
+    } else {
+      String lastBook = null;
+      for (String[] m : meanings) {
+        if (!m[0].equals(lastBook)) {
+          lastBook = m[0];
+          TextView bt = Ui.tv(this, "من كتاب: " + m[0], 12, Color.GRAY, true);
+          bt.setPadding(0, Store.dp(this, 10), 0, Store.dp(this, 2));
+          wc.addView(bt);
+        }
+        TextView row = Ui.tv(this, m[1] + " : " + m[2], 15, Store.tx(this), false);
+        row.setLineSpacing(0, 1.4f);
+        row.setTextIsSelectable(true);
+        row.setPadding(0, Store.dp(this, 4), 0, Store.dp(this, 4));
+        wc.addView(row);
+      }
+      wc.addView(Ui.tv(this, "المصدر: الموسوعة القرآنية quranpedia.net — خدمة غريب القرآن (نسخة 2026-12-01). النصوص كما هي من الكتب.", 11, Color.GRAY, false));
+    }
 
     List<WahyContent.Card> cards = WahyContent.cardsForAyah(mut, surah, ayah);
     LinearLayout mc = Ui.card(this, root, "المتشابهات");

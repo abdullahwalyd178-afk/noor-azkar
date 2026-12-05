@@ -52,7 +52,7 @@ public class MushafActivity extends Activity {
     nav.addView(next, half2);
     root.addView(nav);
 
-    android.widget.Button extras = Ui.btn(this, "متشابهات وفوائد الآية", Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+    android.widget.Button extras = Ui.btn(this, "معاني ومتشابهات وفوائد الآية", Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
     extras.setOnClickListener(v -> pickAyah());
     LinearLayout.LayoutParams el = new LinearLayout.LayoutParams(-1, Store.dp(this, 46));
     el.setMargins(Store.dp(this, 12), Store.dp(this, 2), Store.dp(this, 12), 0);
