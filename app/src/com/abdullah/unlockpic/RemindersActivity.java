@@ -5,18 +5,20 @@ import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import java.util.Calendar;
 import java.util.List;
 
 /** All reminders in one page: prayer notifications, after-prayer azkar, the Quran wird, fasting and quiet mode. */
 public class RemindersActivity extends Activity {
+
   private SharedPreferences sp;
 
   protected void onCreate(Bundle b) {
@@ -40,7 +42,7 @@ public class RemindersActivity extends Activity {
       if (nmm != null && !nmm.areNotificationsEnabled())
         root.addView(Ui.tv(this, "⚠ الإشعارات مغلقة لهذا التطبيق، فلن تظهر التذكيرات. فعّلها من إعدادات الهاتف.", 14, 0xFFC0392B, true));
     } catch (Throwable e) { }
-    root.addView(Ui.tv(this, "كل التذكيرات تتحدد على الجهاز بدون إنترنت. توقيتها غير دقيق: ممكن تتأخر دقائق بسبب توفير البطارية (Doze).", 12, Color.GRAY, false));
+    root.addView(Ui.tv(this, "كل التذكيرات تتحدد على الجهاز بدون إنترنت. التذكيرات العادية توقيتها غير دقيق: ممكن تتأخر دقائق بسبب توفير البطارية (Doze). إشعارات الصلوات والأذان منبّهات دقيقة بتشتغل في وقتها.", 12, Color.GRAY, false));
 
     // ---- prayer notifications ----
     LinearLayout pc = Ui.card(this, root, "إشعارات الصلوات");
@@ -64,7 +66,7 @@ public class RemindersActivity extends Activity {
       Switch s = new Switch(this);
       s.setText("أذكار بعد " + PrayerTimes.NAMES[i]);
       s.setTextColor(Store.tx(this));
-      s.setChecked(sp.getBoolean("pa_" + Alarms.PRAYER_KEYS[i], false));
+      s.setChecked(sp.getBoolean("pa_" + Alarms.PRAYER_KEYS[i], true));
       s.setOnCheckedChangeListener((v, on) -> {
         sp.edit().putBoolean("pa_" + Alarms.PRAYER_KEYS[k], on).apply();
         Alarms.scheduleAll(this);
@@ -81,6 +83,54 @@ public class RemindersActivity extends Activity {
     }
     pc.addView(chips);
 
+    // ---- adhan ----
+    // The adhan settings live here, with the prayer toggles: the adhan sounds only for a prayer
+    // whose notification (pn_<prayer>) is on, and only while the adhan switch below is on.
+    // See docs/ADHAN.md. The Settings hub ("الصلاة والأذان") opens this screen.
+    LinearLayout ac = Ui.card(this, root, "الأذان");
+    ac.addView(Ui.tv(this, "الأذان يشتغل على صوت المنبّه، فبيسمع حتى لو التليفون صامت، وبيتجاهل وضع الهدوء. لازم يكون إشعار الصلاة نفسها شغّال فوق، وإلا مش هيتأذن لها.", 12, Color.GRAY, false));
+    Switch ad = new Switch(this);
+    ad.setText("الأذان عند كل صلاة");
+    ad.setTextColor(Store.tx(this));
+    ad.setChecked(sp.getBoolean("adhan_on", true));
+    ad.setOnCheckedChangeListener((v, on) -> { sp.edit().putBoolean("adhan_on", on).apply(); Alarms.scheduleAll(this); });
+    ac.addView(ad);
+    ac.addView(Ui.tv(this, "صوت الأذان:", 13, Store.tx2(this), false));
+    for (int si = 0; si < AdhanPlan.STYLES.length; si++) {
+      final String st = AdhanPlan.STYLES[si];
+      Button stb = Ui.btn(this, AdhanPlan.STYLE_NAMES_AR[si] + (AdhanPlan.styleOrDefault(sp.getString("adhan_style", AdhanPlan.DEFAULT_STYLE)).equals(st) ? "  ✓" : ""), Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+      stb.setOnClickListener(v -> { sp.edit().putString("adhan_style", st).apply(); build(); });
+      ac.addView(stb);
+    }
+    ac.addView(Ui.tv(this, "المؤذن:", 13, Store.tx2(this), false));
+    for (int vi = 1; vi <= 2; vi++) {
+      final int vv = vi;
+      Button vb = Ui.btn(this, "المؤذن " + vi + (sp.getInt("adhan_voice", AdhanPlan.DEFAULT_VOICE) == vi ? "  ✓" : ""), Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+      vb.setOnClickListener(v -> { sp.edit().putInt("adhan_voice", vv).apply(); build(); });
+      ac.addView(vb);
+    }
+    ac.addView(Ui.tv(this, "عشان الأذان يشتغل في وقته: «عدم الإزعاج» ممكن يكتم صوت المنبّه إلا لو سمحت للتطبيق كاستثناء، وتحسين البطارية ممكن يأخر المنبّهات الدقيقة على بعض الأجهزة، ولازم إذن المنبّه الدقيق وإذن العرض بملء الشاشة (أندرويد 14+) يكونوا مسموحين.", 12, Color.GRAY, false));
+    Button dnd = Ui.btn(this, "استثناء «عدم الإزعاج»", 0xFFE6DCC3, T[0]);
+    dnd.setOnClickListener(v -> { try { startActivity(new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)); } catch (Throwable e) { openAppDetails(); } });
+    ac.addView(dnd);
+    Button bat = Ui.btn(this, "إلغاء تحسين البطارية للتطبيق", 0xFFE6DCC3, T[0]);
+    bat.setOnClickListener(v -> { try { startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName()))); } catch (Throwable e) { openAppDetails(); } });
+    ac.addView(bat);
+    Button exact = Ui.btn(this, "السماح بالمنبّهات الدقيقة", 0xFFE6DCC3, T[0]);
+    exact.setOnClickListener(v -> { try {
+      // Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM (API 31); string literal so this still compiles below API 31.
+      if (android.os.Build.VERSION.SDK_INT >= 31) startActivity(new Intent("android.settings.REQUEST_SCHEDULE_EXACT_ALARM", Uri.parse("package:" + getPackageName())));
+      else openAppDetails();
+    } catch (Throwable e) { openAppDetails(); } });
+    ac.addView(exact);
+    Button fsi = Ui.btn(this, "السماح بالعرض بملء الشاشة", 0xFFE6DCC3, T[0]);
+    fsi.setOnClickListener(v -> { try {
+      // Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT (API 34); string literal so this still compiles below API 34.
+      if (android.os.Build.VERSION.SDK_INT >= 34) startActivity(new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT", Uri.parse("package:" + getPackageName())));
+      else openAppDetails();
+    } catch (Throwable e) { openAppDetails(); } });
+    ac.addView(fsi);
+
     // ---- quran wird ----
     LinearLayout wc = Ui.card(this, root, "ورد القرآن");
     List<String> times = Alarms.wirdTimes(this);
@@ -95,7 +145,7 @@ public class RemindersActivity extends Activity {
     Switch fs = new Switch(this);
     fs.setText("تذكير مساءً بالصيام");
     fs.setTextColor(Store.tx(this));
-    fs.setChecked(sp.getBoolean("f_on", false));
+    fs.setChecked(sp.getBoolean("f_on", true));
     fs.setOnCheckedChangeListener((v, on) -> { sp.edit().putBoolean("f_on", on).apply(); Alarms.scheduleAll(this); });
     fc.addView(fs);
     final Button ftime = Ui.btn(this, "", 0xFFE6DCC3, T[0]);
@@ -135,27 +185,27 @@ public class RemindersActivity extends Activity {
     kc.addView(Ui.tv(this, "منبّه حقيقي (setAlarmClock) بيرنّ على قناة المنبّه، يعني بيصوّت حتى لو صوت الإشعارات مقفول، وبيعرض شاشة منبّه بملء الشاشة فيها إيقاف وتأجيل. بيفضل يرنّ كل 3 ساعات يوم الجمعة لحد ما تخلّصها، وآخر تنبيه قبل 9 مساءً.", 12, Color.GRAY, false));
 
     // ---- alarm style and azkar after prayers ----
-    LinearLayout ac = Ui.card(this, root, "شكل التنبيه وأذكار بعد الصلاة");
+    LinearLayout ac2 = Ui.card(this, root, "شكل التنبيه وأذكار بعد الصلاة");
     Switch aa = new Switch(this);
     aa.setText("كل التذكيرات تبقى منبّه حقيقي (صوت المنبّه)");
     aa.setTextColor(Store.tx(this));
-    aa.setChecked(sp.getBoolean("alarm_all", false));
+    aa.setChecked(sp.getBoolean("alarm_all", true));
     aa.setOnCheckedChangeListener((v, on) -> { sp.edit().putBoolean("alarm_all", on).apply(); Alarms.scheduleAll(this); });
-    ac.addView(aa);
-    ac.addView(Ui.tv(this, "لما يكون مقفول، التذكيرات بتيجي كإشعار عادي (أهدى). لما يتفتح، بتزوّد صوت منبّه على قناة المنبّه.", 12, Color.GRAY, false));
+    ac2.addView(aa);
+    ac2.addView(Ui.tv(this, "لما يكون مقفول، التذكيرات بتيجي كإشعار عادي (أهدى). لما يتفتح، بتزوّد صوت منبّه على قناة المنبّه.", 12, Color.GRAY, false));
     Switch am = new Switch(this);
     am.setText("أذكار الصباح بعد الفجر");
     am.setTextColor(Store.tx(this));
     am.setChecked(sp.getBoolean("az_morning", true));
     am.setOnCheckedChangeListener((v, on) -> { sp.edit().putBoolean("az_morning", on).apply(); Alarms.scheduleAll(this); });
-    ac.addView(am);
+    ac2.addView(am);
     Switch ae = new Switch(this);
     ae.setText("أذكار المساء بعد العصر");
     ae.setTextColor(Store.tx(this));
     ae.setChecked(sp.getBoolean("az_evening", true));
     ae.setOnCheckedChangeListener((v, on) -> { sp.edit().putBoolean("az_evening", on).apply(); Alarms.scheduleAll(this); });
-    ac.addView(ae);
-    ac.addView(Ui.tv(this, "بعد الصلاة بكام دقيقة؟", 13, Store.tx(this), true));
+    ac2.addView(ae);
+    ac2.addView(Ui.tv(this, "بعد الصلاة بكام دقيقة؟", 13, Store.tx(this), true));
     LinearLayout azchips = new LinearLayout(this);
     azchips.setLayoutDirection(android.view.View.LAYOUT_DIRECTION_RTL);
     for (final int mins : new int[]{10, 20, 30, 60}) {
@@ -163,7 +213,7 @@ public class RemindersActivity extends Activity {
       b.setOnClickListener(v -> { sp.edit().putInt("az_delay", mins).apply(); Alarms.scheduleAll(this); build(); });
       azchips.addView(b, new LinearLayout.LayoutParams(0, Store.dp(this, 46), 1f));
     }
-    ac.addView(azchips);
+    ac2.addView(azchips);
 
     // ---- quiet mode ----
     LinearLayout qc = Ui.card(this, root, "وضع الهدوء");
@@ -205,6 +255,10 @@ public class RemindersActivity extends Activity {
     Ui.tint(root, this);
   }
 
+  private void openAppDetails() {
+    try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Throwable e) { }
+  }
+
   private LinearLayout timeRow(String label, final String startKey, final String endKey, int defStart, int defEnd) {
     LinearLayout row = new LinearLayout(this);
     row.setGravity(android.view.Gravity.CENTER_VERTICAL);
@@ -233,5 +287,5 @@ public class RemindersActivity extends Activity {
     for (String s : l) { if (b.length() > 0) b.append(" • "); b.append(s); }
     return b.toString();
   }
-}
 
+}
