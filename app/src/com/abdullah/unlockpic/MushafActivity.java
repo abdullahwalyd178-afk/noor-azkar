@@ -1,6 +1,8 @@
 package com.abdullah.unlockpic;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.GestureDetector;
@@ -9,6 +11,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Mushaf pages (604) rendered from the bundled glyph database, swipe or buttons to turn. */
@@ -49,6 +52,12 @@ public class MushafActivity extends Activity {
     nav.addView(next, half2);
     root.addView(nav);
 
+    android.widget.Button extras = Ui.btn(this, "متشابهات وفوائد الآية", Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+    extras.setOnClickListener(v -> pickAyah());
+    LinearLayout.LayoutParams el = new LinearLayout.LayoutParams(-1, Store.dp(this, 46));
+    el.setMargins(Store.dp(this, 12), Store.dp(this, 2), Store.dp(this, 12), 0);
+    root.addView(extras, el);
+
     final GestureDetector swipe = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
       public boolean onFling(MotionEvent e1, MotionEvent e2, float vx, float vy) {
         if (e1 == null || e2 == null) return false;
@@ -66,6 +75,40 @@ public class MushafActivity extends Activity {
       return;
     }
     render();
+  }
+
+  /** Let the reader pick one ayah of the current page, then open its mutashabih cards and benefits. */
+  private void pickAyah() {
+    List<WahyGlyphs.Line> lines = WahyGlyphs.page(this, page);
+    final List<int[]> keys = new ArrayList<int[]>();
+    final List<String> labels = new ArrayList<String>();
+    for (WahyGlyphs.Line line : lines) {
+      for (WahyGlyphs.Glyph g : line.glyphs) {
+        if (g.sura <= 0 || g.ayah <= 0) continue;
+        boolean seen = false;
+        for (int[] k : keys) {
+          if (k[0] == g.sura && k[1] == g.ayah) { seen = true; break; }
+        }
+        if (seen) continue;
+        keys.add(new int[]{g.sura, g.ayah});
+        String name = WahyGlyphs.surahName(this, g.sura);
+        labels.add((name.length() > 0 ? name : "سورة " + g.sura) + " — الآية " + g.ayah);
+      }
+    }
+    if (keys.isEmpty()) {
+      new AlertDialog.Builder(this).setMessage("مفيش آيات في الصفحة دي.").setPositiveButton("تمام", null).show();
+      return;
+    }
+    new AlertDialog.Builder(this)
+        .setTitle("اختار آية من صفحة " + page)
+        .setItems(labels.toArray(new String[0]), (d, which) -> {
+          int[] k = keys.get(which);
+          Intent it = new Intent(this, AyahExtrasActivity.class);
+          it.putExtra("surah", k[0]);
+          it.putExtra("ayah", k[1]);
+          startActivity(it);
+        })
+        .show();
   }
 
   private void turn(int delta) {

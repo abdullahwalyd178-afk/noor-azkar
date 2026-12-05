@@ -94,6 +94,7 @@ public class AdhanService extends Service {
       Intent open = new Intent(this, AlarmActivity.class);
       open.putExtra("what", what).putExtra("detail", "اضغط لإيقاف الأذان");
       open.putExtra("adhan", true).putExtra("i", prayerIndex);
+      open.putExtra("detail", "الإقامة بعد " + Math.max(1, Store.p(this).getInt("iqama_min", 10)) + " دقائق — اضغط لإيقاف الأذان");
       open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
       PendingIntent full = PendingIntent.getActivity(this, NOTIF_ID, open,
           PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
@@ -103,7 +104,7 @@ public class AdhanService extends Service {
       Notification n = new Notification.Builder(this, "adhan")
           .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
           .setContentTitle(what).setContentText("الأذان يُسمَع الآن — اضغط لإيقافه")
-          .setFullScreenIntent(full, true)
+          .setFullScreenIntent(full, Store.p(this).getBoolean("adhan_fullscreen", true))
           .setContentIntent(full)
           .addAction(new Notification.Action.Builder(null, "إيقاف", stopPi).build())
           .setOngoing(true)
