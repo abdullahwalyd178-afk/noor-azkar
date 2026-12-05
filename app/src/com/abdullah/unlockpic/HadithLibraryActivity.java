@@ -89,6 +89,8 @@ public class HadithLibraryActivity extends Activity {
   protected void onCreate(Bundle b) {
     super.onCreate(b);
 
+    String startTopic = getIntent().getStringExtra("topic");
+    if (startTopic != null) topic = startTopic;
     String start = getIntent().getStringExtra("collection");
     if ("nawawi".equals(start) || "qudsi".equals(start) || "riyad".equals(start) || "fav".equals(start)) filter = start;
 
@@ -106,6 +108,7 @@ public class HadithLibraryActivity extends Activity {
     sharhJson = Store.asset(this, HadithSharah.ASSET);
 
     LinearLayout root = Ui.page(this, HadithCollectionPresentation.libraryTitle(), -1);
+    try { HadithBar.attach(this, (LinearLayout) ((View) root.getParent()).getParent()); } catch (Exception ignored) { }
 
     final EditText s = new EditText(this); searchInput = s; s.setHint("ابحث بالنص أو الراوي أو المصدر أو الكتاب");
     s.setSingleLine(true);
@@ -114,6 +117,8 @@ public class HadithLibraryActivity extends Activity {
     s.setBackground(Store.box(Store.cardBg(this), 15, this, Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
     LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-1, -2); sl.setMargins(Store.dp(this, 14), Store.dp(this, 10), Store.dp(this, 14), 0);
     root.addView(s, sl);
+    String startQ = getIntent().getStringExtra("q");
+    if (startQ != null) s.setText(startQ);
 
     filterRow = new LinearLayout(this);
     filterRow.setOrientation(LinearLayout.HORIZONTAL);

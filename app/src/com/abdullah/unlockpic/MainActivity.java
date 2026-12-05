@@ -148,7 +148,7 @@ public class MainActivity extends Activity {
     LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(-1, -2);
     tl.setMargins(Store.dp(this, 10), Store.dp(this, 6), Store.dp(this, 10), 0);
     root.addView(top, tl);
-    addTile(top, "\uD83D\uDCD7", "رياض الصالحين", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, RiyadBooks.class)));
+    addTile(top, "\uD83D\uDCD7", "رياض الصالحين", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, HadithHubActivity.class)));
     addTile(top, "\uD83D\uDCD6", "المصحف", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, QuranReaderActivity.class)));
     addTile(top, "\uD83C\uDF93", "تعلم التجويد", 0xFFE8D9A8, 0xFFB08A3E, 0xFF2B2410, () -> startActivity(new Intent(this, TajweedHome.class)));
     addTile(top, "\uD83D\uDCDD", "الحفظ والمراجعة", 0xFFFFD35C, 0xFFE0A500, 0xFF3A2A00, () -> startActivity(new Intent(this, HifzActivity.class)));
@@ -272,7 +272,7 @@ public class MainActivity extends Activity {
     // replaced by one tile that opens the unified library; the per-collection
     // filters live inside the library, and HadithActivity forwards old
     // intents there, so nothing that pointed at the old screens is orphaned.
-    addTile(r3, "📖", "مكتبة الأحاديث", 0xFF5CC8E8, 0xFF2A8FBF, 0xFF06293A, () -> startActivity(new Intent(this, HadithLibraryActivity.class)));
+    addTile(r3, "📖", "مكتبة الأحاديث", 0xFF5CC8E8, 0xFF2A8FBF, 0xFF06293A, () -> startActivity(new Intent(this, HadithHubActivity.class)));
     LinearLayout r5 = new LinearLayout(this), r6 = new LinearLayout(this);
     root.addView(r5, rl); root.addView(r6, rl);
     addTile(r5, "⏰", "التذكيرات", 0xFF7FD8D8, 0xFF2AA3A3, 0xFF063333, () -> startActivity(new Intent(this, RemindersActivity.class)));
