@@ -40,12 +40,12 @@ jobs:
           git config user.name "Instinct Agent"
           git config user.email "agent@instinct.com"
           git add -A
-          git commit -m "v${TAG}: full signed build with bundled assets, notes, test fixes"
+          git commit -m "${TAG}: full signed build with bundled assets, notes, test fixes"
           git push origin HEAD:integration/all-features
       - name: Publish release
         run: |
           if gh release view "${TAG}" >/dev/null 2>&1; then
             gh release upload "${TAG}" "releases/NoorAzkar-release-${TAG}.apk" --clobber
           else
-            gh release create "${TAG}" --title "Noor Azkar v${TAG}" --notes-file "releases/${TAG}-notes.md" "releases/NoorAzkar-release-${TAG}.apk"
+            gh release create "${TAG}" --title "Noor Azkar ${TAG}" --notes-file "releases/${TAG}-notes.md" "releases/NoorAzkar-release-${TAG}.apk"
           fi
