@@ -72,7 +72,7 @@ public final class HadithSharah {
    */
   public static String missingNote(String collection) {
     if (COLLECTION_NAWAWI.equals(collection)) {
-      return "لم يُرفق شرح لهذا الحديث بعد. الشرح المقترح: «شرح الأربعين النووية» المنسوب لابن دقيق العيد (ت 702هـ).";
+      return "لم يُرفق شرح لهذا الحديث بعد. الشرح المقترح: «شرح الأربعين النووية» لابن عثيمين (ت 1421هـ).";
     }
     if (COLLECTION_QUDSI.equals(collection)) {
       return "لم يُرفق شرح لهذا الحديث بعد، ولا يوجد شرح كلاسيكي مرفق للأحاديث القدسية حتى الآن.";
