@@ -195,17 +195,17 @@ public final class MushafSkin {
   private static Typeface uiRegular, uiBold;
 
   /**
-   * The interface face: Tajawal (OFL), the face the approved mockups were drawn in, so the built screens
-   * match the reference; IBM Plex Sans Arabic is the runner-up from the font comparison. Used for the
+   * The interface face: IBM Plex Sans Arabic (OFL), chosen over Tajawal, Cairo and Readex Pro after
+   * comparing them on the same card at small sizes. Used for the
    * khatma cards and the other reading screens so the numbers and labels stay legible.
    */
   static Typeface ui(Context c, boolean bold) {
     if (uiRegular == null) {
-      try { uiRegular = Typeface.createFromAsset(c.getAssets(), "fonts/Tajawal-Regular.ttf"); }
+      try { uiRegular = Typeface.createFromAsset(c.getAssets(), "fonts/IBMPlexSansArabic-Regular.ttf"); }
       catch (Throwable e) { uiRegular = Typeface.SANS_SERIF; }
     }
     if (uiBold == null) {
-      try { uiBold = Typeface.createFromAsset(c.getAssets(), "fonts/Tajawal-Bold.ttf"); }
+      try { uiBold = Typeface.createFromAsset(c.getAssets(), "fonts/IBMPlexSansArabic-Bold.ttf"); }
       catch (Throwable e) { uiBold = Typeface.create(uiRegular, Typeface.BOLD); }
     }
     return bold ? uiBold : uiRegular;
