@@ -5,21 +5,27 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
 /**
  * Every reminder this app schedules: the daily wird times, the prayer notifications with the after-prayer azkar,
- * and the fasting reminder. Alarms use setAndAllowWhileIdle (no exact-alarm permission is requested), so a reminder
- * can arrive a few minutes late. Nothing here needs a network.
+ * and the fasting reminder. Plain reminders use setAndAllowWhileIdle (no exact-alarm permission is requested), so a reminder
+ * can arrive a few minutes late. Prayer alarms are real alarms (setAlarmClock: exact, shows the alarm icon) so the
+ * adhan sounds at the prayer time even in Doze; the after-prayer azkar stays on the inexact path.
+ * Nothing here needs a network.
  */
 public final class Alarms {
+
   public static final String A_WIRD = "wird", A_PRAYER = "prayer", A_AFTER = "after", A_FAST = "fast", A_BUSY = "busy",
       A_RING = "ring", A_KAHF = "kahf", A_MORNING = "morning", A_EVENING = "evening";
-  static final int RC_WIRD = 1000, RC_PRAYER = 1100, RC_AFTER = 1200, RC_FAST = 1300, RC_BUSY = 1400, RC_RING = 1500, RC_KAHF = 1600, RC_MORNING = 1700, RC_EVENING = 1800;
+
+  static final int RC_WIRD = 1000, RC_PRAYER = 1100, RC_AFTER = 1200, RC_FAST = 1300, RC_BUSY = 1400, RC_RING = 1500, RC_KAHF = 1600, RC_MORNING = 1700,
+      RC_EVENING = 1800, RC_ADHAN = 1900;
+
   static final String[] PRAYER_KEYS = {"fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"};
+
   static final String DEFAULT_TIMES = "06:30,15:00,21:30";
 
   private Alarms() {}
@@ -42,6 +48,7 @@ public final class Alarms {
   }
 
   // ---- real alarms (setAlarmClock: exact, shows the alarm icon, rings on the alarm stream) ----
+
   public static void setExactAlarm(Context c, int rc, long at, Intent in) {
     AlarmManager am = c.getSystemService(AlarmManager.class);
     if (am == null) return;
@@ -50,6 +57,10 @@ public final class Alarms {
     Intent open = new Intent(c, AlarmActivity.class);
     open.putExtra("what", in.getStringExtra("what"));
     open.putExtra("detail", in.getStringExtra("detail"));
+    // Carry the adhan marker through, so opening the screen from the alarm icon behaves like the adhan screen
+    // (no beep restart, snooze replays the adhan instead of the beep).
+    open.putExtra("adhan", in.getBooleanExtra("adhan", false));
+    open.putExtra("i", in.getIntExtra("i", 0));
     open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     PendingIntent show = PendingIntent.getActivity(c, rc, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     try {
@@ -71,7 +82,24 @@ public final class Alarms {
     setExactAlarm(c, RC_RING, System.currentTimeMillis() + Math.max(1, minutes) * 60000L, in);
   }
 
+  /**
+   * Snooze the adhan: it plays again after `minutes` (the beep snooze in snooze() is separate).
+   * This re-fires the A_PRAYER alarm for that prayer under its own request code, so the regular
+   * prayer alarm (RC_PRAYER + index, already rescheduled for the next day by the receiver) is
+   * left alone; the receiver's adhan branch plays the adhan again when it fires.
+   */
+  public static void snoozeAdhan(Context c, int minutes, int prayerIndex) {
+    int idx = Math.max(0, Math.min(PrayerTimes.NAMES.length - 1, prayerIndex));
+    if (idx == PrayerCalc.SUNRISE) idx = PrayerCalc.FAJR;
+    Intent in = intent(c, A_PRAYER, idx);
+    in.putExtra("adhan", true);
+    in.putExtra("what", "حان وقت " + PrayerTimes.NAMES[idx]);
+    in.putExtra("detail", "الأذان يُسمَع الآن — اضغط لإيقافه");
+    setExactAlarm(c, RC_ADHAN + idx, System.currentTimeMillis() + Math.max(1, minutes) * 60000L, in);
+  }
+
   // ---- Friday Surat al-Kahf ----
+
   static final int KAHF_CHUNKS = 11, KAHF_CHUNK_AYAT = 10;
 
   static boolean kahfDone(Context c) { return Store.p(c).getBoolean("kahf_done|" + Store.today(), false); }
@@ -114,6 +142,7 @@ public final class Alarms {
   }
 
   // ---- daily wird ----
+
   public static List<String> wirdTimes(Context c) {
     String s = Store.p(c).getString("wtimes", DEFAULT_TIMES);
     List<String> out = new ArrayList<String>();
@@ -153,17 +182,32 @@ public final class Alarms {
   public static void cancelDefer(Context c) { cancel(c, RC_BUSY, intent(c, A_BUSY, 0)); }
 
   // ---- prayers and the azkar after them ----
+
   static void schedulePrayers(Context c) {
     SharedPreferences p = Store.p(c);
     int delay = Math.max(0, Math.min(60, p.getInt("pa_delay", 10)));
+    boolean adhanOn = p.getBoolean("adhan_on", true);
     for (int i = 0; i < 6; i++) {
       if (i == PrayerCalc.SUNRISE) continue;
       long ms = nextPrayerMillis(c, i);
-      if (p.getBoolean("pn_" + PRAYER_KEYS[i], true) && ms > 0) setAlarm(c, RC_PRAYER + i, ms, intent(c, A_PRAYER, i));
-      else cancel(c, RC_PRAYER + i, intent(c, A_PRAYER, i));
-      if (p.getBoolean("pa_" + PRAYER_KEYS[i], false) && ms > 0) setAlarm(c, RC_AFTER + i, ms + delay * 60000L, intent(c, A_AFTER, i));
+      // The prayer alarm itself is exact (setAlarmClock): the adhan must sound at the prayer time,
+      // even in Doze, and the receiver starts the adhan before the quiet-hours check, so Fajr —
+      // inside the default 22:00-06:00 quiet window — is not swallowed. The same per-prayer toggle
+      // (pn_<prayer>) gates both the notification and the adhan.
+      if (p.getBoolean("pn_" + PRAYER_KEYS[i], true) && ms > 0) {
+        Intent pi = intent(c, A_PRAYER, i);
+        if (adhanOn) {
+          pi.putExtra("adhan", true);
+          pi.putExtra("what", "حان وقت " + PrayerTimes.NAMES[i]);
+          pi.putExtra("detail", "الأذان يُسمَع الآن — اضغط لإيقافه");
+        }
+        setExactAlarm(c, RC_PRAYER + i, ms, pi);
+      } else cancel(c, RC_PRAYER + i, intent(c, A_PRAYER, i));
+      // After-prayer azkar stays on the inexact path: a notification a few minutes late is fine.
+      if (p.getBoolean("pa_" + PRAYER_KEYS[i], true) && ms > 0) setAlarm(c, RC_AFTER + i, ms + delay * 60000L, intent(c, A_AFTER, i));
       else cancel(c, RC_AFTER + i, intent(c, A_AFTER, i));
     }
+
     // morning azkar after Fajr, evening azkar after Asr
     int ad = Math.max(0, Math.min(120, p.getInt("az_delay", 20)));
     long fajr = nextPrayerMillis(c, PrayerCalc.FAJR);
@@ -184,10 +228,11 @@ public final class Alarms {
   }
 
   // ---- fasting reminder (the evening before) ----
+
   static void scheduleFasting(Context c) {
     SharedPreferences p = Store.p(c);
     Intent i = intent(c, A_FAST, 0);
-    if (!p.getBoolean("f_on", false)) { cancel(c, RC_FAST, i); return; }
+    if (!p.getBoolean("f_on", true)) { cancel(c, RC_FAST, i); return; }
     int h = Math.max(0, Math.min(23, p.getInt("f_h", 20))), m = Math.max(0, Math.min(59, p.getInt("f_m", 0)));
     Calendar t = Calendar.getInstance();
     t.set(Calendar.HOUR_OF_DAY, h); t.set(Calendar.MINUTE, m); t.set(Calendar.SECOND, 0); t.set(Calendar.MILLISECOND, 0);
@@ -196,6 +241,7 @@ public final class Alarms {
   }
 
   // ---- helpers ----
+
   static long nextTimeOfDay(int minuteOfDay) {
     Calendar t = Calendar.getInstance();
     t.set(Calendar.HOUR_OF_DAY, minuteOfDay / 60);
@@ -225,4 +271,5 @@ public final class Alarms {
     if (am == null) return;
     am.cancel(PendingIntent.getBroadcast(c, rc, in, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
   }
+
 }
