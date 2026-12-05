@@ -1,4 +1,5 @@
 package com.abdullah.unlockpic;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -21,8 +22,11 @@ import java.util.Set;
 
 /** Versioned, local-only backup for app preferences and user-created content. */
 public class BackupRestoreActivity extends Activity {
+
   private static final int REQUEST_EXPORT = 301;
+
   private static final int REQUEST_IMPORT = 302;
+
   private static final int MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 
   protected void onCreate(Bundle state) {
@@ -155,7 +159,8 @@ public class BackupRestoreActivity extends Activity {
       ZekrWidget.refresh(this);
       Remind.schedule(this);
       Alarms.scheduleAll(this);
-      boolean enabled = Store.p(this).getBoolean("on", false);
+      // WP4 activate-all: a backup that never stored "on" restores with the service ON (was: OFF).
+      boolean enabled = Store.p(this).getBoolean("on", true);
       if (enabled && android.provider.Settings.canDrawOverlays(this)) {
         startForegroundService(new Intent(this, WatchService.class));
       } else {
@@ -173,5 +178,5 @@ public class BackupRestoreActivity extends Activity {
     String message = e.getMessage();
     return message == null || message.trim().isEmpty() ? "خطأ غير معروف" : message;
   }
-}
 
+}
