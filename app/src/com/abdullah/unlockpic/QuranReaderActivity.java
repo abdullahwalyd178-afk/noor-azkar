@@ -27,6 +27,18 @@ public class QuranReaderActivity extends Activity {
 
   protected void onCreate(Bundle state) {
     super.onCreate(state);
+    // Default: the 604-page mushaf. Plain text only when asked ("text"), or when audio is requested.
+    if (!getIntent().getBooleanExtra("text", false) && !getIntent().getBooleanExtra("play", false)
+        && WahyGlyphs.ensureReady(this)) {
+      int rs = getIntent().getIntExtra("surah", 0), ra = getIntent().getIntExtra("ayah", 0);
+      int pg = getIntent().getIntExtra("page", 0);
+      if (rs > 0 && ra > 0) pg = WahyGlyphs.pageOf(this, rs, ra);
+      android.content.Intent open = new android.content.Intent(this, MushafActivity.class);
+      if (pg > 0) open.putExtra("page", pg);
+      startActivity(open);
+      finish();
+      return;
+    }
     LinearLayout root = Ui.page(this, "المصحف الشريف", -1);
     try {
       index = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt"));
@@ -54,15 +66,9 @@ public class QuranReaderActivity extends Activity {
       if (savedIndex >= 0) page = index.page[savedIndex];
       else page = Store.p(this).getInt("quran_reader_page", 1);
     }
+    if (getIntent().getIntExtra("page", 0) > 0 && targetIndex < 0) page = getIntent().getIntExtra("page", page);
     page = clampPage(page);
 
-    Button mushaf = Ui.btn(this, "وضع المصحف (604 صفحة)", Store.theme(this)[2], Store.theme(this)[0]);
-    mushaf.setOnClickListener(v -> {
-      android.content.Intent open = new android.content.Intent(this, MushafActivity.class);
-      open.putExtra("page", page);
-      startActivity(open);
-    });
-    root.addView(mushaf);
 
     LinearLayout controls = Ui.card(this, root, "التنقّل في المصحف");
     List<String> surahNames = new ArrayList<String>();

@@ -33,8 +33,8 @@ public class MushafView extends View {
 
   public MushafView(Context c) {
     super(c);
-    int ink = Store.dark(c) ? 0xFFEDE7DA : 0xFF1B1B1B;
-    int mark = Store.dark(c) ? 0xFFD9C79A : 0xFF8A5B2A;
+    int ink = 0xFF1B1B1B;
+    int mark = 0xFF8A5B2A;
     wordPaint.setColor(ink);
     bannerPaint.setColor(ink);
     numberPaint.setColor(mark);
@@ -42,7 +42,7 @@ public class MushafView extends View {
     circlePaint.setStyle(Paint.Style.STROKE);
     circlePaint.setColor(mark);
     circlePaint.setStrokeWidth(Math.max(1f, Store.dp(c, 1)));
-    setBackgroundColor(Store.dark(c) ? 0xFF14171C : 0xFFFFFCF4);
+    setBackgroundColor(0xFFFBF3DC);
   }
 
   public void setPage(int page, List<WahyGlyphs.Line> lines, Typeface pageFace, Typeface bannerFace) {
@@ -82,7 +82,6 @@ public class MushafView extends View {
     if (widest <= 0f) return;
     float size = Math.min(ref * (availW / widest), rowH * 0.68f);
     if (size < 4f) size = 4f;
-    float k = size / ref;
     wordPaint.setTextSize(size);
     bannerPaint.setTextSize(size);
     numberPaint.setTextSize(size * 0.62f);
@@ -90,10 +89,10 @@ public class MushafView extends View {
     float baseline = pad + rowH * 0.72f;
     for (WahyGlyphs.Line line : lines) {
       float total = 0f;
-      for (WahyGlyphs.Glyph g : line.glyphs) total += advance(g) * k;
+      for (WahyGlyphs.Glyph g : line.glyphs) total += advance(g);
       float x = pad + Math.max(0f, (availW - total) / 2f);
       for (WahyGlyphs.Glyph g : line.glyphs) {
-        float adv = advance(g) * k;
+        float adv = advance(g);
         if (g.isWord()) {
           if (g.code != null && g.code.length() > 0) canvas.drawText(g.code, x, baseline, wordPaint);
         } else if (g.isBanner()) {
