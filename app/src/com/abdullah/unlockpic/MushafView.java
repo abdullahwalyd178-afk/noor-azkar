@@ -102,7 +102,9 @@ public class MushafView extends View {
       if (total > widest) widest = total;
     }
     if (widest <= 0f) return;
-    float size = Math.min(ref * (availW / widest), rowH * 0.68f);
+    // Row height limits the size: the QCF faces' real ink is about 1.4 em tall (the nominal
+    // ascent+descent is far larger and would shrink the page), so size = rowH * 0.94 / 1.4.
+    float size = Math.min(ref * (availW / widest), rowH * 0.67f);
     if (size < 4f) size = 4f;
     wordPaint.setTextSize(size);
     bannerPaint.setTextSize(size);
@@ -111,6 +113,7 @@ public class MushafView extends View {
     hitRects.clear();
     hitGlyphs.clear();
     float baseline = pad + rowH * 0.72f;
+    float rowTop = pad;
     for (WahyGlyphs.Line line : lines) {
       float total = 0f;
       for (WahyGlyphs.Glyph g : line.glyphs) total += advance(g);
@@ -118,7 +121,7 @@ public class MushafView extends View {
       for (WahyGlyphs.Glyph g : line.glyphs) {
         float adv = advance(g);
         if ((g.isWord() || g.isMarker()) && g.sura > 0) {
-          float top = baseline - rowH * 0.72f;
+          float top = rowTop;
           hitRects.add(new float[]{x, top, x + adv, top + rowH});
           hitGlyphs.add(g);
           if (selSura > 0 && g.sura == selSura && g.ayah == selAyah) {
@@ -142,6 +145,7 @@ public class MushafView extends View {
         x += adv;
       }
       baseline += rowH;
+      rowTop += rowH;
     }
   }
 
