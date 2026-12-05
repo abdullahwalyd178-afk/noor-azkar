@@ -12,6 +12,7 @@ public class PrayerActivity extends Activity {
   private final Handler countdownHandler = new Handler(Looper.getMainLooper());
   private TextView countdownView;
   private TextView nextNameView;
+  private TextView countLabel;
   private ArcView nextProgress;
   private final Runnable countdownTick = new Runnable() {
     public void run() { updateCountdown(); countdownHandler.postDelayed(this, 1000L); }
@@ -28,10 +29,24 @@ public class PrayerActivity extends Activity {
       return;
     }
     long now = System.currentTimeMillis();
-    long ms = Math.max(0L, next.millis - now);
-    long seconds = ms / 1000L;
-    long hours = seconds / 3600L, minutes = (seconds % 3600L) / 60L, secs = seconds % 60L;
-    countdownView.setText(String.format(java.util.Locale.US, "%02d:%02d:%02d", hours, minutes, secs));
+    int window = Math.max(5, Store.p(this).getInt("after_min", 45));
+    long lastAdhan = previousMillis(next);
+    boolean countingUp = lastAdhan > 0 && now - lastAdhan <= window * 60000L;
+    if (countingUp) {
+      // Just after the adhan: count up, with a plus, until the window closes.
+      long passed = (now - lastAdhan) / 1000L;
+      countdownView.setText("+" + String.format(java.util.Locale.US, "%02d:%02d",
+          passed / 60L, passed % 60L));
+      countdownView.setTextColor(MushafSkin.GREEN);
+      if (countLabel != null) countLabel.setText("من الأذان — بعد " + window + " دقيقة يبدأ العد التنازلي");
+    } else {
+      long ms = Math.max(0L, next.millis - now);
+      long seconds = ms / 1000L;
+      long hours = seconds / 3600L, minutes = (seconds % 3600L) / 60L, secs = seconds % 60L;
+      countdownView.setText("\u2212" + String.format(java.util.Locale.US, "%02d:%02d:%02d", hours, minutes, secs));
+      countdownView.setTextColor(MushafSkin.GOLD2);
+      if (countLabel != null) countLabel.setText("متبقي على موعد الصلاة");
+    }
     if (nextNameView != null) {
       nextNameView.setText(PrayerTimes.NAMES[next.index] + (next.tomorrow ? " (غدًا)" : ""));
     }
@@ -77,9 +92,9 @@ public class PrayerActivity extends Activity {
     countdownView = Ui.tv(this, "--:--:--", 34, Store.tx(this), true);
     countdownView.setGravity(Gravity.CENTER);
     inner.addView(countdownView);
-    TextView lbl = Ui.tv(this, "متبقي على موعد الصلاة", 12, Color.GRAY, false);
-    lbl.setGravity(Gravity.CENTER);
-    inner.addView(lbl);
+    countLabel = Ui.tv(this, "متبقي على موعد الصلاة", 12, Color.GRAY, false);
+    countLabel.setGravity(Gravity.CENTER);
+    inner.addView(countLabel);
     ringBox.addView(inner, new FrameLayout.LayoutParams(-1, -1));
     LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(Store.dp(this, 230), Store.dp(this, 230));
     rl.gravity = Gravity.CENTER_HORIZONTAL;
@@ -223,6 +238,26 @@ public class PrayerActivity extends Activity {
       sp.edit().putLong("plat", Double.doubleToLongBits(a)).putLong("plng", Double.doubleToLongBits(o)).putBoolean("pcustom", true).apply(); root_rebuild();
     } catch (Exception e) { Toast.makeText(this, "أرقام غير صحيحة (العرض من -90 إلى 90 والطول من -180 إلى 180)", Toast.LENGTH_SHORT).show(); } });
     cu.addView(sv);
+    LinearLayout wc = Ui.card(this, root, "عدّاد ما بعد الأذان");
+    final int afterNow = sp.getInt("after_min", 45);
+    wc.addView(Ui.tv(this, "بعد الأذان يعدّ التطبيق تصاعديًا بعلامة + لمدة " + afterNow
+        + " دقيقة، وبعدها يتحول للعد التنازلي بعلامة − للصلاة اللي بعدها.", 12, Color.GRAY, false));
+    LinearLayout wrow = new LinearLayout(this);
+    wrow.setGravity(Gravity.CENTER_VERTICAL);
+    Button wMinus = Ui.btn(this, "− 5", Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+    Button wPlus = Ui.btn(this, "+ 5", Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+    wMinus.setOnClickListener(v -> {
+      sp.edit().putInt("after_min", Math.max(5, sp.getInt("after_min", 45) - 5)).apply();
+      root_rebuild();
+    });
+    wPlus.setOnClickListener(v -> {
+      sp.edit().putInt("after_min", Math.min(120, sp.getInt("after_min", 45) + 5)).apply();
+      root_rebuild();
+    });
+    wrow.addView(wMinus, new LinearLayout.LayoutParams(0, -2, 1f));
+    wrow.addView(wPlus, new LinearLayout.LayoutParams(0, -2, 1f));
+    wc.addView(wrow);
+
     // ---- adhan + persistent countdown ----
     LinearLayout ac = Ui.card(this, root, "الأذان والعدّاد");
     ac.addView(Ui.tv(this, "الأذان يشتغل على صوت المنبّه، فبيسمع حتى لو التليفون صامت. ملاحظات مهمة: «عدم الإزعاج» ممكن يكتمه إلا لو سمحت للتطبيق كاستثناء، والبطارية ممكن تأخره على بعض الأجهزة — راجع إعدادات عدم الإزعاج والبطارية.", 12, Color.GRAY, false));
