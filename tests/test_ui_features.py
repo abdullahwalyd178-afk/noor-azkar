@@ -5,12 +5,12 @@ SRC = 'app/src/com/abdullah/unlockpic/'
 
 class UiFeatures(unittest.TestCase):
     def test_popup_prefs_used_by_service_and_settings(self):
-        w, st = S(SRC + 'WatchService.java'), S(SRC + 'SettingsActivity.java')
+        w, st = S(SRC + 'WatchService.java'), S(SRC + 'SettingsSectionActivity.java')
         for k in ['popup_w', 'popup_h', 'popup_y', 'popup_x', 'popup_ts', 'popup_op', 'popup_secs']:
             self.assertIn('"%s"' % k, w, k + ' read by service')
             self.assertIn('"%s"' % k, st, k + ' set in settings')
     def test_category_toggles_default_on_and_filter(self):
-        s, st = S(SRC + 'Store.java'), S(SRC + 'SettingsActivity.java')
+        s, st = S(SRC + 'Store.java'), S(SRC + 'SettingsSectionActivity.java')
         for k in ['pc_dhikr', 'pc_dua', 'pc_custom']:
             self.assertIn('"%s"' % k, s); self.assertIn('"%s"' % k, st)
         self.assertIn('getBoolean(kind, true)', s)

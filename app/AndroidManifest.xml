@@ -13,6 +13,11 @@
   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
   <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
   <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <!-- Adhan (WP1): keep the adhan playing with the screen locked; the adhan service is a mediaPlayback foreground service; DND-exemption and battery-exemption requests. -->
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+  <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
+  <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
   <application android:label="نور الأذكار" android:icon="@mipmap/ic_launcher" android:supportsRtl="true"
       android:theme="@android:style/Theme.Material.Light.NoActionBar">
     <activity android:name=".MainActivity" android:exported="true">
@@ -25,12 +30,14 @@
     <activity android:name=".QiblaActivity" android:exported="false"/>
     <activity android:name=".DeedsActivity" android:exported="false"/>
     <activity android:name=".SettingsActivity" android:exported="false"/>
+    <activity android:name=".SettingsSectionActivity" android:exported="false"/>
     <activity android:name=".ReaderActivity" android:exported="false"/>
     <activity android:name=".TasbeehActivity" android:exported="false"/>
     <activity android:name=".SalawatActivity" android:exported="false"/>
     <activity android:name=".ThemeActivity" android:exported="false"/>
     <activity android:name=".HadithActivity" android:exported="false"/>
     <activity android:name=".HadithDetailActivity" android:exported="false"/>
+    <activity android:name=".HadithLibraryActivity" android:exported="false"/>
     <activity android:name=".ZekrActivity" android:exported="false"/>
     <activity android:name=".SearchActivity" android:exported="false"/>
     <activity android:name=".RemindersActivity" android:exported="false"/>
@@ -68,6 +75,7 @@
         android:exported="false" android:grantUriPermissions="true"/>
     <service android:name=".WatchService" android:exported="false"/>
     <service android:name=".RingService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+    <service android:name=".AdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
     <receiver android:name=".BootReceiver" android:exported="false">
       <intent-filter>
         <action android:name="android.intent.action.BOOT_COMPLETED"/>
@@ -78,4 +86,3 @@
     </receiver>
   </application>
 </manifest>
-

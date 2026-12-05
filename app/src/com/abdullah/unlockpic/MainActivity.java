@@ -216,7 +216,12 @@ public class MainActivity extends Activity {
       c.setOnClickListener(v -> { sp.edit().putInt("interval", LEVELS[k]).apply(); reload(); build(); });
       chips.addView(c, new LinearLayout.LayoutParams(0, -2, 1f));
     }
-    boolean on = sp.getBoolean("on", false);
+    // WP4: the lock-screen azkar service defaults to ON (was false). The three
+    // read sites below (label, toggle, reload) all use the new default; the
+    // toggle still turns it off when the user asks. Note: nothing starts the
+    // service in onCreate, so on a truly fresh install the button reads
+    // "إيقاف" before the service has actually started (boot / first toggle).
+    boolean on = sp.getBoolean("on", true);
     Button pw = Ui.btn(this, on ? "⏸ إيقاف التطبيق" : "▶ تشغيل", T[1], Color.WHITE);
     cc0.addView(pw);
     pw.setOnClickListener(v -> toggle());
@@ -263,8 +268,11 @@ public class MainActivity extends Activity {
     rl.setMargins(Store.dp(this, 10), Store.dp(this, 4), Store.dp(this, 10), 0);
     LinearLayout r3 = new LinearLayout(this);
     root.addView(r3, rl);
-    addTile(r3, "📖", "الأربعون النووية", 0xFF5CC8E8, 0xFF2A8FBF, 0xFF06293A, () -> Ui.open(this, HadithActivity.class, 0));
-    addTile(r3, "✨", "الأربعون القدسية", 0xFFB6E36B, 0xFF6BB82F, 0xFF1D3A05, () -> Ui.open(this, HadithActivity.class, 1));
+    // WP3: the two old tiles (Nawawi / Qudsi, via HadithActivity "m" 0/1) are
+    // replaced by one tile that opens the unified library; the per-collection
+    // filters live inside the library, and HadithActivity forwards old
+    // intents there, so nothing that pointed at the old screens is orphaned.
+    addTile(r3, "📖", "مكتبة الأحاديث", 0xFF5CC8E8, 0xFF2A8FBF, 0xFF06293A, () -> startActivity(new Intent(this, HadithLibraryActivity.class)));
     LinearLayout r5 = new LinearLayout(this), r6 = new LinearLayout(this);
     root.addView(r5, rl); root.addView(r6, rl);
     addTile(r5, "⏰", "التذكيرات", 0xFF7FD8D8, 0xFF2AA3A3, 0xFF063333, () -> startActivity(new Intent(this, RemindersActivity.class)));
@@ -316,7 +324,7 @@ public class MainActivity extends Activity {
   }
   private void toggle() {
     SharedPreferences sp = Store.p(this);
-    if (!sp.getBoolean("on", false)) {
+    if (!sp.getBoolean("on", true)) {
       if (!Settings.canDrawOverlays(this)) { Toast.makeText(this, "اسمح بالظهور فوق التطبيقات من الإعدادات", Toast.LENGTH_LONG).show(); Ui.go(this, 3); return; }
       sp.edit().putBoolean("on", true).apply();
       startForegroundService(new Intent(this, WatchService.class));
@@ -327,7 +335,7 @@ public class MainActivity extends Activity {
     build();
   }
   private void reload() {
-    if (Store.p(this).getBoolean("on", false)) startForegroundService(new Intent(this, WatchService.class));
+    if (Store.p(this).getBoolean("on", true)) startForegroundService(new Intent(this, WatchService.class));
   }
 }
 

@@ -1,7 +1,9 @@
 package com.abdullah.unlockpic;
 
+
 /** Keeps collection membership distinct from the religious classification of each record. */
 final class HadithCollectionPresentation {
+
   private HadithCollectionPresentation() {}
 
   static String collectionTitle(boolean qudsi) {
@@ -25,5 +27,24 @@ final class HadithCollectionPresentation {
     if ("qudsi".equals(kind)) return "الأحاديث القدسية";
     if ("nabawi".equals(kind)) return "حديث نبوي ملحق بالمجموعة (ليس قدسيًا)";
     return "مجموعة غير محددة";
+  }
+
+  /** Title of the unified library screen. */
+  static String libraryTitle() {
+    return "مكتبة الأحاديث";
+  }
+
+  /** Short label of a library filter: all, nawawi, qudsi, riyad or fav. */
+  static String filterLabel(String filter) {
+    if ("nawawi".equals(filter)) return "النووي";
+    if ("qudsi".equals(filter)) return "القدسي";
+    if ("riyad".equals(filter)) return "رياض الصالحين";
+    if ("fav".equals(filter)) return "المفضلة";
+    return "الكل";
+  }
+
+  /** Badge shown on every Riyadh as-Salihin row in the unified list. */
+  static String riyadBadge() {
+    return "رياض الصالحين";
   }
 }

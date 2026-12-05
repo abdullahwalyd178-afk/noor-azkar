@@ -7,12 +7,12 @@ import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-
 import java.util.Calendar;
 import java.util.List;
 
 /** Delivers the wird, prayer, after-prayer and fasting notifications, then reschedules the next occurrence. */
 public class WirdReceiver extends BroadcastReceiver {
+
   public void onReceive(Context c, Intent in) {
     String action = in == null ? "" : String.valueOf(in.getAction());
     int i = in == null ? 0 : in.getIntExtra("i", 0);
@@ -22,6 +22,11 @@ public class WirdReceiver extends BroadcastReceiver {
       if (!Alarms.kahfDone(c)) RingService.start(c);
       return;
     }
+    // The adhan is a real alarm too: it sounds even in quiet hours (Fajr falls inside the
+    // default 22:00-06:00 quiet window), so it is handled before the quiet check, like A_RING.
+    // When the adhan switch is off, or the service failed to start, fall through to the old
+    // behaviour below (alarm_all -> beep, otherwise a silent notification).
+    if (Alarms.A_PRAYER.equals(action) && adhanOn(c) && AdhanService.start(c, i)) return;
     if (Alarms.quiet(c)) return; // quiet mode: no notification, the schedule is already refreshed
     if (Alarms.A_MORNING.equals(action)) { azkar(c, false); return; }
     if (Alarms.A_EVENING.equals(action)) { azkar(c, true); return; }
@@ -31,7 +36,9 @@ public class WirdReceiver extends BroadcastReceiver {
     else wird(c, Alarms.A_BUSY.equals(action));
   }
 
-  private boolean alarmMode(Context c) { return Store.p(c).getBoolean("alarm_all", false); }
+  private boolean alarmMode(Context c) { return Store.p(c).getBoolean("alarm_all", true); }
+
+  private boolean adhanOn(Context c) { return Store.p(c).getBoolean("adhan_on", true); }
 
   private void azkar(Context c, boolean evening) {
     Intent o = new Intent(c, ZekrActivity.class);
@@ -98,4 +105,5 @@ public class WirdReceiver extends BroadcastReceiver {
       nm.notify(nid, n);
     } catch (Throwable e) { /* notifications disabled or restricted */ }
   }
+
 }
