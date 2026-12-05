@@ -143,7 +143,14 @@ public class BackupRestoreActivity extends Activity {
         switch (type) {
           case "string": editor.putString(key, item.getString("value")); break;
           case "boolean": editor.putBoolean(key, item.getBoolean("value")); break;
-          case "int": editor.putInt(key, item.getInt("value")); break;
+          case "int": {
+            int v = item.getInt("value");
+            // A restored "city" index outside 0..CITY.length-1 would crash the prayer
+            // screen (ArrayIndexOutOfBounds in PrayerActivity); clamp it to a valid city.
+            if ("city".equals(key)) v = Math.max(0, Math.min(PrayerTimes.CITY.length - 1, v));
+            editor.putInt(key, v);
+            break;
+          }
           case "long": editor.putLong(key, item.getLong("value")); break;
           case "float": editor.putFloat(key, (float) item.getDouble("value")); break;
           case "string_set":

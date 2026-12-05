@@ -40,7 +40,7 @@ public class PrayerActivity extends Activity {
     nextCard.addView(countdownView);
     String where = sp.getBoolean("pcustom", false)
         ? (sp.getString("pname", "").length() > 0 ? sp.getString("pname", "") : "إحداثيات يدوية")
-        : PrayerTimes.CITY[sp.getInt("city", 0)];
+        : PrayerTimes.CITY[PrayerTimes.cityIndex(this)];
     LinearLayout c = Ui.card(this, root, "اليوم - " + where);
     for (int i = 0; i < 6; i++) {
       TextView r = Ui.tv(this, PrayerTimes.NAMES[i] + "      " + PrayerTimes.fmt(t[i]) + (i == nx ? (pnx.tomorrow ? "   ◂ التالية (غدًا)" : "   ◂ التالية") : "") + (res.flag[i] == PrayerCalc.F_ADJUSTED ? "  *" : ""), 19, i == nx ? (Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]) : Store.tx(this), i == nx);
