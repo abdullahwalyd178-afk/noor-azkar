@@ -1,12 +1,8 @@
-name: publish-v36
+name: publish-release
 on:
   workflow_dispatch:
     inputs:
-      patch1:
-        required: true
-      patch2:
-        required: true
-      patch3:
+      patch:
         required: true
       apk1:
         required: true
@@ -18,6 +14,9 @@ on:
         required: true
       tag:
         required: true
+      base_sha:
+        description: "Expected HEAD of integration/all-features before the patch (optional but recommended)"
+        required: false
 permissions:
   contents: write
 jobs:
@@ -28,32 +27,45 @@ jobs:
         with:
           ref: integration/all-features
           fetch-depth: 0
-      - name: apply patch and push
+      - name: preflight
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          BASE: ${{ inputs.base_sha }}
         run: |
           set -e
-          curl -fsSL "${{ inputs.patch1 }}" -o p1
-          curl -fsSL "${{ inputs.patch2 }}" -o p2
-          curl -fsSL "${{ inputs.patch3 }}" -o p3
-          cat p1 p2 p3 > v36.patch
-          rm -f p1 p2 p3
-          git apply --binary --whitespace=nowarn v36.patch
+          test -n "$TAG"
+          test -f "releases/${TAG}-notes.md" || echo "notes arrive with the patch"
+          if [ -n "$BASE" ]; then test "$(git rev-parse HEAD)" = "$BASE" || { echo "HEAD moved: expected $BASE got $(git rev-parse HEAD)"; exit 1; }; fi
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "release $TAG already exists; refusing to overwrite"; exit 1; fi
+      - name: apply patch and push
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -e
+          curl -fsSL "${{ inputs.patch }}" -o /tmp/release.patch
+          test -s /tmp/release.patch
+          git apply --check --binary --whitespace=nowarn /tmp/release.patch
+          git apply --binary --whitespace=nowarn /tmp/release.patch
+          git rm -qf --ignore-unmatch v36.patch
+          test -f "releases/${TAG}-notes.md"
           git config user.name "Instinct Agent"
           git config user.email "agent@instinct.com"
           git add -A
-          git commit -m "v36: mushaf rendering, prayer card, clean messages, bundled assets"
+          git commit -m "${TAG}: release"
           git push origin HEAD:integration/all-features
       - name: assemble apk
         run: |
           set -e
-          curl -fsSL "${{ inputs.apk1 }}" -o a1
-          curl -fsSL "${{ inputs.apk2 }}" -o a2
-          curl -fsSL "${{ inputs.apk3 }}" -o a3
-          cat a1 a2 a3 > NoorAzkar-release-v36.apk
-          echo "${{ inputs.sha256 }}  NoorAzkar-release-v36.apk" | sha256sum -c -
+          curl -fsSL "${{ inputs.apk1 }}" -o /tmp/a1
+          curl -fsSL "${{ inputs.apk2 }}" -o /tmp/a2
+          curl -fsSL "${{ inputs.apk3 }}" -o /tmp/a3
+          test -s /tmp/a1 && test -s /tmp/a2 && test -s /tmp/a3
+          cat /tmp/a1 /tmp/a2 /tmp/a3 > /tmp/NoorAzkar-release-${{ inputs.tag }}.apk
+          echo "${{ inputs.sha256 }}  /tmp/NoorAzkar-release-${{ inputs.tag }}.apk" | sha256sum -c -
       - name: publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          gh release delete "${{ inputs.tag }}" --yes || true
-          gh release create "${{ inputs.tag }}" --title "Noor Azkar v36" --notes-file releases/v36-notes.md NoorAzkar-release-v36.apk
+          gh release create "${{ inputs.tag }}" --title "Noor Azkar ${{ inputs.tag }}" --notes-file releases/${{ inputs.tag }}-notes.md /tmp/NoorAzkar-release-${{ inputs.tag }}.apk
