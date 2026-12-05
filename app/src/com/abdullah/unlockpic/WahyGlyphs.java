@@ -132,6 +132,11 @@ public final class WahyGlyphs {
     return 0;
   }
 
+  /** Arabic text of one word (by word id) from the bundled word table, or empty. */
+  public static String wordArabic(Context c, int wordId) {
+    return one(c, "SELECT arabic FROM word WHERE id = ?", wordId);
+  }
+
   private static String one(Context c, String sql, int arg) {
     if (!ensureReady(c)) return "";
     SQLiteDatabase db = null;

@@ -92,6 +92,16 @@ public class MushafActivity extends Activity {
     setContentView(root);
 
     final GestureDetector swipe = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+      public boolean onDown(MotionEvent e) { return true; }
+      public boolean onSingleTapUp(MotionEvent e) {
+        WahyGlyphs.Glyph g = view.hit(e.getX(), e.getY());
+        if (g == null) return false;
+        view.select(g.sura, g.ayah, g.isWord() ? g.wordId : 0);
+        Typeface tf;
+        synchronized (faceCache) { tf = faceCache.get(page); }
+        WordSheet.show(MushafActivity.this, g, tf, page);
+        return true;
+      }
       public boolean onFling(MotionEvent e1, MotionEvent e2, float vx, float vy) {
         if (e1 == null || e2 == null) return false;
         float dx = e2.getX() - e1.getX();

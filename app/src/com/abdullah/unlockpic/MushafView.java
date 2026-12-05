@@ -28,6 +28,11 @@ public class MushafView extends View {
   private final Paint circlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
   private List<WahyGlyphs.Line> lines = new ArrayList<WahyGlyphs.Line>();
   private int page = 1;
+  private final ArrayList<float[]> hitRects = new ArrayList<float[]>();
+  private final ArrayList<WahyGlyphs.Glyph> hitGlyphs = new ArrayList<WahyGlyphs.Glyph>();
+  private final Paint hlWord = new Paint();
+  private final Paint hlAyah = new Paint();
+  private int selSura, selAyah, selWord;
 
   private static final char[] AR_DIGITS = {'٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'};
 
@@ -39,6 +44,8 @@ public class MushafView extends View {
     bannerPaint.setColor(ink);
     numberPaint.setColor(mark);
     numberPaint.setTextAlign(Paint.Align.CENTER);
+    hlWord.setColor(0x99F1D77B);
+    hlAyah.setColor(0x44F1D77B);
     circlePaint.setStyle(Paint.Style.STROKE);
     circlePaint.setColor(mark);
     circlePaint.setStrokeWidth(Math.max(1f, Store.dp(c, 1)));
@@ -55,6 +62,21 @@ public class MushafView extends View {
   }
 
   public int getPage() { return page; }
+
+  /** Mark one word (and softly its whole ayah). Pass sura 0 to clear. */
+  public void select(int sura, int ayah, int wordId) {
+    selSura = sura; selAyah = ayah; selWord = wordId;
+    invalidate();
+  }
+
+  /** The glyph under a touch point (word or ayah marker), or null. */
+  public WahyGlyphs.Glyph hit(float x, float y) {
+    for (int i = 0; i < hitRects.size(); i++) {
+      float[] r = hitRects.get(i);
+      if (x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) return hitGlyphs.get(i);
+    }
+    return null;
+  }
 
   protected void onDraw(Canvas canvas) {
     super.onDraw(canvas);
@@ -86,6 +108,8 @@ public class MushafView extends View {
     bannerPaint.setTextSize(size);
     numberPaint.setTextSize(size * 0.62f);
 
+    hitRects.clear();
+    hitGlyphs.clear();
     float baseline = pad + rowH * 0.72f;
     for (WahyGlyphs.Line line : lines) {
       float total = 0f;
@@ -93,6 +117,15 @@ public class MushafView extends View {
       float x = pad + Math.max(0f, (availW - total) / 2f);
       for (WahyGlyphs.Glyph g : line.glyphs) {
         float adv = advance(g);
+        if ((g.isWord() || g.isMarker()) && g.sura > 0) {
+          float top = baseline - rowH * 0.72f;
+          hitRects.add(new float[]{x, top, x + adv, top + rowH});
+          hitGlyphs.add(g);
+          if (selSura > 0 && g.sura == selSura && g.ayah == selAyah) {
+            boolean sw = g.isWord() && g.wordId == selWord && selWord > 0;
+            canvas.drawRect(x, top + rowH * 0.06f, x + adv, top + rowH * 0.94f, sw ? hlWord : hlAyah);
+          }
+        }
         if (g.isWord()) {
           if (g.code != null && g.code.length() > 0) canvas.drawText(g.code, x, baseline, wordPaint);
         } else if (g.isBanner()) {
