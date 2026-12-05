@@ -56,6 +56,7 @@ public class PrayerActivity extends Activity {
   }
 
   private void build() {
+    MushafSkin.apply(this);
     final SharedPreferences sp = Store.p(this);
     LinearLayout root = Ui.page(this, "مواقيت الصلاة", 2);
     PrayerCalc.Result res = PrayerTimes.today(this);
@@ -90,9 +91,33 @@ public class PrayerActivity extends Activity {
         : PrayerTimes.CITY[PrayerTimes.cityIndex(this)];
     LinearLayout c = Ui.card(this, root, "اليوم - " + where);
     for (int i = 0; i < 6; i++) {
-      TextView r = Ui.tv(this, PrayerTimes.NAMES[i] + "      " + PrayerTimes.fmt(t[i]) + (i == nx ? (pnx.tomorrow ? "   ◂ التالية (غدًا)" : "   ◂ التالية") : "") + (res.flag[i] == PrayerCalc.F_ADJUSTED ? "  *" : ""), 19, i == nx ? (Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]) : Store.tx(this), i == nx);
-      r.setPadding(0, Store.dp(this, 8), 0, Store.dp(this, 8)); c.addView(r);
+      if (i == 1) continue; // sunrise is not one of the five prayers
+      LinearLayout row = new LinearLayout(this);
+      row.setGravity(Gravity.CENTER_VERTICAL);
+      row.setLayoutDirection(android.view.View.LAYOUT_DIRECTION_RTL);
+      boolean cur = i == nx;
+      row.setBackground(Store.box(cur ? MushafSkin.MINT : 0x00000000, 18, this, 0, 0));
+      row.setPadding(Store.dp(this, 10), Store.dp(this, 10), Store.dp(this, 10), Store.dp(this, 10));
+      TextView icon = Ui.tv(this, i >= 3 ? "\u263D" : "\u2600", 20, i >= 3 ? MushafSkin.GREEN : MushafSkin.GOLD, false);
+      icon.setGravity(Gravity.CENTER);
+      row.addView(icon, new LinearLayout.LayoutParams(Store.dp(this, 34), -2));
+      LinearLayout col = new LinearLayout(this);
+      col.setOrientation(LinearLayout.VERTICAL);
+      col.addView(Ui.tv(this, PrayerTimes.NAMES[i], 17, MushafSkin.INK, true));
+      int prevIdx = i == 0 ? 5 : i - 1;
+      String range = PrayerTimes.fmt(t[prevIdx]) + " — " + PrayerTimes.fmt(t[i])
+          + (res.flag[i] == PrayerCalc.F_ADJUSTED ? " *" : "");
+      col.addView(Ui.tv(this, range, 12, MushafSkin.MUTED, false));
+      LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(0, -2, 1f);
+      cl.setMargins(Store.dp(this, 10), 0, 0, 0);
+      row.addView(col, cl);
+      TextView at = Ui.tv(this, PrayerTimes.fmt(t[i]), 17, cur ? MushafSkin.GREEN : MushafSkin.INK, true);
+      row.addView(at);
+      LinearLayout.LayoutParams rl2 = new LinearLayout.LayoutParams(-1, -2);
+      rl2.bottomMargin = Store.dp(this, 6);
+      c.addView(row, rl2);
     }
+    MushafSkin.applyFont(c);
     boolean cust = sp.getBoolean("pcustom", false);
     String note = "حساب فلكي بدون إنترنت. الطريقة: " + PrayerCalc.METHOD_NAMES[PrayerTimes.method(this)] + "؛ المنطقة الزمنية: " + PrayerTimes.zone(this) + (cust ? (sp.getString("pzone", "").length() > 0 ? " (مدينة من قاعدة بيانات صلاتك)" : " (إحداثيات يدوية: منطقة الجهاز)") : "")
       + ". قد تختلف عن التقويم الرسمي بدقيقة أو اثنتين؛ تحقق من التقويم المحلي."

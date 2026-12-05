@@ -191,4 +191,33 @@ public final class MushafSkin {
   static Typeface naskh() {
     try { return Typeface.create("serif", Typeface.NORMAL); } catch (Throwable ignored) { return Typeface.SERIF; }
   }
+
+  private static Typeface uiRegular, uiBold;
+
+  /**
+   * The interface face: Tajawal (OFL), a clear Arabic sans with a slightly heavy weight, used for the
+   * khatma cards and the other reading screens so the numbers and labels stay legible.
+   */
+  static Typeface ui(Context c, boolean bold) {
+    if (uiRegular == null) {
+      try { uiRegular = Typeface.createFromAsset(c.getAssets(), "fonts/Tajawal-Regular.ttf"); }
+      catch (Throwable e) { uiRegular = Typeface.SANS_SERIF; }
+    }
+    if (uiBold == null) {
+      try { uiBold = Typeface.createFromAsset(c.getAssets(), "fonts/Tajawal-Bold.ttf"); }
+      catch (Throwable e) { uiBold = Typeface.create(uiRegular, Typeface.BOLD); }
+    }
+    return bold ? uiBold : uiRegular;
+  }
+
+  /** Apply the interface face to a whole built view tree. */
+  static void applyFont(View root) {
+    if (root instanceof android.widget.TextView) {
+      android.widget.TextView tv = (android.widget.TextView) root;
+      tv.setTypeface(ui(tv.getContext(), tv.getTypeface() != null && tv.getTypeface().isBold()));
+    } else if (root instanceof android.view.ViewGroup) {
+      android.view.ViewGroup g = (android.view.ViewGroup) root;
+      for (int i = 0; i < g.getChildCount(); i++) applyFont(g.getChildAt(i));
+    }
+  }
 }

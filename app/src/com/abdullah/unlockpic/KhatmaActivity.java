@@ -69,6 +69,7 @@ public class KhatmaActivity extends Activity {
     sv.addView(list);
     root.addView(sv, MushafSkin.lp(-1, 0, 1f));
 
+    MushafSkin.applyFont(root);
     setContentView(root);
     build();
   }
@@ -86,6 +87,7 @@ public class KhatmaActivity extends Activity {
       return;
     }
     for (Khatma k : all) list.addView(card(k));
+    MushafSkin.applyFont(list);
   }
 
   private String ref(int ord) {

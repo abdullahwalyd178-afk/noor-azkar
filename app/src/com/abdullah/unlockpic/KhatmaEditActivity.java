@@ -287,6 +287,7 @@ public class KhatmaEditActivity extends Activity {
     ScrollView sv = new ScrollView(this);
     sv.addView(col);
     root.addView(sv, MushafSkin.lp(-1, 0, 1f));
+    MushafSkin.applyFont(root);
     setContentView(root);
   }
 
