@@ -241,9 +241,10 @@ public class QuranReaderActivity extends Activity {
             row.setPadding(Store.dp(QuranReaderActivity.this, 10), Store.dp(QuranReaderActivity.this, 12), Store.dp(QuranReaderActivity.this, 10), Store.dp(QuranReaderActivity.this, 12));
             boolean sel = s == curSurah;
             row.setBackground(Store.box(sel ? T[2] : (Store.dark(QuranReaderActivity.this) ? 0xFF222733 : 0xFFF6EFE2), 14, QuranReaderActivity.this, sel ? T[0] : 0, sel ? 2 : 0));
-            TextView nm = Ui.tv(QuranReaderActivity.this, s + ". " + index.surahLabel(s), 16, sel ? Color.WHITE : Store.tx(QuranReaderActivity.this), sel);
+            TextView nm = Ui.tv(QuranReaderActivity.this, (sel ? "🕋 " : "") + s + ". " + index.surahLabel(s), 16, sel ? Color.WHITE : Store.tx(QuranReaderActivity.this), sel);
             row.addView(nm, new LinearLayout.LayoutParams(0, -2, 1f));
             row.addView(Ui.tv(QuranReaderActivity.this, counts[s] + " آية  •  ص " + pg, 13, sel ? Color.WHITE : Store.tx2(QuranReaderActivity.this), false));
+            row.addView(Ui.tv(QuranReaderActivity.this, "▶", 14, sel ? Color.WHITE : Store.tx2(QuranReaderActivity.this), false));
             row.setOnClickListener(v -> { setPage(pg); if (holder[0] != null) holder[0].dismiss(); });
             LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
             rl.topMargin = Store.dp(QuranReaderActivity.this, 6);
@@ -262,6 +263,7 @@ public class QuranReaderActivity extends Activity {
             TextView nm = Ui.tv(QuranReaderActivity.this, "الجزء " + j, 16, sel ? Color.WHITE : Store.tx(QuranReaderActivity.this), sel);
             row.addView(nm, new LinearLayout.LayoutParams(0, -2, 1f));
             row.addView(Ui.tv(QuranReaderActivity.this, "يبدأ من " + index.ref(juzFirst[j]) + "  •  ص " + pg, 13, sel ? Color.WHITE : Store.tx2(QuranReaderActivity.this), false));
+            row.addView(Ui.tv(QuranReaderActivity.this, "▶", 14, sel ? Color.WHITE : Store.tx2(QuranReaderActivity.this), false));
             row.setOnClickListener(v -> { setPage(pg); if (holder[0] != null) holder[0].dismiss(); });
             LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
             rl.topMargin = Store.dp(QuranReaderActivity.this, 6);

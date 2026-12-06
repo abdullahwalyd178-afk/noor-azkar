@@ -406,6 +406,12 @@ public class WirdActivity extends Activity {
       }, remind[0] / 60, remind[0] % 60, true).show();
     });
     content.addView(remBtn);
+    // reminder on/off (agreed design §7 shows the 9:54 PM reminder with a toggle on)
+    final android.widget.CheckBox remBox = new android.widget.CheckBox(this);
+    remBox.setText("تفعيل التذكير في هذا الوقت");
+    remBox.setChecked(true);
+    remBox.setTextColor(Store.tx(this));
+    content.addView(remBox);
 
     paintScope(scopeBtns, scopeSel[0]);
     rebuildRange(spinFrom, spinTo, scopeSel[0]);
@@ -441,9 +447,11 @@ public class WirdActivity extends Activity {
               .putInt(Wird.K_DAYS, daysVal[0])
               .putInt(Wird.K_PARTS, partsVal[0])
               .apply();
-          String rt = String.format(java.util.Locale.US, "%02d:%02d", remind[0] / 60, remind[0] % 60);
-          java.util.List<String> times = new java.util.ArrayList<String>(Alarms.wirdTimes(this));
-          if (!times.contains(rt)) { times.add(rt); java.util.Collections.sort(times); Alarms.setWirdTimes(this, times); }
+          if (remBox.isChecked()) {
+            String rt = String.format(java.util.Locale.US, "%02d:%02d", remind[0] / 60, remind[0] % 60);
+            java.util.List<String> times = new java.util.ArrayList<String>(Alarms.wirdTimes(this));
+            if (!times.contains(rt)) { times.add(rt); java.util.Collections.sort(times); Alarms.setWirdTimes(this, times); }
+          }
           Wird.syncKhatmahToNotes(this, startPage, endPage);
           Wird.replan(this);
           build();
@@ -485,10 +493,19 @@ public class WirdActivity extends Activity {
       root.addView(Ui.tv(this, "الالتزام: ملتزم ✓", 15, 0xFF2E9E5B, true));
     }
     root.addView(Ui.tv(this, "التقدم: " + progress + "٪  (" + donePages + " من " + total + " صفحة)", 15, Store.tx(this), true));
-    ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-    pb.setMax(100); pb.setProgress(progress);
-    pb.getProgressDrawable().setColorFilter(T[2], android.graphics.PorterDuff.Mode.SRC_IN);
-    root.addView(pb);
+    // progress ring (agreed design §8 shows a ring, e.g. 5.7%) with the % centred inside
+    android.widget.FrameLayout ringBox = new android.widget.FrameLayout(this);
+    RingView ring = new RingView(this, Store.dark(this) ? 0x33FFFFFF : 0x22000000, T[2]);
+    ring.setProgress(progress);
+    ringBox.addView(ring, new android.widget.FrameLayout.LayoutParams(-1, -1));
+    TextView ringPct = Ui.tv(this, progress + "٪", 22, Store.tx(this), true);
+    ringPct.setGravity(android.view.Gravity.CENTER);
+    ringBox.addView(ringPct, new android.widget.FrameLayout.LayoutParams(-1, -1));
+    LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(Store.dp(this, 160), Store.dp(this, 160));
+    rlp.gravity = android.view.Gravity.CENTER_HORIZONTAL;
+    rlp.topMargin = Store.dp(this, 6);
+    rlp.bottomMargin = Store.dp(this, 4);
+    root.addView(ringBox, rlp);
     if (cur < 0) {
       root.addView(Ui.tv(this, "الورد الحالي: خلصت ورد اليوم ✓", 15, T[0], true));
     } else {
@@ -496,7 +513,13 @@ public class WirdActivity extends Activity {
       root.addView(Ui.tv(this, "الورد الحالي: صفحة " + d.startPage + " – " + d.endPage + "  •  موضعك: " + q.ref(part[0]), 15, Store.tx(this), true));
     }
     root.addView(Ui.tv(this, "ختمات مكتملة: " + sp.getInt(Wird.K_KHATMA, 0), 14, Store.tx2(this), false));
-    new AlertDialog.Builder(this)
+    // edit affordance (agreed design §8 shows an edit icon on the name): reopens the
+    // creation dialog pre-filled from the saved prefs, so it doubles as the edit form
+    final android.app.AlertDialog[] sheetHolder = new android.app.AlertDialog[1];
+    Button editK = Ui.btn(this, "✏️ تعديل الختمة", 0xFFE6DCC3, T[0]);
+    editK.setOnClickListener(v -> { if (sheetHolder[0] != null) sheetHolder[0].dismiss(); showCreateDialog(); });
+    root.addView(editK);
+    android.app.AlertDialog sheet = new AlertDialog.Builder(this)
         .setTitle("متابعة الختمة")
         .setView(root)
         .setPositiveButton("أتممت الورد ✓", (dg, w) -> {
@@ -505,7 +528,9 @@ public class WirdActivity extends Activity {
           Toast.makeText(this, "تقبّل الله. بكرة تبدأ من صفحة " + Wird.tomorrowStart(this), Toast.LENGTH_LONG).show();
         })
         .setNegativeButton("إغلاق", null)
-        .show();
+        .create();
+    sheetHolder[0] = sheet;
+    sheet.show();
   }
 
   /** Whole days from "yyyy-MM-dd" a to b (0 when either is missing or unparsable). */
