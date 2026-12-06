@@ -60,11 +60,14 @@
 6. **`mutashabih_v1.json` و`ayah_fawaid_v1.json`** — بيانات تطبيق وحي و«منتخب الفوائد»؛ لا نصّ رخصة.
 7. **Quranic Arabic Corpus** (`quran-morphology.txt`) — GPL مذكورة في تعليق الكود فقط.
 
-## د) تعارضات إسناد قائمة في `About.java`
+## د) مطابقة الإسناد في `About.java` — الحالة بعد التصحيح
 
-1. `About.java` ينسب النص العثماني إلى QUL/وحي، وهيدر `quran_uthmani.txt` يقول Tanzil CC BY 3.0.
-2. `About.java` يذكر خط Harmattan، وهو غير مشحون (المشحون: Tajawal، IBM Plex Sans Arabic، Amiri).
-3. `About.java` يذكر earab.json وQuranic Arabic Corpus؛ الاثنان مشحونان الآن فعلاً (`earab.json` و`quran-morphology.txt`)، فالنصّ صار صحيحًا لكن يجب إكمال الإسناد: اسم المصدر ورابطه ورقم الإصدار.
+فُحصت الشاشة على الكود الفعلي، والنتيجة:
+
+1. **نصّ المصحف**: `About.java` ينسبه إلى تنزيل (tanzil.net)، Uthmani 1.1، CC BY 3.0 — وهو الصحيح ومطابق لهيدر `quran_uthmani.txt`. لا تعارض هنا.
+2. **خط Harmattan**: غير مذكور في `About.java` الخاصّ بنور الأذكار، وغير مشحون. ذكره موجود فقط في `zadapp/src/com/abdullah/zadriad/About.java` (تطبيق رياض الصالحين، مش داخل هذه النسخة). لا شيء يُصلَّح هنا.
+3. **التصريف والإعراب والقراءات**: كان القسم يقول إنها «من غير مصدر مفتوح الترخيص»، وهذا ما عاد صحيحًا بعد إضافة الملفّات. صُحِّح إلى إسناد فعلي: Quranic Arabic Corpus (GPL)، MASAQ (CC BY-NC 3.0)، إعراب islamic-data-assets (ترخيصه غير موثّق، مذكور كذلك)، والقراءات ومصحف ورش من Quranpedia نسخة 2026-11-28.
+4. **الخطوط**: Tajawal وIBM Plex Sans Arabic وAmiri تحت OFL 1.1، وخطوط QCF من QUL — مطابق للمشحون.
 
 ## هـ) الخلاصة
 
