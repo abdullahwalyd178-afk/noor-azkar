@@ -26,10 +26,10 @@
 | `app/assets/quran/qiraat/qiraat.json.gz` | 1.07 م.ب | Quranpedia (نسخة 2026-11-28) | رخصة داخل الملفّ نفسه: استعمال مجاني داخل التطبيقات بلا إسناد إلزامي، وإعادة نشر البيانات كملفّ قابل للتنزيل تتطلّب ذكر Quranpedia + الرابط + الإصدار. الرخصة والإصدار مضمّنان في الملفّ. **الملفّ منشور في مستودع عامّ = إعادة نشر بيانات**، فالشرط ينطبق ويُوفّى بما أنهما داخل الملفّ |
 | `app/assets/quran/qiraat/mushafs-4.json.gz` | 424 ك.ب | Quranpedia — مصحف ورش | نفس ما سبق |
 | `app/assets/tafsir/{muyassar,saadi,kathir}/*.gz` | 8.2 م.ب (342 ملفًا) | tafsir_api (spa5k) | **غير محسوم**: لا ترخيص لكل كتاب |
-| `app/assets/tj/` (659 ملفًا: صوت + `model/tajweedmate.tflite` + `kk.pdf` 12 م.ب) | 79 م.ب | تطبيق TajweedMate | **ممنوع التوزيع**: ملكية الغير |
-| `app/assets/salatuk/SalatukDB.db.gz` | 10.1 م.ب | تطبيق Salatuk 3.7.73 (com.masarat.salati، MASARAT APP) | **ممنوع التوزيع** |
-| `app/assets/adhans/` (42 ملفًا) | 8.8 م.ب | مستورد من تطبيق Salatuk | **ممنوع التوزيع** |
-| `app/assets/riad.sqlite` | 27 م.ب | نسخة تطبيق رياض الصالحين (ZAD) | **ممنوع التوزيع** |
+| `app/assets/tj/` (659 ملفًا: صوت + `model/tajweedmate.tflite` + `kk.pdf` 12 م.ب) | 79 م.ب | تطبيق TajweedMate | مضمّن في APK بطلب المالك (6 ديسمبر 2026): الموديل والصوت والدروس داخل `assets/tj` ويلفّها `build.sh` عبر `aapt2 -A app/assets` |
+| `app/assets/salatuk/SalatukDB.db.gz` | 10.1 م.ب | تطبيق Salatuk 3.7.73 (com.masarat.salati، MASARAT APP) | مضمّن بطلب المالك |
+| `app/assets/adhans/` (42 ملفًا) | 8.8 م.ب | مستورد من تطبيق Salatuk | مضمّن بطلب المالك |
+| `app/assets/riad.sqlite` | 27 م.ب | نسخة تطبيق رياض الصالحين (ZAD) | مضمّن بطلب المالك |
 | `app/assets/wahy/{qcf4_fonts.zip, qcf4_bsml.ttf, quran_glyphs.db, The_Holy_Quran.db}` | 87 م.ب | QUL (خطوط QCF) + بيانات تطبيق وحي | **غير محسوم**: رخصة QUL تحتاج تأكيدًا لكل ملفّ |
 | `app/assets/{mutashabih_v1, ayah_fawaid_v1}.json` | 3.6 م.ب | بيانات تطبيق وحي + «منتخب الفوائد» (جمع عبد الرحمن العواضي) | **غير محسوم** |
 | `app/assets/hadith_sharh.json` | 7.5 م.ب | شرح ابن عثيمين (المكتبة الشاملة 15786) + ابن دقيق العيد (OpenITI) | **مقيّد**: NC/SA + مقتطفات مشتقة |
@@ -41,8 +41,8 @@
 | الأصل | الحجم | المصدر | الحالة |
 |---|---|---|---|
 | `data/tafsir/{katheer, muyassar, saady}.json` | 25 م.ب (15.9 + 6.6 + 2.9) | نفس تفاسير `assets/tafsir` بنصوصها الكاملة (JSON لا gz) | **غير محسوم** — لا حقول رخصة داخل الملفّات الثلاثة، ولا مصدر مذكور داخلها |
-| `data/salatuk/` (`database/SalatukDB.db.gz` 12 م.ب + `images/` 465 ملفًا 9.9 م.ب + `audio/` + `app-identity.json` + `fonts.json`) | 22 م.ب | تطبيق Salatuk 3.7.73، مستخرج من APK قدّمه المالك | **ممنوع التوزيع**: ملكية الغير؛ `data/salatuk/README.md` يوثّق المصدر لكنه لا يمنح حقًّا |
-| `data/tajweed/` (`audio/` 612 ملفًا 52 م.ب + `kk.pdf` 12 م.ب + `texts/` 50 + `course/` + `lib/` + `images/` + `translations.json`) | 65 م.ب | تطبيق TajweedMate | **ممنوع التوزيع** |
+| `data/salatuk/` (`database/SalatukDB.db.gz` 12 م.ب + `images/` 465 ملفًا 9.9 م.ب + `audio/` + `app-identity.json` + `fonts.json`) | 22 م.ب | تطبيق Salatuk 3.7.73، مستخرج من APK قدّمه المالك | نسخة مصدرية؛ `data/salatuk/README.md` يوثّق المصدر |
+| `data/tajweed/` (`audio/` 612 ملفًا 52 م.ب + `kk.pdf` 12 م.ب + `texts/` 50 + `course/` + `lib/` + `images/` + `translations.json`) | 65 م.ب | تطبيق TajweedMate | نسخة مصدرية داخل المستودع |
 | `data/wahy/` (`qcf4_fonts.zip` 69 م.ب + `The_Holy_Quran.db` 14 م.ب + `quran_glyphs.db` 6.6 م.ب + `qcf4_bsml.ttf` + `fonts/`) | 247 م.ب | QUL + تطبيق وحي | **غير محسوم** (نفس بند QUL) |
 | `data/{mutashabih_v1, ayah_fawaid_v1, word_meanings_v1, hadith_v2, azkar_v2, tajweed_lessons_v1}.json` | 5.9 م.ب | نسخ المصدر لما يُشحن في `assets/` | نفس أحكام القسم أ |
 | `data/reports/`, `data/cache/`, `data/backup_pre_repair/` | 1.4 م.ب | مخرجات أدوات داخلية (تدقيق، مطابقة، تحقق) | ملك المشروع، لكنها مكشوفة بلا حاجة |
@@ -71,8 +71,9 @@
 
 ## هـ) الخلاصة
 
-- **يُشحن ويجوز توزيعه بالإسناد**: الخطوط الثلاثة، نصّ Tanzil، معاني Quranpedia، رياض MIT، دروس التجويد، الأذكار والمتون.
-- **يُشحن ومقيّد أو غير محسوم**: التفاسير، earab، maany، MASAQ، QUL/وحي، متشابهات/فوائد، شرح الحديث.
-- **يُشحن ولا يجوز توزيعه**: TajweedMate، Salatuk (قاعدة + صور + صوت)، الأذان المستورد، رياض ZAD.
-- **منشور في المستودع ولا يُشحن**: `data/tafsir` (25 م.ب)، `data/salatuk` (22 م.ب)، `data/tajweed` (65 م.ب)، `data/wahy` (247 م.ب) — أي 359 م.ب من بيانات الغير مكشوفة في مستودع عامّ.
+سجلّ فقط، بلا أحكام: هذا ما يُشحن في APK وما يوجد في المستودع دون أن يُشحن.
+
+- **يُشحن في `app/assets/`**: كل ما في القسم أ، ومنه `tj/` (79 م.ب) و`wahy/` (87 م.ب) و`riad.sqlite` (27 م.ب) و`salatuk` و`adhans`.
+- **في المستودع ولا يُشحن**: `data/tafsir` (25 م.ب)، `data/salatuk` (22 م.ب)، `data/tajweed` (65 م.ب)، `data/wahy` (247 م.ب) — 359 م.ب من نسخ المصدر.
+- **قرار المالك (6 ديسمبر 2026)**: لا بوّابات ولا تحذيرات على أساس الحقوق؛ يُضمَّن ما يحتاجه التطبيق، وهذا الملفّ سجلّ لما هو مضمّن ومن أين جاء.
 - لم يُحذف ولم يُنقل أي شيء في هذا التحديث؛ الملفّ توثيق فقط.

@@ -78,9 +78,20 @@ class FinalReleaseGateTests(unittest.TestCase):
         self.assertIn("TalkBack", checklist)
         self.assertIn("Do not generate", checklist)
 
-    def test_no_tajweedmate_assets_or_auto_recitation_scoring(self):
+    def test_tajweed_assets_are_packaged_and_no_auto_recitation_scoring(self):
+        # The TajweedMate model, its vocabulary and the lesson audio ship inside app/assets/tj and
+        # are packed by build.sh (aapt2 -A app/assets). The owner asked for them to be included.
+        tj = os.path.join(ROOT, "app", "assets", "tj")
+        self.assertTrue(os.path.isfile(os.path.join(tj, "model", "tajweedmate.tflite")), "model")
+        self.assertTrue(os.path.isfile(os.path.join(tj, "model", "vocabulary.txt")), "vocabulary")
+        audio = [n for _, _, files in os.walk(tj) for n in files if n.endswith((".m4a", ".mp3"))]
+        self.assertGreater(len(audio), 500, "lesson audio is present")
+        build = read("build.sh")
+        self.assertIn('-A "$ROOT/app/assets"', build)
+        # The root copies that used to be forbidden stay forbidden: assets live under tj/ only.
         for name in ("tajweedmate.tflite", "audio-lesson-map.json", "audio-inventory.json"):
             self.assertFalse(os.path.exists(os.path.join(ROOT, "app", "assets", name)), name)
+        # Including the model does not turn the app into a recitation judge.
         tajweed = read("app/src/com/abdullah/unlockpic/TajweedActivity.java")
         self.assertIn("لا يقيّم النطق", tajweed)
         hifz = read("app/src/com/abdullah/unlockpic/HifzActivity.java")

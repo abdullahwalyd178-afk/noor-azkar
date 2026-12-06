@@ -84,4 +84,6 @@ python3 tests/test_quranpedia_envelope.py
 
 python3 tests/test_quran_quarters.py
 
+bash tests/test_tajweed_rules.sh
+
 echo ALL TESTS OK

@@ -3,6 +3,9 @@ package com.abdullah.unlockpic;
 import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -24,9 +27,14 @@ public class QuranReaderActivity extends Activity {
   private TextView body;
   private EditText pageInput;
   private Spinner surahSpinner;
+  private LinearLayout legend;
+  private Button tajweedToggle;
+  /** When on, the page text is coloured with the rules TajweedRules can decide from the script. */
+  private boolean tajweed;
 
   protected void onCreate(Bundle state) {
     super.onCreate(state);
+    tajweed = Store.p(this).getBoolean("reader_tajweed", false);
     // Default: the 604-page mushaf. Plain text only when asked ("text"), or when audio is requested.
     if (!getIntent().getBooleanExtra("text", false) && !getIntent().getBooleanExtra("play", false)
         && WahyGlyphs.ensureReady(this)) {
@@ -115,6 +123,14 @@ public class QuranReaderActivity extends Activity {
     Button next = Ui.btn(this, "الصفحة التالية", Store.theme(this)[1], Color.WHITE);
     nav.addView(previous, new LinearLayout.LayoutParams(0, Store.dp(this, 46), 1f));
     nav.addView(next, new LinearLayout.LayoutParams(0, Store.dp(this, 46), 1f));
+    tajweedToggle = Ui.btn(this, "", 0xFFE6DCC3, Store.theme(this)[0]);
+    nav.addView(tajweedToggle, new LinearLayout.LayoutParams(0, Store.dp(this, 46), 1f));
+    tajweedToggle.setOnClickListener(v -> {
+      tajweed = !tajweed;
+      Store.p(this).edit().putBoolean("reader_tajweed", tajweed).apply();
+      renderPage();
+      Toast.makeText(this, tajweed ? "ألوان التجويد مفعّلة" : "ألوان التجويد متوقفة", Toast.LENGTH_SHORT).show();
+    });
     previous.setOnClickListener(v -> setPage(page - 1));
     next.setOnClickListener(v -> setPage(page + 1));
     root.addView(nav);
@@ -127,6 +143,16 @@ public class QuranReaderActivity extends Activity {
     body.setBackground(Store.box(Store.dark(this) ? 0xFF1B2028 : 0xFFFDF8EC, 16, this,
         Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
     root.addView(body);
+
+    legend = new LinearLayout(this);
+    legend.setOrientation(LinearLayout.HORIZONTAL);
+    legend.setVisibility(View.GONE);
+    for (int rule = 0; rule < TajweedRules.NAMES.length; rule++) {
+      TextView chip = Ui.tv(this, "● " + TajweedRules.NAMES[rule], 12, TajweedRules.COLORS[rule], true);
+      chip.setPadding(0, Store.dp(this, 4), Store.dp(this, 10), Store.dp(this, 4));
+      legend.addView(chip);
+    }
+    root.addView(legend);
 
     LinearLayout actions = new LinearLayout(this);
     Button bookmark = Ui.btn(this, "🔖 حفظ موضع القراءة", Store.theme(this)[2], Store.theme(this)[0]);
@@ -288,6 +314,32 @@ public class QuranReaderActivity extends Activity {
     }
   }
 
+  /**
+   * The page as one spannable: same layout as QuranIndex.render, with a colour per tajweed rule.
+   * Ayah numbering and surah headings are kept uncoloured so nothing else shifts meaning.
+   */
+  private CharSequence colouredPage(int from, int to) {
+    SpannableStringBuilder out = new SpannableStringBuilder();
+    int current = -1;
+    for (int i = Math.max(0, from); i <= Math.min(index.count - 1, to); i++) {
+      if (index.surah[i] != current) {
+        current = index.surah[i];
+        if (out.length() > 0) out.append("\n\n");
+        out.append(index.surahLabel(current)).append('\n');
+        if (index.basmala[current] != null) out.append(index.basmala[current]).append('\n');
+      }
+      String ayah = index.text[i];
+      int base = out.length();
+      out.append(ayah);
+      for (TajweedRules.Span span : TajweedRules.spans(ayah)) {
+        out.setSpan(new ForegroundColorSpan(TajweedRules.COLORS[span.rule]),
+            base + span.start, base + span.end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+      }
+      out.append(" ۝").append(String.valueOf(index.ayah[i])).append('\n');
+    }
+    return out;
+  }
+
   private void setPage(int value) {
     page = clampPage(value);
     targetIndex = -1;
@@ -300,7 +352,9 @@ public class QuranReaderActivity extends Activity {
     int to = index.lastOnPage(page);
     if (to < from) to = from;
     heading.setText("صفحة " + page + " من " + QuranIndex.PAGES + "  •  " + index.ref(from));
-    body.setText(index.render(from, to));
+    body.setText(tajweed ? colouredPage(from, to) : index.render(from, to));
+    if (legend != null) legend.setVisibility(tajweed ? View.VISIBLE : View.GONE);
+    if (tajweedToggle != null) tajweedToggle.setText(tajweed ? "التجويد: مفعّل" : "التجويد: متوقف");
     body.setTextSize(Wird.textSize(this));
     pageInput.setText(String.valueOf(page));
     surahSpinner.setSelection(Math.max(0, index.surah[from] - 1));
