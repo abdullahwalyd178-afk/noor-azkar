@@ -77,16 +77,31 @@ public class TafsirActivity extends Activity {
     }
     content.removeAllViews();
     LinearLayout card = Ui.card(this, content, "تفسير " + LABELS[k]);
-    String raw = QuranWordInfo.tafsir(this, BOOKS[k], surah, ayah);
-    if (raw == null || raw.length() == 0) {
-      card.addView(Ui.tv(this, "التفسير مش متاح للآية دي في المصدر.", 14, Color.GRAY, false));
-    } else {
-      TextView t = Ui.tv(this, QuranWordData.stripHtml(raw), 15, Store.tx(this), false);
-      t.setLineSpacing(0, 1.45f);
-      t.setTextIsSelectable(true);
-      card.addView(t);
-    }
+    // The text is a per-surah gzip that has to be unzipped and parsed. Doing that here froze the
+    // screen for a moment on long surahs, so it runs on its own thread and fills the card after.
+    final TextView body = Ui.tv(this, "بيفتح التفسير…", 14, Color.GRAY, false);
+    card.addView(body);
     card.addView(Ui.tv(this, "المصدر: islamic-data-assets — tafser (" + LABELS[k] + ").",
         11, Color.GRAY, false));
+    final int want = k;
+    new Thread(new Runnable() {
+      public void run() {
+        final String raw = QuranWordInfo.tafsir(TafsirActivity.this, BOOKS[want], surah, ayah);
+        runOnUiThread(new Runnable() {
+          public void run() {
+            if (activeTab != want) return;
+            if (raw == null || raw.length() == 0) {
+              body.setText("التفسير مش متاح للآية دي في المصدر.");
+              return;
+            }
+            body.setTextColor(Store.tx(TafsirActivity.this));
+            body.setTextSize(15);
+            body.setLineSpacing(0, 1.45f);
+            body.setTextIsSelectable(true);
+            body.setText(QuranWordData.stripHtml(raw));
+          }
+        });
+      }
+    }, "tafsir-" + BOOKS[want]).start();
   }
 }
