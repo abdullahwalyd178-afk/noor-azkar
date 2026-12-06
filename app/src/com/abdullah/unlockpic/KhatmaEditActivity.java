@@ -12,6 +12,7 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -29,12 +30,15 @@ public class KhatmaEditActivity extends Activity {
   private QuranIndex qi;
   private int mode = 0; // 0 juz, 1 page, 2 surah
   private LinearLayout root;
-  private EditText name, from, to;
+  private EditText name;
+  private int fromVal = 1, toVal = 30;
+  private SeekBar fromBar, toBar;
+  private TextView fromValTv, toValTv, portionTv;
   private int mark = 0;
   private int days = 30;
   private boolean everyDay = true;
   private boolean loud = true, flip = true, remindOn = true;
-  private int remindMin = 60;
+  private int remindMin = 1314; // 9:54 م (design §7 sample default)
   private boolean[] weekdays = {true, true, true, true, true, true, true};
   private String content = "verses";
   private int postpone = 30, repeats = 2;
@@ -154,13 +158,24 @@ public class KhatmaEditActivity extends Activity {
     col.addView(seg, MushafSkin.lp(-1, -2, 0f));
     paintSegs(segs);
 
-    LinearLayout ends = new LinearLayout(this);
-    ends.setGravity(Gravity.CENTER_VERTICAL);
-    from = numField(ends, "من", 1);
-    to = numField(ends, "إلى", 30);
-    LinearLayout.LayoutParams el = MushafSkin.lp(-1, -2, 0f);
-    el.topMargin = Store.dp(this, 10);
-    col.addView(ends, el);
+    // Range slider (from/to) — replaces the two numeric EditTexts (design §7).
+    LinearLayout rangeCol = new LinearLayout(this);
+    rangeCol.setOrientation(LinearLayout.VERTICAL);
+    LinearLayout.LayoutParams rl = MushafSkin.lp(-1, -2, 0f);
+    rl.topMargin = Store.dp(this, 10);
+    col.addView(rangeCol, rl);
+    fromBar = sliderRow(rangeCol, "من", 1, 30, true, v -> {
+      fromVal = v;
+      if (fromVal > toVal) { toVal = fromVal; toBar.setProgress(toVal - 1); toValTv.setText(String.valueOf(toVal)); }
+      fromValTv.setText(String.valueOf(fromVal));
+      refreshPortion();
+    });
+    toBar = sliderRow(rangeCol, "إلى", 30, 30, false, v -> {
+      toVal = v;
+      if (toVal < fromVal) { fromVal = toVal; fromBar.setProgress(fromVal - 1); fromValTv.setText(String.valueOf(fromVal)); }
+      toValTv.setText(String.valueOf(toVal));
+      refreshPortion();
+    });
     syncRangeFields();
 
     // Days stepper.
@@ -175,8 +190,8 @@ public class KhatmaEditActivity extends Activity {
     daysRow.addView(minus, MushafSkin.lp(-2, -2, 0f));
     daysRow.addView(daysVal, MushafSkin.lp(-2, -2, 0f));
     daysRow.addView(plus, MushafSkin.lp(-2, -2, 0f));
-    minus.setOnClickListener(v -> { days = Math.max(1, days - 1); daysVal.setText(String.valueOf(days)); });
-    plus.setOnClickListener(v -> { days = Math.min(3650, days + 1); daysVal.setText(String.valueOf(days)); });
+    minus.setOnClickListener(v -> { days = Math.max(1, days - 1); daysVal.setText(String.valueOf(days)); refreshPortion(); });
+    plus.setOnClickListener(v -> { days = Math.min(3650, days + 1); daysVal.setText(String.valueOf(days)); refreshPortion(); });
     col.addView(daysRow);
 
     // Reading days.
@@ -203,6 +218,7 @@ public class KhatmaEditActivity extends Activity {
         ch.setBackground(Store.box(weekdays[idx] ? MushafSkin.GREEN : MushafSkin.CARD, 13, this, 0, 0));
         ch.setTextColor(weekdays[idx] ? MushafSkin.CARD : MushafSkin.MUTED);
         every.setText(everyDay ? "كل يوم" : "أيام محددة");
+        refreshPortion();
       });
       LinearLayout.LayoutParams cl = MushafSkin.lp(0, -2, 1f);
       cl.setMargins(Store.dp(this, 2), 0, Store.dp(this, 2), 0);
@@ -211,10 +227,10 @@ public class KhatmaEditActivity extends Activity {
     }
     col.addView(week);
 
-    // Portion size (derived) and reminder.
-    TextView portion = MushafSkin.tv(this, "كمية الورد في الجلسة: " + portionText(), 13, MushafSkin.MUTED, false);
-    portion.setPadding(0, Store.dp(this, 14), 0, 0);
-    col.addView(portion);
+    // Portion size (derived, live) and reminder.
+    portionTv = MushafSkin.tv(this, "كمية الورد في الجلسة: " + portionText(), 13, MushafSkin.MUTED, false);
+    portionTv.setPadding(0, Store.dp(this, 14), 0, 0);
+    col.addView(portionTv);
 
     LinearLayout remindRow = new LinearLayout(this);
     remindRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -299,8 +315,30 @@ public class KhatmaEditActivity extends Activity {
   private String portionText() {
     if (qi == null) return "—";
     int[] range = rangeOrds();
-    int total = Math.max(1, range[1] - range[0] + 1);
-    return Math.max(1, (int) Math.ceil(total / (double) Math.max(1, days))) + " آية في اليوم";
+    // Juz spanned by the range (design §7: portion is juz per session, not ayahs/day).
+    int firstJuz = qi.juz[range[0]];
+    int lastJuz = qi.juz[range[1]];
+    int totalJuz = Math.max(1, lastJuz - firstJuz + 1);
+    double per = totalJuz / (double) Math.max(1, sessionsCount());
+    return formatJuz(per) + " جزء في الجلسة";
+  }
+
+  /** Reading sessions in the plan: one per reading day (every day, or the chosen weekdays). */
+  private int sessionsCount() {
+    if (everyDay) return Math.max(1, days);
+    int sel = 0;
+    for (boolean d : weekdays) if (d) sel++;
+    if (sel == 0) sel = 7; // no day chosen: treat as every day
+    return Math.max(1, (int) Math.round(days * sel / 7.0));
+  }
+
+  private String formatJuz(double v) {
+    if (Math.abs(v - Math.round(v)) < 0.001) return String.valueOf((int) Math.round(v));
+    return String.valueOf(Math.round(v * 10) / 10.0);
+  }
+
+  private void refreshPortion() {
+    if (portionTv != null) portionTv.setText("كمية الورد في الجلسة: " + portionText());
   }
 
   private String clock(int minutes) {
@@ -329,10 +367,38 @@ public class KhatmaEditActivity extends Activity {
   }
 
   private void syncRangeFields() {
-    if (from == null) return;
-    if (mode == 0) { from.setText("1"); to.setText("30"); }
-    else if (mode == 1) { from.setText("1"); to.setText("604"); }
-    else { from.setText("1"); to.setText("114"); }
+    if (fromBar == null || toBar == null) return;
+    int max = mode == 0 ? 30 : mode == 1 ? 604 : 114;
+    fromVal = 1;
+    toVal = max;
+    fromBar.setMax(max - 1);
+    toBar.setMax(max - 1);
+    fromBar.setProgress(0);
+    toBar.setProgress(max - 1);
+    fromValTv.setText("1");
+    toValTv.setText(String.valueOf(max));
+    refreshPortion();
+  }
+
+  /** One slider row (label + SeekBar + value). Progress is set before the listener is attached. */
+  private SeekBar sliderRow(LinearLayout parent, String label, int init, int max, boolean isFrom, OnInt onChange) {
+    LinearLayout row = new LinearLayout(this);
+    row.setGravity(Gravity.CENTER_VERTICAL);
+    row.addView(MushafSkin.pill(this, label, MushafSkin.CARD, MushafSkin.GREEN, 13), MushafSkin.lp(-2, -2, 0f));
+    SeekBar bar = new SeekBar(this);
+    bar.setMax(Math.max(0, max - 1));
+    TextView val = MushafSkin.pill(this, String.valueOf(init), MushafSkin.CARD, MushafSkin.INK, 14);
+    row.addView(bar, MushafSkin.lp(0, -2, 1f));
+    row.addView(val, MushafSkin.lp(-2, -2, 0f));
+    parent.addView(row);
+    if (isFrom) fromValTv = val; else toValTv = val;
+    bar.setProgress(Math.max(0, Math.min(max - 1, init - 1)));
+    bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+      public void onProgressChanged(SeekBar s, int p, boolean fromUser) { onChange.set(p + 1); }
+      public void onStartTrackingTouch(SeekBar s) {}
+      public void onStopTrackingTouch(SeekBar s) {}
+    });
+    return bar;
   }
 
   private EditText numField(LinearLayout row, String label, int value) {
@@ -415,10 +481,10 @@ public class KhatmaEditActivity extends Activity {
     return row;
   }
 
-  /** Turn the typed range into first and last ayah index, whatever unit the reader chose. */
+  /** Turn the slider range into first and last ayah index, whatever unit the reader chose. */
   private int[] rangeOrds() {
     if (qi == null) return new int[]{0, 0};
-    int a = value(from, 1), b = value(to, 30);
+    int a = fromVal, b = toVal;
     if (mode == 0) { // juz
       a = Math.max(1, Math.min(30, a));
       b = Math.max(a, Math.min(30, b));
