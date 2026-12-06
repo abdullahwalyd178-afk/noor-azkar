@@ -143,8 +143,26 @@ public final class HadithSharah {
   }
 
   /** The flat entry object for one hadith, or null when there is none. */
-  private static String findEntry(String json, String collection, int num) {
+  // One screen asks for the same hadith several times (two sharh texts, their sources and their
+  // excerpt flags). Each answer used to re-scan the whole 7.8 MB file from the start on the UI
+  // thread, so the last answer is kept and reused while the same hadith is being looked at.
+  private static String lastJson;
+  private static String lastCollection;
+  private static int lastNum;
+  private static String lastEntry;
+
+  private static synchronized String findEntry(String json, String collection, int num) {
     if (json == null || collection == null || collection.length() == 0 || num <= 0) return null;
+    if (json == lastJson && num == lastNum && collection.equals(lastCollection)) return lastEntry;
+    String found = scanEntry(json, collection, num);
+    lastJson = json;
+    lastCollection = collection;
+    lastNum = num;
+    lastEntry = found;
+    return found;
+  }
+
+  private static String scanEntry(String json, String collection, int num) {
     int at = 0;
     while (true) {
       int key = json.indexOf("\"collection\"", at);
