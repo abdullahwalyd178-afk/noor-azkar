@@ -80,8 +80,9 @@ public class Ui {
       bar.setGravity(Gravity.CENTER);
       bar.setPadding(Store.dp(a, 8), Store.dp(a, 7), Store.dp(a, 8), Store.dp(a, 7));
       bar.setBackgroundColor(Store.cardBg(a));
-      String[] ic = design(a) != 0 ? new String[]{"⌂", "📿", "🕌", "☆", "⚙"} : new String[]{"⌂", "◉", "☾", "☆", "•••"};
-      String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"};
+      // Agreed bottom nav: الرئيسية / المصحف / الأذكار / المواقيت / المزيد.
+      String[] ic = design(a) != 0 ? new String[]{"⌂", "📖", "📿", "🕌", "⚙"} : new String[]{"⌂", "◉", "☾", "🕌", "•••"};
+      String[] nm = {"الرئيسية", "المصحف", "الأذكار", "المواقيت", "المزيد"};
       for (int i = 0; i < ic.length; i++) {
         final int k = i;
         LinearLayout item = new LinearLayout(a);
@@ -120,10 +121,10 @@ public class Ui {
     if (v instanceof ViewGroup) { ViewGroup g = (ViewGroup) v; for (int i = 0; i < g.getChildCount(); i++) { int y = findScroll(g.getChildAt(i)); if (y > 0) return y; } }
     return 0;
   }
+  /** Bottom-nav destinations, same order as the labels in page(): الرئيسية / المصحف / الأذكار / المواقيت / المزيد. */
   static void go(Activity a, int tab) {
-    Class<?>[] cl = {MainActivity.class, AzkarActivity.class, PrayerActivity.class, SearchActivity.class, SettingsActivity.class};
+    Class<?>[] cl = {MainActivity.class, QuranReaderActivity.class, AzkarActivity.class, PrayerActivity.class, SettingsActivity.class};
     Intent i = new Intent(a, cl[tab]);
-    if (tab == 3) i.putExtra("fav", true);
     i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION | Intent.FLAG_ACTIVITY_SINGLE_TOP);
     a.startActivity(i);
     if (!(a instanceof MainActivity)) a.finish();
@@ -238,4 +239,3 @@ public class Ui {
     } catch (Exception e) { Toast.makeText(a, "تعذر إنشاء الصورة: " + e, Toast.LENGTH_LONG).show(); }
   }
 }
-

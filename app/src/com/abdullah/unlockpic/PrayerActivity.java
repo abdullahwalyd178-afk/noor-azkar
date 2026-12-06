@@ -12,6 +12,7 @@ public class PrayerActivity extends Activity {
   private final Handler countdownHandler = new Handler(Looper.getMainLooper());
   private TextView countdownView;
   private TextView nextNameView;
+  private TextView ringLabelView;
   private RingView nextProgress;
   private final Runnable countdownTick = new Runnable() {
     public void run() { updateCountdown(); countdownHandler.postDelayed(this, 1000L); }
@@ -19,6 +20,13 @@ public class PrayerActivity extends Activity {
   protected void onCreate(Bundle b) { super.onCreate(b); build(); }
   protected void onResume() { super.onResume(); countdownHandler.removeCallbacks(countdownTick); countdownHandler.post(countdownTick); }
   protected void onPause() { countdownHandler.removeCallbacks(countdownTick); super.onPause(); }
+
+  /** The ring has two states (agreed design): count-UP green for 45 minutes after the adhan,
+   * then countdown gold until the next prayer. */
+  private static final long COUNT_UP_MS = 45L * 60L * 1000L;
+  private static final int GREEN = 0xFF2E9E5B;
+  private static final int GOLD = 0xFFE8A93D;
+
   private void updateCountdown() {
     if (countdownView == null) return;
     PrayerCalc.Next next = PrayerTimes.next(this);
@@ -28,15 +36,36 @@ public class PrayerActivity extends Activity {
       return;
     }
     long now = System.currentTimeMillis();
+    long prev = previousMillis(next);
+    int curIdx = currentIndex(next);
+    if (prev > 0 && now >= prev && now - prev < COUNT_UP_MS) {
+      // count-up: the current prayer rang less than 45 minutes ago
+      long el = now - prev;
+      long minutes = el / 60000L, hours = minutes / 60L;
+      minutes %= 60;
+      countdownView.setText(String.format(java.util.Locale.US, "+%02d:%02d", hours, minutes));
+      if (nextNameView != null) {
+        nextNameView.setText(PrayerTimes.NAMES[curIdx] + " — الآن");
+        nextNameView.setTextColor(GREEN);
+      }
+      if (ringLabelView != null) ringLabelView.setText("من الأذان – بعد ٤٥ دقيقة يبدأ العد التنازلي");
+      if (nextProgress != null) {
+        nextProgress.setArcColor(GREEN);
+        nextProgress.setProgress((int) Math.min(100, el * 100 / COUNT_UP_MS));
+      }
+      return;
+    }
     long ms = Math.max(0L, next.millis - now);
     long seconds = ms / 1000L;
     long hours = seconds / 3600L, minutes = (seconds % 3600L) / 60L, secs = seconds % 60L;
     countdownView.setText(String.format(java.util.Locale.US, "%02d:%02d:%02d", hours, minutes, secs));
     if (nextNameView != null) {
       nextNameView.setText(PrayerTimes.NAMES[next.index] + (next.tomorrow ? " (غدًا)" : ""));
+      nextNameView.setTextColor(Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]);
     }
+    if (ringLabelView != null) ringLabelView.setText("متبقي على موعد الصلاة");
     if (nextProgress != null) {
-      long prev = previousMillis(next);
+      nextProgress.setArcColor(GOLD);
       if (prev > 0 && next.millis > prev) {
         int pct = (int) Math.max(0, Math.min(100, (now - prev) * 100 / (next.millis - prev)));
         nextProgress.setProgress(pct);
@@ -55,19 +84,54 @@ public class PrayerActivity extends Activity {
     return PrayerTimes.millisFor(this, day - 1, 5); // before Fajr: yesterday's Isha
   }
 
+  /** Index of the prayer that comes before `next` (sunrise skipped); 5 (Isha) before Fajr. */
+  private int currentIndex(PrayerCalc.Next next) {
+    for (int i = next.index - 1; i >= 0; i--) {
+      if (i == 1) continue;
+      return i;
+    }
+    return 5;
+  }
+
+  /** Formats an absolute time as the app's h:mm ص/م string, in the prayer timezone. */
+  private String fmtMillis(long ms) {
+    java.util.Calendar c = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone(PrayerTimes.zone(this)));
+    c.setTimeInMillis(ms);
+    return PrayerTimes.fmt(c.get(java.util.Calendar.HOUR_OF_DAY) + c.get(java.util.Calendar.MINUTE) / 60.0);
+  }
+
   private void build() {
     final SharedPreferences sp = Store.p(this);
-    LinearLayout root = Ui.page(this, "مواقيت الصلاة", 2);
+    LinearLayout root = Ui.page(this, "مواقيت الصلاة", 3);
     PrayerCalc.Result res = PrayerTimes.today(this);
     double[] t = res.t;
     PrayerCalc.Next pnx = PrayerTimes.next(this);
     int nx = pnx == null ? -1 : pnx.index; // sunrise is never "next"; after Isha it is tomorrow's Fajr
+    int cur = pnx == null ? -1 : currentIndex(pnx);
+    // ---- date header: weekday + Hijri (arithmetic calendar) + Gregorian + city ----
+    java.util.Calendar cal = java.util.Calendar.getInstance();
+    int[] hij = HijriDate.toHijri(cal.get(java.util.Calendar.YEAR), cal.get(java.util.Calendar.MONTH) + 1, cal.get(java.util.Calendar.DAY_OF_MONTH));
+    String[] wd = {"الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"};
+    String[] am = {"يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"};
+    String where = sp.getBoolean("pcustom", false)
+        ? (sp.getString("pname", "").length() > 0 ? sp.getString("pname", "") : "إحداثيات يدوية")
+        : PrayerTimes.CITY[PrayerTimes.cityIndex(this)];
+    TextView dateView = Ui.tv(this, wd[cal.get(java.util.Calendar.DAY_OF_WEEK) - 1] + "، " + HijriDate.label(hij)
+        + "  •  " + cal.get(java.util.Calendar.DAY_OF_MONTH) + " " + am[cal.get(java.util.Calendar.MONTH)] + " " + cal.get(java.util.Calendar.YEAR)
+        + "  •  " + where, 15, Store.tx2(this), true);
+    dateView.setGravity(Gravity.CENTER);
+    dateView.setPadding(Store.dp(this, 16), Store.dp(this, 10), Store.dp(this, 16), 0);
+    root.addView(dateView);
+    TextView hijNote = Ui.tv(this, "التاريخ الهجري حسابي تقريبي، وقد يختلف يومًا عن الرؤية.", 11, Color.GRAY, false);
+    hijNote.setGravity(Gravity.CENTER);
+    hijNote.setPadding(Store.dp(this, 16), Store.dp(this, 2), Store.dp(this, 16), 0);
+    root.addView(hijNote);
     LinearLayout nextCard = Ui.card(this, root, "الصلاة القادمة");
     int ringCol = Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1];
     nextNameView = Ui.tv(this, "—", 26, ringCol, true);
     nextNameView.setGravity(Gravity.CENTER);
     nextCard.addView(nextNameView);
-    nextProgress = new RingView(this, Store.dark(this) ? 0x33FFFFFF : 0x22000000, ringCol);
+    nextProgress = new RingView(this, Store.dark(this) ? 0x33FFFFFF : 0x22000000, GOLD);
     FrameLayout ringBox = new FrameLayout(this);
     ringBox.addView(nextProgress, new FrameLayout.LayoutParams(-1, -1));
     LinearLayout inner = new LinearLayout(this);
@@ -76,22 +140,39 @@ public class PrayerActivity extends Activity {
     countdownView = Ui.tv(this, "--:--:--", 34, Store.tx(this), true);
     countdownView.setGravity(Gravity.CENTER);
     inner.addView(countdownView);
-    TextView lbl = Ui.tv(this, "متبقي على موعد الصلاة", 12, Color.GRAY, false);
-    lbl.setGravity(Gravity.CENTER);
-    inner.addView(lbl);
+    ringLabelView = Ui.tv(this, "متبقي على موعد الصلاة", 12, Color.GRAY, false);
+    ringLabelView.setGravity(Gravity.CENTER);
+    inner.addView(ringLabelView);
     ringBox.addView(inner, new FrameLayout.LayoutParams(-1, -1));
     LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(Store.dp(this, 230), Store.dp(this, 230));
     rl.gravity = Gravity.CENTER_HORIZONTAL;
     rl.topMargin = Store.dp(this, 8);
     rl.bottomMargin = Store.dp(this, 6);
     nextCard.addView(ringBox, rl);
-    String where = sp.getBoolean("pcustom", false)
-        ? (sp.getString("pname", "").length() > 0 ? sp.getString("pname", "") : "إحداثيات يدوية")
-        : PrayerTimes.CITY[PrayerTimes.cityIndex(this)];
+    // ---- sunrise / sunset chips ----
+    LinearLayout sun = new LinearLayout(this);
+    sun.setGravity(Gravity.CENTER);
+    TextView sr = Ui.tv(this, "🌅 الشروق " + PrayerTimes.fmt(t[1]), 14, Store.tx(this), true);
+    sr.setBackground(Store.box(Store.cardBg(this), 16, this, Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
+    sr.setPadding(Store.dp(this, 14), Store.dp(this, 8), Store.dp(this, 14), Store.dp(this, 8));
+    TextView ss = Ui.tv(this, "🌇 الغروب " + PrayerTimes.fmt(t[4]), 14, Store.tx(this), true);
+    ss.setBackground(Store.box(Store.cardBg(this), 16, this, Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
+    ss.setPadding(Store.dp(this, 14), Store.dp(this, 8), Store.dp(this, 14), Store.dp(this, 8));
+    LinearLayout.LayoutParams srl = new LinearLayout.LayoutParams(-2, -2);
+    srl.setMargins(Store.dp(this, 6), Store.dp(this, 2), Store.dp(this, 6), Store.dp(this, 2));
+    sun.addView(sr, srl);
+    sun.addView(ss, srl);
+    root.addView(sun);
     LinearLayout c = Ui.card(this, root, "اليوم - " + where);
     for (int i = 0; i < 6; i++) {
-      TextView r = Ui.tv(this, PrayerTimes.NAMES[i] + "      " + PrayerTimes.fmt(t[i]) + (i == nx ? (pnx.tomorrow ? "   ◂ التالية (غدًا)" : "   ◂ التالية") : "") + (res.flag[i] == PrayerCalc.F_ADJUSTED ? "  *" : ""), 19, i == nx ? (Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]) : Store.tx(this), i == nx);
-      r.setPadding(0, Store.dp(this, 8), 0, Store.dp(this, 8)); c.addView(r);
+      if (i == 1) continue; // sunrise is a chip above, not a ranged row
+      // each prayer is valid until the next one starts (Isha until tomorrow's Fajr)
+      String end = (i == 5) ? fmtMillis(PrayerTimes.millisFor(this, 1, 0)) : PrayerTimes.fmt(t[i + 1]);
+      boolean isCur = i == cur, isNx = i == nx;
+      TextView r = Ui.tv(this, PrayerTimes.NAMES[i] + "      " + PrayerTimes.fmt(t[i]) + " – " + end + (isNx ? (pnx.tomorrow ? "   ◂ التالية (غدًا)" : "   ◂ التالية") : "") + (res.flag[i] == PrayerCalc.F_ADJUSTED ? "  *" : ""), 19, isCur ? GREEN : (isNx ? (Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]) : Store.tx(this)), isCur || isNx);
+      r.setPadding(Store.dp(this, 10), Store.dp(this, 8), Store.dp(this, 10), Store.dp(this, 8));
+      if (isCur) r.setBackground(Store.box(Store.dark(this) ? 0xFF1E3A2A : 0xFFEAF3E8, 12, this, GREEN, 1));
+      c.addView(r);
     }
     boolean cust = sp.getBoolean("pcustom", false);
     String note = "حساب فلكي بدون إنترنت. الطريقة: " + PrayerCalc.METHOD_NAMES[PrayerTimes.method(this)] + "؛ المنطقة الزمنية: " + PrayerTimes.zone(this) + (cust ? (sp.getString("pzone", "").length() > 0 ? " (مدينة من قاعدة بيانات صلاتك)" : " (إحداثيات يدوية: منطقة الجهاز)") : "")

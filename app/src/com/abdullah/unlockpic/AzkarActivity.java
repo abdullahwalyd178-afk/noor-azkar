@@ -12,7 +12,7 @@ public class AzkarActivity extends Activity {
   protected void onResume() { super.onResume(); build(); }
   private void build() {
     final int[] T = Store.theme(this);
-    root = Ui.page(this, "الأذكار والأدعية", 1);
+    root = Ui.page(this, "الأذكار والأدعية", 2);
     a = Store.azkar(this);
     LinearLayout top = new LinearLayout(this);
     LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(-1, -2);
@@ -117,4 +117,3 @@ public class AzkarActivity extends Activity {
     list.addView(new View(this), new LinearLayout.LayoutParams(-1, Store.dp(this, 16)));
   }
 }
-

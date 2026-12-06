@@ -35,7 +35,7 @@ public class AskActivity extends Activity {
 
   protected void onCreate(Bundle b) {
     super.onCreate(b);
-    LinearLayout root = Ui.page(this, "اسأل الإسلام", 3);
+    LinearLayout root = Ui.page(this, "اسأل الإسلام", -1);
     LinearLayout about = Ui.card(this, root, "بحث جوه التطبيق");
     about.addView(Ui.tv(this, "بيدور على أقرب أذكار وأحاديث موجودة جوه التطبيق وبيعرضها بنصها ومصدرها. مفيش فتاوى ولا إجابات مولّدة، ولو ملقاش حاجة هيقولك.", 14, Store.tx2(this), false));
     final EditText q = new EditText(this);
