@@ -489,7 +489,11 @@ public final class WordSheet {
     body.addView(card, l);
     List<QuranWordInfo.QiraatGroup> groups = QuranWordInfo.qiraat(a, g.sura, g.ayah);
     if (groups.isEmpty()) {
-      card.addView(MushafSkin.tv(a, "مفيش قراءات مسجّلة للآية دي في المصدر.", 13, MushafSkin.MUTED, false));
+      // A parse failure must not look like "this ayah has no variants".
+      boolean failed = QuranWordInfo.qiraatError() != null;
+      card.addView(MushafSkin.tv(a, failed
+          ? "تعذّر قراءة ملف القراءات (صيغة غير متوقعة)، مش معناها إن الآية ملهاش قراءات."
+          : "مفيش قراءات مسجّلة للآية دي في المصدر.", 13, MushafSkin.MUTED, false));
     } else {
       for (QuranWordInfo.QiraatGroup grp : groups) {
         boolean match = QuranWordData.phraseMatchesWord(grp.phrase, word);
@@ -525,7 +529,10 @@ public final class WordSheet {
     String warsh = QuranWordInfo.warshText(a, g.sura, g.ayah);
     String hafs = QuranWordInfo.ayahText(a, g.sura, g.ayah);
     if (warsh == null || warsh.length() == 0) {
-      wc.addView(MushafSkin.tv(a, "نص ورش مش متاح للآية دي في المصدر.", 13, MushafSkin.MUTED, false));
+      boolean failed = QuranWordInfo.warshError() != null;
+      wc.addView(MushafSkin.tv(a, failed
+          ? "تعذّر قراءة ملف مصحف ورش (صيغة غير متوقعة)، مش معناها إن الآية مش موجودة."
+          : "نص ورش مش متاح للآية دي في المصدر.", 13, MushafSkin.MUTED, false));
     } else {
       boolean[] diff = QuranWordData.warshDiff(hafs, warsh);
       TextView t;
