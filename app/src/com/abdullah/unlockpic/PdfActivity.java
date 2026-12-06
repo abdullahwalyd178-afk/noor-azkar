@@ -209,9 +209,12 @@ public class PdfActivity extends Activity {
       nameView.setText("المصحف الملوّن · " + pageCount + " صفحة · جوّه التطبيق، مفيش إنترنت.");
       showReader();
       stage.post(() -> render());
+    } catch (java.io.FileNotFoundException missing) {
+      closePdf();
+      showEmpty("الملف ده مش مضمّن في النسخة اللي عندك من التطبيق.");
     } catch (Exception e) {
       closePdf();
-      showEmpty("مش قادر أفتح المصحف المرفق. جرّب تفتحه تاني من شاشة التجويد.");
+      showEmpty("مش قادر أفتح الملف المرفق. جرّب تفتحه تاني.");
     }
   }
 

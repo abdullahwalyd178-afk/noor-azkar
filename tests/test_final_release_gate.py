@@ -87,9 +87,13 @@ class FinalReleaseGateTests(unittest.TestCase):
         self.assertIn('$TJ/audio', build)
         for path in ("app/src/main/assets/tajweedmate.tflite",
                      "data/tajweed/texts/vocabulary.txt",
-                     "data/tajweed/kk.pdf",
                      "data/tajweed/texts/aboutTajweed.txt"):
             self.assertTrue(os.path.isfile(os.path.join(ROOT, path)), path)
+        # data/tajweed/kk.pdf is gitignored, so it is staged when present and the book screen
+        # reports a missing file instead of failing when it is not.
+        self.assertIn("app/assets/tj/kk.pdf", build)
+        pdf = read("app/src/com/abdullah/unlockpic/PdfActivity.java")
+        self.assertIn("مش مضمّن في النسخة", pdf)
         audio = [n for n in os.listdir(os.path.join(ROOT, "data", "tajweed", "audio"))
                  if n.endswith((".mp3", ".m4a"))]
         self.assertGreater(len(audio), 500, "lesson audio is tracked in data/tajweed/audio")

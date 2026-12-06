@@ -157,10 +157,15 @@ class PackagedClipTests(unittest.TestCase):
         self.assertIn("app/assets/tj/mem", build)
         self.assertIn('$TJ/audio', build)
 
-    def test_the_readings_screen_files_are_staged_too(self):
+    def test_the_reading_screen_files_are_staged_too(self):
         build = open(os.path.join(ROOT, "build.sh"), encoding="utf-8").read()
         self.assertIn("app/assets/tj/kk.pdf", build)
         self.assertIn("app/assets/tj/aboutTajweed.txt", build)
+
+    def test_a_bundled_pdf_that_is_absent_says_so(self):
+        pdf = read("PdfActivity.java")
+        self.assertIn("FileNotFoundException missing", pdf)
+        self.assertIn("مش مضمّن في النسخة", pdf)
 
 
 if __name__ == "__main__":

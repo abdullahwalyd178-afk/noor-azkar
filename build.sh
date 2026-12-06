@@ -89,7 +89,14 @@ if [[ -d "$TJ/audio" ]]; then
 else
   die "missing $TJ/audio (the lesson audio must be bundled)"
 fi
-[[ -f "$TJ/kk.pdf" ]] && cp -f "$TJ/kk.pdf" "$ROOT/app/assets/tj/kk.pdf"
+# data/tajweed/kk.pdf is gitignored (12 MB), so a clean clone does not have it. The book screen
+# then says the file is not in this build instead of failing; staging it when it is there keeps the
+# owner's local build identical to what he tested.
+if [[ -f "$TJ/kk.pdf" ]]; then
+  cp -f "$TJ/kk.pdf" "$ROOT/app/assets/tj/kk.pdf"
+else
+  echo "note: $TJ/kk.pdf is not in this checkout; the tajweed book PDF will not be in this APK"
+fi
 [[ -f "$TJ/texts/aboutTajweed.txt" ]] && cp -f "$TJ/texts/aboutTajweed.txt" "$ROOT/app/assets/tj/aboutTajweed.txt"
 
 run aapt2-compile "$BT/aapt2" compile --dir "$ROOT/app/res" -o "$WORK/res.zip"
