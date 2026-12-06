@@ -243,11 +243,11 @@ class WidgetAndCiRegression(unittest.TestCase):
     def test_five_tab_navigation_routes_to_real_screens(self):
         ui = read(os.path.join(SRC, "Ui.java"))
         # two icon sets: the current design and the calm designs (design switch)
-        self.assertIn('"⌂", "◉", "☾", "☆", "•••"', ui)
-        self.assertIn('"⌂", "📿", "🕌", "☆", "⚙"', ui)
-        self.assertIn('String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"}', ui)
+        self.assertIn('"⌂", "◉", "☾", "🕌", "•••"', ui)
+        self.assertIn('"⌂", "📖", "📿", "🕌", "⚙"', ui)
+        self.assertIn('String[] nm = {"الرئيسية", "المصحف", "الأذكار", "المواقيت", "المزيد"}', ui)
         self.assertIn("i < ic.length", ui)
-        self.assertIn("PrayerActivity.class, SearchActivity.class, SettingsActivity.class", ui)
+        self.assertIn("MainActivity.class, QuranReaderActivity.class, AzkarActivity.class, PrayerActivity.class, SettingsActivity.class", ui)
 
     def test_backup_restore_is_manifested_versioned_and_bounded(self):
         backup = read(os.path.join(SRC, "BackupRestoreActivity.java"))
