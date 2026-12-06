@@ -50,6 +50,12 @@ class Manifest(unittest.TestCase):
             self.assertTrue(n.startswith("."), n)
             self.assertIn(n[1:], classes, "Manifest references missing class " + n)
 
+    def test_no_component_is_registered_twice(self):
+        # A hand-resolved merge once left TafsirActivity declared twice; lint fails the build on it.
+        names = [e.get(ANDROID + "name") for e in self.root.iter() if e.tag in ("activity", "service", "receiver", "provider")]
+        dupes = {n for n in names if names.count(n) > 1}
+        self.assertFalse(dupes, "duplicate manifest components: %s" % sorted(dupes))
+
     def test_every_activity_class_is_declared(self):
         declared = {e.get(ANDROID + "name")[1:] for e in self.root.iter("activity")}
         for c in java_classes():
