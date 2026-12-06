@@ -388,7 +388,7 @@ public class MainActivity extends Activity {
     addTile(r7, "🌙", "الصلاة على النبي ﷺ", 0xFF8EC5FF, 0xFF3F7FD8, Color.WHITE, () -> startActivity(new Intent(this, SalawatActivity.class)));
     addTile(r7, "🔋", "إعدادات البطارية", 0xFFE8E0C8, 0xFFB5A77A, 0xFF2B2410, () -> { try { startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Exception e) {} });
     try {
-      JSONArray H = new JSONArray(Store.asset(this, "hadith_v2.json"));
+      JSONArray H = new JSONArray(Assets.text(this, "hadith_v2.json"));
       java.util.Calendar cal = java.util.Calendar.getInstance();
       int di = (cal.get(java.util.Calendar.YEAR) * 366 + cal.get(java.util.Calendar.DAY_OF_YEAR)) % 42;
       final JSONObject dayH = H.getJSONObject(di);

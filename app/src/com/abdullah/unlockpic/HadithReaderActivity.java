@@ -51,7 +51,7 @@ public class HadithReaderActivity extends Activity {
     String id = getIntent().getStringExtra("id");
     if (id == null) id = "n1";
     try {
-      JSONArray a = new JSONArray(Store.asset(this, "hadith_v2.json"));
+      JSONArray a = new JSONArray(Assets.text(this, "hadith_v2.json"));
       for (int i = 0; i < a.length(); i++) {
         if (id.equals(a.getJSONObject(i).optString("id"))) kind = a.getJSONObject(i).optString("kind", "nawawi");
       }
@@ -63,7 +63,7 @@ public class HadithReaderActivity extends Activity {
       for (int i = 0; i < items.size(); i++) if (id.equals(items.get(i).optString("id"))) idx = i;
     } catch (Exception ignored) {
     }
-    sharhJson = Store.asset(this, HadithSharah.ASSET);
+    sharhJson = Assets.text(this, HadithSharah.ASSET);
     fs = Math.max(15, Math.min(34, Store0.fs(this)));
     build();
     show();

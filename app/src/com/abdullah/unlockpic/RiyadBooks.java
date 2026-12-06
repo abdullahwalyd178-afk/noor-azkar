@@ -65,7 +65,7 @@ public class RiyadBooks extends Activity {
   private JSONObject titles() {
     JSONObject out = new JSONObject();
     try {
-      JSONObject doc = new JSONObject(Store.asset(this, "riyad_v1.json"));
+      JSONObject doc = new JSONObject(Assets.text(this, "riyad_v1.json"));
       JSONArray books = doc.optJSONArray("books");
       if (books == null) return out;
       for (int i = 0; i < books.length(); i++) {

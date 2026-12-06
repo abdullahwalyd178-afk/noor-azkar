@@ -152,7 +152,7 @@ public class AskActivity extends Activity {
         sc = new ArrayList<String>(), idl = new ArrayList<String>(), cl = new ArrayList<String>();
     List<Integer> kd = new ArrayList<Integer>();
     try {
-      JSONArray H = new JSONArray(Store.asset(this, "hadith_v2.json"));
+      JSONArray H = new JSONArray(Assets.text(this, "hadith_v2.json"));
       for (int i = 0; i < H.length(); i++) {
         JSONObject o = H.optJSONObject(i);
         if (o == null) continue;

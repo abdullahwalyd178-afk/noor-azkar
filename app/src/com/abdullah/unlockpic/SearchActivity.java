@@ -13,7 +13,7 @@ public class SearchActivity extends Activity {
     super.onCreate(b);
     favOnly = getIntent().getBooleanExtra("fav", false);
     LinearLayout root = Ui.page(this, favOnly ? "المحفوظات" : "البحث في الأذكار والأحاديث", -1);
-    try { H = new JSONArray(Store.asset(this, "hadith_v2.json")); Z = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONArray("items"); } catch (Exception e) { H = new JSONArray(); Z = new JSONArray(); }
+    try { H = new JSONArray(Assets.text(this, "hadith_v2.json")); Z = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONArray("items"); } catch (Exception e) { H = new JSONArray(); Z = new JSONArray(); }
     final EditText s = new EditText(this); s.setHint("ابحث بكلمة أو عبارة"); s.setSingleLine(true);
     s.setTextSize(15 * Store.fs(this));
     s.setPadding(Store.dp(this, 15), Store.dp(this, 12), Store.dp(this, 15), Store.dp(this, 12));

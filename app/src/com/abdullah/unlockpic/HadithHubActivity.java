@@ -103,7 +103,7 @@ public class HadithHubActivity extends Activity {
     row("\u2461", "الأحاديث القدسية", "", () -> startActivity(new Intent(this, HadithLibraryActivity.class).putExtra("collection", "qudsi")));
     section("رياض الصالحين · الكتب");
     try {
-      JSONObject doc = new JSONObject(Store.asset(this, "riyad_v1.json"));
+      JSONObject doc = new JSONObject(Assets.text(this, "riyad_v1.json"));
       JSONArray bk = doc.optJSONArray("books");
       for (int i = 0; bk != null && i < bk.length(); i++) {
         JSONObject o = bk.getJSONObject(i);

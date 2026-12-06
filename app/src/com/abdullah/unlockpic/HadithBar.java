@@ -92,7 +92,7 @@ final class HadithBar {
     if (coll == 0 || coll == 1) {
       String id = (coll == 0 ? "n" : "q") + num;
       try {
-        org.json.JSONArray arr = new org.json.JSONArray(Store.asset(a, "hadith_v2.json"));
+        org.json.JSONArray arr = new org.json.JSONArray(Assets.text(a, "hadith_v2.json"));
         for (int i = 0; i < arr.length(); i++) {
           if (id.equals(arr.getJSONObject(i).optString("id"))) {
             a.startActivity(new Intent(a, HadithDetailActivity.class).putExtra("id", id));

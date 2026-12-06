@@ -79,7 +79,8 @@ class RiyadAsset(unittest.TestCase):
 
     def test_reader_shows_source_and_never_grades(self):
         act = open(os.path.join(SRC, "RiyadActivity.java"), encoding="utf-8").read()
-        self.assertIn('Store.asset(this, "riyad_v1.json")', act)
+        self.assertIn('Assets.text(this, "riyad_v1.json")', act,
+                      "read through the shared cache so the book is not copied per screen")
         self.assertIn('"ry_fav"', act)
         self.assertIn("RiyadSearch.score", act)
         self.assertIn("license_note", act)

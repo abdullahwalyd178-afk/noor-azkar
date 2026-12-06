@@ -94,10 +94,10 @@ public class HadithLibraryActivity extends Activity {
     String start = getIntent().getStringExtra("collection");
     if ("nawawi".equals(start) || "qudsi".equals(start) || "riyad".equals(start) || "fav".equals(start)) filter = start;
 
-    try { v2 = new JSONArray(Store.asset(this, "hadith_v2.json")); } catch (Exception e) { v2 = new JSONArray(); }
+    try { v2 = new JSONArray(Assets.text(this, "hadith_v2.json")); } catch (Exception e) { v2 = new JSONArray(); }
 
     try {
-      riyad = new JSONObject(Store.asset(this, "riyad_v1.json"));
+      riyad = new JSONObject(Assets.text(this, "riyad_v1.json"));
       JSONArray books = riyad.optJSONArray("books");
       riyadBooks = books == null ? new JSONArray() : books;
     } catch (Exception e) {
@@ -105,7 +105,7 @@ public class HadithLibraryActivity extends Activity {
       riyadBooks = new JSONArray();
     }
 
-    sharhJson = Store.asset(this, HadithSharah.ASSET);
+    sharhJson = Assets.text(this, HadithSharah.ASSET);
 
     LinearLayout root = Ui.page(this, HadithCollectionPresentation.libraryTitle(), -1);
     try { HadithBar.attach(this, (LinearLayout) ((View) root.getParent()).getParent()); } catch (Exception ignored) { }

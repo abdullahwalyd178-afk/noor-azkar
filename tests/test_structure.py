@@ -338,7 +338,8 @@ class AskIslam(unittest.TestCase):
     def test_ask_search_searches_only_bundled_text_and_says_so(self):
         ask = read(os.path.join(SRC, "AskActivity.java"))
         self.assertIn('Store.asset(this, "azkar_v2.json")', ask)
-        self.assertIn('Store.asset(this, "hadith_v2.json")', ask)
+        self.assertIn('Assets.text(this, "hadith_v2.json")', ask,
+                      "the bundled text is read through the shared cache, not per screen")
         self.assertIn("مفيش فتاوى", ask)
         self.assertIn("مفيش نص جوه التطبيق", ask)
         self.assertIn("MAX_RESULTS = 25", ask)

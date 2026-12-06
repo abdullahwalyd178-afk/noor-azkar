@@ -42,7 +42,7 @@ public class RiyadActivity extends Activity {
     super.onCreate(b);
 
     try {
-      doc = new JSONObject(Store.asset(this, "riyad_v1.json"));
+      doc = new JSONObject(Assets.text(this, "riyad_v1.json"));
     } catch (Exception e) {
       doc = new JSONObject();
     }

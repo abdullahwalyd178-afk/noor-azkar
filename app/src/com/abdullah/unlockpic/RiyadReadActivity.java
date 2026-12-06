@@ -86,7 +86,7 @@ public class RiyadReadActivity extends Activity {
     JSONObject doc;
 
     try {
-      doc = new JSONObject(Store.asset(this, "riyad_v1.json"));
+      doc = new JSONObject(Assets.text(this, "riyad_v1.json"));
     } catch (Exception e) {
       doc = new JSONObject();
     }
@@ -415,7 +415,7 @@ public class RiyadReadActivity extends Activity {
   /** The "الشرح" tab: the attached sharh entry with its source, or the honest gap note. */
   private void showSharah() {
     if (nums.length == 0) return;
-    String json = Store.asset(this, HadithSharah.ASSET);
+    String json = Assets.text(this, HadithSharah.ASSET);
     String text = sharhText(json, nums[idx]);
     if (text.length() > 0) {
       say(text);
@@ -428,7 +428,7 @@ public class RiyadReadActivity extends Activity {
     String src = "";
 
     try {
-      JSONObject meta = new JSONObject(Store.asset(this, "riyad_v1.json")).optJSONObject("meta");
+      JSONObject meta = new JSONObject(Assets.text(this, "riyad_v1.json")).optJSONObject("meta");
 
       if (meta != null) src = meta.optString("source_repo") + " · ترخيص " + meta.optString("license");
     } catch (Exception ignored) {
@@ -612,7 +612,7 @@ public class RiyadReadActivity extends Activity {
   /** Fills the "المعنى" card: attached sharh with its source, or the gap note. */
   private void updateMeaning() {
     if (meaningText == null || nums.length == 0) return;
-    String json = Store.asset(this, HadithSharah.ASSET);
+    String json = Assets.text(this, HadithSharah.ASSET);
     String text = sharhText(json, nums[idx]);
     if (text.length() > 0) {
       meaningText.setText(text);

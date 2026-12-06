@@ -55,7 +55,7 @@ public class HadithDetailActivity extends Activity {
     if (hid == null) hid = "n1";
 
     try {
-      JSONArray a = new JSONArray(Store.asset(this, "hadith_v2.json"));
+      JSONArray a = new JSONArray(Assets.text(this, "hadith_v2.json"));
       for (int i = 0; i < a.length(); i++) {
         JSONObject x = a.getJSONObject(i);
         if (hid.equals(x.optString("id"))) { o = x; kind = x.optString("kind", "nawawi"); }
@@ -410,7 +410,7 @@ public class HadithDetailActivity extends Activity {
   }
 
   private void sharhCard() {
-    String sharhJson = Store.asset(this, HadithSharah.ASSET);
+    String sharhJson = Assets.text(this, HadithSharah.ASSET);
     String coll = HadithSharah.collectionForKind(kind);
     String t1 = coll.length() > 0 ? HadithSharah.lookupSharah(sharhJson, coll, o.optInt("num"), HadithSharah.SHARH_UTHAYMEEN) : "";
     String t2 = coll.length() > 0 ? HadithSharah.lookupSharah(sharhJson, coll, o.optInt("num"), HadithSharah.SHARH_IBN_DAQIQ) : "";

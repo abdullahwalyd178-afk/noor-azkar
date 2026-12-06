@@ -80,5 +80,26 @@ class CrashReporterTests(unittest.TestCase):
         self.assertIn("تعذّر فتح ورقة الكلمة", sheet)
 
 
+class BigAssetSharingTests(unittest.TestCase):
+    """The 7.8 MB sharh and the other large JSON files are read once and shared, not per screen."""
+
+    def test_every_reader_of_the_big_assets_goes_through_the_shared_cache(self):
+        names = ("hadith_sharh.json", "hadith_v2.json", "riyad_v1.json",
+                 "mutashabih_v1.json", "ayah_fawaid_v1.json", "word_meanings_v1.json")
+        src = os.path.join(SRC, "*.java")
+        import glob
+        for path in glob.glob(src):
+            body = open(path, encoding="utf-8").read()
+            for name in names:
+                for ctx in ("this", "a", "host", "c"):
+                    self.assertNotIn('Store.asset(%s, "%s")' % (ctx, name), body, path)
+
+    def test_the_cache_is_shared_and_never_keeps_an_empty_read(self):
+        code = read("Assets.java")
+        self.assertIn("private static final HashMap<String, String> CACHE", code)
+        self.assertIn('!"[]".equals(read)', code)
+        self.assertIn("synchronized (CACHE)", code)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
