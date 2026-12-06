@@ -79,15 +79,20 @@ class FinalReleaseGateTests(unittest.TestCase):
         self.assertIn("Do not generate", checklist)
 
     def test_tajweed_assets_are_packaged_and_no_auto_recitation_scoring(self):
-        # The TajweedMate model, its vocabulary and the lesson audio ship inside app/assets/tj and
-        # are packed by build.sh (aapt2 -A app/assets). The owner asked for them to be included.
-        tj = os.path.join(ROOT, "app", "assets", "tj")
-        self.assertTrue(os.path.isfile(os.path.join(tj, "model", "tajweedmate.tflite")), "model")
-        self.assertTrue(os.path.isfile(os.path.join(tj, "model", "vocabulary.txt")), "vocabulary")
-        audio = [n for _, _, files in os.walk(tj) for n in files if n.endswith((".m4a", ".mp3"))]
-        self.assertGreater(len(audio), 500, "lesson audio is present")
+        # app/assets/tj is gitignored staging, so a clean clone only has what build.sh stages from
+        # tracked files. The gate checks those sources and the staging, not the working copy.
         build = read("build.sh")
         self.assertIn('-A "$ROOT/app/assets"', build)
+        self.assertIn("app/assets/tj/model/tajweedmate.tflite", build)
+        self.assertIn('$TJ/audio', build)
+        for path in ("app/src/main/assets/tajweedmate.tflite",
+                     "data/tajweed/texts/vocabulary.txt",
+                     "data/tajweed/kk.pdf",
+                     "data/tajweed/texts/aboutTajweed.txt"):
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, path)), path)
+        audio = [n for n in os.listdir(os.path.join(ROOT, "data", "tajweed", "audio"))
+                 if n.endswith((".mp3", ".m4a"))]
+        self.assertGreater(len(audio), 500, "lesson audio is tracked in data/tajweed/audio")
         # The root copies that used to be forbidden stay forbidden: assets live under tj/ only.
         for name in ("tajweedmate.tflite", "audio-lesson-map.json", "audio-inventory.json"):
             self.assertFalse(os.path.exists(os.path.join(ROOT, "app", "assets", name)), name)

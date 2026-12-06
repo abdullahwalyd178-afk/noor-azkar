@@ -72,6 +72,26 @@ cp -f "$WAHY/qcf4_bsml.ttf" "$ROOT/app/assets/wahy/qcf4_bsml.ttf"
 [[ -f "$WAHY/The_Holy_Quran.db" ]] || die "missing $WAHY/The_Holy_Quran.db (word timings must be bundled)"
 cp -f "$WAHY/The_Holy_Quran.db" "$ROOT/app/assets/wahy/The_Holy_Quran.db"
 
+# Stage the TajweedMate course assets (the owner asked for the model and its audio to ship).
+# The packaged copy under app/assets/tj is gitignored, so a clean clone used to build an APK with
+# no lesson audio at all while ClipMap.java still pointed at tj/course/*.mp3 and tj/mem/*.m4a.
+# Everything is staged here from files the repository actually tracks.
+TJ="$ROOT/data/tajweed"
+TJ_MODEL="$ROOT/app/src/main/assets/tajweedmate.tflite"
+[[ -f "$TJ_MODEL" ]] || die "missing $TJ_MODEL (the TajweedMate model must be bundled)"
+[[ -f "$TJ/texts/vocabulary.txt" ]] || die "missing $TJ/texts/vocabulary.txt (the model vocabulary must be bundled)"
+mkdir -p "$ROOT/app/assets/tj/course" "$ROOT/app/assets/tj/mem" "$ROOT/app/assets/tj/model"
+cp -f "$TJ_MODEL" "$ROOT/app/assets/tj/model/tajweedmate.tflite"
+cp -f "$TJ/texts/vocabulary.txt" "$ROOT/app/assets/tj/model/vocabulary.txt"
+if [[ -d "$TJ/audio" ]]; then
+  find "$TJ/audio" -maxdepth 1 -name '*.mp3' -exec cp -f {} "$ROOT/app/assets/tj/course/" \;
+  find "$TJ/audio" -maxdepth 1 -name '*.m4a' -exec cp -f {} "$ROOT/app/assets/tj/mem/" \;
+else
+  die "missing $TJ/audio (the lesson audio must be bundled)"
+fi
+[[ -f "$TJ/kk.pdf" ]] && cp -f "$TJ/kk.pdf" "$ROOT/app/assets/tj/kk.pdf"
+[[ -f "$TJ/texts/aboutTajweed.txt" ]] && cp -f "$TJ/texts/aboutTajweed.txt" "$ROOT/app/assets/tj/aboutTajweed.txt"
+
 run aapt2-compile "$BT/aapt2" compile --dir "$ROOT/app/res" -o "$WORK/res.zip"
 run aapt2-link "$BT/aapt2" link -o "$WORK/base.apk" -I "$AJ" -A "$ROOT/app/assets" --manifest "$ROOT/app/AndroidManifest.xml" \
   --min-sdk-version 26 --target-sdk-version 33 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" --java "$WORK/gen" "$WORK/res.zip"

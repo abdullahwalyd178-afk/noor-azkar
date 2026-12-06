@@ -138,5 +138,30 @@ class SilentAlarmTests(unittest.TestCase):
             self.assertIn("CrashLog.handled(c, refused)", body, name)
 
 
+class PackagedClipTests(unittest.TestCase):
+    """Every audio clip ClipMap points at must exist in the repository, not only on one machine."""
+
+    def test_every_referenced_clip_is_tracked(self):
+        import re as _re
+        code = read("ClipMap.java")
+        paths = _re.findall(r'"(tj/(?:course|mem)/[^"]+)"', code)
+        self.assertGreater(len(paths), 600, "ClipMap lists the course and memorize clips")
+        audio = os.path.join(ROOT, "data", "tajweed", "audio")
+        missing = [p for p in paths
+                   if not os.path.isfile(os.path.join(audio, os.path.basename(p)))]
+        self.assertEqual(missing, [], "these clips are referenced but not in data/tajweed/audio")
+
+    def test_build_sh_stages_the_clips_from_tracked_files(self):
+        build = open(os.path.join(ROOT, "build.sh"), encoding="utf-8").read()
+        self.assertIn("app/assets/tj/course", build)
+        self.assertIn("app/assets/tj/mem", build)
+        self.assertIn('$TJ/audio', build)
+
+    def test_the_readings_screen_files_are_staged_too(self):
+        build = open(os.path.join(ROOT, "build.sh"), encoding="utf-8").read()
+        self.assertIn("app/assets/tj/kk.pdf", build)
+        self.assertIn("app/assets/tj/aboutTajweed.txt", build)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
