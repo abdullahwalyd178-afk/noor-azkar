@@ -111,37 +111,128 @@ public class MainActivity extends Activity {
     gear.setOnClickListener(v -> Ui.go(this, 4));
     bar.addView(gear);
     root.addView(bar);
-    // hero: next prayer with live countdown
+    // date/location header: city + Gregorian + Hijri (arithmetic calendar — see HijriDate)
+    try {
+      java.util.Calendar nowCal = java.util.Calendar.getInstance();
+      int[] hij = HijriDate.toHijri(nowCal.get(java.util.Calendar.YEAR), nowCal.get(java.util.Calendar.MONTH) + 1, nowCal.get(java.util.Calendar.DAY_OF_MONTH));
+      LinearLayout hc = Ui.card(this, root, null);
+      hc.addView(Ui.tv(this, "📍 " + PrayerTimes.CITY[PrayerTimes.cityIndex(this)], 16, Store.tx(this), true));
+      hc.addView(Ui.tv(this, new java.text.SimpleDateFormat("EEEE، d MMMM yyyy", new java.util.Locale("ar", "EG")).format(nowCal.getTime()), 14, Store.tx2(this), false));
+      hc.addView(Ui.tv(this, HijriDate.label(hij), 14, Store.tx2(this), false));
+      hc.addView(Ui.tv(this, "التاريخ الهجري حسابي وقد يختلف يومًا عن الرؤية.", 11, Color.GRAY, false));
+    } catch (Exception e) {}
+    // now/next prayer cards + prayer chips + today's achievement + timeline + khatmah session + reading follow-up
     try {
       double[] pt = PrayerTimes.today(this).t;
       PrayerCalc.Next pnx = PrayerTimes.next(this);
       int nx = pnx == null ? -1 : pnx.index; // never the sunrise; after Isha this is tomorrow's Fajr
-      LinearLayout hero = new LinearLayout(this);
-      hero.setOrientation(LinearLayout.VERTICAL);
-      hero.setBackground(Store.grad(T[0], T[1], 26, this, T[2], 1));
-      hero.setPadding(Store.dp(this, 20), Store.dp(this, 18), Store.dp(this, 20), Store.dp(this, 14));
-      hero.addView(Ui.tv(this, "الصلاة القادمة", 14, 0xCCFFFFFF, false));
-      hero.addView(Ui.tv(this, nx < 0 ? "غير متاح" : PrayerTimes.NAMES[nx] + (pnx.tomorrow ? " (غدًا)" : ""), 34, Color.WHITE, true));
-      cd = Ui.tv(this, "--:--:--", 30, T[2], true);
-      hero.addView(cd);
-      hero.addView(Ui.tv(this, "متبقي على موعد الصلاة", 13, 0xCCFFFFFF, false));
+      long nowMs = System.currentTimeMillis();
+      int cur = currentPrayerIdx(this, nowMs);
+      long curMs = cur < 0 ? -1 : PrayerTimes.millisFor(this, 0, cur);
+      if (curMs < 0 && cur == 5) curMs = PrayerTimes.millisFor(this, -1, 5); // before Fajr: last night's Isha
+      String todayKey = Store.today();
+      // now / next row
+      LinearLayout nn = new LinearLayout(this);
+      nn.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+      LinearLayout.LayoutParams nnl = new LinearLayout.LayoutParams(-1, -2);
+      nnl.setMargins(Store.dp(this, 14), Store.dp(this, 8), Store.dp(this, 14), 0);
+      LinearLayout nowC = new LinearLayout(this); nowC.setOrientation(LinearLayout.VERTICAL);
+      nowC.setBackground(Store.grad(T[0], T[1], 26, this, T[2], 1));
+      nowC.setPadding(Store.dp(this, 16), Store.dp(this, 14), Store.dp(this, 16), Store.dp(this, 12));
+      nowC.addView(Ui.tv(this, "الآن", 14, 0xCCFFFFFF, false));
+      nowC.addView(Ui.tv(this, cur < 0 ? "—" : PrayerTimes.NAMES[cur], 24, Color.WHITE, true));
+      nowC.addView(Ui.tv(this, curMs < 0 ? "" : fmtMillis(this, curMs), 15, 0xCCFFFFFF, false));
+      nowC.addView(Ui.tv(this, curMs < 0 ? "" : "بدأت منذ " + durText(nowMs - curMs), 13, 0xCCFFFFFF, false));
+      nowC.addView(Ui.tv(this, nx < 0 ? "" : "حتى " + PrayerTimes.NAMES[nx] + " " + fmtMillis(this, pnx.millis), 13, 0xCCFFFFFF, false));
+      nowC.setOnClickListener(v -> startActivity(new Intent(this, PrayerActivity.class)));
+      LinearLayout nextC = new LinearLayout(this); nextC.setOrientation(LinearLayout.VERTICAL);
+      nextC.setBackground(Store.box(Store.cardBg(this), 26, this, Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC, 1));
+      nextC.setPadding(Store.dp(this, 16), Store.dp(this, 14), Store.dp(this, 16), Store.dp(this, 12));
+      nextC.addView(Ui.tv(this, "القادمة", 14, Store.tx2(this), false));
+      nextC.addView(Ui.tv(this, nx < 0 ? "غير متاح" : PrayerTimes.NAMES[nx] + (pnx.tomorrow ? " (غدًا)" : ""), 24, Store.tx(this), true));
+      nextC.addView(Ui.tv(this, nx < 0 ? "" : fmtMillis(this, pnx.millis), 15, Store.tx2(this), false));
+      cd = Ui.tv(this, "--:--:--", 26, T[0], true);
+      nextC.addView(cd);
+      nextC.addView(Ui.tv(this, "متبقي على موعد الصلاة", 13, Store.tx2(this), false));
       cdTarget = pnx == null ? 0 : pnx.millis;
-      LinearLayout ps = new LinearLayout(this);
-      ps.setBackground(Store.box(0x33FFFFFF, 16, this, 0, 0));
-      ps.setPadding(Store.dp(this, 4), Store.dp(this, 8), Store.dp(this, 4), Store.dp(this, 8));
-      for (int i = 0; i < 6; i++) {
-        if (i == 1) continue;
-        LinearLayout col = new LinearLayout(this); col.setOrientation(LinearLayout.VERTICAL); col.setGravity(Gravity.CENTER);
-        boolean curP = i == nx;
-        col.addView(Ui.tv(this, PrayerTimes.NAMES[i], 13, curP ? T[2] : 0xCCFFFFFF, true));
-        col.addView(Ui.tv(this, PrayerTimes.fmt(pt[i]), 12, curP ? Color.WHITE : 0xCCFFFFFF, curP));
-        ps.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+      nextC.setOnClickListener(v -> startActivity(new Intent(this, PrayerActivity.class)));
+      nn.addView(nowC, new LinearLayout.LayoutParams(0, -2, 1f));
+      nn.addView(nextC, new LinearLayout.LayoutParams(0, -2, 1f));
+      root.addView(nn, nnl);
+      // prayer chips: tap a prayer to mark it prayed (lightweight per-day log)
+      LinearLayout chc = Ui.card(this, root, "صلوات اليوم");
+      LinearLayout chipsRow = new LinearLayout(this);
+      chipsRow.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+      for (int k = 0; k < FIVE.length; k++) {
+        final int idx = FIVE[k];
+        boolean prayed = isPrayed(this, todayKey, idx);
+        boolean isCur = idx == cur;
+        LinearLayout chip = new LinearLayout(this); chip.setOrientation(LinearLayout.VERTICAL); chip.setGravity(Gravity.CENTER);
+        chip.setBackground(Store.box(prayed ? 0xFF2E9E5B : (isCur ? T[2] : (Store.dark(this) ? 0xFF343B4D : 0xFFEFE8D8)), 16, this, isCur && !prayed ? T[0] : 0, isCur && !prayed ? 2 : 0));
+        chip.setPadding(Store.dp(this, 4), Store.dp(this, 8), Store.dp(this, 4), Store.dp(this, 8));
+        chip.addView(Ui.tv(this, PrayerTimes.NAMES[idx] + (prayed ? " ✓" : ""), 13, prayed || isCur ? Color.WHITE : Store.tx(this), true));
+        chip.addView(Ui.tv(this, PrayerTimes.fmt(pt[idx]), 12, prayed || isCur ? Color.WHITE : Store.tx2(this), false));
+        chip.setOnClickListener(v -> { togglePrayed(todayKey, idx); build(); });
+        LinearLayout.LayoutParams cl2 = new LinearLayout.LayoutParams(0, -2, 1f);
+        cl2.setMargins(Store.dp(this, 3), 0, Store.dp(this, 3), 0);
+        chipsRow.addView(chip, cl2);
       }
-      LinearLayout.LayoutParams psl = new LinearLayout.LayoutParams(-1, -2); psl.topMargin = Store.dp(this, 12);
-      hero.addView(ps, psl);
-      LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(-1, -2); hl.setMargins(Store.dp(this, 14), Store.dp(this, 8), Store.dp(this, 14), 0);
-      hero.setOnClickListener(v -> startActivity(new Intent(this, PrayerActivity.class)));
-      root.addView(hero, hl);
+      chc.addView(chipsRow);
+      chc.addView(Ui.tv(this, "اضغط على الصلاة لتعليمها كمؤدَّاة", 12, Color.GRAY, false));
+      // today's achievement + timeline
+      int doneP = prayedCount(this, todayKey);
+      LinearLayout ac = Ui.card(this, root, "إنجاز اليوم");
+      ac.addView(Ui.tv(this, doneP + " من 5 صلوات", 15, Store.tx(this), true));
+      ProgressBar apb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+      apb.setMax(5); apb.setProgress(doneP);
+      apb.getProgressDrawable().setColorFilter(T[2], PorterDuff.Mode.SRC_IN);
+      ac.addView(apb);
+      LinearLayout tl = new LinearLayout(this);
+      tl.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+      LinearLayout.LayoutParams tll = new LinearLayout.LayoutParams(-1, -2); tll.topMargin = Store.dp(this, 12);
+      for (int k = 0; k < FIVE.length; k++) {
+        int idx = FIVE[k];
+        LinearLayout col = new LinearLayout(this); col.setOrientation(LinearLayout.VERTICAL); col.setGravity(Gravity.CENTER);
+        boolean prayed = isPrayed(this, todayKey, idx);
+        boolean isCur = idx == cur;
+        col.addView(Ui.tv(this, prayed ? "●" : "○", 18, prayed ? 0xFF2E9E5B : (isCur ? T[0] : Store.tx2(this)), true));
+        col.addView(Ui.tv(this, PrayerTimes.NAMES[idx], 12, isCur ? T[0] : Store.tx2(this), isCur));
+        tl.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+      }
+      ac.addView(tl, tll);
+      // khatmah session today
+      LinearLayout kc = Ui.card(this, root, "📖 جلسة الختمة اليوم");
+      int[] wp = Wird.planPages(this);
+      if (wp == null) {
+        kc.addView(Ui.tv(this, "لسه مبدأتش وردك. اضغط عشان تختار بدايتك وعدد الأيام.", 14, Color.DKGRAY, false));
+      } else {
+        int[] wst = Wird.statuses(this, Store.today(), wp[2]);
+        int rd = WirdProgress.readCount(wst);
+        kc.addView(Ui.tv(this, "صفحة " + wp[0] + " – " + wp[1] + "  •  قرأت " + rd + " من " + wp[2] + " أجزاء", 14, Color.DKGRAY, false));
+        ProgressBar kpb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        kpb.setMax(wp[2]); kpb.setProgress(rd);
+        kpb.getProgressDrawable().setColorFilter(T[2], PorterDuff.Mode.SRC_IN);
+        kc.addView(kpb);
+        kc.addView(Ui.tv(this, "التذكير القادم: " + nextWirdTime(), 13, Store.tx2(this), false));
+      }
+      kc.setOnClickListener(v -> startActivity(new Intent(this, WirdActivity.class)));
+      // reading follow-up: last-read position from the Quran screen
+      LinearLayout fc = Ui.card(this, root, "📖 متابعة القراءة");
+      int[] lr = QuranNotes.lastRead(this);
+      if (lr == null) {
+        fc.addView(Ui.tv(this, "لسه مقريتش من المصحف. ابدأ من الفاتحة.", 14, Color.DKGRAY, false));
+      } else {
+        QuranIndex qi = Wird.q(this);
+        int total = 0;
+        for (int i = 0; i < qi.count; i++) if (qi.surah[i] == lr[0]) total++;
+        fc.addView(Ui.tv(this, qi.surahLabel(lr[0]) + " آية " + lr[1] + "  •  " + lr[1] + "/" + total, 15, Store.tx(this), true));
+        fc.addView(Ui.tv(this, "اضغط للمتابعة من حيث توقفت.", 13, Store.tx2(this), false));
+      }
+      fc.setOnClickListener(v -> {
+        Intent i = new Intent(this, QuranReaderActivity.class);
+        if (lr != null) { i.putExtra("surah", lr[0]); i.putExtra("ayah", lr[1]); }
+        startActivity(i);
+      });
     } catch (Exception e) {}
     // main destinations first: riyad, the mushaf, tajweed and hifz are one tap from the top
     LinearLayout top = new LinearLayout(this);
@@ -322,10 +413,52 @@ public class MainActivity extends Activity {
     lp.setMargins(Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4));
     row.addView(t, lp);
   }
+  // Prayer log: one flag per prayer per day ("plog|yyyy-MM-dd|idx" = 1 when prayed). The five
+  // daily prayers only (index 1 is sunrise, never logged).
+  private static final int[] FIVE = {0, 2, 3, 4, 5};
+  private static String plogKey(String date, int idx) { return "plog|" + date + "|" + idx; }
+  private static boolean isPrayed(android.content.Context c, String date, int idx) { return Store.p(c).getInt(plogKey(date, idx), 0) == 1; }
+  private static int prayedCount(android.content.Context c, String date) { int n = 0; for (int idx : FIVE) if (isPrayed(c, date, idx)) n++; return n; }
+  private void togglePrayed(String date, int idx) { Store.p(this).edit().putInt(plogKey(date, idx), isPrayed(this, date, idx) ? 0 : 1).apply(); }
+  /** The prayer in progress now: the last of the five whose time has passed today (last night's Isha before Fajr). */
+  private static int currentPrayerIdx(android.content.Context c, long nowMs) {
+    int cur = -1;
+    for (int idx : FIVE) {
+      long m = PrayerTimes.millisFor(c, 0, idx);
+      if (m >= 0 && m <= nowMs) cur = idx;
+    }
+    if (cur < 0) cur = 5;
+    return cur;
+  }
+  /** Clock time of an absolute millis in the place's own zone ("3:12 م"). */
+  private static String fmtMillis(android.content.Context c, long ms) {
+    java.util.Calendar k = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone(PrayerTimes.zone(c)));
+    k.setTimeInMillis(ms);
+    int hh = k.get(java.util.Calendar.HOUR_OF_DAY), mm = k.get(java.util.Calendar.MINUTE);
+    int h12 = hh % 12 == 0 ? 12 : hh % 12;
+    return h12 + ":" + String.format(java.util.Locale.US, "%02d", mm) + (hh < 12 ? " ص" : " م");
+  }
+  /** Duration in millis as "H:MM" ("4:12"). */
+  private static String durText(long ms) {
+    long m = Math.max(0, ms / 60000);
+    return (m / 60) + ":" + String.format(java.util.Locale.US, "%02d", m % 60);
+  }
+  /** The next wird reminder today, or tomorrow's first one when today's have passed. */
+  private String nextWirdTime() {
+    java.util.List<String> ts = Alarms.wirdTimes(this);
+    if (ts.isEmpty()) return "لا يوجد تذكير";
+    java.util.Calendar now = java.util.Calendar.getInstance();
+    int nowMin = now.get(java.util.Calendar.HOUR_OF_DAY) * 60 + now.get(java.util.Calendar.MINUTE);
+    for (String t : ts) {
+      int m = QuietHours.parse(t);
+      if (m >= 0 && m >= nowMin) return PrayerTimes.fmt(m / 60.0);
+    }
+    return PrayerTimes.fmt(QuietHours.parse(ts.get(0)) / 60.0) + " (غدًا)";
+  }
   private void toggle() {
     SharedPreferences sp = Store.p(this);
     if (!sp.getBoolean("on", true)) {
-      if (!Settings.canDrawOverlays(this)) { Toast.makeText(this, "اسمح بالظهور فوق التطبيقات من الإعدادات", Toast.LENGTH_LONG).show(); Ui.go(this, 3); return; }
+      if (!Settings.canDrawOverlays(this)) { Toast.makeText(this, "اسمح بالظهور فوق التطبيقات من الإعدادات", Toast.LENGTH_LONG).show(); Ui.go(this, 4); return; }
       sp.edit().putBoolean("on", true).apply();
       startForegroundService(new Intent(this, WatchService.class));
     } else {
