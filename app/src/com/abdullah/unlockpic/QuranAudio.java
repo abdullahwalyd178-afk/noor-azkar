@@ -10,10 +10,10 @@ import android.widget.Toast;
  *
  * Two reciters, switched from the mushaf screen or the word sheet (preference "quran_reciter"):
  * <ul>
- *   <li>ياسر الدوسري (default) — per-ayah files from everyayah.com, 128 kbps, names are the
- *       6-digit surah+ayah (e.g. 002229.mp3). Verified reachable 2026-12-06.</li>
- *   <li>مشاري العفاسي — the free Islamic Network CDN, 128 kbps, one file per ayah by its
- *       global number (the original QuranAudio path, kept working).</li>
+ *   <li>مشاري العفاسي (default) — the free Islamic Network CDN, 128 kbps, one file per ayah by
+ *       its global number (the original QuranAudio path, kept working).</li>
+ *   <li>ياسر الدوسري — per-ayah files from everyayah.com, 128 kbps, names are the 6-digit
+ *       surah+ayah (e.g. 002229.mp3). Verified reachable 2026-12-06.</li>
  * </ul>
  * Honest limitation: word-by-word highlighting (Wahy DB timings) exists only for the reciters
  * in TB_Word's timing columns — Alafasy, Husary, Minshawy, Abdulbasit, Sudais, Shaatree,
@@ -32,9 +32,9 @@ public final class QuranAudio {
 
   public static String url(int ayahIndex) { return SOURCE + (ayahIndex + 1) + ".mp3"; }
 
-  /** Current reciter key ("yasser" by default — the Wahy screen's reciter). */
+  /** Current reciter key ("alafasy" by default — the agreed default; Yasser stays selectable). */
   public static String reciter(Context c) {
-    String r = Store.p(c).getString("quran_reciter", REC_YASSER);
+    String r = Store.p(c).getString("quran_reciter", REC_ALAFASY);
     return REC_ALAFASY.equals(r) ? REC_ALAFASY : REC_YASSER;
   }
 

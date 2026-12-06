@@ -4,6 +4,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.util.JsonReader;
+import org.json.JSONArray;
 
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
@@ -529,10 +530,49 @@ public final class QuranWordInfo {
 
   // ================= tafsir trio =================
 
-  /** One book's tafsir of one ayah (raw HTML kept; strip at display), or null when missing. */
+  /** The three books, and the folder each one's per-surah gzip lives in. */
+  private static final String[] TAFSIR_BOOKS = {"muyassar", "saady", "katheer"};
+  private static final String[] TAFSIR_GZ_DIRS = {"muyassar", "saadi", "kathir"};
+
+  /**
+   * One book's tafsir of one ayah (raw HTML kept; strip at display), or null when missing.
+   *
+   * The 15.9 MB per-book JSON dumps are no longer packaged: they were three copies of the same
+   * text already shipped as assets/tafsir/<book>/<surah>.gz, and they pushed the APK past 220 MB.
+   * The JSON is still read when it is present (a checkout that has it), otherwise the bundled
+   * per-surah gzip answers.
+   */
   public static String tafsir(Context c, String book, int sura, int ayah) {
     if (book == null) return null;
-    if (!"muyassar".equals(book) && !"saady".equals(book) && !"katheer".equals(book)) return null;
+    int slot = -1;
+    for (int i = 0; i < TAFSIR_BOOKS.length; i++) if (TAFSIR_BOOKS[i].equals(book)) slot = i;
+    if (slot < 0) return null;
+    String fromJson = tafsirFromJson(c, book, sura, ayah);
+    return fromJson != null ? fromJson : tafsirFromGzip(c, TAFSIR_GZ_DIRS[slot], sura, ayah);
+  }
+
+  /** assets/tafsir/<book>/<surah>.gz holds [[fromAyah, toAyah, text], ...] for one surah. */
+  private static String tafsirFromGzip(Context c, String dir, int sura, int ayah) {
+    InputStream in = null;
+    try {
+      in = new GZIPInputStream(c.getAssets().open("tafsir/" + dir + "/" + sura + ".gz"));
+      ByteArrayOutputStream out = new ByteArrayOutputStream();
+      byte[] buf = new byte[16384];
+      int n;
+      while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+      JSONArray rows = new JSONArray(out.toString("UTF-8"));
+      for (int i = 0; i < rows.length(); i++) {
+        JSONArray r = rows.getJSONArray(i);
+        if (ayah >= r.getInt(0) && ayah <= r.getInt(1)) return r.getString(2);
+      }
+    } catch (Throwable ignored) {
+    } finally {
+      try { if (in != null) in.close(); } catch (Throwable ignored) {}
+    }
+    return null;
+  }
+
+  private static String tafsirFromJson(Context c, String book, int sura, int ayah) {
     InputStream in = null;
     try {
       QuranIndex q = quranIndex(c);

@@ -9,9 +9,9 @@ import android.widget.TextView;
 
 /**
  * Tafsir of one ayah in three books: al-Muyassar, al-Saadi, Ibn Kathir.
- * Texts come from the bundled islamic-data-assets tafser files
- * (app/assets/quran/tafsir/{muyassar,saady,katheer}.json), read lazily per tab —
- * Ibn Kathir's file is 15.9 MB, so it is stream-scanned, never fully parsed.
+ * Texts come from the bundled per-surah gzip set (app/assets/tafsir/<book>/<surah>.gz); the
+ * original per-book JSON dumps now live in data/tafsir/ as source copies only, because three
+ * copies of the same text pushed the APK past 220 MB.
  */
 public class TafsirActivity extends Activity {
   private int surah = 1, ayah = 1;
