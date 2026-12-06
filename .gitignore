@@ -17,8 +17,7 @@ build-nz/
 build-zad/
 zadapp.bak.v5/
 
-# Third-party PDF and course material stay out of the repository (bundled privately at build time).
-data/tajweed/kk.pdf
+# data/tajweed/kk.pdf is tracked: the app ships the tajweed book, so a clean clone must have it.
 
 # Staged copy of the Salatuk city database (the source of truth stays in data/salatuk/).
 app/assets/salatuk/

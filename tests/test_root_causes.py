@@ -161,6 +161,9 @@ class PackagedClipTests(unittest.TestCase):
         build = open(os.path.join(ROOT, "build.sh"), encoding="utf-8").read()
         self.assertIn("app/assets/tj/kk.pdf", build)
         self.assertIn("app/assets/tj/aboutTajweed.txt", build)
+        # Both are tracked files now, so a build without them must fail instead of shipping short.
+        self.assertIn("missing $TJ/kk.pdf", build)
+        self.assertIn("missing $TJ/texts/aboutTajweed.txt", build)
 
     def test_a_bundled_pdf_that_is_absent_says_so(self):
         pdf = read("PdfActivity.java")

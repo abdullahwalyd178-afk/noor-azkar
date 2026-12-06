@@ -87,11 +87,15 @@ class FinalReleaseGateTests(unittest.TestCase):
         self.assertIn('$TJ/audio', build)
         for path in ("app/src/main/assets/tajweedmate.tflite",
                      "data/tajweed/texts/vocabulary.txt",
-                     "data/tajweed/texts/aboutTajweed.txt"):
+                     "data/tajweed/texts/aboutTajweed.txt",
+                     "data/tajweed/kk.pdf"):
             self.assertTrue(os.path.isfile(os.path.join(ROOT, path)), path)
-        # data/tajweed/kk.pdf is gitignored, so it is staged when present and the book screen
-        # reports a missing file instead of failing when it is not.
+        # The book PDF is tracked in the repository, so a clean clone has it and build.sh refuses
+        # to build an APK without it. The book screen keeps a readable fallback for a damaged copy.
         self.assertIn("app/assets/tj/kk.pdf", build)
+        self.assertIn('missing $TJ/kk.pdf', build)
+        self.assertGreater(os.path.getsize(os.path.join(ROOT, "data", "tajweed", "kk.pdf")),
+                           1_000_000, "data/tajweed/kk.pdf is tracked, not a placeholder")
         pdf = read("app/src/com/abdullah/unlockpic/PdfActivity.java")
         self.assertIn("مش مضمّن في النسخة", pdf)
         audio = [n for n in os.listdir(os.path.join(ROOT, "data", "tajweed", "audio"))
