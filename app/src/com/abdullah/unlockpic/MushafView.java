@@ -33,6 +33,8 @@ public class MushafView extends View {
   private final Paint hlWord = new Paint();
   private final Paint hlAyah = new Paint();
   private int selSura, selAyah, selWord;
+  /** Words highlighted together (a recitation segment that covers more than one word), or null. */
+  private int[] selWords;
   private boolean night;
 
   private static final char[] AR_DIGITS = {'٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'};
@@ -77,8 +79,26 @@ public class MushafView extends View {
 
   /** Mark one word (and softly its whole ayah). Pass sura 0 to clear. */
   public void select(int sura, int ayah, int wordId) {
-    selSura = sura; selAyah = ayah; selWord = wordId;
+    selSura = sura; selAyah = ayah; selWord = wordId; selWords = null;
     invalidate();
+  }
+
+  /** Highlight several words of one ayah at once (one recitation segment can cover a range). */
+  public void selectRange(int sura, int ayah, int[] wordIds) {
+    selSura = sura; selAyah = ayah; selWord = 0; selWords = wordIds;
+    invalidate();
+  }
+
+  /** Drop any highlight, from a tap or from the recitation. */
+  public void clearHighlight() {
+    selSura = 0; selAyah = 0; selWord = 0; selWords = null;
+    invalidate();
+  }
+
+  private boolean isSelectedWord(int wordId) {
+    if (selWords == null) return selWord > 0 && wordId == selWord;
+    for (int id : selWords) if (id == wordId) return true;
+    return false;
   }
 
   /** The word under a tap, as {surah, ayah, wordId}, or null when the tap hit no word. */
@@ -178,7 +198,7 @@ public class MushafView extends View {
           hitRects.add(new float[]{x, top, x + adv, top + rowH});
           hitGlyphs.add(g);
           if (selSura > 0 && g.sura == selSura && g.ayah == selAyah) {
-            boolean sw = g.isWord() && g.wordId == selWord && selWord > 0;
+            boolean sw = g.isWord() && isSelectedWord(g.wordId);
             canvas.drawRect(x, top + rowH * 0.06f, x + adv, top + rowH * 0.94f, sw ? hlWord : hlAyah);
           }
         }

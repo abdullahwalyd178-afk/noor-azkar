@@ -11,6 +11,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,12 +37,25 @@ public class MushafActivity extends Activity {
   private boolean reciteContinue = false;
   private int reciteSura, reciteAyah;
   private List<QuranWordInfo.WordTiming> reciteTimings;
+  /** Alafasy word timings for the ayah being recited (packaged quran-align dataset). */
+  private List<AyahTimings.Segment> reciteSegments;
+  private List<Integer> reciteWordIds;
   private final Handler reciteHandler = new Handler();
   private final Runnable recitePoll = new Runnable() {
     public void run() {
       if (!reciting) return;
       int pos = QuranAudio.position();
-      if (pos >= 0 && reciteTimings != null && !reciteTimings.isEmpty()) {
+      if (pos < 0) {
+        view.clearHighlight();
+        reciteHandler.postDelayed(this, 180);
+        return;
+      }
+      if (reciteSegments != null && !reciteSegments.isEmpty()) {
+        // Alafasy: the packaged word timings decide which words glow, from the player's position.
+        int[] ids = AyahTimings.wordIdsAt(reciteSegments, reciteWordIds, pos);
+        if (ids.length > 0) view.selectRange(reciteSura, reciteAyah, ids);
+        else view.setHighlightedWord(reciteSura, reciteAyah, 0);
+      } else if (reciteTimings != null && !reciteTimings.isEmpty()) {
         float sec = pos / 1000f;
         int wordId = 0;
         for (QuranWordInfo.WordTiming t : reciteTimings) {
@@ -191,7 +205,8 @@ public class MushafActivity extends Activity {
   private void showMenu() {
     final String[] items = {"القارئ: " + MushafStore.RECITER_NAMES[MushafStore.reciter(this)],
         "الثيم: " + MushafSkin.THEME_NAMES[MushafSkin.theme(this)],
-        "النص العادي والاستماع", "معاني ومتشابهات وفوائد الآية", "خطة ورد القرآن", "الختمات"};
+        "النص العادي والاستماع", "الهايلايت كلمة بكلمة: " + (wordHighlight() ? "مفعّل" : "متوقف"),
+        "معاني ومتشابهات وفوائد الآية", "خطة ورد القرآن", "الختمات"};
     new AlertDialog.Builder(this).setItems(items, (d, w) -> {
       if (w == 0) pickReciter();
       else if (w == 1) pickTheme();
@@ -200,10 +215,21 @@ public class MushafActivity extends Activity {
         it.putExtra("text", true);
         it.putExtra("page", page);
         startActivity(it);
-      } else if (w == 3) pickAyah();
-      else if (w == 4) startActivity(new Intent(this, WirdActivity.class));
+      } else if (w == 3) {
+        Store.p(this).edit().putBoolean("mushaf_word_highlight", !wordHighlight()).apply();
+        view.clearHighlight();
+        Toast.makeText(this, wordHighlight() ? "الهايلايت كلمة بكلمة مفعّل" : "الهايلايت كلمة بكلمة متوقف",
+            Toast.LENGTH_SHORT).show();
+        if (reciting) playAyah(reciteSura, reciteAyah);
+      } else if (w == 4) pickAyah();
+      else if (w == 5) startActivity(new Intent(this, WirdActivity.class));
       else startActivity(new Intent(this, KhatmaActivity.class));
     }).show();
+  }
+
+  /** Word-by-word highlighting is on unless it was turned off; it only works for Alafasy. */
+  private boolean wordHighlight() {
+    return Store.p(this).getBoolean("mushaf_word_highlight", true);
   }
 
   private void pickTheme() {
@@ -262,6 +288,19 @@ public class MushafActivity extends Activity {
     reciting = true;
     if (playBtn != null) playBtn.setText("\u25A0");
     reciteTimings = QuranWordInfo.wordTimingsForAyah(this, sura, ayah, QuranAudio.reciter(this));
+    reciteSegments = null;
+    reciteWordIds = null;
+    if (QuranAudio.REC_ALAFASY.equals(QuranAudio.reciter(this)) && wordHighlight()) {
+      List<Integer> ids = WahyGlyphs.wordIdsForAyah(this, sura, ayah);
+      List<AyahTimings.Segment> all = AyahTimings.forAyah(this, sura, ayah);
+      List<AyahTimings.Segment> usable = new ArrayList<AyahTimings.Segment>();
+      for (AyahTimings.Segment s : all) if (AyahTimings.fits(s, ids.size())) usable.add(s);
+      if (!ids.isEmpty() && !usable.isEmpty()) {
+        reciteWordIds = ids;
+        reciteSegments = usable;
+        reciteTimings = null; // the packaged timings win over the Wahy columns for Alafasy
+      }
+    }
     view.setHighlightedWord(0, 0, 0);
     reciteHandler.removeCallbacks(recitePoll);
     reciteHandler.postDelayed(recitePoll, 180);
@@ -270,7 +309,7 @@ public class MushafActivity extends Activity {
 
   private void onAyahFinished() {
     reciteHandler.removeCallbacks(recitePoll);
-    view.setHighlightedWord(0, 0, 0);
+    view.clearHighlight();
     if (!reciting) return;
     if (!reciteContinue) {
       reciting = false;
@@ -294,7 +333,9 @@ public class MushafActivity extends Activity {
     reciting = false;
     reciteHandler.removeCallbacks(recitePoll);
     QuranAudio.stop();
-    view.setHighlightedWord(0, 0, 0);
+    view.clearHighlight();
+    reciteSegments = null;
+    reciteWordIds = null;
     if (playBtn != null) playBtn.setText("\u25B6");
   }
 

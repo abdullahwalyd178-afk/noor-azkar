@@ -76,6 +76,9 @@ jobs:
       - name: Tajweed rule colouring tests
         run: bash tests/test_tajweed_rules.sh
 
+      - name: Alafasy word timing mapping tests
+        run: python3 tests/test_alafasy_timings.py
+
       - name: Shared design system and theme contrast tests
         run: |
           python3 tests/test_design_system.py

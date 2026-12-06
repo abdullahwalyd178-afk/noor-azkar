@@ -15,10 +15,11 @@ import android.widget.Toast;
  *   <li>ياسر الدوسري — per-ayah files from everyayah.com, 128 kbps, names are the 6-digit
  *       surah+ayah (e.g. 002229.mp3). Verified reachable 2026-12-06.</li>
  * </ul>
- * Honest limitation: word-by-word highlighting (Wahy DB timings) exists only for the reciters
- * in TB_Word's timing columns — Alafasy, Husary, Minshawy, Abdulbasit, Sudais, Shaatree,
- * Hani Rifai, Shuraym. Yasser has NO timing column in the Wahy data, so Yasser plays audio
- * without word highlighting; the sheet says so instead of faking it.
+ * Word-by-word highlighting: for Alafasy the packaged quran-align timings (AyahTimings, all 6,236
+ * ayahs) drive the highlight from the player's position. For the other reciters in TB_Word's
+ * timing columns (Husary, Minshawy, Abdulbasit, Sudais, Shaatree, Hani Rifai, Shuraym) the Wahy
+ * start times are used. Yasser has NO timings in either source, so Yasser plays audio without
+ * word highlighting; the sheet says so instead of faking it.
  */
 public final class QuranAudio {
   public static final String SOURCE = "https://cdn.islamic.network/quran/audio/128/ar.alafasy/";

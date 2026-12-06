@@ -26,6 +26,7 @@
 | `app/assets/quran/qiraat/qiraat.json.gz` | 1.07 م.ب | Quranpedia (نسخة 2026-11-28) | رخصة داخل الملفّ نفسه: استعمال مجاني داخل التطبيقات بلا إسناد إلزامي، وإعادة نشر البيانات كملفّ قابل للتنزيل تتطلّب ذكر Quranpedia + الرابط + الإصدار. الرخصة والإصدار مضمّنان في الملفّ. **الملفّ منشور في مستودع عامّ = إعادة نشر بيانات**، فالشرط ينطبق ويُوفّى بما أنهما داخل الملفّ |
 | `app/assets/quran/qiraat/mushafs-4.json.gz` | 424 ك.ب | Quranpedia — مصحف ورش | نفس ما سبق |
 | `app/assets/tafsir/{muyassar,saadi,kathir}/*.gz` | 8.2 م.ب (342 ملفًا) | tafsir_api (spa5k) | **غير محسوم**: لا ترخيص لكل كتاب |
+| `app/assets/quran/timings/alafasy-word-timings.json.gz` | 446 ك.ب | cpfair/quran-align (محاذاة كلمة بكلمة للعفاسي، 6236 آية) | مضمّن بطلب المالك (6 ديسمبر 2026)؛ نسخة المصدر في `data/timings/` |
 | `app/assets/tj/` (659 ملفًا: صوت + `model/tajweedmate.tflite` + `kk.pdf` 12 م.ب) | 79 م.ب | تطبيق TajweedMate | مضمّن في APK بطلب المالك (6 ديسمبر 2026): الموديل والصوت والدروس داخل `assets/tj` ويلفّها `build.sh` عبر `aapt2 -A app/assets` |
 | `app/assets/salatuk/SalatukDB.db.gz` | 10.1 م.ب | تطبيق Salatuk 3.7.73 (com.masarat.salati، MASARAT APP) | مضمّن بطلب المالك |
 | `app/assets/adhans/` (42 ملفًا) | 8.8 م.ب | مستورد من تطبيق Salatuk | مضمّن بطلب المالك |
