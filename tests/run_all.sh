@@ -76,4 +76,8 @@ bash tests/test_release_security.sh
 
 bash tests/test_qibla.sh
 
+bash tests/test_quran_word_data.sh
+
+python3 tests/test_quran_word_ids.py
+
 echo ALL TESTS OK
