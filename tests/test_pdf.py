@@ -2,8 +2,9 @@
 
 The reader must stay private: a PDF the owner picks is kept as a content URI with a persisted read
 grant and drawn with the platform PdfRenderer, never sent anywhere. A PDF that ships inside the
-private build (the bundled mushaf) is read straight from assets and copied only into the app's own
-cache directory; it is never committed to the repository.
+private build (the tajweed book) is read straight from assets and copied only into the app's own
+cache directory. The owner asked for the book to ship, so data/tajweed/kk.pdf is the one tracked
+PDF; nothing else may be committed.
 """
 import glob
 import os
@@ -47,9 +48,23 @@ class PdfReader(unittest.TestCase):
         if "FileOutputStream" in self.pdf:
             self.assertIn("new File(getCacheDir(),", self.pdf)
             self.assertIn("getAssets().open(", self.pdf)
-        self.assertEqual(subprocess.run(["git", "ls-files", "*.pdf"], cwd=ROOT,
-                                        capture_output=True, text=True).stdout.strip(), "",
-                         "no PDF may be committed to the repository")
+        tracked = subprocess.run(["git", "ls-files", "*.pdf"], cwd=ROOT,
+                                 capture_output=True, text=True).stdout.split()
+        self.assertEqual(sorted(tracked), ["data/tajweed/kk.pdf"],
+                         "the tajweed book is the only PDF the repository ships; no other may be committed")
+
+    def test_rendering_runs_off_the_ui_thread(self):
+        # PdfRenderer is not thread safe, and copying the 12 MB book out of the APK froze the screen
+        # when it ran in onCreate. Everything touching the renderer goes through one worker thread.
+        self.assertIn("newSingleThreadExecutor", self.pdf)
+        self.assertIn("runOnUiThread", self.pdf)
+        bundled = self.pdf.split("private void openBundled", 1)[1].split("private void adoptBundled", 1)[0]
+        for part in ("getAssets().open(", "new PdfRenderer(p)", "runOnUiThread", "post(() ->"):
+            self.assertIn(part, bundled, part)
+        self.assertNotIn("onCreate", bundled)
+        render = self.pdf.split("private void render()", 1)[1].split("private void go(", 1)[0]
+        self.assertIn("post(() ->", render)
+        self.assertIn("runOnUiThread", render)
 
     def test_page_memory_and_controls(self):
         for part in ("pdf_page|", "انتقل لصفحة", "تكبير", "تصغير", "PdfPaging.progressLabel"):

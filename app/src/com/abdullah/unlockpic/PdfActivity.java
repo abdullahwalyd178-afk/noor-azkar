@@ -40,12 +40,20 @@ public class PdfActivity extends Activity {
   private static final String P_NAME = "pdf_name";
   private static final String P_PAGE = "pdf_page|";
 
-  private Uri uri;
-  private ParcelFileDescriptor fd;
-  private PdfRenderer renderer;
-  private int pageCount;
+  // Every PdfRenderer call (open, render a page, close) runs on this one thread. PdfRenderer is not
+  // thread safe, and copying the 12 MB book out of the APK plus parsing its 619 pages on the UI
+  // thread froze the screen for seconds on the way into the reader.
+  private final java.util.concurrent.ExecutorService work =
+      java.util.concurrent.Executors.newSingleThreadExecutor();
+
+  private volatile Uri uri;
+  private volatile ParcelFileDescriptor fd;
+  private volatile PdfRenderer renderer;
+  private volatile int pageCount;
+  private volatile boolean ready;
   private int page;
   private float zoom = 1f;
+  private int renderGen;
 
   private FrameLayout stage;
   private PdfView view;
@@ -69,7 +77,18 @@ public class PdfActivity extends Activity {
   @Override
   protected void onDestroy() {
     closePdf();
+    work.shutdown();
     super.onDestroy();
+  }
+
+  /** Queues work on the renderer thread; false once the activity is gone. */
+  private boolean post(Runnable r) {
+    try {
+      work.execute(r);
+      return true;
+    } catch (java.util.concurrent.RejectedExecutionException gone) {
+      return false;
+    }
   }
 
   private void buildUi() {
@@ -154,68 +173,87 @@ public class PdfActivity extends Activity {
     openPdf(picked, true);
   }
 
-  private void openPdf(Uri u, boolean remember) {
+  private void openPdf(final Uri u, final boolean remember) {
     closePdf();
-    try {
-      ParcelFileDescriptor p = getContentResolver().openFileDescriptor(u, "r");
-      if (p == null) throw new java.io.IOException("no descriptor");
-      PdfRenderer r = new PdfRenderer(p);
-      if (r.getPageCount() <= 0) {
-        r.close();
-        p.close();
-        throw new java.io.IOException("no pages");
+    info.setText("بفتح الملف…");
+    post(() -> {
+      try {
+        ParcelFileDescriptor p = getContentResolver().openFileDescriptor(u, "r");
+        if (p == null) throw new java.io.IOException("no descriptor");
+        PdfRenderer r = new PdfRenderer(p);
+        int count = r.getPageCount();
+        if (count <= 0) {
+          r.close();
+          p.close();
+          throw new java.io.IOException("no pages");
+        }
+        String label = displayName(u);
+        runOnUiThread(() -> adoptPdf(u, p, r, count, label, remember));
+      } catch (Exception e) {
+        runOnUiThread(() -> showEmpty("مش قادر أفتح الملف ده. لو محمي بكلمة سر أو مش PDF صالح، اختار ملف تاني."));
       }
-      uri = u;
-      fd = p;
-      renderer = r;
-      pageCount = r.getPageCount();
-      page = PdfPaging.clampPage(Store.p(this).getInt(P_PAGE + u.toString(), 0), pageCount);
-      if (remember) {
-        Store.p(this).edit().putString(P_URI, u.toString()).putString(P_NAME, displayName(u)).apply();
-      }
-      nameView.setText(displayName(u) + " · " + pageCount + " صفحة · الملف من مكانه على تليفونك، مش متنسخ ولا مرفوع.");
-      showReader();
-      stage.post(() -> render());
-    } catch (Exception e) {
-      closePdf();
-      showEmpty("مش قادر أفتح الملف ده. لو محمي بكلمة سر أو مش PDF صالح، اختار ملف تاني.");
+    });
+  }
+
+  /** Takes a PDF that was opened on the renderer thread and shows it. Runs on the UI thread. */
+  private void adoptPdf(Uri u, ParcelFileDescriptor p, PdfRenderer r, int count, String label,
+                        boolean remember) {
+    renderer = r;
+    fd = p;
+    pageCount = count;
+    ready = true;
+    uri = u;
+    page = PdfPaging.clampPage(Store.p(this).getInt(P_PAGE + u.toString(), 0), pageCount);
+    if (remember) {
+      Store.p(this).edit().putString(P_URI, u.toString()).putString(P_NAME, label).apply();
     }
+    nameView.setText(label + " · " + pageCount + " صفحة · الملف من مكانه على تليفونك، مش متنسخ ولا مرفوع.");
+    showReader();
+    stage.post(this::render);
   }
 
   /** Opens a PDF that ships inside the app (a file under assets/) without any picker. */
-  private void openBundled(String name) {
+  private void openBundled(final String name) {
     closePdf();
-    try {
-      File out = new File(getCacheDir(), "bundled_" + name.replace('/', '_'));
-      java.io.InputStream in = getAssets().open(name);
-      java.io.FileOutputStream os = new java.io.FileOutputStream(out);
-      byte[] buf = new byte[65536];
-      int n;
-      while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
-      os.close();
-      in.close();
-      ParcelFileDescriptor p = ParcelFileDescriptor.open(out, ParcelFileDescriptor.MODE_READ_ONLY);
-      PdfRenderer r = new PdfRenderer(p);
-      if (r.getPageCount() <= 0) {
-        r.close();
-        p.close();
-        throw new java.io.IOException("no pages");
+    info.setText("بجهّز المصحف…");
+    post(() -> {
+      try {
+        File out = new File(getCacheDir(), "bundled_" + name.replace('/', '_'));
+        java.io.InputStream in = getAssets().open(name);
+        java.io.FileOutputStream os = new java.io.FileOutputStream(out);
+        byte[] buf = new byte[65536];
+        int n;
+        while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
+        os.close();
+        in.close();
+        ParcelFileDescriptor p = ParcelFileDescriptor.open(out, ParcelFileDescriptor.MODE_READ_ONLY);
+        PdfRenderer r = new PdfRenderer(p);
+        int count = r.getPageCount();
+        if (count <= 0) {
+          r.close();
+          p.close();
+          throw new java.io.IOException("no pages");
+        }
+        runOnUiThread(() -> adoptBundled(name, p, r, count));
+      } catch (java.io.FileNotFoundException missing) {
+        runOnUiThread(() -> showEmpty("الملف ده مش مضمّن في النسخة اللي عندك من التطبيق."));
+      } catch (Exception e) {
+        runOnUiThread(() -> showEmpty("مش قادر أفتح الملف المرفق. جرّب تفتحه تاني."));
       }
-      uri = Uri.parse("asset://" + name);
-      fd = p;
-      renderer = r;
-      pageCount = r.getPageCount();
-      page = PdfPaging.clampPage(Store.p(this).getInt(P_PAGE + uri.toString(), 0), pageCount);
-      nameView.setText("المصحف الملوّن · " + pageCount + " صفحة · جوّه التطبيق، مفيش إنترنت.");
-      showReader();
-      stage.post(() -> render());
-    } catch (java.io.FileNotFoundException missing) {
-      closePdf();
-      showEmpty("الملف ده مش مضمّن في النسخة اللي عندك من التطبيق.");
-    } catch (Exception e) {
-      closePdf();
-      showEmpty("مش قادر أفتح الملف المرفق. جرّب تفتحه تاني.");
-    }
+    });
+  }
+
+  /** Takes the book that was copied and opened on the renderer thread and shows it. UI thread. */
+  private void adoptBundled(String name, ParcelFileDescriptor p, PdfRenderer r, int count) {
+    renderer = r;
+    fd = p;
+    pageCount = count;
+    ready = true;
+    uri = Uri.parse("asset://" + name);
+    page = PdfPaging.clampPage(Store.p(this).getInt(P_PAGE + uri.toString(), 0), pageCount);
+    nameView.setText("المصحف الملوّن · " + pageCount + " صفحة · جوّه التطبيق، مفيش إنترنت.");
+    showReader();
+    stage.post(this::render);
   }
 
   private String displayName(Uri u) {
@@ -266,33 +304,55 @@ public class PdfActivity extends Activity {
   }
 
   private void render() {
-    if (renderer == null || view == null) return;
+    if (!ready || view == null) return;
     int w = view.getWidth();
     if (w <= 0) w = stage.getWidth();
     if (w <= 0) w = getResources().getDisplayMetrics().widthPixels;
-    PdfRenderer.Page p = null;
-    try {
-      p = renderer.openPage(page);
-      float scale = PdfPaging.renderScale(w, p.getWidth(), zoom);
-      int bw = Math.max(1, Math.round(p.getWidth() * scale));
-      int bh = Math.max(1, Math.round(p.getHeight() * scale));
-      Bitmap bm = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
-      bm.eraseColor(Color.WHITE);
-      p.render(bm, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
-      view.setPage(bm, zoom);
-      if (uri != null) Store.p(this).edit().putInt(P_PAGE + uri.toString(), page).apply();
-    } catch (OutOfMemoryError e) {
-      toast("الصفحة كبيرة على الذاكرة. صغّر التكبير وجرّب تاني.");
-    } catch (Exception e) {
-      toast("تعذّر عرض الصفحة");
-    } finally {
-      if (p != null) p.close();
-    }
-    updateInfo();
+    final int width = w;
+    final int gen = ++renderGen;
+    final int wanted = page;
+    final float z = zoom;
+    post(() -> {
+      Bitmap bm = null;
+      String problem = null;
+      try {
+        PdfRenderer r = renderer;
+        if (r == null) return;
+        PdfRenderer.Page p = r.openPage(wanted);
+        try {
+          float scale = PdfPaging.renderScale(width, p.getWidth(), z);
+          int bw = Math.max(1, Math.round(p.getWidth() * scale));
+          int bh = Math.max(1, Math.round(p.getHeight() * scale));
+          bm = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
+          bm.eraseColor(Color.WHITE);
+          p.render(bm, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+        } finally {
+          p.close();
+        }
+      } catch (OutOfMemoryError e) {
+        problem = "الصفحة كبيرة على الذاكرة. صغّر التكبير وجرّب تاني.";
+      } catch (Exception e) {
+        problem = "تعذّر عرض الصفحة";
+      }
+      final Bitmap done = bm;
+      final String msg = problem;
+      runOnUiThread(() -> {
+        if (gen != renderGen || view == null) {
+          if (done != null) done.recycle();
+          return;
+        }
+        if (done != null) {
+          view.setPage(done, z);
+          if (uri != null) Store.p(this).edit().putInt(P_PAGE + uri.toString(), wanted).apply();
+        }
+        if (msg != null) toast(msg);
+        updateInfo();
+      });
+    });
   }
 
   private void go(int dir) {
-    if (renderer == null) return;
+    if (!ready) return;
     int np = dir > 0 ? PdfPaging.nextPage(page, pageCount) : PdfPaging.prevPage(page, pageCount);
     if (np == page) {
       toast(dir > 0 ? "دي آخر صفحة" : "دي أول صفحة");
@@ -303,14 +363,14 @@ public class PdfActivity extends Activity {
   }
 
   private void setZoom(float z) {
-    if (renderer == null) return;
+    if (!ready) return;
     zoom = PdfPaging.clampZoom(z);
     if (view != null) view.setZoom(zoom);
     render();
   }
 
   private void askPage() {
-    if (renderer == null) return;
+    if (!ready) return;
     final EditText e = new EditText(this);
     e.setInputType(InputType.TYPE_CLASS_NUMBER);
     e.setHint("رقم الصفحة (1 - " + pageCount + ")");
@@ -331,7 +391,7 @@ public class PdfActivity extends Activity {
   }
 
   private void updateInfo() {
-    if (renderer == null) {
+    if (!ready) {
       info.setText("مفيش ملف مفتوح");
       return;
     }
@@ -339,22 +399,29 @@ public class PdfActivity extends Activity {
   }
 
   private void closePdf() {
-    if (renderer != null) {
-      try {
-        renderer.close();
-      } catch (Exception ignored) {
-        // already closed
+    ready = false;
+    final PdfRenderer r = renderer;
+    final ParcelFileDescriptor p = fd;
+    renderer = null;
+    fd = null;
+    if (r == null && p == null) return;
+    Runnable shut = () -> {
+      if (r != null) {
+        try {
+          r.close();
+        } catch (Exception ignored) {
+          // already closed
+        }
       }
-      renderer = null;
-    }
-    if (fd != null) {
-      try {
-        fd.close();
-      } catch (Exception ignored) {
-        // already closed
+      if (p != null) {
+        try {
+          p.close();
+        } catch (Exception ignored) {
+          // already closed
+        }
       }
-      fd = null;
-    }
+    };
+    if (!post(shut)) shut.run();
   }
 
   private void toast(String m) {
