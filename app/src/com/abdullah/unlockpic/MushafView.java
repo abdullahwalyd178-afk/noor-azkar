@@ -20,14 +20,30 @@ import java.util.List;
  * Lines are laid out top to bottom, each centred, and the type size is the largest that keeps the
  * widest line inside the view. No bidi reordering is applied: the database already stores glyphs in
  * mushaf order.
+ *
+ * Tap support (added for the word sheet, without touching the sizing): every word glyph's drawn
+ * rectangle is recorded during onDraw, so wordAt(x, y) resolves a tap to (surah, ayah, wordId).
+ * setHighlightedWord draws a translucent gold wash behind one word (used while reciting with a
+ * reciter that has word timings).
  */
 public class MushafView extends View {
   private final Paint wordPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Paint bannerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Paint numberPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Paint circlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+  private final Paint highlightPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
   private List<WahyGlyphs.Line> lines = new ArrayList<WahyGlyphs.Line>();
   private int page = 1;
+  private final List<WordRect> wordRects = new ArrayList<WordRect>();
+  private int hlSura, hlAyah, hlWordId;
+
+  private static final class WordRect {
+    final float left, top, right, bottom;
+    final int sura, ayah, wordId;
+    WordRect(float l, float t, float r, float b, int s, int a, int w) {
+      left = l; top = t; right = r; bottom = b; sura = s; ayah = a; wordId = w;
+    }
+  }
 
   private static final char[] AR_DIGITS = {'٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'};
 
@@ -42,6 +58,8 @@ public class MushafView extends View {
     circlePaint.setStyle(Paint.Style.STROKE);
     circlePaint.setColor(mark);
     circlePaint.setStrokeWidth(Math.max(1f, Store.dp(c, 1)));
+    highlightPaint.setStyle(Paint.Style.FILL);
+    highlightPaint.setColor(0x55FFD27A);
     setBackgroundColor(Store.dark(c) ? 0xFF14171C : 0xFFFFFCF4);
   }
 
@@ -51,13 +69,35 @@ public class MushafView extends View {
     wordPaint.setTypeface(pageFace == null ? Typeface.SERIF : pageFace);
     bannerPaint.setTypeface(bannerFace == null ? Typeface.SERIF : bannerFace);
     numberPaint.setTypeface(Typeface.DEFAULT);
+    hlSura = 0;
+    hlAyah = 0;
+    hlWordId = 0;
     invalidate();
   }
 
   public int getPage() { return page; }
 
+  /** Highlight one word (by its global word id) while reciting; 0 clears the highlight. */
+  public void setHighlightedWord(int sura, int ayah, int wordId) {
+    hlSura = sura;
+    hlAyah = ayah;
+    hlWordId = wordId;
+    invalidate();
+  }
+
+  /** The word under a tap, as {surah, ayah, wordId}, or null when the tap hit no word. */
+  public int[] wordAt(float x, float y) {
+    for (WordRect r : wordRects) {
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+        return new int[]{r.sura, r.ayah, r.wordId};
+      }
+    }
+    return null;
+  }
+
   protected void onDraw(Canvas canvas) {
     super.onDraw(canvas);
+    wordRects.clear();
     if (lines.isEmpty()) return;
     int w = getWidth(), h = getHeight();
     if (w <= 0 || h <= 0) return;
@@ -107,6 +147,11 @@ public class MushafView extends View {
       for (WahyGlyphs.Glyph g : line.glyphs) {
         float adv = advance(g) * k;
         if (g.isWord()) {
+          float top = baseline + ascent;
+          wordRects.add(new WordRect(x, top, x + adv, top + inkSpan, g.sura, g.ayah, g.wordId));
+          if (g.wordId > 0 && g.wordId == hlWordId && g.sura == hlSura && g.ayah == hlAyah) {
+            canvas.drawRect(x, top, x + adv, top + inkSpan, highlightPaint);
+          }
           if (g.code != null && g.code.length() > 0) canvas.drawText(g.code, x, baseline, wordPaint);
         } else if (g.isBanner()) {
           if (g.code != null && g.code.length() > 0) canvas.drawText(g.code, x, baseline, bannerPaint);

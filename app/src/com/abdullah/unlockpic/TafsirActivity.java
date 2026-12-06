@@ -1,0 +1,92 @@
+package com.abdullah.unlockpic;
+
+import android.app.Activity;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/**
+ * Tafsir of one ayah in three books: al-Muyassar, al-Saadi, Ibn Kathir.
+ * Texts come from the bundled islamic-data-assets tafser files
+ * (app/assets/quran/tafsir/{muyassar,saady,katheer}.json), read lazily per tab —
+ * Ibn Kathir's file is 15.9 MB, so it is stream-scanned, never fully parsed.
+ */
+public class TafsirActivity extends Activity {
+  private int surah = 1, ayah = 1;
+  private String surahName = "";
+  private LinearLayout content;
+  private Button[] tabBtns;
+  private int activeTab = 0;
+  private static final String[] BOOKS = {"muyassar", "saady", "katheer"};
+  private static final String[] LABELS = {"الميسر", "السعدي", "ابن كثير"};
+
+  protected void onCreate(Bundle state) {
+    super.onCreate(state);
+    surah = Math.max(1, getIntent().getIntExtra("surah", 1));
+    ayah = Math.max(1, getIntent().getIntExtra("ayah", 1));
+    surahName = WahyGlyphs.surahName(this, surah);
+    build();
+  }
+
+  private void build() {
+    LinearLayout root = Ui.page(this, "تفاسير الآية", -1);
+    root.addView(Ui.tv(this, "سورة " + (surahName.length() > 0 ? surahName : String.valueOf(surah))
+        + " — الآية " + ayah, 20, Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1], true));
+    String text = QuranWordInfo.ayahText(this, surah, ayah);
+    if (text.length() > 0) {
+      TextView t = Ui.tv(this, text, 18, Store.tx(this), false);
+      t.setLineSpacing(0, 1.5f);
+      t.setTextIsSelectable(true);
+      root.addView(t);
+    }
+
+    LinearLayout tabs = new LinearLayout(this);
+    tabs.setOrientation(LinearLayout.HORIZONTAL);
+    tabs.setPadding(Store.dp(this, 12), Store.dp(this, 10), Store.dp(this, 12), 0);
+    tabBtns = new Button[LABELS.length];
+    for (int i = 0; i < LABELS.length; i++) {
+      final int k = i;
+      Button b = new Button(this);
+      b.setText(LABELS[i]);
+      b.setAllCaps(false);
+      b.setTextSize(15);
+      b.setOnClickListener(v -> showTab(k));
+      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Store.dp(this, 46), 1f);
+      lp.setMargins(Store.dp(this, 3), 0, Store.dp(this, 3), 0);
+      tabs.addView(b, lp);
+      tabBtns[i] = b;
+    }
+    root.addView(tabs);
+
+    content = new LinearLayout(this);
+    content.setOrientation(LinearLayout.VERTICAL);
+    root.addView(content);
+    showTab(0);
+  }
+
+  private void showTab(int k) {
+    activeTab = k;
+    for (int i = 0; i < tabBtns.length; i++) {
+      boolean on = i == activeTab;
+      tabBtns[i].setBackground(Store.box(
+          on ? Store.theme(this)[2] : Store.cardBg(this), 12, this,
+          on ? 0 : (Store.dark(this) ? 0xFF394354 : 0xFFE8E5DC), 1));
+      tabBtns[i].setTextColor(on ? Store.theme(this)[0] : Store.tx(this));
+    }
+    content.removeAllViews();
+    LinearLayout card = Ui.card(this, content, "تفسير " + LABELS[k]);
+    String raw = QuranWordInfo.tafsir(this, BOOKS[k], surah, ayah);
+    if (raw == null || raw.length() == 0) {
+      card.addView(Ui.tv(this, "التفسير مش متاح للآية دي في المصدر.", 14, Color.GRAY, false));
+    } else {
+      TextView t = Ui.tv(this, QuranWordData.stripHtml(raw), 15, Store.tx(this), false);
+      t.setLineSpacing(0, 1.45f);
+      t.setTextIsSelectable(true);
+      card.addView(t);
+    }
+    card.addView(Ui.tv(this, "المصدر: islamic-data-assets — tafser (" + LABELS[k] + ").",
+        11, Color.GRAY, false));
+  }
+}
