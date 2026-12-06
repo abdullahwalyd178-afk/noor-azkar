@@ -57,15 +57,26 @@ public final class QuranNotes {
 
   /** Start a khatmah of the whole Quran from the given ayah. */
   public static void createKhatmah(Context c, int sura, int ayah) {
+    createKhatmah(c, sura, ayah, 114, 6);
+  }
+
+  /** Start a khatmah from the given ayah to the given last ayah (a ranged khatmah, e.g. from the wird screen). */
+  public static void createKhatmah(Context c, int sura, int ayah, int toSura, int toAyah) {
     QuranIndex q = QuranWordInfo.quranIndex(c);
     if (q == null) return;
     int gi = q.indexOf(sura, ayah);
-    if (gi < 0) return;
+    int to = q.indexOf(toSura, toAyah);
+    if (gi < 0 || to < 0 || to < gi) return;
     Store.p(c).edit()
         .putInt("quran_khatmah_from", gi)
-        .putInt("quran_khatmah_to", QuranIndex.AYAHS - 1)
+        .putInt("quran_khatmah_to", to)
         .putInt("quran_khatmah_current", gi)
         .apply();
+  }
+
+  /** Global ayah index the current khatmah started from, or -1 when there is none. */
+  public static int khatmahFromIndex(Context c) {
+    return Store.p(c).getInt("quran_khatmah_from", -1);
   }
 
   /** Progress 0..100 of the current khatmah, or -1 when there is none. */

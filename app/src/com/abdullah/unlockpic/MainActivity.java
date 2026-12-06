@@ -243,22 +243,6 @@ public class MainActivity extends Activity {
     addTile(top, "\uD83D\uDCD6", "المصحف", 0xFF9BD1A6, 0xFF3E8E5A, 0xFF0B2C18, () -> startActivity(new Intent(this, QuranReaderActivity.class)));
     addTile(top, "\uD83C\uDF93", "تعلم التجويد", 0xFFE8D9A8, 0xFFB08A3E, 0xFF2B2410, () -> startActivity(new Intent(this, TajweedHome.class)));
     addTile(top, "\uD83D\uDCDD", "الحفظ والمراجعة", 0xFFFFD35C, 0xFFE0A500, 0xFF3A2A00, () -> startActivity(new Intent(this, HifzActivity.class)));
-    // Quran wird card (reads only the stored plan: the text itself is loaded in the wird screen)
-    try {
-      int[] wp = Wird.planPages(this);
-      LinearLayout wc = Ui.card(this, root, "📖 ورد القرآن اليوم");
-      if (wp == null) {
-        wc.addView(Ui.tv(this, "لسه مبدأتش وردك. اضغط عشان تختار بدايتك وعدد الأيام.", 14, Color.DKGRAY, false));
-      } else {
-        int[] wst = Wird.statuses(this, Store.today(), wp[2]);
-        wc.addView(Ui.tv(this, "صفحة " + wp[0] + " – " + wp[1] + "  •  قرأت " + WirdProgress.readCount(wst) + " من " + wp[2] + " أجزاء", 14, Color.DKGRAY, false));
-        ProgressBar wpr = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        wpr.setMax(wp[2]); wpr.setProgress(WirdProgress.readCount(wst));
-        wpr.getProgressDrawable().setColorFilter(T[2], PorterDuff.Mode.SRC_IN);
-        wc.addView(wpr);
-      }
-      wc.setOnClickListener(v -> startActivity(new Intent(this, WirdActivity.class)));
-    } catch (Throwable e) {}
     // daily wird: 5 groups
     try {
       JSONArray ZI = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONArray("items");

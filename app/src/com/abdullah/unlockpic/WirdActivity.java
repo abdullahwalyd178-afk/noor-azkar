@@ -71,7 +71,7 @@ public class WirdActivity extends Activity {
       pc.addView(Ui.tv(this, "خلصت ورد اليوم. بكرة تبدأ من صفحة " + Wird.tomorrowStart(this) + ".", 15, T[0], true));
     }
     int ppd = Wird.pagesPerDay(this);
-    int left = Math.max(0, QuranIndex.PAGES - d.endPage);
+    int left = Math.max(0, Wird.khatmahEnd(this) - d.endPage);
     long daysLeft = (long) Math.ceil(left / (double) Math.max(1, ppd));
     java.util.Calendar fin = java.util.Calendar.getInstance();
     fin.add(java.util.Calendar.DAY_OF_YEAR, (int) daysLeft);
@@ -109,6 +109,7 @@ public class WirdActivity extends Activity {
         Button from = Ui.btn(this, "خليها بداية وردي", T[1], Color.WHITE);
         from.setOnClickListener(v -> {
           sp.edit().putInt(Wird.K_START, Wird.q(this).page[idx[0]]).remove("wmark").apply();
+          Wird.clearKhatmah(this);
           Wird.replan(this);
           Toast.makeText(this, "تمام، الورد هيبدأ من صفحة " + Wird.q(this).page[idx[0]], Toast.LENGTH_SHORT).show();
           build();
@@ -214,7 +215,7 @@ public class WirdActivity extends Activity {
     seekRow(sc, "أجزاء اليوم", " جزء", Wird.K_PARTS, 1, 8, Wird.DEF_PARTS, () -> { Wird.replan(this); build(); });
     sc.addView(Ui.tv(this, "بداية الورد: صفحة " + sp.getInt(Wird.K_START, 1) + " (جزء " + Wird.q(this).juz[Wird.q(this).firstOnPage(sp.getInt(Wird.K_START, 1))] + ")", 14, Store.tx2(this), false));
     Button first = Ui.btn(this, "ابدأ من أول المصحف", 0xFFE6DCC3, T[0]);
-    first.setOnClickListener(v -> { sp.edit().putInt(Wird.K_START, 1).apply(); Wird.replan(this); build(); });
+    first.setOnClickListener(v -> { sp.edit().putInt(Wird.K_START, 1).apply(); Wird.clearKhatmah(this); Wird.replan(this); build(); });
     sc.addView(first);
     final Spinner spin = new Spinner(this);
     List<String> names = new ArrayList<String>();
@@ -225,6 +226,7 @@ public class WirdActivity extends Activity {
     fromSurah.setOnClickListener(v -> {
       int s = spin.getSelectedItemPosition() + 1;
       sp.edit().putInt(Wird.K_START, Wird.q(this).pageOfSurah(s)).apply();
+      Wird.clearKhatmah(this);
       Wird.replan(this);
       build();
     });
@@ -239,6 +241,7 @@ public class WirdActivity extends Activity {
         int p = Integer.parseInt(pageIn.getText().toString().trim());
         if (p < 1 || p > QuranIndex.PAGES) throw new NumberFormatException();
         sp.edit().putInt(Wird.K_START, p).apply();
+        Wird.clearKhatmah(this);
         Wird.replan(this);
         build();
       } catch (NumberFormatException e) {
@@ -441,6 +444,7 @@ public class WirdActivity extends Activity {
           String rt = String.format(java.util.Locale.US, "%02d:%02d", remind[0] / 60, remind[0] % 60);
           java.util.List<String> times = new java.util.ArrayList<String>(Alarms.wirdTimes(this));
           if (!times.contains(rt)) { times.add(rt); java.util.Collections.sort(times); Alarms.setWirdTimes(this, times); }
+          Wird.syncKhatmahToNotes(this, startPage, endPage);
           Wird.replan(this);
           build();
           Toast.makeText(this, "اتعملت الختمة: " + name, Toast.LENGTH_SHORT).show();
@@ -464,13 +468,10 @@ public class WirdActivity extends Activity {
     int readParts = WirdProgress.readCount(st);
     int ppd = Wird.pagesPerDay(this);
     // pages done: fully-read days moved K_START forward from the origin, plus today's read share
-    int donePages = Math.max(0, sp.getInt(Wird.K_START, 1) - origin) + (readParts * ppd / Math.max(1, d.partCount()));
-    donePages = Math.min(total, donePages);
-    int progress = total > 0 ? donePages * 100 / total : 0;
     int elapsed = daysBetween(sp.getString(Wird.K_START_DATE, ""), Store.today());
-    int expected = Math.min(total, (elapsed + 1) * ppd);
-    int behindPages = expected - donePages;
-    int behindSessions = behindPages > 0 ? (int) Math.ceil(behindPages / (double) Math.max(1, ppd)) : 0;
+    int[] stats = WirdPlan.trackingStats(origin, endPage, sp.getInt(Wird.K_START, 1),
+        d.endPage - d.startPage + 1, readParts, d.partCount(), ppd, elapsed);
+    int donePages = stats[0], progress = stats[1], behindSessions = stats[2];
     int cur = WirdProgress.currentPart(st);
 
     LinearLayout root = new LinearLayout(this);
@@ -499,7 +500,7 @@ public class WirdActivity extends Activity {
         .setTitle("متابعة الختمة")
         .setView(root)
         .setPositiveButton("أتممت الورد ✓", (dg, w) -> {
-          for (int i = 0; i < d.partCount(); i++) Wird.setStatus(this, i, WirdProgress.READ);
+          Wird.completeToday(this);
           build();
           Toast.makeText(this, "تقبّل الله. بكرة تبدأ من صفحة " + Wird.tomorrowStart(this), Toast.LENGTH_LONG).show();
         })
