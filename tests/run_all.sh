@@ -82,4 +82,6 @@ python3 tests/test_quran_word_ids.py
 
 python3 tests/test_quranpedia_envelope.py
 
+python3 tests/test_quran_quarters.py
+
 echo ALL TESTS OK

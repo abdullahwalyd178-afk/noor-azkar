@@ -24,7 +24,7 @@ public class MushafActivity extends Activity {
   private QuranIndex qi;
 
   /** Quarters (rub') per juz: 30 juz x 8 = 240 quarters. */
-  private static final int QUARTERS_PER_JUZ = 8;
+  private static final int QUARTERS_PER_JUZ = 8; // only for labelling a quarter with its juz
   private TextView titleView, pageNo, playBtn;
   private List<WahyGlyphs.Line> curLines = new ArrayList<WahyGlyphs.Line>();
 
@@ -752,7 +752,7 @@ public class MushafActivity extends Activity {
     final List<Integer> shown = new ArrayList<Integer>();
     for (int i = 1; i <= QuranIndex.SURAHS; i++) shown.add(i);
     final List<Integer> quarterShown = new ArrayList<Integer>();
-    for (int q = 1; q <= QuranIndex.JUZ * QUARTERS_PER_JUZ; q++) quarterShown.add(q);
+    for (int q = 1; q <= QuranQuarters.COUNT; q++) quarterShown.add(q);
     final int[] tab = {0};
 
     final android.widget.ListView lv = new android.widget.ListView(this);
@@ -821,7 +821,7 @@ public class MushafActivity extends Activity {
               || String.valueOf(i).equals(q)) shown.add(i);
         }
         quarterShown.clear();
-        for (int qq = 1; qq <= QuranIndex.JUZ * QUARTERS_PER_JUZ; qq++) {
+        for (int qq = 1; qq <= QuranQuarters.COUNT; qq++) {
           if (q.length() == 0 || quarterMatches(qq, q)) quarterShown.add(qq);
         }
         adapter.notifyDataSetChanged();
@@ -862,22 +862,21 @@ public class MushafActivity extends Activity {
     return qi.count - 1;
   }
 
-  /** Global ayah index of the first ayah of quarter q (1-based, 1..240). */
+  /**
+   * Global ayah index of the first ayah of quarter q (1-based, 1..240).
+   *
+   * These are the traditional rub' al-hizb boundaries (QuranQuarters), not an even split of each
+   * juz: 30 juz x 2 hizb x 4 quarters, taken from the standard juz/hizb tree.
+   */
   private int quarterStartIndex(int q) {
-    int juz = (q - 1) / QUARTERS_PER_JUZ + 1;
-    int k = (q - 1) % QUARTERS_PER_JUZ;
-    int lo = juzStartIndex(juz);
-    int n = juzEndIndex(juz) - lo + 1;
-    return lo + (k * n) / QUARTERS_PER_JUZ;
+    int i = QuranQuarters.startIndex(qi, q);
+    return i < 0 ? 0 : i;
   }
 
   /** Global ayah index of the last ayah of quarter q (1-based, 1..240). */
   private int quarterEndIndex(int q) {
-    int juz = (q - 1) / QUARTERS_PER_JUZ + 1;
-    int k = (q - 1) % QUARTERS_PER_JUZ;
-    int lo = juzStartIndex(juz);
-    int n = juzEndIndex(juz) - lo + 1;
-    return lo + ((k + 1) * n) / QUARTERS_PER_JUZ - 1;
+    int i = QuranQuarters.endIndex(qi, q);
+    return i < 0 ? quarterStartIndex(q) : i;
   }
 
   /** Start page of quarter q (1-based, 1..240). */
