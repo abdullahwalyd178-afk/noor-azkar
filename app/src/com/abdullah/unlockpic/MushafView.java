@@ -115,20 +115,43 @@ public class MushafView extends View {
 
     // Measure every line at a reference size, then pick the largest size that fits the widest line
     // and the tallest row.
+    //
+    // Sizing is unified from two fixes:
+    //  - 903435db sized from the faces' real ascent+descent so one line's full ink fits in one
+    //    row. Correct in principle, but the QCF faces' NOMINAL span is ~2.58 em (measured on
+    //    the Al-An'am p.150 and p.1 faces) — sizing by it shrinks the text ~46% and the page
+    //    looks sparse.
+    //  - The v39-wip branch fix assumed the real ink is ~1.4 em (size = rowH * 0.67). That keeps
+    //    the page full, but on dense pages it still overlaps: the tallest real glyph on the
+    //    Al-An'am p.150 face is 1.73 em (12% of its glyphs exceed 1.4 em), so at rowH * 0.67
+    //    that glyph's ink is 1.16 * rowH — it invades the neighbouring rows.
+    //  So: measure the ACTUAL ink of THIS page's glyphs (Paint.getTextBounds at ref size) and
+    //  size so that real ink fits in 94% of the row. Typical pages stay near rowH * 0.67; only
+    //  dense pages shrink, and only as far as their tallest glyph requires.
     final float ref = 100f;
     wordPaint.setTextSize(ref);
     bannerPaint.setTextSize(ref);
     numberPaint.setTextSize(ref * 0.62f);
     float widest = 0f;
+    float inkTop = 0f, inkBottom = 0f;   // real ink extents at ref size, relative to the baseline
+    android.graphics.Rect inkBounds = new android.graphics.Rect();
     for (WahyGlyphs.Line line : lines) {
       float total = 0f;
-      for (WahyGlyphs.Glyph g : line.glyphs) total += advance(g);
+      for (WahyGlyphs.Glyph g : line.glyphs) {
+        total += advance(g);
+        if ((g.isWord() || g.isBanner()) && g.code != null && g.code.length() > 0) {
+          Paint p = g.isWord() ? wordPaint : bannerPaint;
+          p.getTextBounds(g.code, 0, g.code.length(), inkBounds);
+          if (inkBounds.top < inkTop) inkTop = inkBounds.top;
+          if (inkBounds.bottom > inkBottom) inkBottom = inkBounds.bottom;
+        }
+      }
       if (total > widest) widest = total;
     }
     if (widest <= 0f) return;
-    // Row height limits the size: the QCF faces' real ink is about 1.4 em tall (the nominal
-    // ascent+descent is far larger and would shrink the page), so size = rowH * 0.94 / 1.4.
-    float size = Math.min(ref * (availW / widest), rowH * 0.67f);
+    float inkSpan = inkBottom - inkTop;   // real ink height of this page's glyphs, at ref size
+    if (inkSpan <= 0f) inkSpan = ref * 1.4f;   // fallback: no measurable glyphs (old estimate)
+    float size = Math.min(ref * (availW / widest), ref * (rowH * 0.94f / inkSpan));
     if (size < 4f) size = 4f;
     wordPaint.setTextSize(size);
     bannerPaint.setTextSize(size);
@@ -136,7 +159,13 @@ public class MushafView extends View {
 
     hitRects.clear();
     hitGlyphs.clear();
-    float baseline = pad + rowH * 0.72f;
+    // Centre this page's real ink span inside each row (903435db), instead of a fixed 0.72
+    // fraction. inkScale applies ONLY to the ref-size ink extents; advances are still measured
+    // at the final size (the v39-wip fix for double-scaled advances) and are NOT scaled here.
+    float inkScale = size / ref;
+    float inkTopPx = inkTop * inkScale;
+    float inkSpanPx = inkSpan * inkScale;
+    float baseline = pad + (-inkTopPx) + (rowH - inkSpanPx) / 2f;
     float rowTop = pad;
     for (WahyGlyphs.Line line : lines) {
       float total = 0f;
