@@ -165,6 +165,22 @@ class PackagedClipTests(unittest.TestCase):
         self.assertIn("missing $TJ/kk.pdf", build)
         self.assertIn("missing $TJ/texts/aboutTajweed.txt", build)
 
+    def test_the_hadith_screens_read_the_sharh_file_off_the_ui_thread(self):
+        # hadith_sharh.json is 7.8 MB. The detail card reads it and does six lookups inside it, and
+        # the library screen only counts the entries; both used to do that in onCreate.
+        detail = read("HadithDetailActivity.java")
+        self.assertIn('new Thread(new Runnable()', detail)
+        self.assertIn('"sharh-load"', detail)
+        self.assertIn("fillSharh(", detail)
+        self.assertIn("runOnUiThread", detail)
+        self.assertNotIn("Assets.text(this, HadithSharah.ASSET)", detail)
+        body = detail.split("private void sharhCard()", 1)[1].split("private void fillSharh(", 1)[0]
+        self.assertIn("runOnUiThread", body)
+        self.assertNotIn("HadithSharah.lookupSharah(sharhJson", body)
+        library = read("HadithLibraryActivity.java")
+        self.assertIn('"sharh-count"', library)
+        self.assertNotIn("HadithSharah.count(sharhJson)", library)
+
     def test_the_ayah_extras_screen_loads_its_content_off_the_ui_thread(self):
         # mutashabih_v1.json (2.3 MB), ayah_fawaid_v1.json (1.2 MB) and word_meanings_v1.json (2 MB)
         # were parsed inside onCreate. They are warmed on a worker thread now and the page is built

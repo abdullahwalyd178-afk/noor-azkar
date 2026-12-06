@@ -410,15 +410,37 @@ public class HadithDetailActivity extends Activity {
   }
 
   private void sharhCard() {
-    String sharhJson = Assets.text(this, HadithSharah.ASSET);
-    String coll = HadithSharah.collectionForKind(kind);
-    String t1 = coll.length() > 0 ? HadithSharah.lookupSharah(sharhJson, coll, o.optInt("num"), HadithSharah.SHARH_UTHAYMEEN) : "";
-    String t2 = coll.length() > 0 ? HadithSharah.lookupSharah(sharhJson, coll, o.optInt("num"), HadithSharah.SHARH_IBN_DAQIQ) : "";
-
-    LinearLayout c = card(CARD2, HAIR);
+    // The card keeps its place in the page, but the 7.8 MB sharh file and the six lookups in it run
+    // on a worker thread; the text appears when it is ready instead of stalling the screen.
+    final LinearLayout c = card(CARD2, HAIR);
     vSharh = c;
     c.addView(tv("الشرح", 15, TEAL, true));
+    final TextView wait = tv("بيفتح الشرح…", 12, INK2, false);
+    wait.setPadding(0, Store.dp(this, 8), 0, 0);
+    c.addView(wait);
+    final String coll = HadithSharah.collectionForKind(kind);
+    final int num = o.optInt("num");
+    new Thread(new Runnable() {
+      public void run() {
+        String json = Assets.text(HadithDetailActivity.this, HadithSharah.ASSET);
+        final String t1 = coll.length() > 0 ? HadithSharah.lookupSharah(json, coll, num, HadithSharah.SHARH_UTHAYMEEN) : "";
+        final String t2 = coll.length() > 0 ? HadithSharah.lookupSharah(json, coll, num, HadithSharah.SHARH_IBN_DAQIQ) : "";
+        final String src1 = t1.length() > 0 ? HadithSharah.sourceOfSharah(json, coll, num, HadithSharah.SHARH_UTHAYMEEN) : "";
+        final String src2 = t2.length() > 0 ? HadithSharah.sourceOfSharah(json, coll, num, HadithSharah.SHARH_IBN_DAQIQ) : "";
+        final boolean ex1 = t1.length() > 0 && HadithSharah.isExcerptSharah(json, coll, num, HadithSharah.SHARH_UTHAYMEEN);
+        final boolean ex2 = t2.length() > 0 && HadithSharah.isExcerptSharah(json, coll, num, HadithSharah.SHARH_IBN_DAQIQ);
+        runOnUiThread(new Runnable() {
+          public void run() {
+            c.removeView(wait);
+            fillSharh(c, coll, t1, src1, ex1, t2, src2, ex2);
+          }
+        });
+      }
+    }, "sharh-load").start();
+  }
 
+  private void fillSharh(LinearLayout c, String coll, String t1, String src1, boolean ex1,
+                         String t2, String src2, boolean ex2) {
     boolean any = false;
     if (t1.length() > 0) {
       any = true;
@@ -429,10 +451,8 @@ public class HadithDetailActivity extends Activity {
       b1.setLineSpacing(Store.dp(this, 4), 1.4f);
       b1.setTextIsSelectable(true);
       c.addView(b1);
-      String src1 = HadithSharah.sourceOfSharah(sharhJson, coll, o.optInt("num"), HadithSharah.SHARH_UTHAYMEEN);
       if (src1.length() > 0) c.addView(tv("المصدر: " + src1, 10, INK2, false));
-      if (HadithSharah.isExcerptSharah(sharhJson, coll, o.optInt("num"), HadithSharah.SHARH_UTHAYMEEN))
-        c.addView(tv("مقتطف من الشرح — النص الكامل في المصدر.", 10, INK2, false));
+      if (ex1) c.addView(tv("مقتطف من الشرح — النص الكامل في المصدر.", 10, INK2, false));
     }
     if (t2.length() > 0) {
       any = true;
@@ -443,10 +463,8 @@ public class HadithDetailActivity extends Activity {
       b2.setLineSpacing(Store.dp(this, 4), 1.4f);
       b2.setTextIsSelectable(true);
       c.addView(b2);
-      String src2 = HadithSharah.sourceOfSharah(sharhJson, coll, o.optInt("num"), HadithSharah.SHARH_IBN_DAQIQ);
       if (src2.length() > 0) c.addView(tv("المصدر: " + src2, 10, INK2, false));
-      if (HadithSharah.isExcerptSharah(sharhJson, coll, o.optInt("num"), HadithSharah.SHARH_IBN_DAQIQ))
-        c.addView(tv("مقتطف من الشرح — النص الكامل في المصدر.", 10, INK2, false));
+      if (ex2) c.addView(tv("مقتطف من الشرح — النص الكامل في المصدر.", 10, INK2, false));
     }
     if (!any) {
       c.addView(tv(HadithSharah.missingNote(coll), 12, INK2, false));

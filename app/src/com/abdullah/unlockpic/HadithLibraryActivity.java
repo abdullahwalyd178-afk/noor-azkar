@@ -52,7 +52,7 @@ public class HadithLibraryActivity extends Activity {
 
   private JSONArray riyadBooks = new JSONArray();
 
-  private String sharhJson = "";
+  // The sharh asset is read by the worker that counts the commentaries; no field is kept here.
 
   private LinearLayout list;
 
@@ -105,8 +105,6 @@ public class HadithLibraryActivity extends Activity {
       riyadBooks = new JSONArray();
     }
 
-    sharhJson = Assets.text(this, HadithSharah.ASSET);
-
     LinearLayout root = Ui.page(this, HadithCollectionPresentation.libraryTitle(), -1);
     try { HadithBar.attach(this, (LinearLayout) ((View) root.getParent()).getParent()); } catch (Exception ignored) { }
 
@@ -138,11 +136,25 @@ public class HadithLibraryActivity extends Activity {
     hint.setPadding(Store.dp(this, 18), Store.dp(this, 6), Store.dp(this, 18), 0);
     root.addView(hint);
 
-    if (HadithSharah.count(sharhJson) > 0) {
-      TextView sharhNote = Ui.tv(this, "المعاني المرفقة حتى الآن: " + HadithSharah.count(sharhJson) + " — من «شرح الأربعين النووية» المنسوب لابن دقيق العيد. باقي الأحاديث بلا شرح مرفق بعد.", 12, Color.GRAY, false);
-      sharhNote.setPadding(Store.dp(this, 18), Store.dp(this, 6), Store.dp(this, 18), 0);
-      root.addView(sharhNote);
-    }
+    // The note only says how many hadiths have a commentary attached. Counting that means scanning
+    // the whole 7.8 MB sharh file, so the note is reserved here and filled once the count is known.
+    final TextView sharhNote = Ui.tv(this, "", 12, Color.GRAY, false);
+    sharhNote.setPadding(Store.dp(this, 18), Store.dp(this, 6), Store.dp(this, 18), 0);
+    sharhNote.setVisibility(android.view.View.GONE);
+    root.addView(sharhNote);
+    new Thread(new Runnable() {
+      public void run() {
+        final int n = HadithSharah.count(Assets.text(HadithLibraryActivity.this, HadithSharah.ASSET));
+        if (n <= 0) return;
+        runOnUiThread(new Runnable() {
+          public void run() {
+            sharhNote.setText("المعاني المرفقة حتى الآن: " + n
+                + " — من «شرح الأربعين النووية» المنسوب لابن دقيق العيد. باقي الأحاديث بلا شرح مرفق بعد.");
+            sharhNote.setVisibility(android.view.View.VISIBLE);
+          }
+        });
+      }
+    }, "sharh-count").start();
 
     Button booksBtn = Ui.btn(this, "📚 تصفح رياض الصالحين حسب الكتاب", Store.theme(this)[1], Color.WHITE);
     LinearLayout.LayoutParams bl = (LinearLayout.LayoutParams) booksBtn.getLayoutParams();
