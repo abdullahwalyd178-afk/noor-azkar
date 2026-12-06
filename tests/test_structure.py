@@ -14,6 +14,22 @@ def java_classes():
     return {f[:-5] for f in os.listdir(SRC) if f.endswith(".java")}
 
 
+def java_nested_classes():
+    """Classes declared inside a top-level class, as both 'Outer$Inner' and the bare 'Inner'
+    (a manifest entry names the nested receiver as Outer$Inner, while the source refers to it
+    by its bare name)."""
+    out = set()
+    for f in os.listdir(SRC):
+        if not f.endswith(".java"):
+            continue
+        outer = f[:-5]
+        for m in re.finditer(r"\bclass\s+([A-Z][A-Za-z0-9_]*)", read(os.path.join(SRC, f))):
+            if m.group(1) != outer:
+                out.add(outer + "$" + m.group(1))
+                out.add(m.group(1))
+    return out
+
+
 def read(p):
     with open(p, encoding="utf-8") as f:
         return f.read()
@@ -27,7 +43,7 @@ class Manifest(unittest.TestCase):
         self.assertEqual(self.root.get("package"), PKG)
 
     def test_declared_components_exist(self):
-        classes = java_classes()
+        classes = java_classes() | java_nested_classes()
         names = [e.get(ANDROID + "name") for e in self.root.iter() if e.tag in ("activity", "service", "receiver", "provider")]
         self.assertTrue(names)
         for n in names:
@@ -59,13 +75,14 @@ class Manifest(unittest.TestCase):
 class ClassReferences(unittest.TestCase):
     def test_X_class_references_resolve(self):
         classes = java_classes()
+        known = classes | java_nested_classes()
         known_external = {"Activity", "Service", "Object", "String", "Context", "Class"}
         for c in classes:
             for m in re.finditer(r"\b([A-Z][A-Za-z0-9_]+)\.class\b", read(os.path.join(SRC, c + ".java"))):
                 n = m.group(1)
                 if n in known_external or not re.search(r"(Activity|Receiver|Service|Widget)$", n):
                     continue
-                self.assertIn(n, classes, "%s.java references missing class %s" % (c, n))
+                self.assertIn(n, known, "%s.java references missing class %s" % (c, n))
 
 
 class BuildSettings(unittest.TestCase):
@@ -199,8 +216,11 @@ class OnlineAndAlarms(unittest.TestCase):
         st = read(os.path.join(SRC, "Store.java"))
         self.assertIn("static boolean warm(", st)
         w = read(os.path.join(SRC, "ZekrWidget.java"))
-        self.assertIn("R.id.wnext", w)
-        self.assertIn("nextPrayer", w)
+        # the widget card draws the next prayer, its clock time and the time left
+        self.assertIn("R.id.wprayer", w)
+        self.assertIn("R.id.wtime", w)
+        self.assertIn("R.id.wcount", w)
+        self.assertIn("PrayerTimes.next(", w)
 
 
 class WidgetAndCiRegression(unittest.TestCase):
@@ -243,11 +263,11 @@ class WidgetAndCiRegression(unittest.TestCase):
     def test_five_tab_navigation_routes_to_real_screens(self):
         ui = read(os.path.join(SRC, "Ui.java"))
         # two icon sets: the current design and the calm designs (design switch)
-        self.assertIn('"⌂", "◉", "☾", "☆", "•••"', ui)
-        self.assertIn('"⌂", "📿", "🕌", "☆", "⚙"', ui)
-        self.assertIn('String[] nm = {"الرئيسية", "الأذكار", "الصلاة", "المحفوظات", "المزيد"}', ui)
+        self.assertIn('"⌂", "◉", "☾", "🕌", "•••"', ui)
+        self.assertIn('"⌂", "📖", "📿", "🕌", "⚙"', ui)
+        self.assertIn('String[] nm = {"الرئيسية", "المصحف", "الأذكار", "المواقيت", "المزيد"}', ui)
         self.assertIn("i < ic.length", ui)
-        self.assertIn("PrayerActivity.class, SearchActivity.class, SettingsActivity.class", ui)
+        self.assertIn("MainActivity.class, QuranReaderActivity.class, AzkarActivity.class, PrayerActivity.class, SettingsActivity.class", ui)
 
     def test_backup_restore_is_manifested_versioned_and_bounded(self):
         backup = read(os.path.join(SRC, "BackupRestoreActivity.java"))

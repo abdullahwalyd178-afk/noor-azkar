@@ -99,7 +99,9 @@ def main():
     # qiraat: 2:229 entry with variant groups.
     with gzip.open(os.path.join(ROOT, "app/assets/quran/qiraat/qiraat.json.gz"),
                    "rt", encoding="utf-8") as f:
-        qiraat = json.load(f)
+        qiraat_doc = json.load(f)
+    # The dump is an envelope: {license, schema, data}. Older commits stored the bare list.
+    qiraat = qiraat_doc.get("data", qiraat_doc) if isinstance(qiraat_doc, dict) else qiraat_doc
     q229 = [e for e in qiraat if e.get("surah") == 2 and e.get("ayah") == 229]
     check(len(q229) == 1, "qiraat has a 2:229 entry")
     check(len(q229[0].get("qiraat", [])) >= 1, "qiraat 2:229 has variant groups")
@@ -107,7 +109,12 @@ def main():
     # Warsh: join via number_in_hafs, not the dump's own number.
     with gzip.open(os.path.join(ROOT, "app/assets/quran/qiraat/mushafs-4.json.gz"),
                    "rt", encoding="utf-8") as f:
-        warsh = json.load(f)
+        warsh_doc = json.load(f)
+    # Same envelope; the mushaf payload is one mushaf object with a surahs list.
+    if isinstance(warsh_doc, dict):
+        warsh_doc = warsh_doc.get("data", warsh_doc)
+    warsh = warsh_doc if isinstance(warsh_doc, list) else (
+        [w for s in (warsh_doc.get("surahs") or []) for w in (s.get("ayahs") or [])] or [warsh_doc])
     w229 = [e for e in warsh if 236 in (e.get("number_in_hafs") or [])]
     check(len(w229) == 1, "warsh dump has exactly one entry with number_in_hafs 236")
     check(len(w229[0].get("text", "")) > 0, "warsh 2:229 text is present")
