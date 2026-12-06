@@ -57,6 +57,8 @@
     <activity android:name=".MushafActivity" android:exported="false"/>
     <activity android:name=".TafsirActivity" android:exported="false"/>
     <activity android:name=".AyahExtrasActivity" android:exported="false"/>
+    <activity android:name=".WordSheet" android:exported="false"/>
+    <activity android:name=".TafsirActivity" android:exported="false"/>
     <activity android:name=".TajweedActivity" android:exported="false"/>
     <activity android:name=".HifzActivity" android:exported="false"/>
     <activity android:name=".AlarmActivity" android:exported="false" android:showOnLockScreen="true" android:turnScreenOn="true"/>

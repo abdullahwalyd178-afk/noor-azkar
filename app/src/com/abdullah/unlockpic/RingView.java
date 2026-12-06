@@ -34,6 +34,12 @@ public class RingView extends View {
     }
   }
 
+  /** Recolours the arc at runtime (two-state prayer ring: green count-up after adhan / gold countdown before it). */
+  public void setArcColor(int c) {
+    arc.setColor(c);
+    invalidate();
+  }
+
   protected void onDraw(Canvas cv) {
     float pad = stroke / 2f + 2f;
     box.set(pad, pad, getWidth() - pad, getHeight() - pad);

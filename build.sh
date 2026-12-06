@@ -66,6 +66,12 @@ cp -f "$WAHY/quran_glyphs.db" "$ROOT/app/assets/wahy/quran_glyphs.db"
 cp -f "$WAHY/qcf4_fonts.zip" "$ROOT/app/assets/wahy/qcf4_fonts.zip"
 cp -f "$WAHY/qcf4_bsml.ttf" "$ROOT/app/assets/wahy/qcf4_bsml.ttf"
 
+# Stage the Wahy Quran database for per-word recitation timings (TB_Word.<reciter>_timing).
+# QuranWordInfo copies it into internal storage on first use and opens it read-only.
+# TB_RecitationTimings and TB_Word_Info in this database are EMPTY (0 rows) and are not used.
+[[ -f "$WAHY/The_Holy_Quran.db" ]] || die "missing $WAHY/The_Holy_Quran.db (word timings must be bundled)"
+cp -f "$WAHY/The_Holy_Quran.db" "$ROOT/app/assets/wahy/The_Holy_Quran.db"
+
 run aapt2-compile "$BT/aapt2" compile --dir "$ROOT/app/res" -o "$WORK/res.zip"
 run aapt2-link "$BT/aapt2" link -o "$WORK/base.apk" -I "$AJ" -A "$ROOT/app/assets" --manifest "$ROOT/app/AndroidManifest.xml" \
   --min-sdk-version 26 --target-sdk-version 33 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" --java "$WORK/gen" "$WORK/res.zip"

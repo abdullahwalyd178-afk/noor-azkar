@@ -81,6 +81,18 @@ public class MushafView extends View {
     invalidate();
   }
 
+  /** The word under a tap, as {surah, ayah, wordId}, or null when the tap hit no word. */
+  public int[] wordAt(float x, float y) {
+    WahyGlyphs.Glyph g = hit(x, y);
+    if (g == null || g.sura <= 0 || g.ayah <= 0) return null;
+    return new int[]{g.sura, g.ayah, g.isWord() ? g.wordId : 0};
+  }
+
+  /** Recitation highlight: same paint as a tap selection, so the recited word glows. */
+  public void setHighlightedWord(int sura, int ayah, int wordId) {
+    select(sura, ayah, wordId);
+  }
+
   /** The glyph under a touch point (word or ayah marker), or null. */
   public WahyGlyphs.Glyph hit(float x, float y) {
     for (int i = 0; i < hitRects.size(); i++) {

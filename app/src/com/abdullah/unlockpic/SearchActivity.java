@@ -12,7 +12,7 @@ public class SearchActivity extends Activity {
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     favOnly = getIntent().getBooleanExtra("fav", false);
-    LinearLayout root = Ui.page(this, favOnly ? "المحفوظات" : "البحث في الأذكار والأحاديث", 3);
+    LinearLayout root = Ui.page(this, favOnly ? "المحفوظات" : "البحث في الأذكار والأحاديث", -1);
     try { H = new JSONArray(Store.asset(this, "hadith_v2.json")); Z = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONArray("items"); } catch (Exception e) { H = new JSONArray(); Z = new JSONArray(); }
     final EditText s = new EditText(this); s.setHint("ابحث بكلمة أو عبارة"); s.setSingleLine(true);
     s.setTextSize(15 * Store.fs(this));
@@ -80,7 +80,6 @@ public class SearchActivity extends Activity {
     return out.toString();
   }
   private String arrayText(JSONArray values) {
-    if (values == null) return "";
     StringBuilder out = new StringBuilder();
     for (int i = 0; i < values.length(); i++) out.append(' ').append(values.optString(i));
     return out.toString();
@@ -113,4 +112,3 @@ public class SearchActivity extends Activity {
     list.addView(c, lp);
   }
 }
-

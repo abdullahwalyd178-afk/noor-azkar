@@ -155,4 +155,57 @@ public final class WahyGlyphs {
     }
     return "";
   }
+
+  /**
+   * 1-based number of a global word id inside its ayah (the key the morphology / MASAQ data
+   * uses), or -1 when the word id is not a word glyph of that ayah.
+   */
+  public static int wordNumberInAyah(Context c, int sura, int ayah, int wordId) {
+    if (wordId <= 0 || !ensureReady(c)) return -1;
+    SQLiteDatabase db = null;
+    Cursor cur = null;
+    try {
+      db = SQLiteDatabase.openDatabase(dbFile(c).getPath(), null, SQLiteDatabase.OPEN_READONLY);
+      cur = db.rawQuery("SELECT COUNT(*) FROM glyph WHERE sura = ? AND ayah = ? AND type = 1 AND word_id = ?",
+          new String[]{String.valueOf(sura), String.valueOf(ayah), String.valueOf(wordId)});
+      if (!cur.moveToNext() || cur.getInt(0) == 0) return -1;
+      cur.close();
+      cur = null;
+      cur = db.rawQuery("SELECT COUNT(DISTINCT word_id) FROM glyph"
+          + " WHERE sura = ? AND ayah = ? AND type = 1 AND word_id < ?",
+          new String[]{String.valueOf(sura), String.valueOf(ayah), String.valueOf(wordId)});
+      if (cur.moveToNext()) return cur.getInt(0) + 1;
+    } catch (Throwable ignored) {
+    } finally {
+      if (cur != null) cur.close();
+      if (db != null) db.close();
+    }
+    return -1;
+  }
+
+  /**
+   * Global word ids of one ayah's word glyphs, in mushaf order (deduplicated). Used to fetch
+   * per-word recitation timings for the ayah.
+   */
+  public static List<Integer> wordIdsForAyah(Context c, int sura, int ayah) {
+    List<Integer> out = new ArrayList<Integer>();
+    if (!ensureReady(c)) return out;
+    SQLiteDatabase db = null;
+    Cursor cur = null;
+    try {
+      db = SQLiteDatabase.openDatabase(dbFile(c).getPath(), null, SQLiteDatabase.OPEN_READONLY);
+      cur = db.rawQuery("SELECT word_id FROM glyph WHERE sura = ? AND ayah = ? AND type = 1 ORDER BY ord",
+          new String[]{String.valueOf(sura), String.valueOf(ayah)});
+      while (cur.moveToNext()) {
+        int id = cur.getInt(0);
+        if (id > 0 && !out.contains(id)) out.add(id);
+      }
+    } catch (Throwable ignored) {
+      out.clear();
+    } finally {
+      if (cur != null) cur.close();
+      if (db != null) db.close();
+    }
+    return out;
+  }
 }

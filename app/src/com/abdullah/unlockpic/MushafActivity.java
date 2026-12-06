@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
@@ -23,6 +24,32 @@ public class MushafActivity extends Activity {
   private QuranIndex qi;
   private TextView titleView, pageNo, playBtn;
   private List<WahyGlyphs.Line> curLines = new ArrayList<WahyGlyphs.Line>();
+
+  // Recitation (Muse's word sheet): the reciter bar plays the page's ayat and, for reciters with
+  // word timings, highlights each word as it is recited.
+  private final List<int[]> pageAyahs = new ArrayList<int[]>();
+  private TextView reciterBtn, continueBtn;
+  private boolean reciting = false;
+  private boolean reciteContinue = false;
+  private int reciteSura, reciteAyah;
+  private List<QuranWordInfo.WordTiming> reciteTimings;
+  private final Handler reciteHandler = new Handler();
+  private final Runnable recitePoll = new Runnable() {
+    public void run() {
+      if (!reciting) return;
+      int pos = QuranAudio.position();
+      if (pos >= 0 && reciteTimings != null && !reciteTimings.isEmpty()) {
+        float sec = pos / 1000f;
+        int wordId = 0;
+        for (QuranWordInfo.WordTiming t : reciteTimings) {
+          if (t.start <= sec) wordId = t.wordId;
+          else break;
+        }
+        view.setHighlightedWord(reciteSura, reciteAyah, wordId);
+      }
+      reciteHandler.postDelayed(this, 180);
+    }
+  };
 
   private static LinearLayout.LayoutParams wlp(int w, int h, float wt) { return new LinearLayout.LayoutParams(w, h, wt); }
 
@@ -96,7 +123,7 @@ public class MushafActivity extends Activity {
     prev.setOnClickListener(v -> turn(-1));
     next.setOnClickListener(v -> turn(1));
     search.setOnClickListener(v -> showSearch());
-    playBtn.setOnClickListener(v -> togglePagePlay());
+    playBtn.setOnClickListener(v -> { if (reciting) stopRecitation(); else startRecitation(); });
     marks.setOnClickListener(v -> showSaved());
     pageNo = Ui.tv(this, "", 13, 0xFFFFFFFF, false);
     pageNo.setGravity(android.view.Gravity.CENTER);
@@ -112,23 +139,20 @@ public class MushafActivity extends Activity {
     nav.addView(search, wlp(0, -2, 1f));
     nav.addView(next, wlp(-2, -2, 0f));
     root.addView(nav, wlp(-1, -2, 0f));
+    buildReciterBar(root);
     setContentView(root);
 
     final GestureDetector swipe = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
       public boolean onDown(MotionEvent e) { return true; }
       public boolean onSingleTapUp(MotionEvent e) {
         WahyGlyphs.Glyph g = view.hit(e.getX(), e.getY());
-        if (g == null) return false;
+        if (g == null || g.sura <= 0 || g.ayah <= 0) return false;
         view.select(g.sura, g.ayah, g.isWord() ? g.wordId : 0);
-        Typeface tf;
-        synchronized (faceCache) { tf = faceCache.get(page); }
-        WordSheet.show(MushafActivity.this, g, tf, page, qi, new WordSheet.Nav() {
-          public void open(int surah, int ayah) {
-            int pg = WahyGlyphs.pageOf(MushafActivity.this, surah, ayah);
-            if (pg > 0) { page = pg; pendingSel = new int[]{surah, ayah}; render(); }
-          }
-          public void saved() { showSaved(); }
-        });
+        Intent it = new Intent(MushafActivity.this, WordSheet.class);
+        it.putExtra("surah", g.sura);
+        it.putExtra("ayah", g.ayah);
+        if (g.isWord() && g.wordId > 0) it.putExtra("wordId", g.wordId);
+        startActivity(it);
         return true;
       }
       public boolean onFling(MotionEvent e1, MotionEvent e2, float vx, float vy) {
@@ -190,23 +214,83 @@ public class MushafActivity extends Activity {
         }).show();
   }
 
-  /** Play every ayah that starts on this page, one after another. */
-  private void togglePagePlay() {
-    if (AyahAudio.isPlaying()) { AyahAudio.stop(); playBtn.setText("\u25B6"); return; }
-    List<int[]> list = new ArrayList<int[]>();
-    int[] seen = null;
-    for (WahyGlyphs.Line line : curLines) for (WahyGlyphs.Glyph g : line.glyphs) {
-      if (g.sura <= 0 || g.ayah <= 0) continue;
-      if (seen != null && seen[0] == g.sura && seen[1] == g.ayah) continue;
-      seen = new int[]{g.sura, g.ayah};
-      list.add(seen);
-    }
-    if (list.isEmpty()) return;
-    playBtn.setText("\u25A0");
-    AyahAudio.playList(this, list, 0, new AyahAudio.Listener() {
-      public void onAyah(int s, int a) { runOnUiThread(() -> { view.select(s, a, 0); MushafStore.setLastRead(MushafActivity.this, s, a, page); }); }
-      public void onDone() { runOnUiThread(() -> { playBtn.setText("\u25B6"); view.select(0, 0, 0); }); }
+  /** Reciter bar: play / pause the page, switch reciter, and keep playing past the page. */
+  private void buildReciterBar(LinearLayout root) {
+    LinearLayout bar = new LinearLayout(this);
+    bar.setOrientation(LinearLayout.HORIZONTAL);
+    bar.setPadding(Store.dp(this, 12), Store.dp(this, 2), Store.dp(this, 12), Store.dp(this, 10));
+
+    reciterBtn = Ui.btn(this, QuranAudio.reciterLabel(this), Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+    reciterBtn.setOnClickListener(v -> {
+      QuranAudio.toggleReciter(this);
+      reciterBtn.setText(QuranAudio.reciterLabel(this));
+      if (reciting) startRecitation();
     });
+    LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(0, Store.dp(this, 50), 1f);
+    rl.rightMargin = Store.dp(this, 6);
+    bar.addView(reciterBtn, rl);
+
+    continueBtn = Ui.btn(this, "استمرار: إيقاف", Store.dark(this) ? 0xFF343B4D : 0xFFE6DCC3, Store.tx(this));
+    continueBtn.setOnClickListener(v -> {
+      reciteContinue = !reciteContinue;
+      continueBtn.setText(reciteContinue ? "استمرار: تشغيل" : "استمرار: إيقاف");
+    });
+    bar.addView(continueBtn, new LinearLayout.LayoutParams(0, Store.dp(this, 50), 1f));
+
+    root.addView(bar);
+  }
+
+  private void startRecitation() {
+    if (pageAyahs.isEmpty()) return;
+    int[] first = pageAyahs.get(0);
+    playAyah(first[0], first[1]);
+  }
+
+  private void playAyah(int sura, int ayah) {
+    reciteSura = sura;
+    reciteAyah = ayah;
+    reciting = true;
+    if (playBtn != null) playBtn.setText("\u25A0");
+    reciteTimings = QuranWordInfo.wordTimingsForAyah(this, sura, ayah, QuranAudio.reciter(this));
+    view.setHighlightedWord(0, 0, 0);
+    reciteHandler.removeCallbacks(recitePoll);
+    reciteHandler.postDelayed(recitePoll, 180);
+    QuranAudio.playAyah(this, sura, ayah, () -> onAyahFinished());
+  }
+
+  private void onAyahFinished() {
+    reciteHandler.removeCallbacks(recitePoll);
+    view.setHighlightedWord(0, 0, 0);
+    if (!reciting) return;
+    if (!reciteContinue) {
+      reciting = false;
+      if (playBtn != null) playBtn.setText("\u25B6");
+      return;
+    }
+    int next = -1;
+    for (int i = 0; i < pageAyahs.size(); i++) {
+      if (pageAyahs.get(i)[0] == reciteSura && pageAyahs.get(i)[1] == reciteAyah) { next = i + 1; break; }
+    }
+    if (next < 0 || next >= pageAyahs.size()) {
+      reciting = false;
+      if (playBtn != null) playBtn.setText("\u25B6");
+      return;
+    }
+    int[] k = pageAyahs.get(next);
+    playAyah(k[0], k[1]);
+  }
+
+  private void stopRecitation() {
+    reciting = false;
+    reciteHandler.removeCallbacks(recitePoll);
+    QuranAudio.stop();
+    view.setHighlightedWord(0, 0, 0);
+    if (playBtn != null) playBtn.setText("\u25B6");
+  }
+
+  protected void onDestroy() {
+    super.onDestroy();
+    stopRecitation();
   }
 
   /** Saved panel: last read, notes and bookmarked ayat as cards over the mushaf colours. */
@@ -862,6 +946,7 @@ public class MushafActivity extends Activity {
   private void turn(int delta) {
     int target = page + delta;
     if (target < 1 || target > WahyGlyphs.PAGES) return;
+    stopRecitation();
     page = target;
     render();
   }
@@ -895,12 +980,22 @@ public class MushafActivity extends Activity {
         view.setPage(want, lines, pf, mk);
         if (pendingSel != null) { view.select(pendingSel[0], pendingSel[1], 0); pendingSel = null; } else view.select(0, 0, 0);
         String surah = "";
+        pageAyahs.clear();
+        int[] firstAyah = null;
         for (WahyGlyphs.Line line : lines) {
           for (WahyGlyphs.Glyph g : line.glyphs) {
-            if (g.sura > 0) { surah = WahyGlyphs.surahName(this, g.sura); break; }
+            if (g.sura <= 0) continue;
+            if (surah.length() == 0) surah = WahyGlyphs.surahName(this, g.sura);
+            if (g.ayah <= 0) continue;
+            boolean seen = false;
+            for (int[] k : pageAyahs) { if (k[0] == g.sura && k[1] == g.ayah) { seen = true; break; } }
+            if (!seen) {
+              pageAyahs.add(new int[]{g.sura, g.ayah});
+              if (firstAyah == null) firstAyah = new int[]{g.sura, g.ayah};
+            }
           }
-          if (surah.length() > 0) break;
         }
+        if (firstAyah != null) QuranNotes.saveLastRead(this, firstAyah[0], firstAyah[1]);
         titleView.setText(surah.length() > 0 ? "سورة " + surah : "المصحف الشريف");
       });
     }).start();
