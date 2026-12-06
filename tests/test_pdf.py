@@ -66,6 +66,16 @@ class PdfReader(unittest.TestCase):
         self.assertIn("post(() ->", render)
         self.assertIn("runOnUiThread", render)
 
+    def test_the_book_screen_asks_for_the_asset_the_build_stages(self):
+        # Tajweed/TajweedHome open PdfActivity with the asset name "tj/kk.pdf"; build.sh stages
+        # data/tajweed/kk.pdf to app/assets/tj/kk.pdf, which aapt2 packs as assets/tj/kk.pdf.
+        # A rename on either side used to be silent, so tie them together here.
+        for name in ("Tajweed.java", "TajweedHome.java"):
+            self.assertIn('"tj/kk.pdf"', read(name), name)
+        build = open(os.path.join(ROOT, "build.sh"), encoding="utf-8").read()
+        self.assertIn('cp -f "$TJ/kk.pdf" "$ROOT/app/assets/tj/kk.pdf"', build)
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, "data", "tajweed", "kk.pdf")))
+
     def test_page_memory_and_controls(self):
         for part in ("pdf_page|", "انتقل لصفحة", "تكبير", "تصغير", "PdfPaging.progressLabel"):
             self.assertIn(part, self.pdf, part)
