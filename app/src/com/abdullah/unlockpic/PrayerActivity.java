@@ -27,6 +27,17 @@ public class PrayerActivity extends Activity {
   private static final int GREEN = 0xFF2E9E5B;
   private static final int GOLD = 0xFFE8A93D;
 
+  /** Converts Western digits (0-9) in `s` to Arabic-Indic digits (٠-٩); other chars unchanged. */
+  private static String toArabicIndic(String s) {
+    StringBuilder sb = new StringBuilder(s.length());
+    for (int i = 0; i < s.length(); i++) {
+      char ch = s.charAt(i);
+      if (ch >= '0' && ch <= '9') sb.append((char) ('\u0660' + (ch - '0')));
+      else sb.append(ch);
+    }
+    return sb.toString();
+  }
+
   private void updateCountdown() {
     if (countdownView == null) return;
     PrayerCalc.Next next = PrayerTimes.next(this);
@@ -43,7 +54,7 @@ public class PrayerActivity extends Activity {
       long el = now - prev;
       long minutes = el / 60000L, hours = minutes / 60L;
       minutes %= 60;
-      countdownView.setText(String.format(java.util.Locale.US, "+%02d:%02d", hours, minutes));
+      countdownView.setText(toArabicIndic(String.format(java.util.Locale.US, "+%02d:%02d", hours, minutes)));
       if (nextNameView != null) {
         nextNameView.setText(PrayerTimes.NAMES[curIdx] + " — الآن");
         nextNameView.setTextColor(GREEN);
@@ -58,7 +69,7 @@ public class PrayerActivity extends Activity {
     long ms = Math.max(0L, next.millis - now);
     long seconds = ms / 1000L;
     long hours = seconds / 3600L, minutes = (seconds % 3600L) / 60L, secs = seconds % 60L;
-    countdownView.setText(String.format(java.util.Locale.US, "%02d:%02d:%02d", hours, minutes, secs));
+    countdownView.setText(toArabicIndic(String.format(java.util.Locale.US, "-%02d:%02d:%02d", hours, minutes, secs)));
     if (nextNameView != null) {
       nextNameView.setText(PrayerTimes.NAMES[next.index] + (next.tomorrow ? " (غدًا)" : ""));
       nextNameView.setTextColor(Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]);
