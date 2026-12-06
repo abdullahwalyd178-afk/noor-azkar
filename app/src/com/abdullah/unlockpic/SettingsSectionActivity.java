@@ -322,7 +322,7 @@ public class SettingsSectionActivity extends Activity {
 
   private void buildUpdate() {
     LinearLayout up = Ui.card(this, root, "التحديث");
-    final TextView upT = Ui.tv(this, "التطبيق بيقارن نفسه بآخر إصدار منشور على GitHub، وبيقدر ينزّل التحديث ويثبّته من جواه.", 13, Store.tx2(this), false);
+    final TextView upT = Ui.tv(this, "التطبيق بيقارن نفسه بآخر إصدار منشور على GitHub مرة كل يوم. مفيش تنزيل ولا تثبيت من جوه التطبيق: لو فيه نسخة أحدث بتظهر بطاقة في الرئيسية بتفتح صفحة الإصدار في المتصفح.", 13, Store.tx2(this), false);
     up.addView(upT);
     final Button chk = Ui.btn(this, "تحقق من وجود تحديث", T[1], Color.WHITE);
     chk.setOnClickListener(v -> {
@@ -330,24 +330,15 @@ public class SettingsSectionActivity extends Activity {
       chk.setEnabled(false);
       Update.check(this, (newer, remote, apkUrl, err) -> {
         chk.setEnabled(true);
-        if (err != null) { upT.setText(err); return; }
-        if (!newer) { upT.setText("إنت على آخر إصدار (" + Update.localVersionCode(this) + ")."); return; }
-        upT.setText("في نسخة أحدث (v" + remote + ").");
-        chk.setText("نزّل وثبّت v" + remote);
-        chk.setOnClickListener(v2 -> startUpdate(remote, apkUrl, upT, chk));
+        if (err != null) { upT.setText("مش قادر أوصل لـGitHub دلوقتي. جرّب بعد شوية."); return; }
+        if (!newer) { upT.setText("إنت على آخر إصدار (" + Num.latin(String.valueOf(Update.localVersionCode(this))) + ")."); return; }
+        upT.setText("في نسخة أحدث (v" + Num.latin(String.valueOf(remote)) + "). تفتح صفحة الإصدار وتنزّلها من المتصفح.");
       });
     });
     up.addView(chk);
     Button repo = Ui.btn(this, "افتح صفحة الإصدارات", 0xFFE6DCC3, T[0]);
-    repo.setOnClickListener(v -> Update.openReleases(this));
+    repo.setOnClickListener(v -> Update.openReleasePage(this));
     up.addView(repo);
-    final int pendV = Update.pendingVersion(this);
-    final String pendU = Update.pendingUrl(this);
-    if (pendV > 0 && pendU.length() > 0 && Update.canInstall(this)) {
-      Update.clearPending(this);
-      upT.setText("الإذن اتدّى. بنكمّل تنزيل v" + pendV + "...");
-      startUpdate(pendV, pendU, upT, chk);
-    }
   }
 
   // ---- الصلاحيات ----
@@ -459,30 +450,5 @@ public class SettingsSectionActivity extends Activity {
     return ImageNorm.saveNormalised(this, uri, dst);
   }
 
-  /** Downloads the release APK and hands it to the Android installer. */
-  private void startUpdate(final int version, final String apkUrl, final TextView status, final Button act) {
-    if (!Update.canInstall(this)) {
-      Update.rememberPending(this, version, apkUrl);
-      status.setText("أول مرة أندرويد بيطلب منك تسمح للتطبيق بتثبيت تطبيقات. الزرّار ده بيفتح الإعدادات، سمح وارجع والتنزيل هيكمّل لوحده.");
-      act.setText("اسمح للتطبيق بتثبيت التطبيقات");
-      act.setEnabled(true);
-      act.setOnClickListener(v -> Update.askInstallPermission(this));
-      Update.askInstallPermission(this);
-      return;
-    }
-    act.setEnabled(false);
-    status.setText("بنزّل التحديث... 0%");
-    Update.download(this, apkUrl, version, new Update.Progress() {
-      public void onProgress(int percent, long bytes) {
-        status.setText(percent < 0 ? "بنزّل التحديث... " + (bytes / (1024 * 1024)) + " ميجا" : "بنزّل التحديث... " + percent + "%");
-      }
-      public void onDone(java.io.File apk, String error) {
-        act.setEnabled(true);
-        if (error != null) { status.setText(error); act.setText("جرّب تاني"); return; }
-        status.setText("خلص التنزيل. هتفتح شاشة التثبيت، دوس \"تثبيت\".");
-        Update.install(SettingsSectionActivity.this, apk);
-      }
-    });
-  }
 
 }

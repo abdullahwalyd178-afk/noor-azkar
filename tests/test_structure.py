@@ -374,24 +374,23 @@ class AskIslam(unittest.TestCase):
         self.assertIn("browser_download_url", rel)
         for banned in ("raw.githubusercontent.com", "latest.json", "jsdelivr"):
             self.assertNotIn(banned, upd)
-        # The app must never install quietly: the installer intent is an ACTION_VIEW the user confirms.
-        self.assertIn("application/vnd.android.package-archive", upd)
-        self.assertIn("ACTION_MANAGE_UNKNOWN_APP_SOURCES", upd)
+        # The app never downloads or installs: the card opens the release page in the browser.
+        self.assertIn("ACTION_VIEW", upd)
+        self.assertIn("/releases/latest", upd)
+        self.assertNotIn("application/vnd.android.package-archive", upd)
+        self.assertNotIn("ACTION_MANAGE_UNKNOWN_APP_SOURCES", upd)
 
-    def test_install_permission_and_provider(self):
+    def test_update_check_never_installs(self):
+        # The agreed behaviour: check once a day, show a card, open the release page in the browser.
         root = ET.parse(MANIFEST).getroot()
         perms = [e.get(ANDROID + "name") for e in root.iter("uses-permission")]
-        self.assertIn("android.permission.REQUEST_INSTALL_PACKAGES", perms)
-        providers = list(root.iter("provider"))
-        self.assertEqual(len(providers), 1)
-        self.assertEqual(providers[0].get(ANDROID + "name"), ".ApkProvider")
-        self.assertEqual(providers[0].get(ANDROID + "exported"), "false")
-        self.assertEqual(providers[0].get(ANDROID + "grantUriPermissions"), "true")
-        prov = read(os.path.join(SRC, "ApkProvider.java"))
-        self.assertIn("content://", prov)
-        self.assertIn("read only", prov)
-        for banned in ("getExternalStorageDirectory", "Environment.getExternalStoragePublicDirectory", "openOrCreate"):
-            self.assertNotIn(banned, prov)
+        self.assertNotIn("android.permission.REQUEST_INSTALL_PACKAGES", perms)
+        self.assertEqual(list(root.iter("provider")), [])
+        self.assertFalse(os.path.exists(os.path.join(SRC, "ApkProvider.java")))
+        for name in ("Update.java", "MainActivity.java"):
+            body = read(os.path.join(SRC, name))
+            for banned in ("PackageInstaller", "ACTION_INSTALL_PACKAGE", "canInstall", "download("):
+                self.assertNotIn(banned, body, name + " must not install or download")
 
     def test_release_version_matches_ci_build(self):
         gradle = read(os.path.join(ROOT, "app", "build.gradle"))

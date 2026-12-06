@@ -55,7 +55,7 @@ the already-wired `WahyContent.meanings` (now filtered to the tapped word).
   all 6,236 ayat): `QuranWordInfo.tafsir()` reads the JSON when a checkout has it and falls back to the
   gzip, so the tafsir screen and the word sheet keep working with nothing packaged twice.
 
-## Reciter bar (ياسر الدوسري by default)
+## Reciter bar (مشاري العفاسي by default — ياسر الدوسري اختياري)
 
 - Yasser: `https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/SS SAAA.mp3` (6-digit
   surah+ayah, e.g. `002229.mp3`) — verified reachable 2026-12-06 (HTTP 200, audio/mpeg).

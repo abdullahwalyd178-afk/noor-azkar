@@ -20,58 +20,32 @@ public class MainActivity extends Activity {
     maybeWirdSheet();
   }
 
-  /** A failed check retries after about half an hour instead of burning the whole 12-hour window. */
-  static final long CHECK_RETRY_AFTER_FAIL = 11L * 60L * 60L * 1000L + 30L * 60L * 1000L;
+  /** The update card appears at most once a day; a failure is silent and simply waits for tomorrow. */
+  static final long UPDATE_INTERVAL_MS = 24L * 60L * 60L * 1000L;
 
-  /** Looks for a newer GitHub release once every 12 hours, and offers to install it. */
+  /** Version of a newer release, or 0 when there is nothing to show. */
+  private int updateAvailable = 0;
+
+  /** Looks for a newer GitHub release once a day and shows a small card; nothing is downloaded. */
   private void autoUpdateCheck() {
     final SharedPreferences sp = Store.p(this);
     long last = sp.getLong("upd_last", 0L);
-    if (System.currentTimeMillis() - last < 12L * 60L * 60L * 1000L) return;
+    if (System.currentTimeMillis() - last < UPDATE_INTERVAL_MS) {
+      int pending = sp.getInt("upd_seen", 0);
+      if (pending > Update.localVersionCode(this)) updateAvailable = pending;
+      return;
+    }
     Update.check(this, (newer, remote, apkUrl, err) -> {
-      if (err != null) {
-        // Offline, or GitHub refused the call: try again in ~30 minutes, not after 12 hours.
-        sp.edit().putLong("upd_last", System.currentTimeMillis() - CHECK_RETRY_AFTER_FAIL).apply();
-        return;
-      }
+      // Offline, rate-limited or a malformed answer: no error UI, no retry loop, try again tomorrow.
       sp.edit().putLong("upd_last", System.currentTimeMillis()).apply();
-      if (!newer) return;
+      if (err != null || !newer) return;
+      sp.edit().putInt("upd_seen", remote).apply();
       if (sp.getInt("upd_asked", 0) >= remote) return;
-      sp.edit().putInt("upd_asked", remote).apply();
-      new android.app.AlertDialog.Builder(this)
-          .setTitle("في نسخة جديدة v" + remote)
-          .setMessage("تنزّلها وتثبّتها من جوه التطبيق؟ الملف ممكن يكون كبير، فالأفضل تكون على واي فاي. أندرويد هيسألك تدوس \"تثبيت\" في الآخر، وأول مرة هيسألك تسمح للتطبيق بتثبيت تطبيقات.")
-          .setPositiveButton("نزّل وثبّت", (d, w) -> startUpdateFromHome(remote, apkUrl))
-          .setNegativeButton("لاحقًا", null)
-          .show();
+      updateAvailable = remote;
+      build();
     });
   }
 
-  private void startUpdateFromHome(final int version, final String apkUrl) {
-    if (!Update.canInstall(this)) {
-      Update.rememberPending(this, version, apkUrl);
-      Toast.makeText(this, "اسمح للتطبيق بتثبيت التطبيقات، والتنزيل هيكمّل لوحده لما ترجع للتطبيق.", Toast.LENGTH_LONG).show();
-      Update.askInstallPermission(this);
-      return;
-    }
-    final android.app.ProgressDialog pd = new android.app.ProgressDialog(this);
-    pd.setProgressStyle(android.app.ProgressDialog.STYLE_HORIZONTAL);
-    pd.setMessage("بنزّل التحديث...");
-    pd.setCancelable(false);
-    pd.setMax(100);
-    pd.show();
-    Update.download(this, apkUrl, version, new Update.Progress() {
-      public void onProgress(int percent, long bytes) {
-        if (percent >= 0) pd.setProgress(percent);
-        else pd.setMessage("بنزّل التحديث... " + (bytes / (1024 * 1024)) + " ميجا");
-      }
-      public void onDone(java.io.File apk, String error) {
-        try { pd.dismiss(); } catch (Throwable ignored) { }
-        if (error != null) { Toast.makeText(MainActivity.this, error, Toast.LENGTH_LONG).show(); return; }
-        Update.install(MainActivity.this, apk);
-      }
-    });
-  }
   private TextView cd; private TextView cd2; private long cdTarget;
   private final android.os.Handler hh = new android.os.Handler(android.os.Looper.getMainLooper());
   private final Runnable cdTick = new Runnable() { public void run() {
@@ -83,22 +57,33 @@ public class MainActivity extends Activity {
     }
     hh.postDelayed(this, 1000);
   } };
-  protected void onResume() { super.onResume(); build(); resumePendingUpdate(); hh.removeCallbacks(cdTick); hh.post(cdTick); }
+  protected void onResume() { super.onResume(); build(); hh.removeCallbacks(cdTick); hh.post(cdTick); }
 
-  /** After the user allows "install unknown apps", continue the update without pressing anything again. */
-  private void resumePendingUpdate() {
-    final int version = Update.pendingVersion(this);
-    final String apkUrl = Update.pendingUrl(this);
-    if (version <= 0 || apkUrl.length() == 0) return;
-    if (!Update.canInstall(this)) return;
-    Update.clearPending(this);
-    startUpdateFromHome(version, apkUrl);
-  }
   protected void onPause() { super.onPause(); hh.removeCallbacks(cdTick); }
+  /** One small card in the app's own colours: a newer release exists, open its page in the browser. */
+  private void addUpdateCard(LinearLayout root, final int version) {
+    LinearLayout card = Ui.card(this, root, "فيه إصدار جديد");
+    card.addView(Ui.tv(this, "نسخة أحدث من التطبيق (v" + Num.latin(String.valueOf(version))
+        + "). تفتح صفحة الإصدار في المتصفح وتنزّلها من هناك.", 14, Store.tx(this), false));
+    Button open = Ui.btn(this, "افتح صفحة الإصدار", Store.theme(this)[2], Store.theme(this)[0]);
+    open.setOnClickListener(v -> Update.openReleasePage(this));
+    card.addView(open);
+    TextView later = Ui.tv(this, "لاحقًا", 13, Color.GRAY, false);
+    later.setGravity(Gravity.CENTER);
+    later.setPadding(Store.dp(this, 8), Store.dp(this, 10), Store.dp(this, 8), 0);
+    later.setOnClickListener(v -> {
+      Store.p(this).edit().putInt("upd_asked", version).apply();
+      updateAvailable = 0;
+      build();
+    });
+    card.addView(later);
+  }
+
   private void build() {
     final SharedPreferences sp = Store.p(this);
     int[] T = Store.theme(this);
     LinearLayout root = Ui.page(this, null, 0);
+    if (updateAvailable > 0) addUpdateCard(root, updateAvailable);
     final boolean morning = Calendar.getInstance().get(Calendar.HOUR_OF_DAY) >= 4 && Calendar.getInstance().get(Calendar.HOUR_OF_DAY) < 15;
     // ---- header: sky + mosque + lanterns, with the live prayer block on top of it ----
     FrameLayout hf = new FrameLayout(this);
