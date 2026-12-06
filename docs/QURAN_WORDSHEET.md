@@ -49,8 +49,7 @@ the already-wired `WahyContent.meanings` (now filtered to the tapped word).
   **Join rule: use `number_in_hafs`, never the dump's `number`** — the dump counts the Basmala
   as ayah 1 of every surah. Multi-element `number_in_hafs` arrays (surah 1) map to the last
   element (the ayah itself).
-- **تفاسير** — `app/assets/quran/tafsir/{muyassar,saady,katheer}.json` (islamic-data-assets),
-  stream-scanned per lookup (Kathir's file is 15.9 MB, so it is never fully parsed).
+- **Tafsir (reading tab)** — displays the **`spa5k/tafsir_api`** edition (per-surah `.gz` under `app/assets/tafsir/`, read by `Tafsir.java`) — **NOT** the JSON edition. The JSON copies (islamic-data-assets: `{muyassar,saady,katheer}.json`) are now in `data/tafsir/` (repo-only, out of the APK) for reference/comparison. `QuranWordInfo.tafsir()` reads the JSON edition; after the move it returns null at runtime (the JSONs are no longer in assets) — the reading display is unaffected (it uses the `.gz`).
 
 ## Reciter bar (ياسر الدوسري by default)
 
