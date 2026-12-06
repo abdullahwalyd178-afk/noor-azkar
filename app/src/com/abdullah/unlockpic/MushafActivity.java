@@ -22,6 +22,9 @@ public class MushafActivity extends Activity {
   private Typeface markFace;
 
   private QuranIndex qi;
+
+  /** Quarters (rub') per juz: 30 juz x 8 = 240 quarters. */
+  private static final int QUARTERS_PER_JUZ = 8;
   private TextView titleView, pageNo, playBtn;
   private List<WahyGlyphs.Line> curLines = new ArrayList<WahyGlyphs.Line>();
 
@@ -673,9 +676,9 @@ public class MushafActivity extends Activity {
   }
 
   /**
-   * Surah index, drawn like the reference app: a السور/الأجزاء toggle with a gold selected pill,
+   * Surah index, drawn like the reference app: a السور/الأرباع toggle with a gold selected pill,
    * a beige search field with the lens on the right, then tall cards. Each card runs right to left:
-   * star number badge, surah name in naskh, the ayah and page counts in olive, the send plane, the
+   * star number badge, surah name in naskh, the ayah and page counts in olive, the play arrow, the
    * kaaba. The surah that is open now gets a green border and the pale green fill.
    */
   private void showSurahList() {
@@ -700,14 +703,14 @@ public class MushafActivity extends Activity {
     closeRow.addView(close, MushafSkin.lp(-2, -2, 0f));
     root.addView(closeRow, MushafSkin.lp(-1, -2, 0f));
 
-    // Toggle: السور / الأجزاء, the selected one on a gold pill.
+    // Toggle: السور / الأرباع, the selected one on a gold pill.
     final LinearLayout seg = new LinearLayout(this);
     seg.setOrientation(LinearLayout.HORIZONTAL);
     seg.setBackground(Store.box(MushafSkin.MINT, 22, this, 0, 0));
     seg.setPadding(Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4));
     final TextView[] tabs = new TextView[2];
     for (int i = 0; i < 2; i++) {
-      final TextView tb = MushafSkin.tv(this, i == 0 ? "السور" : "الأجزاء", 15, MushafSkin.MUTED, true);
+      final TextView tb = MushafSkin.tv(this, i == 0 ? "السور" : "الأرباع", 15, MushafSkin.MUTED, true);
       tb.setGravity(android.view.Gravity.CENTER);
       tb.setPadding(0, Store.dp(this, 9), 0, Store.dp(this, 9));
       seg.addView(tb, MushafSkin.lp(0, -2, 1f));
@@ -741,8 +744,9 @@ public class MushafActivity extends Activity {
 
     final List<Integer> shown = new ArrayList<Integer>();
     for (int i = 1; i <= QuranIndex.SURAHS; i++) shown.add(i);
+    final List<Integer> quarterShown = new ArrayList<Integer>();
+    for (int q = 1; q <= QuranIndex.JUZ * QUARTERS_PER_JUZ; q++) quarterShown.add(q);
     final int[] tab = {0};
-    final int[] juzShown = new int[1];
 
     final android.widget.ListView lv = new android.widget.ListView(this);
     lv.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
@@ -753,14 +757,14 @@ public class MushafActivity extends Activity {
     lv.setBackgroundColor(MushafSkin.PAPER);
     lv.setPadding(0, Store.dp(this, 8), 0, Store.dp(this, 8));
     final android.widget.BaseAdapter adapter = new android.widget.BaseAdapter() {
-      public int getCount() { return tab[0] == 0 ? shown.size() : juzShown[0]; }
-      public Object getItem(int i) { return tab[0] == 0 ? shown.get(i) : i + 1; }
-      public long getItemId(int i) { return tab[0] == 0 ? shown.get(i) : i + 1; }
+      public int getCount() { return tab[0] == 0 ? shown.size() : quarterShown.size(); }
+      public Object getItem(int i) { return tab[0] == 0 ? shown.get(i) : quarterShown.get(i); }
+      public long getItemId(int i) { return tab[0] == 0 ? shown.get(i) : quarterShown.get(i); }
       public View getView(int pos, View cv, android.view.ViewGroup parent) {
         LinearLayout holder = new LinearLayout(MushafActivity.this);
         holder.setOrientation(LinearLayout.VERTICAL);
         holder.setPadding(0, 0, 0, Store.dp(MushafActivity.this, 10));
-        holder.addView(tab[0] == 0 ? surahCard(shown.get(pos)) : juzCard(pos + 1),
+        holder.addView(tab[0] == 0 ? surahCard(shown.get(pos)) : quarterCard(quarterShown.get(pos)),
             MushafSkin.lp(-1, -2, 0f));
         return holder;
       }
@@ -774,7 +778,7 @@ public class MushafActivity extends Activity {
         page = pg;
         pendingSel = new int[]{s, 1};
       } else {
-        page = Math.max(1, Math.min(WahyGlyphs.PAGES, juzStartPage(pos + 1)));
+        page = Math.max(1, Math.min(WahyGlyphs.PAGES, quarterStartPage(quarterShown.get(pos))));
         pendingSel = null;
       }
       render();
@@ -792,12 +796,10 @@ public class MushafActivity extends Activity {
       final int k = i;
       tabs[i].setOnClickListener(v -> {
         tab[0] = k;
-        juzShown[0] = QuranIndex.JUZ;
         paint.run();
         adapter.notifyDataSetChanged();
       });
     }
-    juzShown[0] = QuranIndex.JUZ;
     paint.run();
 
     search.addTextChangedListener(new android.text.TextWatcher() {
@@ -810,6 +812,10 @@ public class MushafActivity extends Activity {
           if (q.length() == 0
               || Store.normArabic(qi.surahLabel(i)).contains(q)
               || String.valueOf(i).equals(q)) shown.add(i);
+        }
+        quarterShown.clear();
+        for (int qq = 1; qq <= QuranIndex.JUZ * QUARTERS_PER_JUZ; qq++) {
+          if (q.length() == 0 || quarterMatches(qq, q)) quarterShown.add(qq);
         }
         adapter.notifyDataSetChanged();
       }
@@ -833,9 +839,56 @@ public class MushafActivity extends Activity {
     return (i >= 0 && i < qi.count) ? qi.surah[i] : 0;
   }
 
-  private int juzStartPage(int juz) {
-    for (int i = 0; i < qi.count; i++) if (qi.juz[i] == juz) return qi.page[i];
-    return 1;
+  /**
+   * Quarters (rub') are computed from the juz data: each juz is split into 8 contiguous
+   * quarters by ayah count (as even as possible). These are COMPUTED boundaries, not the
+   * traditional mushaf rub' table (a separate fixed dataset not bundled here).
+   * Quarter q (1..240) is in juz (q-1)/8+1, position (q-1)%8 within that juz.
+   */
+  private int juzStartIndex(int juz) {
+    for (int i = 0; i < qi.count; i++) if (qi.juz[i] == juz) return i;
+    return 0;
+  }
+
+  private int juzEndIndex(int juz) {
+    for (int i = qi.count - 1; i >= 0; i--) if (qi.juz[i] == juz) return i;
+    return qi.count - 1;
+  }
+
+  /** Global ayah index of the first ayah of quarter q (1-based, 1..240). */
+  private int quarterStartIndex(int q) {
+    int juz = (q - 1) / QUARTERS_PER_JUZ + 1;
+    int k = (q - 1) % QUARTERS_PER_JUZ;
+    int lo = juzStartIndex(juz);
+    int n = juzEndIndex(juz) - lo + 1;
+    return lo + (k * n) / QUARTERS_PER_JUZ;
+  }
+
+  /** Global ayah index of the last ayah of quarter q (1-based, 1..240). */
+  private int quarterEndIndex(int q) {
+    int juz = (q - 1) / QUARTERS_PER_JUZ + 1;
+    int k = (q - 1) % QUARTERS_PER_JUZ;
+    int lo = juzStartIndex(juz);
+    int n = juzEndIndex(juz) - lo + 1;
+    return lo + ((k + 1) * n) / QUARTERS_PER_JUZ - 1;
+  }
+
+  /** Start page of quarter q (1-based, 1..240). */
+  private int quarterStartPage(int q) {
+    return qi.page[quarterStartIndex(q)];
+  }
+
+  /** Ayah count of quarter q (1-based, 1..240). */
+  private int quarterAyahCount(int q) {
+    return quarterEndIndex(q) - quarterStartIndex(q) + 1;
+  }
+
+  /** Whether quarter q matches the (normalized) search query: number, label, or start surah. */
+  private boolean quarterMatches(int q, String query) {
+    if (String.valueOf(q).equals(query)) return true;
+    if (Store.normArabic("الربع " + q).contains(query)) return true;
+    int s = qi.surah[quarterStartIndex(q)];
+    return Store.normArabic(qi.surahLabel(s)).contains(query);
   }
 
   /** One index row: star badge, name, ayah and page counts, plane, kaaba. */
@@ -870,17 +923,17 @@ public class MushafActivity extends Activity {
     meta.addView(pg);
     card.addView(meta, MushafSkin.lp(-2, -2, 0f));
 
-    View plane = Icons.plane(this, MushafSkin.MINT, MushafSkin.GREEN);
+    View play = Icons.play(this, MushafSkin.MINT, MushafSkin.GREEN);
     LinearLayout.LayoutParams pl = MushafSkin.lp(Store.dp(this, 32), Store.dp(this, 32), 0f);
     pl.setMargins(Store.dp(this, 12), 0, Store.dp(this, 10), 0);
-    card.addView(plane, pl);
+    card.addView(play, pl);
 
     card.addView(Icons.kaaba(this), MushafSkin.lp(Store.dp(this, 26), Store.dp(this, 26), 0f));
     return card;
   }
 
-  /** One juz row, same card shape, for the second tab. */
-  private View juzCard(int juz) {
+  /** One quarter row, same card shape, for the second tab. */
+  private View quarterCard(int q) {
     LinearLayout card = new LinearLayout(this);
     card.setOrientation(LinearLayout.HORIZONTAL);
     card.setGravity(android.view.Gravity.CENTER_VERTICAL);
@@ -889,9 +942,9 @@ public class MushafActivity extends Activity {
     card.setBackground(Store.box(MushafSkin.CARD, 20, this, 0, 0));
     card.setPadding(Store.dp(this, 10), Store.dp(this, 12), Store.dp(this, 12), Store.dp(this, 12));
 
-    card.addView(Icons.star(this, String.valueOf(juz), MushafSkin.GREEN, MushafSkin.CARD),
+    card.addView(Icons.star(this, String.valueOf(q), MushafSkin.GREEN, MushafSkin.CARD),
         MushafSkin.lp(Store.dp(this, 38), Store.dp(this, 38), 0f));
-    TextView name = MushafSkin.tv(this, "الجزء " + juz, 21, MushafSkin.INK, false);
+    TextView name = MushafSkin.tv(this, "الربع " + q, 21, MushafSkin.INK, false);
     Typeface nk = MushafSkin.naskh();
     if (nk != null) name.setTypeface(nk);
     LinearLayout.LayoutParams nl = MushafSkin.lp(0, -2, 1f);
@@ -900,12 +953,15 @@ public class MushafActivity extends Activity {
     LinearLayout meta = new LinearLayout(this);
     meta.setOrientation(LinearLayout.VERTICAL);
     meta.setGravity(android.view.Gravity.CENTER);
-    meta.addView(MushafSkin.tv(this, "يبدأ صفحة " + juzStartPage(juz), 12, MushafSkin.GREEN2, false));
+    meta.addView(MushafSkin.tv(this, "الآيات " + quarterAyahCount(q), 12, MushafSkin.GREEN2, false));
+    TextView pg = MushafSkin.tv(this, "الصفحة " + quarterStartPage(q), 12, MushafSkin.GREEN2, false);
+    pg.setPadding(0, Store.dp(this, 3), 0, 0);
+    meta.addView(pg);
     card.addView(meta, MushafSkin.lp(-2, -2, 0f));
-    View plane = Icons.plane(this, MushafSkin.MINT, MushafSkin.GREEN);
+    View play = Icons.play(this, MushafSkin.MINT, MushafSkin.GREEN);
     LinearLayout.LayoutParams pl = MushafSkin.lp(Store.dp(this, 32), Store.dp(this, 32), 0f);
     pl.setMargins(Store.dp(this, 12), 0, Store.dp(this, 10), 0);
-    card.addView(plane, pl);
+    card.addView(play, pl);
     return card;
   }
 

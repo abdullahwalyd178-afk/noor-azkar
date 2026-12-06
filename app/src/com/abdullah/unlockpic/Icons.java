@@ -10,7 +10,7 @@ import android.view.View;
 
 /**
  * Small vector marks used by the mushaf screens: the eight-point star that carries a surah number,
- * the send plane on each index row, and the kaaba that marks where a surah was revealed. They are
+ * the play arrow on each index row, and the kaaba that marks where a surah was revealed. They are
  * drawn here instead of shipping bitmaps, so every theme's colours apply.
  */
 final class Icons {
@@ -76,6 +76,30 @@ final class Icons {
         shade.setColor(ink);
         shade.setAlpha(150);
         cv.drawPath(fold, shade);
+      }
+    };
+  }
+
+  /** Play arrow inside a soft disc: the "open this row" mark on an index row. */
+  static View play(Context c, final int disc, final int ink) {
+    return new View(c) {
+      @Override protected void onDraw(Canvas cv) {
+        int w = getWidth(), h = getHeight();
+        float r = Math.min(w, h) / 2f;
+        Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+        bg.setColor(disc);
+        cv.drawCircle(w / 2f, h / 2f, r, bg);
+        Path p = new Path();
+        float s = r * 1.05f;
+        float cx = w / 2f, cy = h / 2f;
+        // Right-pointing triangle, centred on the disc.
+        p.moveTo(cx - s * 0.45f, cy - s * 0.60f);
+        p.lineTo(cx + s * 0.65f, cy);
+        p.lineTo(cx - s * 0.45f, cy + s * 0.60f);
+        p.close();
+        Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        fill.setColor(ink);
+        cv.drawPath(p, fill);
       }
     };
   }
