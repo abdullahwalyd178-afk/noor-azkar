@@ -28,11 +28,33 @@ public class AyahExtrasActivity extends Activity {
     surah = Math.max(1, getIntent().getIntExtra("surah", 1));
     ayah = Math.max(1, getIntent().getIntExtra("ayah", 1));
     surahName = WahyGlyphs.surahName(this, surah);
-    build();
+    // The three Wahy files behind this screen are 2.3 MB, 1.2 MB and 2 MB of JSON. Parsing them
+    // inside onCreate stalled the screen on the way in, so they are parsed on a worker thread
+    // first (WahyContent keeps them in a static cache) and the page is built once they are ready.
+    final LinearLayout root = Ui.page(this, "معاني ومتشابهات وفوائد الآية", 1);
+    final TextView wait = Ui.tv(this, "بيفتح المحتوى…", 15, Store.tx2(this), false);
+    wait.setPadding(Store.dp(this, 18), Store.dp(this, 18), Store.dp(this, 18), Store.dp(this, 18));
+    root.addView(wait);
+    new Thread(new Runnable() {
+      public void run() {
+        try {
+          WahyContent.mutashabih(AyahExtrasActivity.this);
+          WahyContent.fawaid(AyahExtrasActivity.this);
+          WahyContent.meaningsDoc(AyahExtrasActivity.this);
+        } catch (Throwable error) {
+          CrashLog.handled(AyahExtrasActivity.this, error);
+        }
+        runOnUiThread(new Runnable() {
+          public void run() {
+            root.removeAllViews();
+            build(root);
+          }
+        });
+      }
+    }, "ayah-extras-load").start();
   }
 
-  private void build() {
-    LinearLayout root = Ui.page(this, "معاني ومتشابهات وفوائد الآية", 1);
+  private void build(LinearLayout root) {
     root.addView(Ui.tv(this, "سورة " + (surahName.length() > 0 ? surahName : String.valueOf(surah)) + " — الآية " + ayah,
         20, Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1], true));
 

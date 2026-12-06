@@ -165,6 +165,21 @@ class PackagedClipTests(unittest.TestCase):
         self.assertIn("missing $TJ/kk.pdf", build)
         self.assertIn("missing $TJ/texts/aboutTajweed.txt", build)
 
+    def test_the_ayah_extras_screen_loads_its_content_off_the_ui_thread(self):
+        # mutashabih_v1.json (2.3 MB), ayah_fawaid_v1.json (1.2 MB) and word_meanings_v1.json (2 MB)
+        # were parsed inside onCreate. They are warmed on a worker thread now and the page is built
+        # from the cache afterwards.
+        code = read("AyahExtrasActivity.java")
+        self.assertIn('new Thread(new Runnable()', code)
+        self.assertIn("runOnUiThread", code)
+        self.assertIn("WahyContent.mutashabih(", code)
+        self.assertIn("WahyContent.fawaid(", code)
+        self.assertIn("WahyContent.meaningsDoc(", code)
+        load = code.split("ayah-extras-load", 1)[0]
+        self.assertIn("WahyContent.mutashabih(AyahExtrasActivity.this)", load)
+        self.assertIn("build(root)", code)
+        self.assertNotIn("surahName = WahyGlyphs.surahName(this, surah);\n    build();", code)
+
     def test_a_bundled_pdf_that_is_absent_says_so(self):
         pdf = read("PdfActivity.java")
         self.assertIn("FileNotFoundException missing", pdf)
