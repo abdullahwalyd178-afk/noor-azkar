@@ -86,7 +86,7 @@ public class RiyadReadActivity extends Activity {
     JSONObject doc;
 
     try {
-      doc = new JSONObject(Assets.text(this, "riyad_v1.json"));
+      doc = Json.object(this, "riyad_v1.json");
     } catch (Exception e) {
       doc = new JSONObject();
     }
@@ -428,7 +428,7 @@ public class RiyadReadActivity extends Activity {
     String src = "";
 
     try {
-      JSONObject meta = new JSONObject(Assets.text(this, "riyad_v1.json")).optJSONObject("meta");
+      JSONObject meta = Json.object(this, "riyad_v1.json").optJSONObject("meta");
 
       if (meta != null) src = meta.optString("source_repo") + " · ترخيص " + meta.optString("license");
     } catch (Exception ignored) {

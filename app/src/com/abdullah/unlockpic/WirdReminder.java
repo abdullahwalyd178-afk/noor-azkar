@@ -108,7 +108,7 @@ final class WirdReminder {
     if (nm == null) return;
 
     QuranIndex qi = null;
-    try { qi = QuranIndex.parse(Store.asset(c, "quran_uthmani.txt")); } catch (Exception ignored) { }
+    qi = QuranWordInfo.quranIndex(c);
     String where = "وردك النهاردة";
     Intent open = new Intent(c, MushafActivity.class);
     if (qi != null) {

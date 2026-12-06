@@ -27,7 +27,7 @@ public class AzkarActivity extends Activity {
     LinearLayout cats = Ui.card(this, root, "تصفّح حسب القسم");
     cats.addView(Ui.tv(this, "اختر الذكر المناسب للموقف أو الوقت.", 13, Store.tx2(this), false));
     try {
-      JSONObject cn = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONObject("cats");
+      JSONObject cn = Json.object(this, "azkar_v2.json").getJSONObject("cats");
       java.util.Iterator<String> it = cn.keys();
       LinearLayout categoryRow = null;
       int column = 0;

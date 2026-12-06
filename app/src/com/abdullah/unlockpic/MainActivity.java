@@ -273,7 +273,7 @@ public class MainActivity extends Activity {
     } catch (Throwable e) {}
     // daily wird: 5 groups
     try {
-      JSONArray ZI = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONArray("items");
+      JSONArray ZI = Json.object(this, "azkar_v2.json").getJSONArray("items");
       String[][] grp = {{"me", "m", "الصباح"}, {"me", "e", "المساء"}, {"sleep", "m", "النوم"}, {"after_prayer", "m", "بعد الصلاة"}, {"quran", "m", "الآيات"}};
       int doneG = 0;
       for (String[] g0 : grp) {
@@ -330,7 +330,7 @@ public class MainActivity extends Activity {
     pw.setOnClickListener(v -> toggle());
     // current wird card + category circles
     try {
-      JSONArray ZI = new JSONObject(Store.asset(this, "azkar_v2.json")).getJSONArray("items");
+      JSONArray ZI = Json.object(this, "azkar_v2.json").getJSONArray("items");
       int tot = 0, dn = 0; String sfx = morning ? "m" : "e";
       for (int i = 0; i < ZI.length(); i++) { JSONObject zo = ZI.getJSONObject(i); if (!"me".equals(zo.optString("cat"))) continue; tot++; if (Store.zget(this, zo.optString("id") + sfx) == 0) dn++; }
       LinearLayout wc = Ui.card(this, root, (morning ? "ورد الصباح" : "ورد المساء") + " اليوم");
@@ -388,7 +388,7 @@ public class MainActivity extends Activity {
     addTile(r7, "🌙", "الصلاة على النبي ﷺ", 0xFF8EC5FF, 0xFF3F7FD8, Color.WHITE, () -> startActivity(new Intent(this, SalawatActivity.class)));
     addTile(r7, "🔋", "إعدادات البطارية", 0xFFE8E0C8, 0xFFB5A77A, 0xFF2B2410, () -> { try { startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Exception e) {} });
     try {
-      JSONArray H = new JSONArray(Assets.text(this, "hadith_v2.json"));
+      JSONArray H = Json.array(this, "hadith_v2.json");
       java.util.Calendar cal = java.util.Calendar.getInstance();
       int di = (cal.get(java.util.Calendar.YEAR) * 366 + cal.get(java.util.Calendar.DAY_OF_YEAR)) % 42;
       final JSONObject dayH = H.getJSONObject(di);
@@ -488,7 +488,8 @@ public class MainActivity extends Activity {
     final Khatma k = Khatma.active(this);
     if (k == null) return null;
     QuranIndex qi;
-    try { qi = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt")); } catch (Exception e) { return null; }
+    qi = QuranWordInfo.quranIndex(this);
+    if (qi == null) return null;
     MushafSkin.apply(this);
     final String today = Khatma.today();
     final int[] portion = k.portion(qi, today);
@@ -555,7 +556,8 @@ public class MainActivity extends Activity {
     if (Khatma.doneOn(this, k.id, today)) return;
     if (today.equals(Store.p(this).getString("wird_sheet_day", ""))) return;
     QuranIndex qi;
-    try { qi = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt")); } catch (Exception e) { return; }
+    qi = QuranWordInfo.quranIndex(this);
+    if (qi == null) return;
     int[] portion = k.portion(qi, today);
     Store.p(this).edit().putString("wird_sheet_day", today).apply();
     final int sura = qi.surah[portion[0]], aya = qi.ayah[portion[0]];

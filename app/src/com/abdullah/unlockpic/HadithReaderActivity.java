@@ -51,7 +51,7 @@ public class HadithReaderActivity extends Activity {
     String id = getIntent().getStringExtra("id");
     if (id == null) id = "n1";
     try {
-      JSONArray a = new JSONArray(Assets.text(this, "hadith_v2.json"));
+      JSONArray a = Json.array(this, "hadith_v2.json");
       for (int i = 0; i < a.length(); i++) {
         if (id.equals(a.getJSONObject(i).optString("id"))) kind = a.getJSONObject(i).optString("kind", "nawawi");
       }

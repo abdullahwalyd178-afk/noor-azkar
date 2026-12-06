@@ -73,7 +73,7 @@ public class WirdAlarmActivity extends Activity implements SensorEventListener {
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
         | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
         | WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED);
-    try { qi = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt")); } catch (Exception e) { qi = null; }
+    qi = QuranWordInfo.quranIndex(this);
     khatma = Khatma.active(this);
     build();
     startSound();

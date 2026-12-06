@@ -77,7 +77,7 @@ public class KhatmaEditActivity {
   /** Load the Quran index and (for editing) the existing plan's fields. */
   private void load(long khatmaId) {
     MushafSkin.apply(host);
-    try { qi = QuranIndex.parse(Store.asset(host, "quran_uthmani.txt")); } catch (Exception ex) { qi = null; }
+    qi = QuranWordInfo.quranIndex(host);
     k = khatmaId > 0 ? Khatma.byId(host, khatmaId) : null;
     if (k != null) {
       days = k.days;

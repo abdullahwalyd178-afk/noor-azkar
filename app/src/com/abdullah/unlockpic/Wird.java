@@ -14,8 +14,11 @@ public final class Wird {
 
   private Wird() {}
 
+  /** The shared mushaf index; an empty one when the text could not be read (never null). */
   public static QuranIndex q(Context c) {
-    if (index == null) index = QuranIndex.parse(Store.asset(c, "quran_uthmani.txt"));
+    QuranIndex shared = QuranWordInfo.quranIndex(c);
+    if (shared != null) { index = shared; return shared; }
+    if (index == null || index.count == 0) index = QuranIndex.empty();
     return index;
   }
 

@@ -92,7 +92,7 @@ public class MushafActivity extends Activity {
     int requested = getIntent().getIntExtra("page", 0);
     if (requested <= 0) requested = Store.p(this).getInt("mushaf_page", 1);
     page = Math.max(1, Math.min(WahyGlyphs.PAGES, requested));
-    try { qi = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt")); } catch (Exception e) { qi = null; }
+    qi = QuranWordInfo.quranIndex(this);
 
     LinearLayout root = new LinearLayout(this);
     root.setOrientation(LinearLayout.VERTICAL);

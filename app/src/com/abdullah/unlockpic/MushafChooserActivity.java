@@ -209,7 +209,7 @@ public class MushafChooserActivity extends Activity {
     new Thread(() -> {
       String name = "";
       try {
-        QuranIndex qi = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt"));
+        QuranIndex qi = QuranWordInfo.quranIndex(this);
         if (lr[0] >= 1 && lr[0] < qi.surahName.length) name = qi.surahName[lr[0]];
       } catch (Throwable ignored) { }
       final String n = name;

@@ -56,12 +56,21 @@ public class AdhanService extends Service {
 
   /** Start the adhan for a prayer (index from PrayerCalc). Returns false when adhan is disabled or the start failed. */
   static boolean start(Context c, int prayerIndex) {
+    if (!Store.p(c).getBoolean("adhan_on", true)) return false;
     try {
-      if (!Store.p(c).getBoolean("adhan_on", true)) return false;
       c.startForegroundService(new Intent(c, AdhanService.class).setAction(ACTION_START)
           .putExtra("i", prayerIndex));
       return true;
-    } catch (Throwable ignored) { return false; }
+    } catch (Throwable refused) {
+      // Android 12+ refuses a foreground-service start from the background. Swallowing this used to
+      // mean the phone stayed silent at prayer time with no sign of an error; show the alarm as a
+      // full-screen notification instead so the prayer still reaches the user.
+      CrashLog.handled(c, refused);
+      int i = Math.max(0, Math.min(PrayerTimes.NAMES.length - 1, prayerIndex));
+      AlarmNotify.show(c, "حان وقت " + PrayerTimes.NAMES[i],
+          "الإقامة بعد " + Math.max(1, Store.p(c).getInt("iqama_min", 10)) + " دقائق", true, i);
+      return false;
+    }
   }
 
   static void stop(Context c) {

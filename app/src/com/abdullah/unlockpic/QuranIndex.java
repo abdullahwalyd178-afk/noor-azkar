@@ -13,7 +13,7 @@ import java.util.List;
 public final class QuranIndex {
   public static final int SURAHS = 114, AYAHS = 6236, PAGES = 604, JUZ = 30;
 
-  public final int count;
+  public int count;
   public final int[] surah, ayah, page, juz, weight;
   /** Number of ayat in each surah, counted from the bundled text. */
   public final int[] ayahCount = new int[SURAHS + 1];
@@ -26,10 +26,24 @@ public final class QuranIndex {
     surah = new int[n]; ayah = new int[n]; page = new int[n]; juz = new int[n]; weight = new int[n]; text = new String[n];
   }
 
+  /**
+   * A valid index with no ayat, for the screens that must render something when the mushaf text
+   * could not be read. It has one slot in every array so a stray lookup cannot throw, but count is
+   * 0, so every loop and render produces nothing.
+   */
+  public static QuranIndex empty() {
+    QuranIndex q = new QuranIndex(1);
+    q.page[0] = 0;
+    q.count = 0;
+    return q;
+  }
+
   public static QuranIndex parse(String raw) {
+    if (raw == null) throw new IllegalArgumentException("no mushaf text");
     String[] lines = raw.split("\n");
     int n = 0;
     for (String l : lines) if (!l.startsWith("#") && l.indexOf('|') > 0) n++;
+    if (n == 0) throw new IllegalArgumentException("no ayah lines in the mushaf text");
     QuranIndex q = new QuranIndex(n);
     int k = 0;
     for (String l : lines) {

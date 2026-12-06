@@ -46,7 +46,11 @@ public class RingService extends Service {
     try {
       c.startForegroundService(new Intent(c, RingService.class).setAction(ACTION_START)
           .putExtra("what", what).putExtra("detail", detail));
-    } catch (Throwable ignored) { }
+    } catch (Throwable refused) {
+      // Same background-start refusal as the adhan: keep the alarm visible instead of silent.
+      CrashLog.handled(c, refused);
+      AlarmNotify.show(c, what, detail, false, -1);
+    }
   }
 
   static void stop(Context c) {

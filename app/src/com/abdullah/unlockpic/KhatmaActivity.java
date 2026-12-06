@@ -33,7 +33,7 @@ public class KhatmaActivity extends Activity {
   protected void onCreate(Bundle b) {
     super.onCreate(b);
     MushafSkin.apply(this);
-    try { qi = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt")); } catch (Exception e) { qi = null; }
+    qi = QuranWordInfo.quranIndex(this);
 
     // A sheet over the mushaf page, not a separate full screen.
     android.view.Window win = getWindow();

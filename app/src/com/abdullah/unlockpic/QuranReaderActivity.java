@@ -48,9 +48,8 @@ public class QuranReaderActivity extends Activity {
       return;
     }
     LinearLayout root = Ui.page(this, "المصحف الشريف", -1);
-    try {
-      index = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt"));
-    } catch (Exception error) {
+    index = QuranWordInfo.quranIndex(this);
+    if (index == null) {
       root.addView(Ui.tv(this, "تعذّر تحميل نص المصحف. أعد تثبيت التطبيق أو استخدم نسخة سليمة.", 15, 0xFFC0392B, true));
       Ui.tint(root, this);
       return;

@@ -103,7 +103,7 @@ public class HadithHubActivity extends Activity {
     row("\u2461", "الأحاديث القدسية", "", () -> startActivity(new Intent(this, HadithLibraryActivity.class).putExtra("collection", "qudsi")));
     section("رياض الصالحين · الكتب");
     try {
-      JSONObject doc = new JSONObject(Assets.text(this, "riyad_v1.json"));
+      JSONObject doc = Json.object(this, "riyad_v1.json");
       JSONArray bk = doc.optJSONArray("books");
       for (int i = 0; bk != null && i < bk.length(); i++) {
         JSONObject o = bk.getJSONObject(i);
@@ -135,7 +135,7 @@ public class HadithHubActivity extends Activity {
   private void topics() {
     section("المواضيع (للأربعين والقدسية)");
     try {
-      JSONArray tp = new JSONArray(Store.asset(this, "topics.json"));
+      JSONArray tp = Json.array(this, "topics.json");
       for (int i = 0; i < tp.length(); i++) {
         final String name = tp.getString(i);
         row(String.valueOf(i + 1), name, "", () -> startActivity(new Intent(this, HadithLibraryActivity.class).putExtra("topic", name)));

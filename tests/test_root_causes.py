@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Root-cause checks for the v39 sweep: memory, UI-thread work, and asset reads that threw.
+
+These assert the shape of the fixes, so a later change cannot quietly reintroduce the same
+class of bug: a second parsed copy of the same JSON, a mushaf index parsed per screen, a 66 MB
+zip scanned linearly per page, a database open that throws, or a silent alarm.
+"""
+import glob
+import os
+import re
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "app", "src", "com", "abdullah", "unlockpic")
+
+
+def read(name):
+    with open(os.path.join(SRC, name), encoding="utf-8") as stream:
+        return stream.read()
+
+
+def sources():
+    for path in sorted(glob.glob(os.path.join(SRC, "*.java"))):
+        with open(path, encoding="utf-8") as stream:
+            yield os.path.basename(path), stream.read()
+
+
+class SharedParsedJsonTests(unittest.TestCase):
+    def test_no_screen_parses_a_json_asset_itself(self):
+        pattern = re.compile(r"new JSON(Object|Array)\(\s*(Store\.asset|Assets\.text)\(")
+        offenders = [(name, m.group(0)) for name, body in sources()
+                     if name != "Json.java" for m in pattern.finditer(body)]
+        self.assertEqual(offenders, [], "these must go through Json.object / Json.array")
+
+    def test_the_accessors_never_throw_and_never_return_null(self):
+        code = read("Json.java")
+        self.assertIn("public static JSONObject object(Context c, String name)", code)
+        self.assertIn("public static JSONArray array(Context c, String name)", code)
+        self.assertIn("return new JSONObject();", code)
+        self.assertIn("return new JSONArray();", code)
+        self.assertIn("catch (Throwable error)", code)
+
+    def test_a_failed_parse_is_not_cached_and_warns_once(self):
+        code = read("Json.java")
+        self.assertIn("if (parsed.length() > 0)", code)
+        self.assertIn("if (!WARNED.add(name)) return;", code)
+        self.assertIn("CrashLog.handled(c, error)", code)
+
+    def test_the_old_empty_string_is_not_a_fake_empty_json_array(self):
+        store = read("Store.java")
+        self.assertNotIn('return "[]";', store,
+                         'a failed read used to look like a valid empty JSON array')
+        self.assertIn('return "";', store)
+
+
+class SingleMushafIndexTests(unittest.TestCase):
+    def test_only_one_place_parses_the_mushaf_text(self):
+        offenders = [name for name, body in sources()
+                     if name not in ("QuranIndex.java", "QuranWordInfo.java")
+                     and "QuranIndex.parse(" in body]
+        self.assertEqual(offenders, [], "screens must use QuranWordInfo.quranIndex(c)")
+
+    def test_the_shared_index_never_throws_and_never_returns_null(self):
+        code = read("QuranWordInfo.java")
+        self.assertIn("public static synchronized QuranIndex quranIndex(Context c)", code)
+        self.assertIn("catch (Throwable e)", code)
+
+    def test_wird_never_throws_when_the_text_is_missing(self):
+        wird = read("Wird.java")
+        self.assertIn("QuranWordInfo.quranIndex(c)", wird)
+        self.assertIn("QuranIndex.empty()", wird)
+
+    def test_an_empty_index_is_safe_to_render(self):
+        code = read("QuranIndex.java")
+        self.assertIn("public static QuranIndex empty()", code)
+        self.assertIn('if (raw == null) throw new IllegalArgumentException("no mushaf text")', code)
+        self.assertIn("if (n == 0) throw new IllegalArgumentException", code)
+
+
+class FontZipTests(unittest.TestCase):
+    def test_page_fonts_use_random_access_not_a_linear_scan(self):
+        code = read("MushafFonts.java")
+        self.assertIn("import java.util.zip.ZipFile;", code)
+        self.assertIn("static boolean extractOne(", code)
+        self.assertIn("zf.getEntry(entryName)", code)
+        # The staged zip is reused, so the 66 MB asset is copied out of the APK once.
+        self.assertIn("static File stagedZip(Context c)", code)
+
+    def test_the_page_font_still_has_a_fallback(self):
+        code = read("MushafFonts.java")
+        self.assertIn("return extractFromZip(c, entryName, out);", code)
+
+
+class OffMainThreadTests(unittest.TestCase):
+    def test_the_word_sheet_loads_tab_data_on_a_worker(self):
+        sheet = read("WordSheet.java")
+        self.assertIn("new Thread(new Runnable()", sheet)
+        self.assertIn("private static void preload(", sheet)
+        self.assertIn("a.runOnUiThread(", sheet)
+        # A stale tab result must not paint over the tab the user moved to.
+        self.assertIn("if (tab[0] != tabIndex", sheet)
+
+    def test_the_morphology_corpus_is_not_read_whole_into_memory(self):
+        code = read("QuranWordInfo.java")
+        self.assertNotIn("readAll(new FileInputStream(f))", code,
+                         "the 6.3 MB corpus used to be copied into a byte[] on the UI thread")
+        self.assertIn("new RandomAccessFile(f, \"r\")", code)
+
+    def test_the_app_warms_the_mushaf_data_in_the_background(self):
+        app = read("App.java")
+        self.assertIn("private void warmUp()", app)
+        self.assertIn("WahyGlyphs.ensureReady(app)", app)
+        self.assertIn("THREAD_PRIORITY_BACKGROUND", app)
+
+
+class NeverThrowingDataTests(unittest.TestCase):
+    def test_the_book_database_has_an_empty_stand_in(self):
+        code = read("RiyadDb.java")
+        self.assertIn("private static SQLiteDatabase emptyDatabase()", code)
+        self.assertIn("create table if not exists content(", code)
+        self.assertIn("return empty;", code)
+        self.assertIn("public static synchronized boolean ensure(Context c)", code)
+
+    def test_no_caller_depends_on_the_database_throwing(self):
+        for name in ("RiyadBooks.java", "HadithBar.java", "HadithHubActivity.java",
+                     "HadithReaderActivity.java", "RiyadReader.java"):
+            body = read(name)
+            self.assertNotIn("catch (SQLiteException", body, name)
+
+
+class SilentAlarmTests(unittest.TestCase):
+    def test_a_refused_background_service_start_still_reaches_the_user(self):
+        code = read("AlarmNotify.java")
+        self.assertIn("setFullScreenIntent(pi, true)", code)
+        for name in ("AdhanService.java", "RingService.java"):
+            body = read(name)
+            self.assertIn("AlarmNotify.show(", body, name)
+            self.assertIn("CrashLog.handled(c, refused)", body, name)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

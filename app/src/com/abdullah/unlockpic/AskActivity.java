@@ -152,7 +152,7 @@ public class AskActivity extends Activity {
         sc = new ArrayList<String>(), idl = new ArrayList<String>(), cl = new ArrayList<String>();
     List<Integer> kd = new ArrayList<Integer>();
     try {
-      JSONArray H = new JSONArray(Assets.text(this, "hadith_v2.json"));
+      JSONArray H = Json.array(this, "hadith_v2.json");
       for (int i = 0; i < H.length(); i++) {
         JSONObject o = H.optJSONObject(i);
         if (o == null) continue;
@@ -171,7 +171,7 @@ public class AskActivity extends Activity {
       }
     } catch (Exception e) { }
     try {
-      JSONObject A = new JSONObject(Store.asset(this, "azkar_v2.json"));
+      JSONObject A = Json.object(this, "azkar_v2.json");
       JSONArray Z = A.getJSONArray("items");
       JSONObject cats = A.optJSONObject("cats");
       for (int i = 0; i < Z.length(); i++) {

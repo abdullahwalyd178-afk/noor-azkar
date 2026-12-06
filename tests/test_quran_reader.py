@@ -29,7 +29,8 @@ class QuranReaderIntegrationTests(unittest.TestCase):
 
     def test_reader_uses_canonical_quran_index_and_audio(self):
         reader = read(os.path.join(SRC, "QuranReaderActivity.java"))
-        self.assertIn('QuranIndex.parse(Store.asset(this, "quran_uthmani.txt"))', reader)
+        self.assertIn("QuranWordInfo.quranIndex(this)", reader,
+                      "the reader shares the one parsed mushaf index instead of parsing its own copy")
         self.assertIn("index.render(from, to)", reader)
         self.assertIn("QuranAudio.play(this, selected, null)", reader)
         self.assertIn("quran_reader_bookmark", reader)

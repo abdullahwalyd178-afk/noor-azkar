@@ -22,7 +22,7 @@ public class TajweedActivity extends Activity {
   protected void onCreate(Bundle state) {
     super.onCreate(state);
     try {
-      document = new JSONObject(Store.asset(this, "tajweed_lessons_v1.json"));
+      document = Json.object(this, "tajweed_lessons_v1.json");
       lessons = document.getJSONArray("lessons");
     } catch (Exception error) {
       LinearLayout failed = Ui.page(this, "تعلم التجويد", -1);

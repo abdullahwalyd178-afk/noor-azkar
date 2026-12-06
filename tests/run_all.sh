@@ -90,4 +90,6 @@ python3 tests/test_alafasy_timings.py
 
 python3 tests/test_crash_reporter.py
 
+python3 tests/test_root_causes.py
+
 echo ALL TESTS OK

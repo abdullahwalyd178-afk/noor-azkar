@@ -28,7 +28,7 @@ public class ZekrActivity extends Activity {
     JSONArray items = new JSONArray();
     boolean loadFailed = false;
     try {
-      JSONObject db = new JSONObject(Store.asset(this, "azkar_v2.json"));
+      JSONObject db = Json.object(this, "azkar_v2.json");
       JSONObject categories = db.getJSONObject("cats");
       if (!categories.has(cat)) {
         Toast.makeText(this, "قسم الأذكار غير موجود", Toast.LENGTH_LONG).show();

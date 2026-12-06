@@ -92,7 +92,8 @@ final class HadithBar {
     if (coll == 0 || coll == 1) {
       String id = (coll == 0 ? "n" : "q") + num;
       try {
-        org.json.JSONArray arr = new org.json.JSONArray(Assets.text(a, "hadith_v2.json"));
+        // Parsed once per process by Json.array; this used to re-parse the file on every tap.
+        org.json.JSONArray arr = Json.array(a, "hadith_v2.json");
         for (int i = 0; i < arr.length(); i++) {
           if (id.equals(arr.getJSONObject(i).optString("id"))) {
             a.startActivity(new Intent(a, HadithDetailActivity.class).putExtra("id", id));

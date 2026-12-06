@@ -290,24 +290,40 @@ public final class WordSheet {
     // ---- tab content ----
     final Runnable[] render = new Runnable[1];
     final int[] tab = {0};
+    // Each tab loads its own data first (morphology index, MASAQ, earab, qiraat), which is a few
+    // megabytes of file and database work. It runs on a worker thread with a visible loading line,
+    // because doing it inline froze the sheet for seconds and could hit an ANR.
     final Runnable draw = () -> {
-      CrashLog.nav("ورقة الكلمة: تاب " + TAB_NAMES[tab[0]]);
-      try {
+      final int tabIndex = tab[0];
+      CrashLog.nav("ورقة الكلمة: تاب " + TAB_NAMES[tabIndex]);
       body.removeAllViews();
-      if (tab[0] == 0) renderMeaning(a, body, g, word);
-      else if (tab[0] == 1) renderSarf(a, body, g, wordNo);
-      else if (tab[0] == 2) renderIrab(a, body, g, wordNo);
-      else renderQiraat(a, body, g, word);
-      if (tab[0] == 0) {
-        TextView src = MushafSkin.tv(a, "المصدر: الموسوعة القرآنية Quranpedia.net (غريب القرآن)", 10, MushafSkin.MUTED, false);
-        src.setPadding(0, Store.dp(a, 6), 0, 0);
-        body.addView(src);
-      }
-      } catch (Throwable error) {
-        CrashLog.handled(a, error);
-        body.removeAllViews();
-        body.addView(MushafSkin.tv(a, "تعذّر تحميل هذا التبويب. جرّب مرة تانية.", 14, INK, false));
-      }
+      body.addView(MushafSkin.tv(a, "جاري التحميل…", 13, MushafSkin.MUTED, false));
+      new Thread(new Runnable() {
+        public void run() {
+          preload(a, tabIndex, g, wordNo, word);
+          a.runOnUiThread(new Runnable() {
+            public void run() {
+              if (tab[0] != tabIndex || a.isFinishing() || a.isDestroyed()) return;
+              body.removeAllViews();
+              try {
+                if (tabIndex == 0) renderMeaning(a, body, g, word);
+                else if (tabIndex == 1) renderSarf(a, body, g, wordNo);
+                else if (tabIndex == 2) renderIrab(a, body, g, wordNo);
+                else renderQiraat(a, body, g, word);
+                if (tabIndex == 0) {
+                  TextView src = MushafSkin.tv(a, "المصدر: الموسوعة القرآنية Quranpedia.net (غريب القرآن)", 10, MushafSkin.MUTED, false);
+                  src.setPadding(0, Store.dp(a, 6), 0, 0);
+                  body.addView(src);
+                }
+              } catch (Throwable error) {
+                CrashLog.handled(a, error);
+                body.removeAllViews();
+                body.addView(MushafSkin.tv(a, "تعذّر تحميل هذا التبويب. جرّب مرة تانية.", 14, INK, false));
+              }
+            }
+          });
+        }
+      }).start();
     };
     render[0] = draw;
     for (int i = 0; i < tabViews.size(); i++) {
@@ -385,6 +401,28 @@ public final class WordSheet {
     l.addView(g); l.addView(t); l.addView(s);
     l.setOnClickListener(v -> run.run());
     return l;
+  }
+
+  /**
+   * Warms whatever one tab needs, off the UI thread. The render methods then read cached data.
+   * A failure is recorded and the render shows its own "no data" text.
+   */
+  private static void preload(Activity a, int tabIndex, WahyGlyphs.Glyph g, int wordNo, String word) {
+    try {
+      if (tabIndex == 0) {
+        WahyContent.meaningsDoc(a);
+      } else if (tabIndex == 1) {
+        QuranWordInfo.morphology(a, g.sura, g.ayah, wordNo);
+      } else if (tabIndex == 2) {
+        QuranWordInfo.masaq(a, g.sura, g.ayah, wordNo);
+        QuranWordInfo.earab(a, g.sura, g.ayah);
+      } else {
+        QuranWordInfo.qiraat(a, g.sura, g.ayah);
+        QuranWordInfo.warshText(a, g.sura, g.ayah);
+      }
+    } catch (Throwable error) {
+      CrashLog.handled(a, error);
+    }
   }
 
   /** Meaning tab: only the entries the source lists for this ayah. */

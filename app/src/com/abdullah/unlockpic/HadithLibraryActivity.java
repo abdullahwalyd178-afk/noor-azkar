@@ -94,10 +94,10 @@ public class HadithLibraryActivity extends Activity {
     String start = getIntent().getStringExtra("collection");
     if ("nawawi".equals(start) || "qudsi".equals(start) || "riyad".equals(start) || "fav".equals(start)) filter = start;
 
-    try { v2 = new JSONArray(Assets.text(this, "hadith_v2.json")); } catch (Exception e) { v2 = new JSONArray(); }
+    try { v2 = Json.array(this, "hadith_v2.json"); } catch (Exception e) { v2 = new JSONArray(); }
 
     try {
-      riyad = new JSONObject(Assets.text(this, "riyad_v1.json"));
+      riyad = Json.object(this, "riyad_v1.json");
       JSONArray books = riyad.optJSONArray("books");
       riyadBooks = books == null ? new JSONArray() : books;
     } catch (Exception e) {
@@ -239,7 +239,7 @@ public class HadithLibraryActivity extends Activity {
     topicRow.removeAllViews();
     if ("riyad".equals(filter) || "fav".equals(filter)) return;
     try {
-      JSONArray tp = new JSONArray(Store.asset(this, "topics.json"));
+      JSONArray tp = Json.array(this, "topics.json");
       HorizontalScrollView hs = new HorizontalScrollView(this);
       LinearLayout row = new LinearLayout(this);
       String[] all = new String[tp.length() + 1];

@@ -55,7 +55,7 @@ public class HadithDetailActivity extends Activity {
     if (hid == null) hid = "n1";
 
     try {
-      JSONArray a = new JSONArray(Assets.text(this, "hadith_v2.json"));
+      JSONArray a = Json.array(this, "hadith_v2.json");
       for (int i = 0; i < a.length(); i++) {
         JSONObject x = a.getJSONObject(i);
         if (hid.equals(x.optString("id"))) { o = x; kind = x.optString("kind", "nawawi"); }

@@ -82,6 +82,9 @@ jobs:
       - name: Crash reporter tests
         run: python3 tests/test_crash_reporter.py
 
+      - name: Root-cause sweep tests
+        run: python3 tests/test_root_causes.py
+
       - name: Shared design system and theme contrast tests
         run: |
           python3 tests/test_design_system.py

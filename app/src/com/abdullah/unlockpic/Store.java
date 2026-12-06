@@ -141,10 +141,10 @@ public class Store {
       while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
       return bo.toString("UTF-8");
     } catch (Exception e) {
+      // "" is the honest answer: no text. The old "[]" looked like a valid empty JSON array, so
+      // new JSONObject("[]") threw on screens that never expected a failure.
       CrashLog.handled(c, e);
-      new android.os.Handler(android.os.Looper.getMainLooper()).post(() ->
-          android.widget.Toast.makeText(c.getApplicationContext(), "تعذّر تحميل أحد ملفات المحتوى.", android.widget.Toast.LENGTH_SHORT).show());
-      return "[]";
+      return "";
     }
   }
 
