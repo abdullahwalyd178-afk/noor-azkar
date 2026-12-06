@@ -21,8 +21,9 @@ public class App extends Application {
   }
 
   /**
-   * Prepares the two things the mushaf needs on first open (the glyph database copy and the parsed
-   * text) on a background thread, so opening the mushaf does not pay for them on the UI thread.
+   * Prepares the things a screen needs on first open (the mushaf glyph database copy and its parsed
+   * text, the 26 MB hadith book, the city database) on a background thread, so the first visit to
+   * those screens does not pay for the copy on the UI thread.
    */
   private void warmUp() {
     final android.content.Context app = getApplicationContext();
@@ -31,6 +32,8 @@ public class App extends Application {
         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
         try { WahyGlyphs.ensureReady(app); } catch (Throwable error) { CrashLog.handled(app, error); }
         try { QuranWordInfo.quranIndex(app); } catch (Throwable error) { CrashLog.handled(app, error); }
+        try { RiyadDb.ensure(app); } catch (Throwable error) { CrashLog.handled(app, error); }
+        try { SalatukDb.ensureReady(app); } catch (Throwable error) { CrashLog.handled(app, error); }
       }
     }, "noor-warmup");
     t.setDaemon(true);
