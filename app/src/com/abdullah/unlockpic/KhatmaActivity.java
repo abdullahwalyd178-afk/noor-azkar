@@ -241,11 +241,9 @@ public class KhatmaActivity extends Activity {
     startActivity(it);
   }
 
-  /** Create or edit one plan on its own screen. */
+  /** Create or edit one plan in the popup (design §7). */
   private void edit(Khatma existing) {
-    Intent it = new Intent(this, KhatmaEditActivity.class);
-    if (existing != null) it.putExtra("khatma", existing.id);
-    startActivity(it);
+    KhatmaEditActivity.show(this, existing == null ? -1 : existing.id, () -> build());
   }
 
   private int clamp(EditText e, int lo, int hi, int fallback) {

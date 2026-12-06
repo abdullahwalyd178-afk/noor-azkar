@@ -50,12 +50,12 @@
     <activity android:name=".WirdActivity" android:exported="false"/>
     <activity android:name=".QuranReaderActivity" android:exported="false"/>
     <activity android:name=".KhatmaActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
-    <activity android:name=".KhatmaEditActivity" android:exported="false"/>
     <receiver android:name=".WirdReminder$Receiver" android:exported="false"/>
     <activity android:name=".WirdAlarmActivity" android:exported="false" android:showWhenLocked="true" android:turnScreenOn="true" android:excludeFromRecents="true"/>
     <activity android:name=".MushafActivity" android:exported="false"/>
     <activity android:name=".TafsirActivity" android:exported="false"/>
     <activity android:name=".AyahExtrasActivity" android:exported="false"/>
+    <activity android:name=".WordSheet" android:exported="false"/>
     <activity android:name=".TajweedActivity" android:exported="false"/>
     <activity android:name=".HifzActivity" android:exported="false"/>
     <activity android:name=".AlarmActivity" android:exported="false" android:showOnLockScreen="true" android:turnScreenOn="true"/>

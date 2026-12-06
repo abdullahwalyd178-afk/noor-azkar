@@ -1,13 +1,14 @@
 package com.abdullah.unlockpic;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.app.AlertDialog;
 import android.app.TimePickerDialog;
-import android.content.Intent;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
-import android.os.Bundle;
 import android.text.InputType;
 import android.view.Gravity;
+import android.view.Window;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -19,12 +20,15 @@ import android.widget.Toast;
 import java.util.Calendar;
 
 /**
- * Create or edit one khatma plan, laid out like the reference app: the bookmark colour, the name,
- * the range (by juz, page or surah), the length in days, the reading days, the portion size, and the
- * reminder with its own switch. Editing an existing plan also offers making it the active plan,
- * resetting its progress and deleting it.
+ * Create or edit one khatma plan, as a bottom-sheet POPUP (design §7) — converted from a
+ * full-screen Activity. The bookmark colour, the name, the range (by juz, page or surah),
+ * the length in days, the reading days, the portion size, and the reminder with its own
+ * switch. Editing an existing plan also offers making it the active plan, resetting its
+ * progress and deleting it. Shown via {@link #show(Activity, long, Runnable)}; the host
+ * (KhatmaActivity) refreshes through the onDone callback when the popup dismisses.
+ * File/class name kept as KhatmaEditActivity so the change is a single-file conversion.
  */
-public class KhatmaEditActivity extends Activity {
+public class KhatmaEditActivity {
   static final int[] MARKS = {0xFF2C6FA8, 0xFFD98324, 0xFF7A5230, 0xFFB03A2E, 0xFF1F8A70};
   private Khatma k;
   private QuranIndex qi;
@@ -42,13 +46,39 @@ public class KhatmaEditActivity extends Activity {
   private boolean[] weekdays = {true, true, true, true, true, true, true};
   private String content = "verses";
   private int postpone = 30, repeats = 2;
+  private Activity host;
+  private Dialog dlg;
+  private Runnable onDone;
 
-  protected void onCreate(Bundle b) {
-    super.onCreate(b);
-    MushafSkin.apply(this);
-    try { qi = QuranIndex.parse(Store.asset(this, "quran_uthmani.txt")); } catch (Exception e) { qi = null; }
-    long id = getIntent() == null ? -1 : getIntent().getLongExtra("khatma", -1);
-    k = id > 0 ? Khatma.byId(this, id) : null;
+  /** Show the khatmah creation/editing form as a bottom-sheet popup (design §7). */
+  public static void show(Activity host, long khatmaId, Runnable onDone) {
+    KhatmaEditActivity e = new KhatmaEditActivity();
+    e.host = host;
+    e.onDone = onDone;
+    e.load(khatmaId);
+    e.dlg = new Dialog(host);
+    e.dlg.requestWindowFeature(Window.FEATURE_NO_TITLE);
+    e.dlg.setOnDismissListener(d -> { if (e.onDone != null) e.onDone.run(); });
+    e.dlg.setContentView(e.build());
+    Window w = e.dlg.getWindow();
+    if (w != null) {
+      w.setBackgroundDrawable(new ColorDrawable(0));
+      w.setGravity(Gravity.BOTTOM);
+      w.setLayout(-1, -2);
+      w.setDimAmount(0.3f);
+    }
+    e.dlg.show();
+  }
+
+  private void dismiss() {
+    if (dlg != null) dlg.dismiss();
+  }
+
+  /** Load the Quran index and (for editing) the existing plan's fields. */
+  private void load(long khatmaId) {
+    MushafSkin.apply(host);
+    try { qi = QuranIndex.parse(Store.asset(host, "quran_uthmani.txt")); } catch (Exception ex) { qi = null; }
+    k = khatmaId > 0 ? Khatma.byId(host, khatmaId) : null;
     if (k != null) {
       days = k.days;
       loud = k.loud;
@@ -67,7 +97,6 @@ public class KhatmaEditActivity extends Activity {
         }
       }
     }
-    build();
   }
 
   private int[] hijriToday() {
@@ -75,60 +104,60 @@ public class KhatmaEditActivity extends Activity {
     return HijriDate.toHijri(c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH));
   }
 
-  private void build() {
-    root = new LinearLayout(this);
+  private LinearLayout build() {
+    root = new LinearLayout(host);
     root.setOrientation(LinearLayout.VERTICAL);
     root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-    root.setBackgroundColor(MushafSkin.PAPER);
+    root.setBackground(Store.box(MushafSkin.PAPER, 22, host, 0, 0));
 
-    LinearLayout bar = new LinearLayout(this);
+    LinearLayout bar = new LinearLayout(host);
     bar.setGravity(Gravity.CENTER_VERTICAL);
-    bar.setBackground(Store.box(MushafSkin.BAND, 18, this, 0, 0));
-    bar.setPadding(Store.dp(this, 12), Store.dp(this, 10), Store.dp(this, 12), Store.dp(this, 10));
-    TextView close = MushafSkin.tv(this, "\u2715", 20, MushafSkin.GOLD2, false);
+    bar.setBackground(Store.box(MushafSkin.BAND, 18, host, 0, 0));
+    bar.setPadding(Store.dp(host, 12), Store.dp(host, 10), Store.dp(host, 12), Store.dp(host, 10));
+    TextView close = MushafSkin.tv(host, "\u2715", 20, MushafSkin.GOLD2, false);
     close.setGravity(Gravity.CENTER);
-    close.setMinWidth(Store.dp(this, 40));
-    close.setOnClickListener(v -> finish());
-    TextView title = MushafSkin.tv(this, k == null ? "إنشاء ختمة" : "تعديل الختمة", 18, MushafSkin.GOLD2, true);
+    close.setMinWidth(Store.dp(host, 40));
+    close.setOnClickListener(v -> dismiss());
+    TextView title = MushafSkin.tv(host, k == null ? "إنشاء ختمة" : "تعديل الختمة", 18, MushafSkin.GOLD2, true);
     title.setGravity(Gravity.CENTER);
     bar.addView(close, MushafSkin.lp(-2, -2, 0f));
     bar.addView(title, MushafSkin.lp(0, -2, 1f));
-    bar.addView(new View(this), MushafSkin.lp(Store.dp(this, 40), -2, 0f));
+    bar.addView(new View(host), MushafSkin.lp(Store.dp(host, 40), -2, 0f));
     LinearLayout.LayoutParams bl = MushafSkin.lp(-1, -2, 0f);
-    bl.setMargins(Store.dp(this, 10), Store.dp(this, 10), Store.dp(this, 10), 0);
+    bl.setMargins(Store.dp(host, 10), Store.dp(host, 10), Store.dp(host, 10), 0);
     root.addView(bar, bl);
 
-    LinearLayout col = new LinearLayout(this);
+    LinearLayout col = new LinearLayout(host);
     col.setOrientation(LinearLayout.VERTICAL);
-    col.setPadding(Store.dp(this, 14), Store.dp(this, 12), Store.dp(this, 14), Store.dp(this, 24));
+    col.setPadding(Store.dp(host, 14), Store.dp(host, 12), Store.dp(host, 14), Store.dp(host, 24));
 
     // Bookmark colour.
-    LinearLayout card = new LinearLayout(this);
+    LinearLayout card = new LinearLayout(host);
     card.setOrientation(LinearLayout.VERTICAL);
-    card.setBackground(Store.box(MushafSkin.CARD, 18, this, MushafSkin.HAIR, 1));
-    card.setPadding(Store.dp(this, 12), Store.dp(this, 12), Store.dp(this, 12), Store.dp(this, 12));
-    final LinearLayout marks = new LinearLayout(this);
+    card.setBackground(Store.box(MushafSkin.CARD, 18, host, MushafSkin.HAIR, 1));
+    card.setPadding(Store.dp(host, 12), Store.dp(host, 12), Store.dp(host, 12), Store.dp(host, 12));
+    final LinearLayout marks = new LinearLayout(host);
     marks.setGravity(Gravity.CENTER);
     final TextView[] dots = new TextView[MARKS.length];
     for (int i = 0; i < MARKS.length; i++) {
       final int idx = i;
-      TextView d = MushafSkin.tv(this, "", 1, MARKS[i], false);
+      TextView d = MushafSkin.tv(host, "", 1, MARKS[i], false);
       GradientDrawable g = new GradientDrawable();
       g.setShape(GradientDrawable.OVAL);
       g.setColor(MARKS[i]);
-      g.setStroke(Store.dp(this, 3), idx == mark ? MushafSkin.GREEN : 0x00000000);
+      g.setStroke(Store.dp(host, 3), idx == mark ? MushafSkin.GREEN : 0x00000000);
       d.setBackground(g);
-      LinearLayout.LayoutParams dl = MushafSkin.lp(Store.dp(this, 40), Store.dp(this, 40), 0f);
-      dl.setMargins(Store.dp(this, 6), 0, Store.dp(this, 6), 0);
+      LinearLayout.LayoutParams dl = MushafSkin.lp(Store.dp(host, 40), Store.dp(host, 40), 0f);
+      dl.setMargins(Store.dp(host, 6), 0, Store.dp(host, 6), 0);
       d.setOnClickListener(v -> { mark = idx; paintMarks(dots, marks); });
       marks.addView(d, dl);
       dots[i] = d;
     }
     card.addView(marks);
-    TextView cap = MushafSkin.tv(this, "سيتم إنشاء علامة مرجعية مرتبطة بالختمة، يمكنك استخدامها لتتبع التقدم في الختمة.",
+    TextView cap = MushafSkin.tv(host, "سيتم إنشاء علامة مرجعية مرتبطة بالختمة، يمكنك استخدامها لتتبع التقدم في الختمة.",
         12, MushafSkin.MUTED, false);
     cap.setGravity(Gravity.CENTER);
-    cap.setPadding(0, Store.dp(this, 10), 0, 0);
+    cap.setPadding(0, Store.dp(host, 10), 0, 0);
     card.addView(cap);
     col.addView(card);
 
@@ -138,19 +167,19 @@ public class KhatmaEditActivity extends Activity {
     name = field(col, "اسم الختمة", def, false);
 
     // Range: by juz, page or surah.
-    TextView rangeLabel = MushafSkin.tv(this, "نطاق الختمة", 14, MushafSkin.INK, true);
-    rangeLabel.setPadding(0, Store.dp(this, 14), 0, Store.dp(this, 6));
+    TextView rangeLabel = MushafSkin.tv(host, "نطاق الختمة", 14, MushafSkin.INK, true);
+    rangeLabel.setPadding(0, Store.dp(host, 14), 0, Store.dp(host, 6));
     col.addView(rangeLabel);
-    LinearLayout seg = new LinearLayout(this);
-    seg.setBackground(Store.box(MushafSkin.MINT, 16, this, 0, 0));
-    seg.setPadding(Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4), Store.dp(this, 4));
+    LinearLayout seg = new LinearLayout(host);
+    seg.setBackground(Store.box(MushafSkin.MINT, 16, host, 0, 0));
+    seg.setPadding(Store.dp(host, 4), Store.dp(host, 4), Store.dp(host, 4), Store.dp(host, 4));
     final String[] modes = {"بالأجزاء", "بالصفحات", "بالسور"};
     final TextView[] segs = new TextView[3];
     for (int i = 0; i < 3; i++) {
       final int idx = i;
-      TextView s = MushafSkin.tv(this, modes[i], 14, MushafSkin.MUTED, true);
+      TextView s = MushafSkin.tv(host, modes[i], 14, MushafSkin.MUTED, true);
       s.setGravity(Gravity.CENTER);
-      s.setPadding(0, Store.dp(this, 9), 0, Store.dp(this, 9));
+      s.setPadding(0, Store.dp(host, 9), 0, Store.dp(host, 9));
       s.setOnClickListener(v -> { mode = idx; paintSegs(segs); syncRangeFields(); });
       seg.addView(s, MushafSkin.lp(0, -2, 1f));
       segs[i] = s;
@@ -159,10 +188,10 @@ public class KhatmaEditActivity extends Activity {
     paintSegs(segs);
 
     // Range slider (from/to) — replaces the two numeric EditTexts (design §7).
-    LinearLayout rangeCol = new LinearLayout(this);
+    LinearLayout rangeCol = new LinearLayout(host);
     rangeCol.setOrientation(LinearLayout.VERTICAL);
     LinearLayout.LayoutParams rl = MushafSkin.lp(-1, -2, 0f);
-    rl.topMargin = Store.dp(this, 10);
+    rl.topMargin = Store.dp(host, 10);
     col.addView(rangeCol, rl);
     fromBar = sliderRow(rangeCol, "من", 1, 30, true, v -> {
       fromVal = v;
@@ -179,14 +208,14 @@ public class KhatmaEditActivity extends Activity {
     syncRangeFields();
 
     // Days stepper.
-    LinearLayout daysRow = new LinearLayout(this);
+    LinearLayout daysRow = new LinearLayout(host);
     daysRow.setGravity(Gravity.CENTER_VERTICAL);
-    daysRow.setPadding(0, Store.dp(this, 14), 0, 0);
-    TextView dLabel = MushafSkin.tv(this, "المدة (الأيام)", 14, MushafSkin.INK, true);
+    daysRow.setPadding(0, Store.dp(host, 14), 0, 0);
+    TextView dLabel = MushafSkin.tv(host, "المدة (الأيام)", 14, MushafSkin.INK, true);
     daysRow.addView(dLabel, MushafSkin.lp(0, -2, 1f));
-    final TextView daysVal = MushafSkin.pill(this, String.valueOf(days), MushafSkin.CARD, MushafSkin.INK, 15);
-    TextView minus = MushafSkin.pill(this, "−", MushafSkin.CARD, MushafSkin.GREEN, 18);
-    TextView plus = MushafSkin.pill(this, "+", MushafSkin.CARD, MushafSkin.GREEN, 18);
+    final TextView daysVal = MushafSkin.pill(host, String.valueOf(days), MushafSkin.CARD, MushafSkin.INK, 15);
+    TextView minus = MushafSkin.pill(host, "−", MushafSkin.CARD, MushafSkin.GREEN, 18);
+    TextView plus = MushafSkin.pill(host, "+", MushafSkin.CARD, MushafSkin.GREEN, 18);
     daysRow.addView(minus, MushafSkin.lp(-2, -2, 0f));
     daysRow.addView(daysVal, MushafSkin.lp(-2, -2, 0f));
     daysRow.addView(plus, MushafSkin.lp(-2, -2, 0f));
@@ -195,58 +224,58 @@ public class KhatmaEditActivity extends Activity {
     col.addView(daysRow);
 
     // Reading days.
-    LinearLayout readRow = new LinearLayout(this);
+    LinearLayout readRow = new LinearLayout(host);
     readRow.setGravity(Gravity.CENTER_VERTICAL);
-    readRow.setPadding(0, Store.dp(this, 14), 0, 0);
-    readRow.addView(MushafSkin.tv(this, "أيام القراءة", 14, MushafSkin.INK, true), MushafSkin.lp(0, -2, 1f));
-    final TextView every = MushafSkin.pill(this, everyDay ? "كل يوم" : "أيام محددة",
+    readRow.setPadding(0, Store.dp(host, 14), 0, 0);
+    readRow.addView(MushafSkin.tv(host, "أيام القراءة", 14, MushafSkin.INK, true), MushafSkin.lp(0, -2, 1f));
+    final TextView every = MushafSkin.pill(host, everyDay ? "كل يوم" : "أيام محددة",
         everyDay ? MushafSkin.GREEN : MushafSkin.CARD, everyDay ? MushafSkin.CARD : MushafSkin.GREEN, 13);
     readRow.addView(every, MushafSkin.lp(-2, -2, 0f));
     col.addView(readRow);
-    final LinearLayout week = new LinearLayout(this);
+    final LinearLayout week = new LinearLayout(host);
     week.setGravity(Gravity.CENTER);
-    week.setPadding(0, Store.dp(this, 8), 0, 0);
+    week.setPadding(0, Store.dp(host, 8), 0, 0);
     final String[] dayNames = {"أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"};
     final TextView[] chips = new TextView[7];
     for (int i = 0; i < 7; i++) {
       final int idx = i;
-      TextView ch = MushafSkin.pill(this, dayNames[i], weekdays[i] ? MushafSkin.GREEN : MushafSkin.CARD,
+      TextView ch = MushafSkin.pill(host, dayNames[i], weekdays[i] ? MushafSkin.GREEN : MushafSkin.CARD,
           weekdays[i] ? MushafSkin.CARD : MushafSkin.MUTED, 11);
       ch.setOnClickListener(v -> {
         weekdays[idx] = !weekdays[idx];
         everyDay = allDays();
-        ch.setBackground(Store.box(weekdays[idx] ? MushafSkin.GREEN : MushafSkin.CARD, 13, this, 0, 0));
+        ch.setBackground(Store.box(weekdays[idx] ? MushafSkin.GREEN : MushafSkin.CARD, 13, host, 0, 0));
         ch.setTextColor(weekdays[idx] ? MushafSkin.CARD : MushafSkin.MUTED);
         every.setText(everyDay ? "كل يوم" : "أيام محددة");
         refreshPortion();
       });
       LinearLayout.LayoutParams cl = MushafSkin.lp(0, -2, 1f);
-      cl.setMargins(Store.dp(this, 2), 0, Store.dp(this, 2), 0);
+      cl.setMargins(Store.dp(host, 2), 0, Store.dp(host, 2), 0);
       week.addView(ch, cl);
       chips[i] = ch;
     }
     col.addView(week);
 
     // Portion size (derived, live) and reminder.
-    portionTv = MushafSkin.tv(this, "كمية الورد في الجلسة: " + portionText(), 13, MushafSkin.MUTED, false);
-    portionTv.setPadding(0, Store.dp(this, 14), 0, 0);
+    portionTv = MushafSkin.tv(host, "كمية الورد في الجلسة: " + portionText(), 13, MushafSkin.MUTED, false);
+    portionTv.setPadding(0, Store.dp(host, 14), 0, 0);
     col.addView(portionTv);
 
-    LinearLayout remindRow = new LinearLayout(this);
+    LinearLayout remindRow = new LinearLayout(host);
     remindRow.setGravity(Gravity.CENTER_VERTICAL);
-    remindRow.setPadding(0, Store.dp(this, 14), 0, 0);
-    remindRow.addView(MushafSkin.tv(this, "وقت التذكير", 14, MushafSkin.INK, true), MushafSkin.lp(0, -2, 1f));
-    final TextView timeBtn = MushafSkin.pill(this, clock(remindMin), MushafSkin.CARD, MushafSkin.GREEN, 14);
-    final TextView onOff = MushafSkin.pill(this, remindOn ? "مفعّل" : "متوقف",
+    remindRow.setPadding(0, Store.dp(host, 14), 0, 0);
+    remindRow.addView(MushafSkin.tv(host, "وقت التذكير", 14, MushafSkin.INK, true), MushafSkin.lp(0, -2, 1f));
+    final TextView timeBtn = MushafSkin.pill(host, clock(remindMin), MushafSkin.CARD, MushafSkin.GREEN, 14);
+    final TextView onOff = MushafSkin.pill(host, remindOn ? "مفعّل" : "متوقف",
         remindOn ? MushafSkin.GREEN : MushafSkin.CARD, remindOn ? MushafSkin.CARD : MushafSkin.MUTED, 12);
-    timeBtn.setOnClickListener(v -> new TimePickerDialog(this, (tp, hh, mm) -> {
+    timeBtn.setOnClickListener(v -> new TimePickerDialog(host, (tp, hh, mm) -> {
       remindMin = hh * 60 + mm;
       timeBtn.setText(clock(remindMin));
     }, remindMin / 60, remindMin % 60, false).show());
     onOff.setOnClickListener(v -> {
       remindOn = !remindOn;
       onOff.setText(remindOn ? "مفعّل" : "متوقف");
-      onOff.setBackground(Store.box(remindOn ? MushafSkin.GREEN : MushafSkin.CARD, 13, this, 0, 0));
+      onOff.setBackground(Store.box(remindOn ? MushafSkin.GREEN : MushafSkin.CARD, 13, host, 0, 0));
       onOff.setTextColor(remindOn ? MushafSkin.CARD : MushafSkin.MUTED);
     });
     remindRow.addView(timeBtn, MushafSkin.lp(-2, -2, 0f));
@@ -261,50 +290,50 @@ public class KhatmaEditActivity extends Activity {
     col.addView(stepperRow("مدة التأجيل (دقائق)", postpone, 5, 240, v -> postpone = v));
     col.addView(stepperRow("عدد مرات التذكير", repeats, 1, 6, v -> repeats = v));
 
-    TextView save = MushafSkin.tv(this, k == null ? "إنشاء" : "حفظ", 17, MushafSkin.CARD, true);
+    TextView save = MushafSkin.tv(host, k == null ? "إنشاء" : "حفظ", 17, MushafSkin.CARD, true);
     save.setGravity(Gravity.CENTER);
-    save.setBackground(Store.box(MushafSkin.GREEN, 22, this, 0, 0));
-    save.setPadding(0, Store.dp(this, 14), 0, Store.dp(this, 14));
+    save.setBackground(Store.box(MushafSkin.GREEN, 22, host, 0, 0));
+    save.setPadding(0, Store.dp(host, 14), 0, Store.dp(host, 14));
     save.setOnClickListener(v -> save());
     LinearLayout.LayoutParams sl = MushafSkin.lp(-1, -2, 0f);
-    sl.topMargin = Store.dp(this, 18);
+    sl.topMargin = Store.dp(host, 18);
     col.addView(save, sl);
 
     if (k != null) {
-      LinearLayout extra = new LinearLayout(this);
+      LinearLayout extra = new LinearLayout(host);
       extra.setGravity(Gravity.CENTER);
-      TextView active = MushafSkin.pill(this, k.active ? "الختمة النشطة" : "اجعلها النشطة",
+      TextView active = MushafSkin.pill(host, k.active ? "الختمة النشطة" : "اجعلها النشطة",
           MushafSkin.CARD, MushafSkin.GREEN, 13);
-      TextView reset = MushafSkin.pill(this, "تصفير التقدم", MushafSkin.CARD, MushafSkin.GREEN, 13);
-      TextView del = MushafSkin.pill(this, "حذف الختمة", MushafSkin.CARD, 0xFFB03A2E, 13);
+      TextView reset = MushafSkin.pill(host, "تصفير التقدم", MushafSkin.CARD, MushafSkin.GREEN, 13);
+      TextView del = MushafSkin.pill(host, "حذف الختمة", MushafSkin.CARD, 0xFFB03A2E, 13);
       active.setOnClickListener(v -> {
-        Khatma.makeActive(this, k.id);
-        Toast.makeText(this, "بقت الختمة النشطة.", Toast.LENGTH_SHORT).show();
-        build();
+        Khatma.makeActive(host, k.id);
+        Toast.makeText(host, "بقت الختمة النشطة.", Toast.LENGTH_SHORT).show();
+        dlg.setContentView(build());
       });
-      reset.setOnClickListener(v -> new AlertDialog.Builder(this).setMessage("تصفير تقدم الختمة؟")
+      reset.setOnClickListener(v -> new AlertDialog.Builder(host).setMessage("تصفير تقدم الختمة؟")
           .setPositiveButton("امسح", (d, w) -> {
-            Khatma.resetProgress(this, k.id);
-            Toast.makeText(this, "اتصفّر التقدم.", Toast.LENGTH_SHORT).show();
+            Khatma.resetProgress(host, k.id);
+            Toast.makeText(host, "اتصفّر التقدم.", Toast.LENGTH_SHORT).show();
           }).setNegativeButton("إلغاء", null).show());
-      del.setOnClickListener(v -> new AlertDialog.Builder(this).setMessage("حذف الختمة وتقدمها؟")
+      del.setOnClickListener(v -> new AlertDialog.Builder(host).setMessage("حذف الختمة وتقدمها؟")
           .setPositiveButton("احذف", (d, w) -> {
-            Khatma.delete(this, k.id);
-            finish();
+            Khatma.delete(host, k.id);
+            dismiss();
           }).setNegativeButton("إلغاء", null).show());
       extra.addView(active, MushafSkin.lp(-2, -2, 0f));
       extra.addView(reset, MushafSkin.lp(-2, -2, 0f));
       extra.addView(del, MushafSkin.lp(-2, -2, 0f));
       LinearLayout.LayoutParams xl = MushafSkin.lp(-1, -2, 0f);
-      xl.topMargin = Store.dp(this, 14);
+      xl.topMargin = Store.dp(host, 14);
       col.addView(extra, xl);
     }
 
-    ScrollView sv = new ScrollView(this);
+    ScrollView sv = new ScrollView(host);
     sv.addView(col);
-    root.addView(sv, MushafSkin.lp(-1, 0, 1f));
+    root.addView(sv, MushafSkin.lp(-1, -2, 0f));
     MushafSkin.applyFont(root);
-    setContentView(root);
+    return root;
   }
 
   private boolean allDays() {
@@ -353,7 +382,7 @@ public class KhatmaEditActivity extends Activity {
       GradientDrawable g = new GradientDrawable();
       g.setShape(GradientDrawable.OVAL);
       g.setColor(MARKS[i]);
-      g.setStroke(Store.dp(this, 3), i == mark ? MushafSkin.GREEN : 0x00000000);
+      g.setStroke(Store.dp(host, 3), i == mark ? MushafSkin.GREEN : 0x00000000);
       dots[i].setBackground(g);
     }
   }
@@ -362,7 +391,7 @@ public class KhatmaEditActivity extends Activity {
     for (int i = 0; i < segs.length; i++) {
       boolean on = mode == i;
       segs[i].setTextColor(on ? MushafSkin.INK : MushafSkin.MUTED);
-      segs[i].setBackground(Store.box(on ? MushafSkin.GOLD : 0x00000000, 14, this, 0, 0));
+      segs[i].setBackground(Store.box(on ? MushafSkin.GOLD : 0x00000000, 14, host, 0, 0));
     }
   }
 
@@ -382,12 +411,12 @@ public class KhatmaEditActivity extends Activity {
 
   /** One slider row (label + SeekBar + value). Progress is set before the listener is attached. */
   private SeekBar sliderRow(LinearLayout parent, String label, int init, int max, boolean isFrom, OnInt onChange) {
-    LinearLayout row = new LinearLayout(this);
+    LinearLayout row = new LinearLayout(host);
     row.setGravity(Gravity.CENTER_VERTICAL);
-    row.addView(MushafSkin.pill(this, label, MushafSkin.CARD, MushafSkin.GREEN, 13), MushafSkin.lp(-2, -2, 0f));
-    SeekBar bar = new SeekBar(this);
+    row.addView(MushafSkin.pill(host, label, MushafSkin.CARD, MushafSkin.GREEN, 13), MushafSkin.lp(-2, -2, 0f));
+    SeekBar bar = new SeekBar(host);
     bar.setMax(Math.max(0, max - 1));
-    TextView val = MushafSkin.pill(this, String.valueOf(init), MushafSkin.CARD, MushafSkin.INK, 14);
+    TextView val = MushafSkin.pill(host, String.valueOf(init), MushafSkin.CARD, MushafSkin.INK, 14);
     row.addView(bar, MushafSkin.lp(0, -2, 1f));
     row.addView(val, MushafSkin.lp(-2, -2, 0f));
     parent.addView(row);
@@ -402,34 +431,34 @@ public class KhatmaEditActivity extends Activity {
   }
 
   private EditText numField(LinearLayout row, String label, int value) {
-    TextView l = MushafSkin.pill(this, label, MushafSkin.CARD, MushafSkin.GREEN, 13);
+    TextView l = MushafSkin.pill(host, label, MushafSkin.CARD, MushafSkin.GREEN, 13);
     row.addView(l, MushafSkin.lp(-2, -2, 0f));
-    EditText e = new EditText(this);
+    EditText e = new EditText(host);
     e.setInputType(InputType.TYPE_CLASS_NUMBER);
     e.setText(String.valueOf(value));
     e.setGravity(Gravity.CENTER);
     e.setTextColor(MushafSkin.INK);
     e.setTextSize(15);
-    e.setBackground(Store.box(MushafSkin.CARD, 14, this, MushafSkin.HAIR, 1));
-    e.setPadding(Store.dp(this, 10), Store.dp(this, 8), Store.dp(this, 10), Store.dp(this, 8));
+    e.setBackground(Store.box(MushafSkin.CARD, 14, host, MushafSkin.HAIR, 1));
+    e.setPadding(Store.dp(host, 10), Store.dp(host, 8), Store.dp(host, 10), Store.dp(host, 8));
     LinearLayout.LayoutParams el = MushafSkin.lp(0, -2, 1f);
-    el.setMargins(Store.dp(this, 8), 0, 0, 0);
+    el.setMargins(Store.dp(host, 8), 0, 0, 0);
     row.addView(e, el);
     return e;
   }
 
   private EditText field(LinearLayout col, String label, String value, boolean numeric) {
-    TextView l = MushafSkin.tv(this, label, 14, MushafSkin.INK, true);
-    l.setPadding(0, Store.dp(this, 14), 0, Store.dp(this, 6));
+    TextView l = MushafSkin.tv(host, label, 14, MushafSkin.INK, true);
+    l.setPadding(0, Store.dp(host, 14), 0, Store.dp(host, 6));
     col.addView(l);
-    EditText e = new EditText(this);
+    EditText e = new EditText(host);
     e.setInputType(numeric ? InputType.TYPE_CLASS_NUMBER : InputType.TYPE_CLASS_TEXT);
     e.setText(value);
     e.setTextColor(MushafSkin.INK);
     e.setTextSize(16);
     e.setGravity(Gravity.CENTER);
-    e.setBackground(Store.box(MushafSkin.CARD, 16, this, MushafSkin.HAIR, 1));
-    e.setPadding(Store.dp(this, 12), Store.dp(this, 12), Store.dp(this, 12), Store.dp(this, 12));
+    e.setBackground(Store.box(MushafSkin.CARD, 16, host, MushafSkin.HAIR, 1));
+    e.setPadding(Store.dp(host, 12), Store.dp(host, 12), Store.dp(host, 12), Store.dp(host, 12));
     col.addView(e);
     return e;
   }
@@ -439,16 +468,16 @@ public class KhatmaEditActivity extends Activity {
 
   private View toggle(String label, boolean value, OnOff cb) {
     final boolean[] state = {value};
-    LinearLayout row = new LinearLayout(this);
+    LinearLayout row = new LinearLayout(host);
     row.setGravity(Gravity.CENTER_VERTICAL);
-    row.setPadding(0, Store.dp(this, 12), 0, 0);
-    row.addView(MushafSkin.tv(this, label, 14, MushafSkin.INK, false), MushafSkin.lp(0, -2, 1f));
-    final TextView sw = MushafSkin.pill(this, value ? "مفعّل" : "متوقف",
+    row.setPadding(0, Store.dp(host, 12), 0, 0);
+    row.addView(MushafSkin.tv(host, label, 14, MushafSkin.INK, false), MushafSkin.lp(0, -2, 1f));
+    final TextView sw = MushafSkin.pill(host, value ? "مفعّل" : "متوقف",
         value ? MushafSkin.GREEN : MushafSkin.CARD, value ? MushafSkin.CARD : MushafSkin.MUTED, 12);
     sw.setOnClickListener(v -> {
       state[0] = !state[0];
       sw.setText(state[0] ? "مفعّل" : "متوقف");
-      sw.setBackground(Store.box(state[0] ? MushafSkin.GREEN : MushafSkin.CARD, 13, this, 0, 0));
+      sw.setBackground(Store.box(state[0] ? MushafSkin.GREEN : MushafSkin.CARD, 13, host, 0, 0));
       sw.setTextColor(state[0] ? MushafSkin.CARD : MushafSkin.MUTED);
       cb.set(state[0]);
     });
@@ -458,13 +487,13 @@ public class KhatmaEditActivity extends Activity {
 
   private View stepperRow(String label, int value, int lo, int hi, OnInt cb) {
     final int[] v = {value};
-    LinearLayout row = new LinearLayout(this);
+    LinearLayout row = new LinearLayout(host);
     row.setGravity(Gravity.CENTER_VERTICAL);
-    row.setPadding(0, Store.dp(this, 12), 0, 0);
-    row.addView(MushafSkin.tv(this, label, 14, MushafSkin.INK, false), MushafSkin.lp(0, -2, 1f));
-    final TextView val = MushafSkin.pill(this, String.valueOf(v[0]), MushafSkin.CARD, MushafSkin.INK, 14);
-    TextView minus = MushafSkin.pill(this, "−", MushafSkin.CARD, MushafSkin.GREEN, 16);
-    TextView plus = MushafSkin.pill(this, "+", MushafSkin.CARD, MushafSkin.GREEN, 16);
+    row.setPadding(0, Store.dp(host, 12), 0, 0);
+    row.addView(MushafSkin.tv(host, label, 14, MushafSkin.INK, false), MushafSkin.lp(0, -2, 1f));
+    final TextView val = MushafSkin.pill(host, String.valueOf(v[0]), MushafSkin.CARD, MushafSkin.INK, 14);
+    TextView minus = MushafSkin.pill(host, "−", MushafSkin.CARD, MushafSkin.GREEN, 16);
+    TextView plus = MushafSkin.pill(host, "+", MushafSkin.CARD, MushafSkin.GREEN, 16);
     minus.setOnClickListener(x -> {
       v[0] = Math.max(lo, v[0] - 5);
       val.setText(String.valueOf(v[0]));
@@ -518,7 +547,7 @@ public class KhatmaEditActivity extends Activity {
   }
 
   private void save() {
-    if (qi == null) { finish(); return; }
+    if (qi == null) { dismiss(); return; }
     int[] range = rangeOrds();
     Khatma plan = k == null ? new Khatma() : k;
     plan.name = name.getText().toString().trim();
@@ -543,11 +572,11 @@ public class KhatmaEditActivity extends Activity {
     plan.content = content;
     if (k == null) {
       plan.startDate = Khatma.today();
-      plan.active = Khatma.all(this).isEmpty();
+      plan.active = Khatma.all(host).isEmpty();
     }
-    plan.save(this);
-    WirdReminder.schedule(this);
-    Toast.makeText(this, k == null ? "اتعملت الختمة." : "اتحفظت.", Toast.LENGTH_SHORT).show();
-    finish();
+    plan.save(host);
+    WirdReminder.schedule(host);
+    Toast.makeText(host, k == null ? "اتعملت الختمة." : "اتحفظت.", Toast.LENGTH_SHORT).show();
+    dismiss();
   }
 }
