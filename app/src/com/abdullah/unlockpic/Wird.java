@@ -6,6 +6,8 @@ import android.content.SharedPreferences;
 /** Holds the daily wird state: which pages today covers, how they are split, and the status of each part. */
 public final class Wird {
   static final String K_START = "wstart", K_DAYS = "wdays", K_PARTS = "wparts", K_FS = "wfs", K_KHATMA = "wkhatma";
+  /** Khatmah creation dialog (WirdActivity): name, scope ("parts"/"pages"/"surahs"), Sahaba-hizb split, end page, start date, origin page. */
+  static final String K_NAME = "wk_name", K_SCOPE = "wk_scope", K_SAHABA = "wk_sahaba", K_END = "wk_end", K_START_DATE = "wk_start_date", K_ORIGIN = "wk_origin";
   static final int DEF_DAYS = 30, DEF_PARTS = 4, DEF_FS = 26;
 
   private static QuranIndex index;
@@ -40,7 +42,7 @@ public final class Wird {
           p.edit().putInt(K_START, WirdPlan.nextStartPage(prev.endPage, QuranIndex.PAGES)).apply();
         }
       }
-      WirdPlan.Day d = WirdPlan.day(q(c), p.getInt(K_START, 1), pagesPerDay(c), parts(c));
+      WirdPlan.Day d = WirdPlan.day(q(c), p.getInt(K_START, 1), pagesPerDay(c), parts(c), p.getBoolean(K_SAHABA, false));
       p.edit().putString(key, d.startPage + "|" + d.endPage + "|" + d.partCount()).putString("wlast", date).apply();
       for (int i = 0; i < d.partCount(); i++) p.edit().putInt("wst|" + date + "|" + i, WirdProgress.UNREAD).apply();
       return d;
@@ -70,7 +72,7 @@ public final class Wird {
     if (a.length != 3) return null;
     try {
       int sp = Integer.parseInt(a[0]), ep = Integer.parseInt(a[1]), n = Integer.parseInt(a[2]);
-      return WirdPlan.day(q(c), sp, ep - sp + 1, n);
+      return WirdPlan.day(q(c), sp, ep - sp + 1, n, Store.p(c).getBoolean(K_SAHABA, false));
     } catch (NumberFormatException e) {
       return null;
     }
@@ -90,7 +92,7 @@ public final class Wird {
   public static void replan(Context c) {
     SharedPreferences p = Store.p(c);
     String date = Store.today();
-    WirdPlan.Day d = WirdPlan.day(q(c), p.getInt(K_START, 1), pagesPerDay(c), parts(c));
+    WirdPlan.Day d = WirdPlan.day(q(c), p.getInt(K_START, 1), pagesPerDay(c), parts(c), p.getBoolean(K_SAHABA, false));
     p.edit().putString("wday|" + date, d.startPage + "|" + d.endPage + "|" + d.partCount()).putString("wlast", date).apply();
     for (int i = 0; i < WirdPlan.MAX_PARTS; i++) p.edit().putInt("wst|" + date + "|" + i, WirdProgress.UNREAD).apply();
     p.edit().putInt("wv", 0).apply();
