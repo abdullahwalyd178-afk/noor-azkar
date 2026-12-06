@@ -60,6 +60,28 @@ public class MainActivity extends Activity {
   protected void onResume() { super.onResume(); build(); hh.removeCallbacks(cdTick); hh.post(cdTick); }
 
   protected void onPause() { super.onPause(); hh.removeCallbacks(cdTick); }
+  /** After a crash: offer the report so it can be sent, or drop it. Nothing is sent on its own. */
+  private void addCrashCard(LinearLayout root) {
+    try {
+      LinearLayout card = Ui.card(this, root, "آخر مرة اتقفل التطبيق بخطأ");
+      String text = CrashLog.text(this);
+      String first = "";
+      for (String line : text.split("\n")) {
+        if (line.startsWith("versionCode") || line.startsWith("last screen")) { first = first + line + "\n"; }
+      }
+      card.addView(Ui.tv(this, first + "تقدر تشارك التقرير عشان نعرف السبب.", 13, Store.tx(this), false));
+      Button send = Ui.btn(this, "مشاركة تقرير الخطأ", Store.theme(this)[2], Store.theme(this)[0]);
+      send.setOnClickListener(v -> CrashLog.share(this));
+      card.addView(send);
+      TextView drop = Ui.tv(this, "مسح التقرير", 13, Color.GRAY, false);
+      drop.setGravity(Gravity.CENTER);
+      drop.setPadding(Store.dp(this, 8), Store.dp(this, 10), Store.dp(this, 8), 0);
+      drop.setOnClickListener(v -> { CrashLog.clear(this); build(); });
+      card.addView(drop);
+    } catch (Throwable ignored) {
+    }
+  }
+
   /** One small card in the app's own colours: a newer release exists, open its page in the browser. */
   private void addUpdateCard(LinearLayout root, final int version) {
     LinearLayout card = Ui.card(this, root, "فيه إصدار جديد");
@@ -83,6 +105,8 @@ public class MainActivity extends Activity {
     final SharedPreferences sp = Store.p(this);
     int[] T = Store.theme(this);
     LinearLayout root = Ui.page(this, null, 0);
+    CrashLog.nav("الرئيسية");
+    if (CrashLog.has(this)) addCrashCard(root);
     if (updateAvailable > 0) addUpdateCard(root, updateAvailable);
     final boolean morning = Calendar.getInstance().get(Calendar.HOUR_OF_DAY) >= 4 && Calendar.getInstance().get(Calendar.HOUR_OF_DAY) < 15;
     // top bar: greeting + settings

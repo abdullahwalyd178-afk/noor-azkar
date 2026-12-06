@@ -65,8 +65,24 @@ public final class WordSheet {
     show(a, g, pageFace, page, null, null);
   }
 
+  /** Opens the sheet; any failure inside a tab shows a message instead of taking the app down. */
   public static void show(final Activity a, final WahyGlyphs.Glyph g, final Typeface pageFace,
                           final int page, final QuranIndex qi, final Nav nav) {
+    if (a == null || g == null || a.isFinishing() || a.isDestroyed()) return;
+    CrashLog.nav("ورقة الكلمة: " + g.sura + ":" + g.ayah + (g.isWord() ? " كلمة" : " آية"));
+    try {
+      showSheet(a, g, pageFace, page, qi, nav);
+    } catch (Throwable error) {
+      CrashLog.handled(a, error);
+      try {
+        android.widget.Toast.makeText(a, "تعذّر فتح ورقة الكلمة", android.widget.Toast.LENGTH_SHORT).show();
+      } catch (Throwable ignored) {
+      }
+    }
+  }
+
+  private static void showSheet(final Activity a, final WahyGlyphs.Glyph g, final Typeface pageFace,
+                                final int page, final QuranIndex qi, final Nav nav) {
     MushafSkin.apply(a);
     final String word = WahyGlyphs.wordArabic(a, g.wordId);
     // 1-based number of the tapped word inside its ayah — the key the morphology / MASAQ
@@ -275,6 +291,8 @@ public final class WordSheet {
     final Runnable[] render = new Runnable[1];
     final int[] tab = {0};
     final Runnable draw = () -> {
+      CrashLog.nav("ورقة الكلمة: تاب " + TAB_NAMES[tab[0]]);
+      try {
       body.removeAllViews();
       if (tab[0] == 0) renderMeaning(a, body, g, word);
       else if (tab[0] == 1) renderSarf(a, body, g, wordNo);
@@ -284,6 +302,11 @@ public final class WordSheet {
         TextView src = MushafSkin.tv(a, "المصدر: الموسوعة القرآنية Quranpedia.net (غريب القرآن)", 10, MushafSkin.MUTED, false);
         src.setPadding(0, Store.dp(a, 6), 0, 0);
         body.addView(src);
+      }
+      } catch (Throwable error) {
+        CrashLog.handled(a, error);
+        body.removeAllViews();
+        body.addView(MushafSkin.tv(a, "تعذّر تحميل هذا التبويب. جرّب مرة تانية.", 14, INK, false));
       }
     };
     render[0] = draw;

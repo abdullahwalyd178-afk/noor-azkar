@@ -106,8 +106,7 @@ public final class AyahTimings {
         }
         reader.endObject();
         if (s == sura && a == ayah) {
-          out = clean(segments);
-          break;
+          return clean(segments);
         }
       }
       reader.endArray();
@@ -120,8 +119,7 @@ public final class AyahTimings {
     return out;
   }
 
-  private static void readSegments(JsonReader reader, List<Segment> into) {
-    try {
+  private static void readSegments(JsonReader reader, List<Segment> into) throws java.io.IOException {
       reader.beginArray();
       while (reader.hasNext()) {
         reader.beginArray();
@@ -131,9 +129,6 @@ public final class AyahTimings {
         into.add(new Segment(sw, ew, sMs, eMs));
       }
       reader.endArray();
-    } catch (Throwable ignored) {
-      // A malformed segment list leaves whatever was read so far; the caller fails safe.
-    }
   }
 
   /** Sorts by start time and drops intervals that cannot be used for highlighting. */

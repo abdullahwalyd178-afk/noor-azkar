@@ -130,7 +130,9 @@ public final class Update {
         final int remote = f == null ? -1 : f.version;
         final String error = f == null ? "unreachable" : f.error;
         h.post(new Runnable() {
-          public void run() { cb.onResult(newer, remote, "", error); }
+          public void run() {
+            if (!a.isFinishing() && !a.isDestroyed()) cb.onResult(newer, remote, "", error);
+          }
         });
       }
     }).start();

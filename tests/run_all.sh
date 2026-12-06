@@ -88,4 +88,6 @@ bash tests/test_tajweed_rules.sh
 
 python3 tests/test_alafasy_timings.py
 
+python3 tests/test_crash_reporter.py
+
 echo ALL TESTS OK

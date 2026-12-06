@@ -127,6 +127,7 @@ public class QuranReaderActivity extends Activity {
     nav.addView(tajweedToggle, new LinearLayout.LayoutParams(0, Store.dp(this, 46), 1f));
     tajweedToggle.setOnClickListener(v -> {
       tajweed = !tajweed;
+      CrashLog.nav(tajweed ? "القارئ النصي: تشغيل التجويد" : "القارئ النصي: إيقاف التجويد");
       Store.p(this).edit().putBoolean("reader_tajweed", tajweed).apply();
       renderPage();
       Toast.makeText(this, tajweed ? "ألوان التجويد مفعّلة" : "ألوان التجويد متوقفة", Toast.LENGTH_SHORT).show();
@@ -348,11 +349,26 @@ public class QuranReaderActivity extends Activity {
   }
 
   private void renderPage() {
+    CrashLog.nav("القارئ النصي: صفحة " + page + (tajweed ? " (تجويد)" : ""));
     int from = index.firstOnPage(page);
     int to = index.lastOnPage(page);
     if (to < from) to = from;
     heading.setText("صفحة " + page + " من " + QuranIndex.PAGES + "  •  " + index.ref(from));
-    body.setText(tajweed ? colouredPage(from, to) : index.render(from, to));
+    CharSequence pageText;
+    if (tajweed) {
+      try {
+        pageText = colouredPage(from, to);
+      } catch (Throwable error) {
+        // Colouring is cosmetic: never lose the page because a rule span went wrong.
+        pageText = index.render(from, to);
+        tajweed = false;
+        CrashLog.handled(this, error);
+        Toast.makeText(this, "تعذّر التلوين، تم عرض النص بدون ألوان.", Toast.LENGTH_SHORT).show();
+      }
+    } else {
+      pageText = index.render(from, to);
+    }
+    body.setText(pageText);
     if (legend != null) legend.setVisibility(tajweed ? View.VISIBLE : View.GONE);
     if (tajweedToggle != null) tajweedToggle.setText(tajweed ? "التجويد: مفعّل" : "التجويد: متوقف");
     body.setTextSize(Wird.textSize(this));

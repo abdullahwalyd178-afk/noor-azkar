@@ -135,23 +135,17 @@ public class Store {
   static int tx2(Context c) { return dark(c) ? (warm(c) ? 0xFFC9B9A2 : 0xFFB4B9C6) : 0xFF666666; }
 
   static String asset(Context c, String name) {
-
-    try {
-
-      java.io.InputStream in = c.getAssets().open(name);
-
-      java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
-
+    try (java.io.InputStream in = c.getAssets().open(name);
+         java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream()) {
       byte[] buf = new byte[8192]; int n;
-
       while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
-
-      in.close();
-
       return bo.toString("UTF-8");
-
-    } catch (Exception e) { return "[]"; }
-
+    } catch (Exception e) {
+      CrashLog.handled(c, e);
+      new android.os.Handler(android.os.Looper.getMainLooper()).post(() ->
+          android.widget.Toast.makeText(c.getApplicationContext(), "تعذّر تحميل أحد ملفات المحتوى.", android.widget.Toast.LENGTH_SHORT).show());
+      return "[]";
+    }
   }
 
   static String today() { return new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date()); }

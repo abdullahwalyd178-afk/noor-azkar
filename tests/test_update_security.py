@@ -31,7 +31,7 @@ class UpdateSecurityTests(unittest.TestCase):
         root = ET.parse(MANIFEST).getroot()
         perms = [e.get(ANDROID + "name") for e in root.iter("uses-permission")]
         self.assertNotIn("android.permission.REQUEST_INSTALL_PACKAGES", perms)
-        self.assertEqual(list(root.iter("provider")), [])
+        self.assertEqual({p.get("{http://schemas.android.com/apk/res/android}name") for p in root.iter("provider")}, {".CrashReportProvider"})
         self.assertFalse(os.path.exists(os.path.join(SRC, "ApkProvider.java")))
 
     def test_check_reads_the_public_release_and_falls_back_to_the_plain_page(self):

@@ -26,6 +26,8 @@ public final class AyahAudio {
   /** Play ayahs[i..] one after another; each item is {sura, ayah}. */
   public static void playList(final Context c, final List<int[]> ayahs, final int i, final Listener l) {
     stop();
+    QuranAudio.stop();
+    if (ayahs == null || i < 0 || i >= ayahs.size()) return;
     active = true;
     next(c.getApplicationContext(), ayahs, i, l);
   }
@@ -40,10 +42,11 @@ public final class AyahAudio {
       player.setAudioAttributes(new AudioAttributes.Builder()
           .setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
       player.setDataSource(MushafStore.audioUrl(c, a[0], a[1]));
-      player.setOnPreparedListener(mp -> { if (active) { try { mp.start(); } catch (Throwable ignored) { } if (l != null) l.onAyah(a[0], a[1]); } });
-      player.setOnCompletionListener(mp -> next(c, ayahs, i + 1, l));
+      player.setOnPreparedListener(mp -> { if (mp != player) return; if (active) { try { mp.start(); } catch (Throwable ignored) { } if (l != null) l.onAyah(a[0], a[1]); } });
+      player.setOnCompletionListener(mp -> { if (mp == player && active) next(c, ayahs, i + 1, l); });
       player.setOnErrorListener((mp, w, e) -> {
-        active = false;
+        if (mp != player) return true;
+        stop();
         Toast.makeText(c, "تعذّر تشغيل التلاوة (اتأكد من الإنترنت)", Toast.LENGTH_SHORT).show();
         if (l != null) l.onDone();
         return true;

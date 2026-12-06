@@ -115,16 +115,17 @@ public final class QuranAudio {
           .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
       player.setDataSource(url);
       current = ayahIndex;
-      player.setOnPreparedListener(mp -> { try { mp.start(); } catch (Throwable ignored) { } });
-      player.setOnCompletionListener(mp -> { current = -1; if (after != null) after.run(); });
+      player.setOnPreparedListener(mp -> { if (mp != player) return; try { mp.start(); } catch (Throwable ignored) { stop(); } });
+      player.setOnCompletionListener(mp -> { if (mp != player) return; stop(); if (after != null) after.run(); });
       player.setOnErrorListener((mp, what, extra) -> {
-        current = -1;
+        if (mp != player) return true;
+        stop();
         Toast.makeText(c, "تعذّر تشغيل التلاوة (اتأكد من الإنترنت)", Toast.LENGTH_SHORT).show();
         return true;
       });
       player.prepareAsync();
     } catch (Throwable e) {
-      current = -1;
+      stop();
       Toast.makeText(c, "تعذّر تشغيل التلاوة (اتأكد من الإنترنت)", Toast.LENGTH_SHORT).show();
     }
   }

@@ -36,6 +36,7 @@ public class MushafActivity extends Activity {
   private boolean reciting = false;
   private boolean reciteContinue = false;
   private int reciteSura, reciteAyah;
+  private int reciteRequest;
   private List<QuranWordInfo.WordTiming> reciteTimings;
   /** Alafasy word timings for the ayah being recited (packaged quran-align dataset). */
   private List<AyahTimings.Segment> reciteSegments;
@@ -43,14 +44,16 @@ public class MushafActivity extends Activity {
   private final Handler reciteHandler = new Handler();
   private final Runnable recitePoll = new Runnable() {
     public void run() {
-      if (!reciting) return;
+      if (!reciting || isFinishing() || view == null) return;
       int pos = QuranAudio.position();
       if (pos < 0) {
         view.clearHighlight();
         reciteHandler.postDelayed(this, 180);
         return;
       }
-      if (reciteSegments != null && !reciteSegments.isEmpty()) {
+      if (QuranAudio.playingAyah() != (qi == null ? -1 : qi.indexOf(reciteSura, reciteAyah))) {
+        view.clearHighlight();
+      } else if (reciteSegments != null && !reciteSegments.isEmpty() && wordHighlight()) {
         // Alafasy: the packaged word timings decide which words glow, from the player's position.
         int[] ids = AyahTimings.wordIdsAt(reciteSegments, reciteWordIds, pos);
         if (ids.length > 0) view.selectRange(reciteSura, reciteAyah, ids);
@@ -63,6 +66,8 @@ public class MushafActivity extends Activity {
           else break;
         }
         view.setHighlightedWord(reciteSura, reciteAyah, wordId);
+      } else {
+        view.setHighlightedWord(reciteSura, reciteAyah, 0);
       }
       reciteHandler.postDelayed(this, 180);
     }
@@ -283,23 +288,36 @@ public class MushafActivity extends Activity {
   }
 
   private void playAyah(int sura, int ayah) {
+    CrashLog.nav("المصحف: تلاوة " + sura + ":" + ayah);
     reciteSura = sura;
     reciteAyah = ayah;
     reciting = true;
     if (playBtn != null) playBtn.setText("\u25A0");
-    reciteTimings = QuranWordInfo.wordTimingsForAyah(this, sura, ayah, QuranAudio.reciter(this));
+    final int request = ++reciteRequest;
+    reciteTimings = null;
     reciteSegments = null;
     reciteWordIds = null;
     if (QuranAudio.REC_ALAFASY.equals(QuranAudio.reciter(this)) && wordHighlight()) {
-      List<Integer> ids = WahyGlyphs.wordIdsForAyah(this, sura, ayah);
-      List<AyahTimings.Segment> all = AyahTimings.forAyah(this, sura, ayah);
-      List<AyahTimings.Segment> usable = new ArrayList<AyahTimings.Segment>();
-      for (AyahTimings.Segment s : all) if (AyahTimings.fits(s, ids.size())) usable.add(s);
-      if (!ids.isEmpty() && !usable.isEmpty()) {
-        reciteWordIds = ids;
-        reciteSegments = usable;
-        reciteTimings = null; // the packaged timings win over the Wahy columns for Alafasy
-      }
+      // The timings file is read off the UI thread; until it arrives the ayah highlight is used.
+      final int wantSura = sura, wantAyah = ayah;
+      new Thread(new Runnable() {
+        public void run() {
+          List<Integer> ids = WahyGlyphs.wordIdsForAyah(MushafActivity.this, wantSura, wantAyah);
+          List<AyahTimings.Segment> all = AyahTimings.forAyah(MushafActivity.this, wantSura, wantAyah);
+          final List<AyahTimings.Segment> usable = new ArrayList<AyahTimings.Segment>();
+          for (AyahTimings.Segment s : all) if (AyahTimings.fits(s, ids.size())) usable.add(s);
+          final List<Integer> wordIds = ids;
+          runOnUiThread(new Runnable() {
+            public void run() {
+              if (!reciting || request != reciteRequest || !wordHighlight() || isFinishing() || isDestroyed()) return;
+              if (wordIds.isEmpty() || usable.isEmpty()) return;
+              reciteWordIds = wordIds;
+              reciteSegments = usable;
+              reciteTimings = null; // the packaged timings win over the Wahy columns for Alafasy
+            }
+          });
+        }
+      }).start();
     }
     view.setHighlightedWord(0, 0, 0);
     reciteHandler.removeCallbacks(recitePoll);
@@ -331,12 +349,18 @@ public class MushafActivity extends Activity {
 
   private void stopRecitation() {
     reciting = false;
+    reciteRequest++;
     reciteHandler.removeCallbacks(recitePoll);
     QuranAudio.stop();
     view.clearHighlight();
     reciteSegments = null;
     reciteWordIds = null;
     if (playBtn != null) playBtn.setText("\u25B6");
+  }
+
+  protected void onStop() {
+    super.onStop();
+    stopRecitation();
   }
 
   protected void onDestroy() {
@@ -1059,6 +1083,8 @@ public class MushafActivity extends Activity {
   private int[] pendingSel;
 
   private void render() {
+    if (reciting) stopRecitation();
+    CrashLog.nav("المصحف: صفحة " + page);
     final int want = page;
     final int token = ++renderToken;
     pageNo.setText("صفحة " + want + " / " + WahyGlyphs.PAGES);

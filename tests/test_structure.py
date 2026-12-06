@@ -385,7 +385,10 @@ class AskIslam(unittest.TestCase):
         root = ET.parse(MANIFEST).getroot()
         perms = [e.get(ANDROID + "name") for e in root.iter("uses-permission")]
         self.assertNotIn("android.permission.REQUEST_INSTALL_PACKAGES", perms)
-        self.assertEqual(list(root.iter("provider")), [])
+        providers = list(root.iter("provider"))
+        self.assertEqual({p.get(ANDROID + "name") for p in providers}, {".CrashReportProvider"})
+        for provider in providers:
+            self.assertEqual(provider.get(ANDROID + "exported"), "false")
         self.assertFalse(os.path.exists(os.path.join(SRC, "ApkProvider.java")))
         for name in ("Update.java", "MainActivity.java"):
             body = read(os.path.join(SRC, name))

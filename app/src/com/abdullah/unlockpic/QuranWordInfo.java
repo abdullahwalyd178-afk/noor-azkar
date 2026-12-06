@@ -193,25 +193,23 @@ public final class QuranWordInfo {
     if (f == null) return null;
     Map<Integer, Long> idx = new HashMap<Integer, Long>();
     try {
-      byte[] data = readAll(new FileInputStream(f));
-      int start = 0, curKey = -1;
-      long curStart = 0;
-      int curCount = 0;
-      for (int i = 0; i <= data.length; i++) {
-        if (i == data.length || data[i] == '\n') {
-          int key = (i > start) ? parseMorphKey(data, start, i) : -1;
+      try (RandomAccessFile input = new RandomAccessFile(f, "r")) {
+        int curKey = -1, curCount = 0;
+        long curStart = 0;
+        while (input.getFilePointer() < input.length()) {
+          long offset = input.getFilePointer();
+          String line = input.readLine(); // only the ASCII location prefix is inspected
+          if (line == null) break;
+          byte[] prefix = line.substring(0, Math.min(line.length(), 48)).getBytes("US-ASCII");
+          int key = parseMorphKey(prefix, 0, prefix.length);
           if (key != curKey) {
             if (curKey >= 0) idx.put(curKey, (curStart << 8) | curCount);
-            curKey = key;
-            curStart = start;
-            curCount = 1;
-          } else if (key >= 0) {
-            curCount++;
-          }
-          start = i + 1;
+            curKey = key; curStart = offset; curCount = 1;
+          } else if (key >= 0) curCount++;
         }
+        if (curKey >= 0) idx.put(curKey, (curStart << 8) | curCount);
       }
-      if (curKey >= 0) idx.put(curKey, (curStart << 8) | curCount);
+
     } catch (Throwable e) {
       return null;
     }
