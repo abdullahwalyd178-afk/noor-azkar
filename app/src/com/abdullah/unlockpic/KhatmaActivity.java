@@ -18,6 +18,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.List;
+import java.util.Locale;
 
 /**
  * The khatma plans screen: a green "الختمات" bar with an add button, then one card per plan. Each
@@ -113,7 +114,14 @@ public class KhatmaActivity extends Activity {
     int[] portion = k.portion(qi, today);
     boolean done = Khatma.doneOn(this, k.id, today);
     int late = k.lateSessions(this);
-    int pct = k.percent(qi, this);
+    double pctD = 100.0 * k.doneAyahs(qi, this) / k.total(qi);
+    // Current reading position (last-read ayah); the portion bar marker follows it.
+    int currentOrd = portion[0];
+    int[] last = MushafStore.lastRead(this);
+    if (last != null && qi != null) {
+      int ord = qi.indexOf(last[0], last[1]);
+      if (ord >= 0) currentOrd = ord;
+    }
 
     LinearLayout card = new LinearLayout(this);
     card.setOrientation(LinearLayout.VERTICAL);
@@ -145,7 +153,7 @@ public class KhatmaActivity extends Activity {
     LinearLayout commit = new LinearLayout(this);
     commit.setGravity(Gravity.CENTER_VERTICAL);
     commit.setPadding(0, Store.dp(this, 4), 0, 0);
-    commit.addView(new Ring(this, pct), MushafSkin.lp(Store.dp(this, 56), Store.dp(this, 56), 0f));
+    commit.addView(new Ring(this, pctD), MushafSkin.lp(Store.dp(this, 56), Store.dp(this, 56), 0f));
     String status = late > 0 ? "متأخر (" + late + " جلسة)" : "ملتزم";
     TextView st = MushafSkin.tv(this, status, 17, late > 0 ? 0xFFC0392B : MushafSkin.GREEN, true);
     st.setGravity(Gravity.CENTER);
@@ -160,27 +168,15 @@ public class KhatmaActivity extends Activity {
     cl.topMargin = Store.dp(this, 12);
     card.addView(cur, cl);
 
-    LinearLayout portionRow = new LinearLayout(this);
-    portionRow.setGravity(Gravity.CENTER_VERTICAL);
-    LinearLayout.LayoutParams prl = MushafSkin.lp(-1, -2, 0f);
-    prl.topMargin = Store.dp(this, 6);
-    TextView badge = MushafSkin.pill(this, ref(portion[0]), MushafSkin.GREEN, MushafSkin.CARD, 17);
-    portionRow.addView(badge, MushafSkin.lp(-2, -2, 0f));
-    View page = Icons.page(this, MushafSkin.GREEN, MushafSkin.CARD);
-    LinearLayout.LayoutParams pl = MushafSkin.lp(Store.dp(this, 30), Store.dp(this, 30), 0f);
-    pl.setMargins(Store.dp(this, 8), 0, 0, 0);
-    portionRow.addView(page, pl);
-    card.addView(portionRow, prl);
-
     // Portion bar: the current ayah on a green pill above it, then the track with its marker.
     LinearLayout above = new LinearLayout(this);
     above.setGravity(Gravity.CENTER);
-    TextView here = MushafSkin.pill(this, ref(portion[0]), MushafSkin.GREEN, MushafSkin.CARD, 14);
+    TextView here = MushafSkin.pill(this, ref(currentOrd), MushafSkin.GREEN, MushafSkin.CARD, 14);
     above.addView(here, MushafSkin.lp(-2, -2, 0f));
     LinearLayout.LayoutParams ab = MushafSkin.lp(-1, -2, 0f);
     ab.topMargin = Store.dp(this, 12);
     card.addView(above, ab);
-    PortionBar bar = new PortionBar(this, portion[0], portion[1]);
+    PortionBar bar = new PortionBar(this, portion[0], portion[1], currentOrd);
     LinearLayout.LayoutParams barl = MushafSkin.lp(-1, Store.dp(this, 26), 0f);
     barl.topMargin = Store.dp(this, 10);
     card.addView(bar, barl);
@@ -196,7 +192,7 @@ public class KhatmaActivity extends Activity {
     el.topMargin = Store.dp(this, 6);
     card.addView(ends, el);
 
-    TextView doneBtn = MushafSkin.tv(this, done ? "\u2713 تم الورد" : "\u2713 أتممت الورد", 20,
+    TextView doneBtn = MushafSkin.tv(this, done ? "\u2713 تم الورد" : "أتممت الورد \u2713", 20,
         MushafSkin.CARD, true);
     doneBtn.setGravity(Gravity.CENTER);
     doneBtn.setBackground(Store.box(done ? MushafSkin.GREEN2 : MushafSkin.GREEN, 20, this, 0, 0));
@@ -277,14 +273,14 @@ public class KhatmaActivity extends Activity {
     return e;
   }
 
-  /** The commitment ring: a grey track, a green arc and the percentage inside. */
+  /** The commitment ring: a grey track, a green arc and the percentage inside (one decimal). */
   private static final class Ring extends View {
-    private final int pct;
+    private final double pct;
     private final Paint track = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint arc = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-    Ring(Activity a, int pct) {
+    Ring(Activity a, double pct) {
       super(a);
       this.pct = Math.max(0, Math.min(100, pct));
       track.setStyle(Paint.Style.STROKE);
@@ -305,23 +301,24 @@ public class KhatmaActivity extends Activity {
       float cx = getWidth() / 2f, cy = getHeight() / 2f;
       cv.drawCircle(cx, cy, r, track);
       RectF box = new RectF(cx - r, cy - r, cx + r, cy + r);
-      cv.drawArc(box, -90, 360f * pct / 100f, false, arc);
+      cv.drawArc(box, -90, (float) (360.0 * pct / 100.0), false, arc);
       Paint.FontMetrics fm = text.getFontMetrics();
-      cv.drawText(pct + "%", cx, cy - (fm.ascent + fm.descent) / 2f, text);
+      cv.drawText(String.format(Locale.US, "%.1f%%", pct), cx, cy - (fm.ascent + fm.descent) / 2f, text);
     }
   }
 
-  /** Today's portion bar: the start on the right, the end on the left, a marker in the middle. */
+  /** Today's portion bar: the start on the right, the end on the left, a marker at the current ayah. */
   private static final class PortionBar extends View {
-    private final int from, to;
+    private final int from, to, current;
     private final Paint track = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint knob = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-    PortionBar(Activity a, int from, int to) {
+    PortionBar(Activity a, int from, int to, int current) {
       super(a);
       this.from = from;
       this.to = to;
+      this.current = current;
       track.setColor(MushafSkin.MINT);
       fill.setColor(MushafSkin.GREEN);
       knob.setColor(MushafSkin.GREEN);
@@ -332,11 +329,16 @@ public class KhatmaActivity extends Activity {
       float cy = getHeight() / 2f;
       RectF bar = new RectF(0, cy - h / 2f, getWidth(), cy + h / 2f);
       cv.drawRoundRect(bar, h / 2f, h / 2f, track);
-      float frac = 0.5f;
-      if (to > from) frac = 0.5f;
-      float mid = getWidth() / 2f;
-      cv.drawRoundRect(new RectF(mid, cy - h / 2f, getWidth(), cy + h / 2f), h / 2f, h / 2f, fill);
-      cv.drawCircle(mid, cy, h * 0.95f, knob);
+      // Data-driven position of the current ayah inside today's portion (RTL: start on the right).
+      float frac = 0f;
+      if (to > from) {
+        frac = (float) (current - from) / (float) (to - from);
+        if (frac < 0f) frac = 0f;
+        if (frac > 1f) frac = 1f;
+      }
+      float x = getWidth() * (1f - frac);
+      cv.drawRoundRect(new RectF(x, cy - h / 2f, getWidth(), cy + h / 2f), h / 2f, h / 2f, fill);
+      cv.drawCircle(x, cy, h * 0.95f, knob);
     }
   }
 }
