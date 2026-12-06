@@ -151,11 +151,18 @@ public class MushafActivity extends Activity {
         WahyGlyphs.Glyph g = view.hit(e.getX(), e.getY());
         if (g == null || g.sura <= 0 || g.ayah <= 0) return false;
         view.select(g.sura, g.ayah, g.isWord() ? g.wordId : 0);
-        Intent it = new Intent(MushafActivity.this, WordSheet.class);
-        it.putExtra("surah", g.sura);
-        it.putExtra("ayah", g.ayah);
-        if (g.isWord() && g.wordId > 0) it.putExtra("wordId", g.wordId);
-        startActivity(it);
+        // WordSheet is the in-page bottom sheet (a plain class now), not an activity.
+        final WahyGlyphs.Glyph tapped = g;
+        Typeface face;
+        synchronized (faceCache) { face = faceCache.get(page); }
+        if (face == null) face = MushafFonts.page(MushafActivity.this, page);
+        WordSheet.show(MushafActivity.this, tapped, face, page, qi, new WordSheet.Nav() {
+          public void open(int surah, int ayah) {
+            int pg = WahyGlyphs.pageOf(MushafActivity.this, surah, ayah);
+            if (pg > 0) { page = pg; pendingSel = new int[]{surah, ayah}; render(); }
+          }
+          public void saved() { showSaved(); }
+        });
         return true;
       }
       public boolean onFling(MotionEvent e1, MotionEvent e2, float vx, float vy) {
