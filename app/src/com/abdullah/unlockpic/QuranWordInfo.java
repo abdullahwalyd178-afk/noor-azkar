@@ -376,36 +376,75 @@ public final class QuranWordInfo {
 
   /** Variant groups of one ayah (empty when the ayah has no recorded variants). */
   public static List<QiraatGroup> qiraat(Context c, int sura, int ayah) {
+    qiraatError = null;
     List<QiraatGroup> out = new ArrayList<QiraatGroup>();
     InputStream in = null;
     try {
       in = new GZIPInputStream(new BufferedInputStream(c.getAssets().open(QIRAAT_ASSET), 65536));
       JsonReader r = new JsonReader(new InputStreamReader(in, "UTF-8"));
-      r.beginArray();
-      boolean found = false;
-      while (!found && r.hasNext()) {
-        int s = -1, a = -1;
-        List<QiraatGroup> groups = null;
-        r.beginObject();
-        while (r.hasNext()) {
-          String name = r.nextName();
-          if ("surah".equals(name)) s = r.nextInt();
-          else if ("ayah".equals(name)) a = r.nextInt();
-          else if ("qiraat".equals(name)) groups = readQiraatGroups(r);
-          else r.skipValue();
-        }
-        r.endObject();
-        if (s == sura && a == ayah && groups != null) {
-          out.addAll(groups);
-          found = true;
-        }
-      }
-      if (!found) r.endArray();
+      out = readQiraatRoot(r, sura, ayah);
       r.close();
-    } catch (Throwable ignored) {
+    } catch (Throwable e) {
+      // A parse failure is reported, never cached: the next open retries and the sheet says so.
+      qiraatError = String.valueOf(e);
+      out = new ArrayList<QiraatGroup>();
     } finally {
       try { if (in != null) in.close(); } catch (Throwable ignored) {}
     }
+    return out;
+  }
+
+  /**
+   * The Quranpedia dumps wrap everything in {"license":…,"schema":…,"data":[…]}; a bare array is
+   * also accepted so an unwrapped dump keeps working. Reading the envelope as if it were the list
+   * is what made this tab empty for every ayah.
+   */
+  private static List<QiraatGroup> readQiraatRoot(JsonReader r, int sura, int ayah)
+      throws java.io.IOException {
+    List<QiraatGroup> out = new ArrayList<QiraatGroup>();
+    if (r.peek() == android.util.JsonToken.BEGIN_OBJECT) {
+      r.beginObject();
+      while (r.hasNext()) {
+        String name = r.nextName();
+        if ("data".equals(name)) {
+          out = readQiraatAyahList(r, sura, ayah);
+        } else {
+          r.skipValue();
+        }
+      }
+      r.endObject();
+      return out;
+    }
+    return readQiraatAyahList(r, sura, ayah);
+  }
+
+  /** Scans the array of {surah, ayah, qiraat} entries for the one ayah asked about. */
+  private static List<QiraatGroup> readQiraatAyahList(JsonReader r, int sura, int ayah)
+      throws java.io.IOException {
+    List<QiraatGroup> out = new ArrayList<QiraatGroup>();
+    r.beginArray();
+    boolean found = false;
+    while (!found && r.hasNext()) {
+      int s = -1, a = -1;
+      List<QiraatGroup> groups = null;
+      r.beginObject();
+      while (r.hasNext()) {
+        String name = r.nextName();
+        if ("surah".equals(name)) s = r.nextInt();
+        else if ("ayah".equals(name)) a = r.nextInt();
+        else if ("qiraat".equals(name)) groups = readQiraatGroups(r);
+        else r.skipValue();
+      }
+      r.endObject();
+      if (s == sura && a == ayah && groups != null) {
+        out.addAll(groups);
+        found = true;
+      }
+    }
+    if (!found) {
+      while (r.hasNext()) r.skipValue();
+    }
+    r.endArray();
     return out;
   }
 
@@ -448,12 +487,25 @@ public final class QuranWordInfo {
     return groups;
   }
 
+  /**
+   * One entry of a variant's "rewayat": {"rawi": {"full_name":…,"name":…}, "audio":…}. The
+   * name lives inside the nested "rawi" object; reading it at the top level returned nothing.
+   */
   private static String readRawiName(JsonReader r) throws java.io.IOException {
     String full = "", name = "";
     r.beginObject();
     while (r.hasNext()) {
       String n = r.nextName();
-      if ("full_name".equals(n)) full = r.nextString();
+      if ("rawi".equals(n)) {
+        r.beginObject();
+        while (r.hasNext()) {
+          String n2 = r.nextName();
+          if ("full_name".equals(n2)) full = r.nextString();
+          else if ("name".equals(n2)) name = r.nextString();
+          else r.skipValue();
+        }
+        r.endObject();
+      } else if ("full_name".equals(n)) full = r.nextString();
       else if ("name".equals(n)) name = r.nextString();
       else r.skipValue();
     }
@@ -465,64 +517,162 @@ public final class QuranWordInfo {
 
   private static Map<Integer, String> warshCache;
 
+  /** Why the last read of a Quranpedia dump produced nothing, or null when it parsed. */
+  private static String qiraatError;
+  private static String warshError;
+
+  public static String qiraatError() { return qiraatError; }
+
+  public static String warshError() { return warshError; }
+
   private static synchronized Map<Integer, String> warshMap(Context c) {
     if (warshCache != null) return warshCache;
+    warshError = null;
     Map<Integer, String> map = new HashMap<Integer, String>();
+    boolean ok = false;
     InputStream in = null;
     try {
       in = new GZIPInputStream(new BufferedInputStream(c.getAssets().open(WARSH_ASSET), 65536));
       JsonReader r = new JsonReader(new InputStreamReader(in, "UTF-8"));
-      r.beginArray();
-      while (r.hasNext()) {
-        // Lenient parse: the text is the longest string field; the join key is number_in_hafs
-        // (an array of global Hafs ayah numbers — the dump's own number counts the Basmala
-        // as ayah 1 of every surah, so it must NOT be used as the key).
-        List<Integer> ids = null;
-        String text = null;
-        r.beginObject();
-        while (r.hasNext()) {
-          String name = r.nextName();
-          if ("number_in_hafs".equals(name)) {
-            ids = new ArrayList<Integer>();
-            r.beginArray();
-            while (r.hasNext()) {
-              try { ids.add(r.nextInt()); } catch (Throwable e) { r.skipValue(); }
-            }
-            r.endArray();
-          } else {
-            try {
-              String v = r.nextString();
-              if (text == null || v.length() > text.length()) text = v;
-            } catch (Throwable e) {
-              r.skipValue();
-            }
-          }
-        }
-        r.endObject();
-        if (text != null && ids != null && !ids.isEmpty()) {
-          // Multi-element arrays happen at surah 1 (Basmala + Fatiha:1 share the entry):
-          // the last element is the ayah itself.
-          map.put(ids.get(ids.size() - 1), text);
-        }
-      }
-      r.endArray();
+      readWarshRoot(r, map);
       r.close();
-    } catch (Throwable ignored) {
+      ok = !map.isEmpty();
+      if (!ok) warshError = "no ayah text in " + WARSH_ASSET;
+    } catch (Throwable e) {
+      warshError = String.valueOf(e);
+      ok = false;
     } finally {
       try { if (in != null) in.close(); } catch (Throwable ignored) {}
     }
-    warshCache = map;
+    // Only a real parse is cached: a failure must not become a permanently empty answer.
+    if (ok) warshCache = map;
     return map;
+  }
+
+  /**
+   * The dump is {"license":..,"schema":..,"data":{"name":"...","surahs":[...]}}; some dumps carry
+   * a list of mushafs under "data" instead. Reading the envelope as a list of ayahs is what made
+   * the Warsh card empty for every ayah.
+   */
+  private static void readWarshRoot(JsonReader r, Map<Integer, String> map)
+      throws java.io.IOException {
+    if (r.peek() == android.util.JsonToken.BEGIN_OBJECT) {
+      r.beginObject();
+      while (r.hasNext()) {
+        String name = r.nextName();
+        if ("data".equals(name)) readWarshData(r, map);
+        else r.skipValue();
+      }
+      r.endObject();
+      return;
+    }
+    readWarshData(r, map);
+  }
+
+  /** "data" is one mushaf object, or an array of them. */
+  private static void readWarshData(JsonReader r, Map<Integer, String> map)
+      throws java.io.IOException {
+    android.util.JsonToken t = r.peek();
+    if (t == android.util.JsonToken.BEGIN_ARRAY) {
+      r.beginArray();
+      while (r.hasNext()) readWarshMushaf(r, map);
+      r.endArray();
+    } else if (t == android.util.JsonToken.BEGIN_OBJECT) {
+      readWarshMushaf(r, map);
+    } else {
+      r.skipValue();
+    }
+  }
+
+  /** One mushaf: its own Basmala, then its "surahs" array. */
+  private static void readWarshMushaf(JsonReader r, Map<Integer, String> map)
+      throws java.io.IOException {
+    String bismillah = null;
+    r.beginObject();
+    while (r.hasNext()) {
+      String name = r.nextName();
+      if ("bismillah".equals(name)) bismillah = r.nextString();
+      else if ("surahs".equals(name)) {
+        r.beginArray();
+        while (r.hasNext()) readWarshSurah(r, map);
+        r.endArray();
+      } else {
+        r.skipValue();
+      }
+    }
+    r.endObject();
+    // The dump's own Basmala is the Warsh reading of al-Fatiha 1:1 (which Hafs counts as ayah 1).
+    if (bismillah != null && bismillah.length() > 0) map.put(1000 + 1, bismillah);
+  }
+
+  /** One entry of the dump's "ayahs": the text plus the Hafs ayah numbers it covers. */
+  private static final class WarshAyah {
+    List<Integer> ids;
+    String text;
+  }
+
+  /**
+   * One surah. number_in_hafs is the surah-local Hafs ayah number of the text: several numbers on
+   * one entry mean one Warsh ayah covers several Hafs ayat, and a repeated number means Warsh
+   * splits one Hafs ayah into two, so the parts are joined in dump order.
+   */
+  private static void readWarshSurah(JsonReader r, Map<Integer, String> map)
+      throws java.io.IOException {
+    int sid = -1;
+    List<WarshAyah> ayahs = new ArrayList<WarshAyah>();
+    r.beginObject();
+    while (r.hasNext()) {
+      String name = r.nextName();
+      if ("id".equals(name)) sid = r.nextInt();
+      else if ("ayahs".equals(name)) {
+        r.beginArray();
+        while (r.hasNext()) {
+          WarshAyah a = readWarshAyah(r);
+          if (a != null) ayahs.add(a);
+        }
+        r.endArray();
+      } else {
+        r.skipValue();
+      }
+    }
+    r.endObject();
+    if (sid <= 0) return;
+    for (WarshAyah a : ayahs) {
+      for (int hafs : a.ids) {
+        if (hafs < 1) continue;
+        int key = sid * 1000 + hafs;
+        String prev = map.get(key);
+        map.put(key, prev == null ? a.text : prev + " " + a.text);
+      }
+    }
+  }
+
+  private static WarshAyah readWarshAyah(JsonReader r) throws java.io.IOException {
+    WarshAyah a = new WarshAyah();
+    r.beginObject();
+    while (r.hasNext()) {
+      String name = r.nextName();
+      if ("number_in_hafs".equals(name)) {
+        a.ids = new ArrayList<Integer>();
+        r.beginArray();
+        while (r.hasNext()) {
+          try { a.ids.add(r.nextInt()); } catch (Throwable e) { r.skipValue(); }
+        }
+        r.endArray();
+      } else if ("text".equals(name)) {
+        a.text = r.nextString();
+      } else {
+        r.skipValue();
+      }
+    }
+    r.endObject();
+    return (a.ids == null || a.ids.isEmpty() || a.text == null || a.text.length() == 0) ? null : a;
   }
 
   /** Full Warsh text of one ayah, or null when it is not in the dump. */
   public static String warshText(Context c, int sura, int ayah) {
     try {
-      QuranIndex q = quranIndex(c);
-      if (q == null) return null;
-      int gi = q.indexOf(sura, ayah);
-      if (gi < 0) return null;
-      return warshMap(c).get(gi + 1);
+      return warshMap(c).get(sura * 1000 + ayah);
     } catch (Throwable e) {
       return null;
     }

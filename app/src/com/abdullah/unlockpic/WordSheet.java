@@ -254,7 +254,10 @@ public class WordSheet extends Activity {
     LinearLayout card = Ui.card(this, tabContent, "القراءات");
     List<QuranWordInfo.QiraatGroup> groups = QuranWordInfo.qiraat(this, surah, ayah);
     if (groups.isEmpty()) {
-      card.addView(Ui.tv(this, "مفيش قراءات مسجّلة للآية دي في المصدر.", 14, Color.GRAY, false));
+      String err = QuranWordInfo.qiraatError();
+      card.addView(Ui.tv(this, err != null
+          ? "تعذّر قراءة ملف القراءات (صيغة غير متوقعة)."
+          : "مفيش قراءات مسجّلة للآية دي في المصدر.", 14, Color.GRAY, false));
     } else {
       for (QuranWordInfo.QiraatGroup g : groups) {
         boolean match = QuranWordData.phraseMatchesWord(g.phrase, tappedWord);
@@ -285,7 +288,10 @@ public class WordSheet extends Activity {
     String warsh = QuranWordInfo.warshText(this, surah, ayah);
     String hafs = QuranWordInfo.ayahText(this, surah, ayah);
     if (warsh == null || warsh.length() == 0) {
-      wc.addView(Ui.tv(this, "نص ورش مش متاح للآية دي في المصدر.", 14, Color.GRAY, false));
+      String err = QuranWordInfo.warshError();
+      wc.addView(Ui.tv(this, err != null
+          ? "تعذّر قراءة ملف مصحف ورش (صيغة غير متوقعة)."
+          : "نص ورش مش متاح للآية دي في المصدر.", 14, Color.GRAY, false));
     } else {
       boolean[] diff = QuranWordData.warshDiff(hafs, warsh);
       TextView t;
