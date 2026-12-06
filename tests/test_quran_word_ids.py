@@ -100,7 +100,8 @@ def main():
     with gzip.open(os.path.join(ROOT, "app/assets/quran/qiraat/qiraat.json.gz"),
                    "rt", encoding="utf-8") as f:
         qiraat = json.load(f)
-    q229 = [e for e in qiraat if e.get("surah") == 2 and e.get("ayah") == 229]
+    # qiraat.json.gz is an envelope {license, schema, data}; entries live in data.
+    q229 = [e for e in qiraat["data"] if e.get("surah") == 2 and e.get("ayah") == 229]
     check(len(q229) == 1, "qiraat has a 2:229 entry")
     check(len(q229[0].get("qiraat", [])) >= 1, "qiraat 2:229 has variant groups")
 
@@ -108,7 +109,9 @@ def main():
     with gzip.open(os.path.join(ROOT, "app/assets/quran/qiraat/mushafs-4.json.gz"),
                    "rt", encoding="utf-8") as f:
         warsh = json.load(f)
-    w229 = [e for e in warsh if 236 in (e.get("number_in_hafs") or [])]
+    # mushafs-4.json.gz is an envelope; ayahs live in data.surahs[].ayahs[].
+    warsh_ayahs = [a for s in warsh["data"]["surahs"] for a in s.get("ayahs", [])]
+    w229 = [e for e in warsh_ayahs if 236 in (e.get("number_in_hafs") or [])]
     check(len(w229) == 1, "warsh dump has exactly one entry with number_in_hafs 236")
     check(len(w229[0].get("text", "")) > 0, "warsh 2:229 text is present")
 
