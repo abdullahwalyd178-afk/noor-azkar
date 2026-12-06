@@ -13,7 +13,7 @@ import sqlite3
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DB = os.path.join(ROOT, "app", "assets", "wahy", "The_Holy_Quran.db")
+DB = os.path.join(ROOT, "data", "wahy", "The_Holy_Quran.db")
 OUT = os.path.join(ROOT, "app", "src", "com", "abdullah", "unlockpic", "QuranQuarters.java")
 
 HEADER = """package com.abdullah.unlockpic;

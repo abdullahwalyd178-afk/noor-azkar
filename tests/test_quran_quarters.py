@@ -11,7 +11,9 @@ import sqlite3
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DB = os.path.join(ROOT, "app", "assets", "wahy", "The_Holy_Quran.db")
+# The tracked copy. app/assets/wahy/ is a build-time staging area and is gitignored, so it
+# does not exist on a fresh CI checkout.
+DB = os.path.join(ROOT, "data", "wahy", "The_Holy_Quran.db")
 SRC = os.path.join(ROOT, "app", "src", "com", "abdullah", "unlockpic", "QuranQuarters.java")
 QURAN = os.path.join(ROOT, "app", "assets", "quran_uthmani.txt")
 
