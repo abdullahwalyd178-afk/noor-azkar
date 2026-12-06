@@ -16,6 +16,11 @@ import java.util.List;
  * The database holds one row per drawn glyph: page, line, order, the font code point, the glyph
  * type (1 = word, 2 = ayah marker, 6 = surah header), and the sura/ayah/word it belongs to. It is
  * copied from assets into internal storage once, then opened read-only.
+ *
+ * The glyph word_id is the Wahy DB's global word id (TB_Word.ID): wordNumberInAyah resolves it
+ * to the word's 1-based number inside its ayah, which is the key the morphology / MASAQ data
+ * uses. This is verified in CI by tests/test_quran_word_ids.py (2:229 has 46 distinct type-1
+ * word ids, matching the morphology word count).
  */
 public final class WahyGlyphs {
   public static final String ASSET = "wahy/quran_glyphs.db";
@@ -132,33 +137,11 @@ public final class WahyGlyphs {
     return 0;
   }
 
-  /** Arabic text of one word (by word id) from the bundled word table, or empty. */
-  public static String wordArabic(Context c, int wordId) {
-    return one(c, "SELECT arabic FROM word WHERE id = ?", wordId);
-  }
-
-  private static String one(Context c, String sql, int arg) {
-    if (!ensureReady(c)) return "";
-    SQLiteDatabase db = null;
-    Cursor cur = null;
-    try {
-      db = SQLiteDatabase.openDatabase(dbFile(c).getPath(), null, SQLiteDatabase.OPEN_READONLY);
-      cur = db.rawQuery(sql, new String[]{String.valueOf(arg)});
-      if (cur.moveToNext()) {
-        String s = cur.getString(0);
-        return s == null ? "" : s;
-      }
-    } catch (Throwable ignored) {
-    } finally {
-      if (cur != null) cur.close();
-      if (db != null) db.close();
-    }
-    return "";
-  }
-
   /**
    * 1-based number of a global word id inside its ayah (the key the morphology / MASAQ data
-   * uses), or -1 when the word id is not a word glyph of that ayah.
+   * uses), or -1 when the word id is not a word glyph of that ayah. Word ids are assigned in
+   * Quran order, so counting the distinct smaller ids of the ayah gives the position; the
+   * duplicate id 33535 (sura 15, ayah 7, the same word twice) resolves to the first occurrence.
    */
   public static int wordNumberInAyah(Context c, int sura, int ayah, int wordId) {
     if (wordId <= 0 || !ensureReady(c)) return -1;
@@ -185,7 +168,8 @@ public final class WahyGlyphs {
 
   /**
    * Global word ids of one ayah's word glyphs, in mushaf order (deduplicated). Used to fetch
-   * per-word recitation timings for the ayah.
+   * per-word recitation timings for the ayah. Ordered by page, line, ord — an ayah can span
+   * pages, so ordering by ord alone would interleave glyphs from different pages.
    */
   public static List<Integer> wordIdsForAyah(Context c, int sura, int ayah) {
     List<Integer> out = new ArrayList<Integer>();
@@ -194,7 +178,7 @@ public final class WahyGlyphs {
     Cursor cur = null;
     try {
       db = SQLiteDatabase.openDatabase(dbFile(c).getPath(), null, SQLiteDatabase.OPEN_READONLY);
-      cur = db.rawQuery("SELECT word_id FROM glyph WHERE sura = ? AND ayah = ? AND type = 1 ORDER BY ord",
+      cur = db.rawQuery("SELECT word_id FROM glyph WHERE sura = ? AND ayah = ? AND type = 1 ORDER BY page, line, ord",
           new String[]{String.valueOf(sura), String.valueOf(ayah)});
       while (cur.moveToNext()) {
         int id = cur.getInt(0);
@@ -207,5 +191,29 @@ public final class WahyGlyphs {
       if (db != null) db.close();
     }
     return out;
+  }
+
+  /** Arabic text of one word (by word id) from the bundled word table, or empty. */
+  public static String wordArabic(Context c, int wordId) {
+    return one(c, "SELECT arabic FROM word WHERE id = ?", wordId);
+  }
+
+  private static String one(Context c, String sql, int arg) {
+    if (!ensureReady(c)) return "";
+    SQLiteDatabase db = null;
+    Cursor cur = null;
+    try {
+      db = SQLiteDatabase.openDatabase(dbFile(c).getPath(), null, SQLiteDatabase.OPEN_READONLY);
+      cur = db.rawQuery(sql, new String[]{String.valueOf(arg)});
+      if (cur.moveToNext()) {
+        String s = cur.getString(0);
+        return s == null ? "" : s;
+      }
+    } catch (Throwable ignored) {
+    } finally {
+      if (cur != null) cur.close();
+      if (db != null) db.close();
+    }
+    return "";
   }
 }
