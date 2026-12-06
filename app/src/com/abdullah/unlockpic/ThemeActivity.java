@@ -106,7 +106,7 @@ public class ThemeActivity extends Activity {
     slp.setMargins(Store.dp(this, 10), Store.dp(this, 10), Store.dp(this, 10), 0);
     card.addView(swatch, slp);
     TextView t = Ui.tv(this, name + (sel ? "  ✓" : ""), 16,
-        sel ? (Store.dark(this) ? Store.theme(this)[2] : Store.theme(this)[1]) : Store.tx(this), true);
+        ColorContrast.readableForeground(T[0], T[1]), true);
     t.setGravity(Gravity.CENTER);
     t.setPadding(0, Store.dp(this, 10), 0, Store.dp(this, 12));
     card.addView(t);
