@@ -81,6 +81,8 @@ public class WirdActivity extends Activity {
         12, Color.GRAY, false));
     // ---- the khatma itself: where it started, when it ends, and one button to start a new one ----
     LinearLayout kc = Ui.card(this, root, "الختمة");
+    String kName = sp.getString(Wird.K_NAME, "");
+    if (kName.length() > 0) kc.addView(Ui.tv(this, "ختمة: " + kName, 15, Store.tx(this), true));
     kc.addView(Ui.tv(this, "ختمات مكتملة: " + sp.getInt(Wird.K_KHATMA, 0), 15, Store.tx(this), true));
     kc.addView(Ui.tv(this, "بدأت من صفحة " + sp.getInt(Wird.K_START, 1) + " • " + ppd
         + " صفحة في اليوم • هتختم يوم "
@@ -88,18 +90,12 @@ public class WirdActivity extends Activity {
         14, Store.tx2(this), false));
     kc.addView(Ui.tv(this, "مفيش زرار تشغيل: الختمة شغالة من أول ما تحدد الأيام وتبدأ تقرأ، وكل جزء بتدوس عليه «قرأته» بيوصل الورد لآخره.",
         12, Color.GRAY, false));
-    Button newK = Ui.btn(this, "ابدأ ختمة جديدة من صفحة 1", T[1], Color.WHITE);
-    newK.setOnClickListener(v -> new AlertDialog.Builder(this)
-        .setTitle("ختمة جديدة")
-        .setMessage("الختمة هتبدأ من صفحة 1، وخطة النهارده هتتحسب من جديد. عدد الختمات المكتملة مش هيتغير.")
-        .setPositiveButton("ابدأ", (dg, w) -> {
-          sp.edit().putInt(Wird.K_START, 1).apply();
-          Wird.replan(this);
-          build();
-          Toast.makeText(this, "الختمة الجديدة بتبدأ من صفحة 1", Toast.LENGTH_SHORT).show();
-        })
-        .setNegativeButton("إلغاء", null).show());
+    Button newK = Ui.btn(this, "ابدأ ختمة جديدة", T[1], Color.WHITE);
+    newK.setOnClickListener(v -> showCreateDialog());
     kc.addView(newK);
+    Button trackK = Ui.btn(this, "📊 متابعة الختمة", T[2], T[0]);
+    trackK.setOnClickListener(v -> showTrackingSheet());
+    kc.addView(trackK);
 
     // ---- bookmark preview ----
     String mark = sp.getString("wmark", "");
@@ -311,6 +307,243 @@ public class WirdActivity extends Activity {
 
     Ui.tint(root, this);
   }
+
+  /**
+   * Khatmah creation dialog (agreed design): name, scope (بالأجزاء/بالصفحات/بالسور), تحزيب الصحابة
+   * toggle, from/to range, duration in days, wird per session, reminder time. Writes the existing
+   * Wird prefs (K_START/K_DAYS/K_PARTS) plus the new khatmah prefs (name/scope/Sahaba/end/origin/date).
+   */
+  private void showCreateDialog() {
+    final int[] T = Store.theme(this);
+    final QuranIndex q = Wird.q(this);
+    LinearLayout content = new LinearLayout(this);
+    content.setOrientation(LinearLayout.VERTICAL);
+    content.setPadding(Store.dp(this, 18), Store.dp(this, 12), Store.dp(this, 18), Store.dp(this, 12));
+    content.addView(Ui.tv(this, "سيتم إنشاء علامة مرجعية مرتبطة بالختمة، يمكنك استخدامها لتتبع التقدم في الختمة.", 13, Color.GRAY, false));
+    final EditText nameIn = new EditText(this);
+    nameIn.setSingleLine(true);
+    java.util.Calendar nowCal = java.util.Calendar.getInstance();
+    int[] hij = HijriDate.toHijri(nowCal.get(java.util.Calendar.YEAR), nowCal.get(java.util.Calendar.MONTH) + 1, nowCal.get(java.util.Calendar.DAY_OF_MONTH));
+    nameIn.setText(sp.getString(Wird.K_NAME, "ختمتي - " + HijriDate.label(hij)));
+    content.addView(Ui.tv(this, "اسم الختمة", 14, Store.tx(this), true));
+    content.addView(nameIn);
+    content.addView(Ui.tv(this, "النطاق", 14, Store.tx(this), true));
+    final String[] scopes = {"بالأجزاء", "بالصفحات", "بالسور"};
+    final int[] scopeSel = {scopeIndex()};
+    final Spinner spinFrom = new Spinner(this);
+    final Spinner spinTo = new Spinner(this);
+    LinearLayout scopeRow = new LinearLayout(this);
+    scopeRow.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    final Button[] scopeBtns = new Button[3];
+    for (int i = 0; i < 3; i++) {
+      final int k = i;
+      Button b = new Button(this);
+      b.setText(scopes[i]);
+      b.setAllCaps(false);
+      b.setOnClickListener(v -> {
+        scopeSel[0] = k;
+        paintScope(scopeBtns, scopeSel[0]);
+        rebuildRange(spinFrom, spinTo, scopeSel[0]);
+        spinFrom.setSelection(0);
+        spinTo.setSelection(spinTo.getAdapter().getCount() - 1);
+      });
+      scopeRow.addView(b, new LinearLayout.LayoutParams(0, -2, 1f));
+      scopeBtns[i] = b;
+    }
+    content.addView(scopeRow);
+    LinearLayout rangeRow = new LinearLayout(this);
+    rangeRow.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    rangeRow.addView(Ui.tv(this, "من", 14, Store.tx(this), true));
+    rangeRow.addView(spinFrom, new LinearLayout.LayoutParams(0, -2, 1f));
+    rangeRow.addView(Ui.tv(this, "إلى", 14, Store.tx(this), true));
+    rangeRow.addView(spinTo, new LinearLayout.LayoutParams(0, -2, 1f));
+    content.addView(rangeRow);
+    final android.widget.CheckBox sahabaBox = new android.widget.CheckBox(this);
+    sahabaBox.setText("تحزيب الصحابة (تقسيم الأجزاء على حدود السور)");
+    sahabaBox.setChecked(sp.getBoolean(Wird.K_SAHABA, false));
+    sahabaBox.setTextColor(Store.tx(this));
+    content.addView(sahabaBox);
+    final int[] daysVal = {Math.max(7, Math.min(90, Wird.days(this)))};
+    final TextView daysTv = Ui.tv(this, "المدة (الأيام): " + daysVal[0], 15, Store.tx(this), true);
+    content.addView(daysTv);
+    SeekBar daysSb = new SeekBar(this);
+    daysSb.setMax(83);
+    daysSb.setProgress(daysVal[0] - 7);
+    daysSb.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+    daysSb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+      public void onProgressChanged(SeekBar s, int p, boolean user) { daysVal[0] = p + 7; daysTv.setText("المدة (الأيام): " + daysVal[0]); }
+      public void onStartTrackingTouch(SeekBar s) {}
+      public void onStopTrackingTouch(SeekBar s) {}
+    });
+    content.addView(daysSb);
+    final int[] partsVal = {Wird.parts(this)};
+    final TextView partsTv = Ui.tv(this, "كمية الورد (الجلسة): " + partsVal[0] + " جزء", 15, Store.tx(this), true);
+    content.addView(partsTv);
+    SeekBar partsSb = new SeekBar(this);
+    partsSb.setMax(7);
+    partsSb.setProgress(partsVal[0] - 1);
+    partsSb.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+    partsSb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+      public void onProgressChanged(SeekBar s, int p, boolean user) { partsVal[0] = p + 1; partsTv.setText("كمية الورد (الجلسة): " + partsVal[0] + " جزء"); }
+      public void onStartTrackingTouch(SeekBar s) {}
+      public void onStopTrackingTouch(SeekBar s) {}
+    });
+    content.addView(partsSb);
+    content.addView(Ui.tv(this, "أيام القراءة: كل يوم", 14, Store.tx2(this), false));
+    java.util.List<String> wt = Alarms.wirdTimes(this);
+    final int[] remind = {21 * 60 + 54};
+    if (!wt.isEmpty()) { int m = QuietHours.parse(wt.get(0)); if (m >= 0) remind[0] = m; }
+    final TextView remTv = Ui.tv(this, "وقت التذكير: " + PrayerTimes.fmt(remind[0] / 60.0), 15, Store.tx(this), true);
+    content.addView(remTv);
+    Button remBtn = Ui.btn(this, "تغيير وقت التذكير", 0xFFE6DCC3, T[0]);
+    remBtn.setOnClickListener(v -> {
+      new TimePickerDialog(this, (tp, h, m) -> {
+        remind[0] = h * 60 + m;
+        remTv.setText("وقت التذكير: " + PrayerTimes.fmt(remind[0] / 60.0));
+      }, remind[0] / 60, remind[0] % 60, true).show();
+    });
+    content.addView(remBtn);
+
+    paintScope(scopeBtns, scopeSel[0]);
+    rebuildRange(spinFrom, spinTo, scopeSel[0]);
+    int ks = sp.getInt(Wird.K_START, 1), ke = sp.getInt(Wird.K_END, QuranIndex.PAGES);
+    if (scopeSel[0] == 0) { spinFrom.setSelection(Math.max(0, juzOfPage(ks) - 1)); spinTo.setSelection(Math.max(0, juzOfPage(ke) - 1)); }
+    else if (scopeSel[0] == 1) { spinFrom.setSelection(Math.max(0, ks - 1)); spinTo.setSelection(Math.max(0, ke - 1)); }
+    else { spinFrom.setSelection(Math.max(0, surahOfPage(ks) - 1)); spinTo.setSelection(Math.max(0, surahOfPage(ke) - 1)); }
+
+    android.widget.ScrollView sv = new android.widget.ScrollView(this);
+    sv.addView(content);
+    new AlertDialog.Builder(this)
+        .setTitle("إنشاء ختمة")
+        .setView(sv)
+        .setPositiveButton("إنشاء", (dg, w) -> {
+          int fromVal = spinFrom.getSelectedItemPosition() + 1;
+          int toVal = spinTo.getSelectedItemPosition() + 1;
+          if (toVal < fromVal) toVal = fromVal;
+          int startPage, endPage;
+          if (scopeSel[0] == 0) { startPage = pageOfJuzStart(fromVal); endPage = pageOfJuzEnd(toVal); }
+          else if (scopeSel[0] == 1) { startPage = fromVal; endPage = toVal; }
+          else { startPage = q.pageOfSurah(fromVal); endPage = pageOfSurahEnd(toVal); }
+          String name = nameIn.getText().toString().trim();
+          if (name.length() == 0) name = "ختمتي";
+          String scopeKey = scopeSel[0] == 0 ? "parts" : (scopeSel[0] == 1 ? "pages" : "surahs");
+          sp.edit()
+              .putString(Wird.K_NAME, name)
+              .putString(Wird.K_SCOPE, scopeKey)
+              .putBoolean(Wird.K_SAHABA, sahabaBox.isChecked())
+              .putInt(Wird.K_END, endPage)
+              .putInt(Wird.K_ORIGIN, startPage)
+              .putString(Wird.K_START_DATE, Store.today())
+              .putInt(Wird.K_START, startPage)
+              .putInt(Wird.K_DAYS, daysVal[0])
+              .putInt(Wird.K_PARTS, partsVal[0])
+              .apply();
+          String rt = String.format(java.util.Locale.US, "%02d:%02d", remind[0] / 60, remind[0] % 60);
+          java.util.List<String> times = new java.util.ArrayList<String>(Alarms.wirdTimes(this));
+          if (!times.contains(rt)) { times.add(rt); java.util.Collections.sort(times); Alarms.setWirdTimes(this, times); }
+          Wird.replan(this);
+          build();
+          Toast.makeText(this, "اتعملت الختمة: " + name, Toast.LENGTH_SHORT).show();
+        })
+        .setNegativeButton("إلغاء", null)
+        .show();
+  }
+
+  /** Khatmah tracking sheet (agreed design): name, range, commitment, progress, current wird, "أتممت الورد ✓". */
+  private void showTrackingSheet() {
+    final int[] T = Store.theme(this);
+    final QuranIndex q = Wird.q(this);
+    int origin = sp.getInt(Wird.K_ORIGIN, sp.getInt(Wird.K_START, 1));
+    origin = Math.max(1, Math.min(QuranIndex.PAGES, origin));
+    int endPage = sp.getInt(Wird.K_END, QuranIndex.PAGES);
+    if (endPage < origin) endPage = QuranIndex.PAGES;
+    String name = sp.getString(Wird.K_NAME, "ختمتي");
+    int total = endPage - origin + 1;
+    WirdPlan.Day d = Wird.today(this);
+    int[] st = Wird.statuses(this, Store.today(), d.partCount());
+    int readParts = WirdProgress.readCount(st);
+    int ppd = Wird.pagesPerDay(this);
+    // pages done: fully-read days moved K_START forward from the origin, plus today's read share
+    int donePages = Math.max(0, sp.getInt(Wird.K_START, 1) - origin) + (readParts * ppd / Math.max(1, d.partCount()));
+    donePages = Math.min(total, donePages);
+    int progress = total > 0 ? donePages * 100 / total : 0;
+    int elapsed = daysBetween(sp.getString(Wird.K_START_DATE, ""), Store.today());
+    int expected = Math.min(total, (elapsed + 1) * ppd);
+    int behindPages = expected - donePages;
+    int behindSessions = behindPages > 0 ? (int) Math.ceil(behindPages / (double) Math.max(1, ppd)) : 0;
+    int cur = WirdProgress.currentPart(st);
+
+    LinearLayout root = new LinearLayout(this);
+    root.setOrientation(LinearLayout.VERTICAL);
+    root.setPadding(Store.dp(this, 18), Store.dp(this, 12), Store.dp(this, 18), Store.dp(this, 12));
+    root.addView(Ui.tv(this, name, 18, Store.tx(this), true));
+    root.addView(Ui.tv(this, "النطاق: من " + q.ref(q.firstOnPage(origin)) + " إلى " + q.ref(q.lastOnPage(endPage)), 14, Store.tx2(this), false));
+    if (behindSessions > 0) {
+      root.addView(Ui.tv(this, "الالتزام: متأخر (" + behindSessions + " جلسة)", 15, 0xFFC0392B, true));
+    } else {
+      root.addView(Ui.tv(this, "الالتزام: ملتزم ✓", 15, 0xFF2E9E5B, true));
+    }
+    root.addView(Ui.tv(this, "التقدم: " + progress + "٪  (" + donePages + " من " + total + " صفحة)", 15, Store.tx(this), true));
+    ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+    pb.setMax(100); pb.setProgress(progress);
+    pb.getProgressDrawable().setColorFilter(T[2], android.graphics.PorterDuff.Mode.SRC_IN);
+    root.addView(pb);
+    if (cur < 0) {
+      root.addView(Ui.tv(this, "الورد الحالي: خلصت ورد اليوم ✓", 15, T[0], true));
+    } else {
+      int[] part = d.part(cur);
+      root.addView(Ui.tv(this, "الورد الحالي: صفحة " + d.startPage + " – " + d.endPage + "  •  موضعك: " + q.ref(part[0]), 15, Store.tx(this), true));
+    }
+    root.addView(Ui.tv(this, "ختمات مكتملة: " + sp.getInt(Wird.K_KHATMA, 0), 14, Store.tx2(this), false));
+    new AlertDialog.Builder(this)
+        .setTitle("متابعة الختمة")
+        .setView(root)
+        .setPositiveButton("أتممت الورد ✓", (dg, w) -> {
+          for (int i = 0; i < d.partCount(); i++) Wird.setStatus(this, i, WirdProgress.READ);
+          build();
+          Toast.makeText(this, "تقبّل الله. بكرة تبدأ من صفحة " + Wird.tomorrowStart(this), Toast.LENGTH_LONG).show();
+        })
+        .setNegativeButton("إغلاق", null)
+        .show();
+  }
+
+  /** Whole days from "yyyy-MM-dd" a to b (0 when either is missing or unparsable). */
+  private static int daysBetween(String a, String b) {
+    try {
+      java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+      long d = (f.parse(b).getTime() - f.parse(a).getTime()) / 86400000L;
+      return (int) Math.max(0, d);
+    } catch (Exception e) { return 0; }
+  }
+
+  private int scopeIndex() {
+    String s = sp.getString(Wird.K_SCOPE, "parts");
+    if ("pages".equals(s)) return 1;
+    if ("surahs".equals(s)) return 2;
+    return 0;
+  }
+
+  private void paintScope(Button[] btns, int sel) {
+    for (int i = 0; i < btns.length; i++) {
+      btns[i].setBackground(Store.box(sel == i ? Store.theme(this)[2] : (Store.dark(this) ? 0xFF343B4D : 0xFFEFE8D8), 16, this, 0, 0));
+      btns[i].setTextColor(sel == i ? Color.WHITE : Store.tx(this));
+    }
+  }
+
+  private void rebuildRange(Spinner from, Spinner to, int scope) {
+    java.util.List<String> items = new java.util.ArrayList<String>();
+    if (scope == 0) { for (int j = 1; j <= QuranIndex.JUZ; j++) items.add("الجزء " + j); }
+    else if (scope == 1) { for (int p = 1; p <= QuranIndex.PAGES; p++) items.add("صفحة " + p); }
+    else { QuranIndex q = Wird.q(this); for (int s = 1; s <= QuranIndex.SURAHS; s++) items.add(s + ". " + q.surahLabel(s)); }
+    from.setAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, items));
+    to.setAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, new java.util.ArrayList<String>(items)));
+  }
+
+  private int juzOfPage(int page) { QuranIndex q = Wird.q(this); return q.juz[q.firstOnPage(page)]; }
+  private int surahOfPage(int page) { QuranIndex q = Wird.q(this); return q.surah[q.firstOnPage(page)]; }
+  private int pageOfJuzStart(int juz) { QuranIndex q = Wird.q(this); for (int i = 0; i < q.count; i++) if (q.juz[i] == juz) return q.page[i]; return 1; }
+  private int pageOfJuzEnd(int juz) { QuranIndex q = Wird.q(this); int p = QuranIndex.PAGES; for (int i = 0; i < q.count; i++) if (q.juz[i] == juz) p = q.page[i]; return p; }
+  private int pageOfSurahEnd(int s) { QuranIndex q = Wird.q(this); int p = q.pageOfSurah(s); for (int i = 0; i < q.count; i++) if (q.surah[i] == s) p = q.page[i]; return p; }
 
   /** Plays the part ayah by ayah (streaming), stopping at the end of the part. */
   private void playPart(final int from, final int to) {

@@ -86,6 +86,10 @@ public class QuranReaderActivity extends Activity {
     });
     controls.addView(goSurah);
 
+    Button pickSurah = Ui.btn(this, "🔍 اختر السورة / الجزء", Store.theme(this)[2], Store.theme(this)[0]);
+    pickSurah.setOnClickListener(v -> showSurahPicker());
+    controls.addView(pickSurah);
+
     pageInput = new EditText(this);
     pageInput.setSingleLine(true);
     pageInput.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
@@ -157,6 +161,114 @@ public class QuranReaderActivity extends Activity {
     if (getIntent().getBooleanExtra("play", false) && targetIndex >= 0) {
       QuranAudio.play(this, targetIndex, null);
     }
+  }
+
+  /**
+   * Surah picker dialog (agreed design): tabs السور / الأجزاء + search. Surah rows show the name,
+   * ayah count and start page; juz' rows show the starting ayah and page. The second tab lists
+   * the 30 juz' starts — true 240-rub' boundaries are not on the branch, so they are not claimed.
+   */
+  private void showSurahPicker() {
+    final int[] T = Store.theme(this);
+    final int[] counts = new int[QuranIndex.SURAHS + 1];
+    for (int i = 0; i < index.count; i++) counts[index.surah[i]]++;
+    final int[] juzFirst = new int[QuranIndex.JUZ + 1];
+    java.util.Arrays.fill(juzFirst, -1);
+    for (int i = 0; i < index.count; i++) if (juzFirst[index.juz[i]] < 0) juzFirst[index.juz[i]] = i;
+    final int curSurah = index.surah[index.firstOnPage(page)];
+    final int curJuz = index.juz[index.firstOnPage(page)];
+
+    LinearLayout root = new LinearLayout(this);
+    root.setOrientation(LinearLayout.VERTICAL);
+    root.setPadding(Store.dp(this, 16), Store.dp(this, 12), Store.dp(this, 16), Store.dp(this, 12));
+    LinearLayout tabs = new LinearLayout(this);
+    tabs.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    final Button tabSurah = new Button(this); tabSurah.setText("السور"); tabSurah.setAllCaps(false);
+    final Button tabJuz = new Button(this); tabJuz.setText("الأجزاء"); tabJuz.setAllCaps(false);
+    tabs.addView(tabSurah, new LinearLayout.LayoutParams(0, -2, 1f));
+    tabs.addView(tabJuz, new LinearLayout.LayoutParams(0, -2, 1f));
+    root.addView(tabs);
+    final android.widget.EditText search = new android.widget.EditText(this);
+    search.setSingleLine(true);
+    search.setHint("ابحث عن سورة");
+    root.addView(search);
+    final android.widget.ScrollView sv = new android.widget.ScrollView(this);
+    final LinearLayout list = new LinearLayout(this);
+    list.setOrientation(LinearLayout.VERTICAL);
+    sv.addView(list);
+    root.addView(sv, new LinearLayout.LayoutParams(-1, Store.dp(this, 380)));
+
+    final int[] tab = {0};
+    final String[] query = {""};
+    final android.app.AlertDialog[] holder = new android.app.AlertDialog[1];
+    final Runnable rebuild = new Runnable() {
+      public void run() {
+        list.removeAllViews();
+        String qn = Store.normArabic(query[0].trim());
+        if (tab[0] == 0) {
+          for (int s = 1; s <= QuranIndex.SURAHS; s++) {
+            if (qn.length() > 0 && !Store.normArabic(index.surahLabel(s)).contains(qn)
+                && !String.valueOf(s).contains(qn)) continue;
+            final int pg = index.pageOfSurah(s);
+            LinearLayout row = new LinearLayout(QuranReaderActivity.this);
+            row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            row.setPadding(Store.dp(QuranReaderActivity.this, 10), Store.dp(QuranReaderActivity.this, 12), Store.dp(QuranReaderActivity.this, 10), Store.dp(QuranReaderActivity.this, 12));
+            boolean sel = s == curSurah;
+            row.setBackground(Store.box(sel ? T[2] : (Store.dark(QuranReaderActivity.this) ? 0xFF222733 : 0xFFF6EFE2), 14, QuranReaderActivity.this, sel ? T[0] : 0, sel ? 2 : 0));
+            TextView nm = Ui.tv(QuranReaderActivity.this, s + ". " + index.surahLabel(s), 16, sel ? Color.WHITE : Store.tx(QuranReaderActivity.this), sel);
+            row.addView(nm, new LinearLayout.LayoutParams(0, -2, 1f));
+            row.addView(Ui.tv(QuranReaderActivity.this, counts[s] + " آية  •  ص " + pg, 13, sel ? Color.WHITE : Store.tx2(QuranReaderActivity.this), false));
+            row.setOnClickListener(v -> { setPage(pg); if (holder[0] != null) holder[0].dismiss(); });
+            LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
+            rl.topMargin = Store.dp(QuranReaderActivity.this, 6);
+            list.addView(row, rl);
+          }
+        } else {
+          for (int j = 1; j <= QuranIndex.JUZ; j++) {
+            if (qn.length() > 0 && !String.valueOf(j).contains(qn)
+                && !Store.normArabic(index.surahLabel(index.surah[juzFirst[j]])).contains(qn)) continue;
+            final int pg = index.page[juzFirst[j]];
+            LinearLayout row = new LinearLayout(QuranReaderActivity.this);
+            row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            row.setPadding(Store.dp(QuranReaderActivity.this, 10), Store.dp(QuranReaderActivity.this, 12), Store.dp(QuranReaderActivity.this, 10), Store.dp(QuranReaderActivity.this, 12));
+            boolean sel = j == curJuz;
+            row.setBackground(Store.box(sel ? T[2] : (Store.dark(QuranReaderActivity.this) ? 0xFF222733 : 0xFFF6EFE2), 14, QuranReaderActivity.this, sel ? T[0] : 0, sel ? 2 : 0));
+            TextView nm = Ui.tv(QuranReaderActivity.this, "الجزء " + j, 16, sel ? Color.WHITE : Store.tx(QuranReaderActivity.this), sel);
+            row.addView(nm, new LinearLayout.LayoutParams(0, -2, 1f));
+            row.addView(Ui.tv(QuranReaderActivity.this, "يبدأ من " + index.ref(juzFirst[j]) + "  •  ص " + pg, 13, sel ? Color.WHITE : Store.tx2(QuranReaderActivity.this), false));
+            row.setOnClickListener(v -> { setPage(pg); if (holder[0] != null) holder[0].dismiss(); });
+            LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
+            rl.topMargin = Store.dp(QuranReaderActivity.this, 6);
+            list.addView(row, rl);
+          }
+        }
+        if (list.getChildCount() == 0) list.addView(Ui.tv(QuranReaderActivity.this, "مفيش نتيجة مطابقة.", 14, Store.tx2(QuranReaderActivity.this), false));
+      }
+    };
+    Runnable paintTabs = new Runnable() {
+      public void run() {
+        tabSurah.setBackground(Store.box(tab[0] == 0 ? T[2] : (Store.dark(QuranReaderActivity.this) ? 0xFF343B4D : 0xFFEFE8D8), 16, QuranReaderActivity.this, 0, 0));
+        tabSurah.setTextColor(tab[0] == 0 ? Color.WHITE : Store.tx(QuranReaderActivity.this));
+        tabJuz.setBackground(Store.box(tab[0] == 1 ? T[2] : (Store.dark(QuranReaderActivity.this) ? 0xFF343B4D : 0xFFEFE8D8), 16, QuranReaderActivity.this, 0, 0));
+        tabJuz.setTextColor(tab[0] == 1 ? Color.WHITE : Store.tx(QuranReaderActivity.this));
+      }
+    };
+    tabSurah.setOnClickListener(v -> { tab[0] = 0; search.setHint("ابحث عن سورة"); paintTabs.run(); rebuild.run(); });
+    tabJuz.setOnClickListener(v -> { tab[0] = 1; search.setHint("ابحث برقم الجزء أو السورة"); paintTabs.run(); rebuild.run(); });
+    search.addTextChangedListener(new android.text.TextWatcher() {
+      public void beforeTextChanged(CharSequence s, int st, int c, int a) {}
+      public void onTextChanged(CharSequence s, int st, int b, int c) { query[0] = s.toString(); rebuild.run(); }
+      public void afterTextChanged(android.text.Editable s) {}
+    });
+    paintTabs.run();
+    android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(this)
+        .setTitle("اختر السورة")
+        .setView(root)
+        .setNegativeButton("إلغاء", null)
+        .create();
+    holder[0] = dialog;
+    rebuild.run();
+    dialog.show();
   }
 
   private int clampPage(int value) {

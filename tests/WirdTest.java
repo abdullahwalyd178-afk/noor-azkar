@@ -97,6 +97,38 @@ public final class WirdTest {
     eq("last day capped at 604", last.endPage, 604);
     eq("last day has 2 parts", last.partCount(), 2);
 
+    // sahaba-hizb split: new 5-arg overload (the 4-arg form is unchanged, it passes false)
+    WirdPlan.Day plain = WirdPlan.day(q, 48, 10, 2);
+    WirdPlan.Day sah = WirdPlan.day(q, 48, 10, 2, true);
+    eq("sahaba same range", sah.from * 100000L + sah.to, plain.from * 100000L + plain.to);
+    eq("sahaba part count", sah.partCount(), 2);
+    for (int p = 1; p < sah.partCount(); p++) {
+      int b = sah.parts[p][0];
+      ok("sahaba boundary is plain or a surah start", b == plain.parts[p][0] || q.surah[b] != q.surah[b - 1]);
+    }
+    // synthetic index: surah 2 ends at ayah 11, surah 3 starts at ayah 12; the plain split
+    // puts the boundary at 13, so the sahaba split must snap it back to the surah start (12)
+    StringBuilder tb = new StringBuilder();
+    tb.append("#s|1|الفاتحة\n#s|2|البقرة\n#s|3|آل عمران\n");
+    for (int a = 1; a <= 3; a++) tb.append("1|").append(a).append("|1|1|aaaaaaaaaa\n");
+    for (int a = 1; a <= 9; a++) tb.append("2|").append(a).append("|1|1|aaaaaaaaaa\n");
+    for (int a = 1; a <= 11; a++) tb.append("3|").append(a).append("|1|1|aaaaaaaaaa\n");
+    QuranIndex q2 = QuranIndex.parse(tb.toString());
+    eq("tiny index count", q2.count, 23);
+    WirdPlan.Day pl2 = WirdPlan.day(q2, 1, 2, 2);
+    WirdPlan.Day sh2 = WirdPlan.day(q2, 1, 2, 2, true);
+    eq("plain boundary is 13", pl2.parts[1][0], 13);
+    eq("sahaba snaps to surah start 12", sh2.parts[1][0], 12);
+    ok("sahaba parts contiguous", sh2.parts[0][0] == 0 && sh2.parts[0][1] + 1 == sh2.parts[1][0] && sh2.parts[1][1] == 22);
+    // no surah start anywhere: the sahaba split is exactly the plain split
+    StringBuilder tb1 = new StringBuilder();
+    tb1.append("#s|1|الفاتحة\n");
+    for (int a = 1; a <= 23; a++) tb1.append("1|").append(a).append("|1|1|aaaaaaaaaa\n");
+    QuranIndex q1 = QuranIndex.parse(tb1.toString());
+    WirdPlan.Day pl1 = WirdPlan.day(q1, 1, 2, 2);
+    WirdPlan.Day sh1 = WirdPlan.day(q1, 1, 2, 2, true);
+    eq("sahaba without nearby start equals plain", sh1.parts[1][0], pl1.parts[1][0]);
+
     // progress rules
     int[] st = {WirdProgress.UNREAD, WirdProgress.UNREAD, WirdProgress.UNREAD, WirdProgress.UNREAD};
     eq("current part starts 0", WirdProgress.currentPart(st), 0);
