@@ -129,6 +129,38 @@ public final class WirdTest {
     WirdPlan.Day sh1 = WirdPlan.day(q1, 1, 2, 2, true);
     eq("sahaba without nearby start equals plain", sh1.parts[1][0], pl1.parts[1][0]);
 
+    // khatmah range: the daily plan never runs past the khatmah's end page.
+    // A 1-100 khatmah over 30 days reads 4 pages a day (not 21 over the whole mushaf).
+    eq("range pages per day 30d/100p", WirdPlan.pagesPerDay(30, 100), 4);
+    WirdPlan.Day rd = WirdPlan.dayCapped(q, 95, 100, 21, 4, false);
+    eq("capped day start", rd.startPage, 95);
+    eq("capped day end is the range end", rd.endPage, 100);
+    eq("capped day parts", rd.partCount(), 4);
+    WirdPlan.Day rd2 = WirdPlan.dayCapped(q, 1, 100, 4, 4, false);
+    eq("capped day small range end", rd2.endPage, 4);
+    WirdPlan.Day rd3 = WirdPlan.dayCapped(q, 600, 604, 20, 2, false);
+    WirdPlan.Day plainLast = WirdPlan.day(q, 600, 20, 2);
+    eq("capped day whole mushaf equals day", rd3.endPage, plainLast.endPage);
+    eq("capped day same ayat as plain day", rd3.from * 100000L + rd3.to, plainLast.from * 100000L + plainLast.to);
+    eq("next start in range mid", WirdPlan.nextStartInRange(99, 1, 100), 100);
+    eq("next start in range wraps to origin", WirdPlan.nextStartInRange(100, 1, 100), 1);
+    eq("next start in range whole mushaf wraps", WirdPlan.nextStartInRange(604, 1, 604), 1);
+    // tracking stats: {donePages, progress, behindSessions}
+    int[] ts1 = WirdPlan.trackingStats(1, 100, 43, 4, 2, 4, 4, 10);
+    eq("tracking done pages", ts1[0], 44);
+    eq("tracking progress", ts1[1], 44);
+    eq("tracking on schedule", ts1[2], 0);
+    int[] ts2 = WirdPlan.trackingStats(1, 100, 1, 4, 0, 4, 4, 10);
+    eq("tracking nothing done", ts2[0], 0);
+    eq("tracking behind sessions", ts2[2], 11);
+    int[] ts3 = WirdPlan.trackingStats(50, 100, 60, 4, 4, 4, 4, 2);
+    eq("tracking ranged done", ts3[0], 14);
+    eq("tracking ranged progress", ts3[1], 27);
+    eq("tracking ranged on schedule", ts3[2], 0);
+    int[] ts4 = WirdPlan.trackingStats(1, 100, 97, 4, 4, 4, 4, 30);
+    eq("tracking done capped at total", ts4[0], 100);
+    eq("tracking progress capped", ts4[1], 100);
+
     // progress rules
     int[] st = {WirdProgress.UNREAD, WirdProgress.UNREAD, WirdProgress.UNREAD, WirdProgress.UNREAD};
     eq("current part starts 0", WirdProgress.currentPart(st), 0);

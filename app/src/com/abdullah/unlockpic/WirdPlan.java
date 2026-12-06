@@ -56,14 +56,48 @@ public final class WirdPlan {
    * form is unchanged: it calls this with sahabaHizb=false.
    */
   public static Day day(QuranIndex q, int startPage, int pagesPerDay, int parts, boolean sahabaHizb) {
+    return dayCapped(q, startPage, QuranIndex.PAGES, pagesPerDay, parts, sahabaHizb);
+  }
+
+  /**
+   * Like day(), but the day never runs past rangeEnd (the khatmah's last page): a ranged
+   * khatmah reads only inside its range and finishes at its own end instead of page 604.
+   * day() is exactly dayCapped(..., PAGES, ...) — its behaviour is unchanged.
+   */
+  public static Day dayCapped(QuranIndex q, int startPage, int rangeEnd, int pagesPerDay, int parts, boolean sahabaHizb) {
     int total = QuranIndex.PAGES;
-    int sp = Math.max(1, Math.min(total, startPage));
-    int ep = Math.max(sp, Math.min(total, sp + Math.max(1, pagesPerDay) - 1));
+    int cap = Math.max(1, Math.min(total, rangeEnd));
+    int sp = Math.max(1, Math.min(cap, startPage));
+    int ep = Math.max(sp, Math.min(cap, sp + Math.max(1, pagesPerDay) - 1));
     int from = q.firstOnPage(sp), to = q.lastOnPage(ep);
     if (to < from) to = from;
     int k = Math.max(1, Math.min(MAX_PARTS, parts));
     if (!sahabaHizb) return new Day(sp, ep, from, to, split(q.weight, from, to, k));
     return new Day(sp, ep, from, to, splitSahaba(q, from, to, k));
+  }
+
+  /** Start page of the next day inside [rangeStart, rangeEnd]: after the last page the range restarts (a new khatmah). */
+  public static int nextStartInRange(int endPage, int rangeStart, int rangeEnd) {
+    if (endPage >= rangeEnd) return Math.max(1, rangeStart);
+    return Math.max(1, endPage + 1);
+  }
+
+  /**
+   * Khatmah tracking numbers, pure: {donePages, progressPercent, behindSessions}.
+   * done = pages of fully-read past days (K_START moved past them) + today's read share,
+   * where today's share uses the day's real page count, not the planned rate, so the last
+   * (shorter) day of a khatmah cannot over-count. behind = sessions behind the plan,
+   * from the elapsed days since the khatmah started.
+   */
+  public static int[] trackingStats(int origin, int end, int khatmahStart, int dayPages, int readParts, int partCount, int ppd, int elapsedDays) {
+    int total = Math.max(1, end - origin + 1);
+    int done = Math.max(0, khatmahStart - origin) + (dayPages * readParts / Math.max(1, partCount));
+    done = Math.max(0, Math.min(total, done));
+    int progress = done * 100 / total;
+    int expected = Math.min(total, (elapsedDays + 1) * Math.max(1, ppd));
+    int behindPages = expected - done;
+    int behind = behindPages > 0 ? (int) Math.ceil(behindPages / (double) Math.max(1, ppd)) : 0;
+    return new int[]{done, progress, behind};
   }
 
   /** Splits [from,to] into k contiguous non-empty runs, snapping internal boundaries to nearby surah starts. */
