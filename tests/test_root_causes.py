@@ -206,6 +206,18 @@ class PackagedClipTests(unittest.TestCase):
         self.assertIn("runOnUiThread", onCreate)
         self.assertNotIn("    load();\n    build();\n    show();", code)
 
+    def test_the_riyad_reader_fills_its_sharh_off_the_ui_thread(self):
+        # RiyadReadActivity scans the 7.8 MB sharh file once per step in the book and once per tap on
+        # the شرح tab. Both scans used to run on the UI thread.
+        code = read("RiyadReadActivity.java")
+        self.assertIn('"riad-sharh-load"', code)
+        self.assertIn('"riad-sharh-dialog"', code)
+        meaning = code.split("private void updateMeaning()", 1)[1].split("private void step(", 1)[0]
+        self.assertIn("new Thread(new Runnable()", meaning)
+        self.assertIn("runOnUiThread", meaning)
+        self.assertIn("token != meaningToken", meaning)
+        self.assertNotIn("meaningText.setText(text);", code)
+
     def test_a_bundled_pdf_that_is_absent_says_so(self):
         pdf = read("PdfActivity.java")
         self.assertIn("FileNotFoundException missing", pdf)

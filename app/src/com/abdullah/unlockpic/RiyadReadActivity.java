@@ -62,6 +62,9 @@ public class RiyadReadActivity extends Activity {
 
   private TextView meaningText;
 
+  /** Guards the sharh card against a late worker result for a hadith the reader already left. */
+  private int meaningToken;
+
   private TextView star;
 
   private EditText query;
@@ -412,16 +415,27 @@ public class RiyadReadActivity extends Activity {
     return sb.toString();
   }
 
-  /** The "الشرح" tab: the attached sharh entry with its source, or the honest gap note. */
+  /**
+   * The "الشرح" tab: the attached sharh entry with its source, or the honest gap note. Looking it up
+   * means scanning the 7.8 MB sharh file, so it runs on a worker thread and the dialog opens with
+   * the answer instead of freezing the tap.
+   */
   private void showSharah() {
     if (nums.length == 0) return;
-    String json = Assets.text(this, HadithSharah.ASSET);
-    String text = sharhText(json, nums[idx]);
-    if (text.length() > 0) {
-      say(text);
-    } else {
-      say(HadithSharah.missingNote(HadithSharah.COLLECTION_RIYAD));
-    }
+    final int want = nums[idx];
+    new Thread(new Runnable() {
+      public void run() {
+        String json = Assets.text(RiyadReadActivity.this, HadithSharah.ASSET);
+        String text = sharhText(json, want);
+        final String shown = text.length() > 0 ? text : HadithSharah.missingNote(HadithSharah.COLLECTION_RIYAD);
+        runOnUiThread(new Runnable() {
+          public void run() {
+            if (isFinishing() || isDestroyed()) return;
+            say(shown);
+          }
+        });
+      }
+    }, "riad-sharh-dialog").start();
   }
 
   private void showInfo() {
@@ -609,16 +623,29 @@ public class RiyadReadActivity extends Activity {
     updateMeaning();
   }
 
-  /** Fills the "المعنى" card: attached sharh with its source, or the gap note. */
+  /**
+   * Fills the "المعنى" card: attached sharh with its source, or the gap note. Every step in the book
+   * calls this, and each lookup scans the 7.8 MB sharh file, so the scan runs on a worker thread and
+   * a later answer for a hadith the reader already left is dropped.
+   */
   private void updateMeaning() {
     if (meaningText == null || nums.length == 0) return;
-    String json = Assets.text(this, HadithSharah.ASSET);
-    String text = sharhText(json, nums[idx]);
-    if (text.length() > 0) {
-      meaningText.setText(text);
-    } else {
-      meaningText.setText(HadithSharah.missingNote(HadithSharah.COLLECTION_RIYAD));
-    }
+    final int want = nums[idx];
+    final int token = ++meaningToken;
+    meaningText.setText("جاري التحميل…");
+    new Thread(new Runnable() {
+      public void run() {
+        String json = Assets.text(RiyadReadActivity.this, HadithSharah.ASSET);
+        String text = sharhText(json, want);
+        final String shown = text.length() > 0 ? text : HadithSharah.missingNote(HadithSharah.COLLECTION_RIYAD);
+        runOnUiThread(new Runnable() {
+          public void run() {
+            if (token != meaningToken || isFinishing() || isDestroyed()) return;
+            if (meaningText != null) meaningText.setText(shown);
+          }
+        });
+      }
+    }, "riad-sharh-load").start();
   }
 
   private void step(int d) {
