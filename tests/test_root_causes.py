@@ -196,6 +196,16 @@ class PackagedClipTests(unittest.TestCase):
         self.assertIn("build(root)", code)
         self.assertNotIn("surahName = WahyGlyphs.surahName(this, surah);\n    build();", code)
 
+    def test_the_riyad_book_reader_loads_its_rows_on_a_worker(self):
+        # A big book of Riyadh as-Salihin is 678 hadiths and about 3.6 MB of text. The rows were read
+        # and turned into strings inside onCreate, which froze the screen's first frame.
+        code = read("RiyadReader.java")
+        self.assertIn('"riad-book-load"', code)
+        onCreate = code.split("private void load()", 1)[0]
+        self.assertIn("new Thread(new Runnable()", onCreate)
+        self.assertIn("runOnUiThread", onCreate)
+        self.assertNotIn("    load();\n    build();\n    show();", code)
+
     def test_a_bundled_pdf_that_is_absent_says_so(self):
         pdf = read("PdfActivity.java")
         self.assertIn("FileNotFoundException missing", pdf)

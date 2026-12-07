@@ -51,9 +51,27 @@ public class RiyadReader extends Activity {
     book = getIntent().getIntExtra("book", 1);
     wantNo = getIntent().getIntExtra("h", -1);
     fs = Math.max(15, Math.min(34, RiyadDb.parseInt(String.valueOf(Store0.fs(this)))));
-    load();
-    build();
-    show();
+    // A big book of Riyadh as-Salihin is 678 hadiths and about 3.6 MB of text. Reading the rows and
+    // building the per-hadith strings used to happen inside onCreate, so the screen froze on its
+    // first frame. It runs on a worker thread behind a loading line now, and the screen is built
+    // on the UI thread once the rows are in.
+    final TextView loading = Ui0.tv(this, "جاري التحميل…", 15, Ui0.tx2Color(this), false);
+    loading.setGravity(Gravity.CENTER);
+    loading.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+    loading.setBackgroundColor(Ui0.bgColor(this));
+    setContentView(loading);
+    new Thread(new Runnable() {
+      public void run() {
+        load();
+        runOnUiThread(new Runnable() {
+          public void run() {
+            if (isFinishing() || isDestroyed()) return;
+            build();
+            show();
+          }
+        });
+      }
+    }, "riad-book-load").start();
   }
 
   private void load() {
