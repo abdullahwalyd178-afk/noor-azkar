@@ -370,6 +370,16 @@ public final class QuranWordInfo {
     }
   }
 
+  /**
+   * Prepares the i'rab tab off the UI thread: the MASAQ database is gunzipped once (a no-op when
+   * the unpacked file is already there) and the prose i'rab map is parsed once per process. Safe
+   * to call on every start; it never throws.
+   */
+  public static void warmIrab(Context c) {
+    try { masaqDbFile(c); } catch (Throwable ignored) {}
+    try { earabMap(c); } catch (Throwable ignored) {}
+  }
+
   // ================= qira'at =================
 
   /** Variant groups of one ayah (empty when the ayah has no recorded variants). */

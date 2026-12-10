@@ -112,6 +112,14 @@ class OffMainThreadTests(unittest.TestCase):
         self.assertIn("WahyGlyphs.ensureReady(app)", app)
         self.assertIn("THREAD_PRIORITY_BACKGROUND", app)
 
+    def test_the_app_warms_the_irab_tab_in_the_background(self):
+        app = read("App.java")
+        self.assertIn("QuranWordInfo.warmIrab(app)", app)
+        code = read("QuranWordInfo.java")
+        self.assertIn("public static void warmIrab(Context c)", code)
+        # The 14.6 MB MASAQ archive is only unpacked again when the 59 MB file is missing.
+        self.assertIn("if (out.exists() && out.length() > 50000000L) return out;", code)
+
 
 class NeverThrowingDataTests(unittest.TestCase):
     def test_the_book_database_has_an_empty_stand_in(self):

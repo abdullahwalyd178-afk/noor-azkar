@@ -22,8 +22,9 @@ public class App extends Application {
 
   /**
    * Prepares the things a screen needs on first open (the mushaf glyph database copy and its parsed
-   * text, the 26 MB hadith book, the city database) on a background thread, so the first visit to
-   * those screens does not pay for the copy on the UI thread.
+   * text, the 26 MB hadith book, the city database, the i'rab database and its prose) on a
+   * background thread, so the first visit to those screens does not pay for the work on the UI
+   * thread.
    */
   private void warmUp() {
     final android.content.Context app = getApplicationContext();
@@ -34,6 +35,7 @@ public class App extends Application {
         try { QuranWordInfo.quranIndex(app); } catch (Throwable error) { CrashLog.handled(app, error); }
         try { RiyadDb.ensure(app); } catch (Throwable error) { CrashLog.handled(app, error); }
         try { SalatukDb.ensureReady(app); } catch (Throwable error) { CrashLog.handled(app, error); }
+        try { QuranWordInfo.warmIrab(app); } catch (Throwable error) { CrashLog.handled(app, error); }
       }
     }, "noor-warmup");
     t.setDaemon(true);
